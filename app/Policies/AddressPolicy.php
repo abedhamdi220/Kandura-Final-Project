@@ -3,60 +3,62 @@
 namespace App\Policies;
 
 use App\Models\Address;
-use App\Models\User;
+use Illuminate\Auth\Access\Response;
+use Illuminate\Contracts\Auth\Authenticatable; // استدعاء الواجهة العامة
 
 class AddressPolicy
 {
     /**
-     * Determine whether the user can view any models.
+     * ملاحظة: قمنا بإزالة (User $user) واستبدالها بـ (Authenticatable $user)
+     * لكي يقبل النظام كلاً من Admin و Customer
      */
-    public function viewAny(User $user): bool
+
+    public function viewAny(Authenticatable $user): bool
     {
-        return $user->can('addresses.manage') ||
-            $user->can('addresses.manage-all') ||
-            $user->can('addresses.manage-own');
+        // في الـ Seeder، الأدمن لديه 'addresses.manage-all'
+        // والعميل ليس لديه صلاحية لعرض كل العناوين
+        return $user->can('addresses.manage-all') || $user->can('addresses.manage');
     }
 
-    /**
-     * Determine whether the user can view the model.
-     */
-    public function view(User $user, Address $address): bool
+    public function view(Authenticatable $user, Address $address): bool
     {
-        if ($user->id === $address->user_id && $user->can('addresses.manage-own')) {
+        // 1. إذا كان المستخدم لديه صلاحية إدارة الكل (مثل الأدمن)
+        if ($user->can('addresses.manage-all')) {
             return true;
         }
-        return $user->can('addresses.manage') || $user->can('addresses.manage-all');
+
+        // 2. إذا كان المستخدم هو صاحب العنوان ولديه صلاحية إدارة خاصته
+        // نتأكد أيضاً أن المستخدم ليس أدمن لتجنب تشابه الـ ID
+        if ($user->tokenCan('role:customer') || $user instanceof \App\Models\Customer) {
+             return $user->id === $address->user_id && $user->can('addresses.manage-own');
+        }
+
+        return false;
     }
 
-    /**
-     * Determine whether the user can create models.
-     */
-    public function create(User $user): bool
+    public function create(Authenticatable $user): bool
     {
-        return $user->can('addresses.manage-own') ||
-            $user->can('addresses.manage') ||
-            $user->can('addresses.manage-all');
+        // العملاء ينشئون عناوينهم، والأدمن قد ينشئ أيضاً
+        return $user->can('addresses.manage-own') || $user->can('addresses.manage-all');
     }
 
-    /**
-     * Determine whether the user can update the model.
-     */
-    public function update(User $user, Address $address): bool
+    public function update(Authenticatable $user, Address $address): bool
     {
-        if ($user->id === $address->user_id && $user->can('addresses.manage-own')) {
+        // الأدمن يمكنه التعديل
+        if ($user->can('addresses.manage-all')) {
             return true;
         }
-        return $user->can('addresses.manage') || $user->can('addresses.manage-all');
+
+        // العميل يعدل عنوانه فقط
+        return $user->id === $address->user_id && $user->can('addresses.manage-own');
     }
 
-    /**
-     * Determine whether the user can delete the model.
-     */
-    public function delete(User $user, Address $address): bool
+    public function delete(Authenticatable $user, Address $address): bool
     {
-        if ($user->id === $address->user_id && $user->can('addresses.manage-own')) {
+        if ($user->can('addresses.manage-all')) {
             return true;
         }
-        return $user->can('addresses.manage') || $user->can('addresses.manage-all');
+
+        return $user->id === $address->user_id && $user->can('addresses.manage-own');
     }
 }

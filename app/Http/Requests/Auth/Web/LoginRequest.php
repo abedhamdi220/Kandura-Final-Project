@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests\Auth;
+namespace App\Http\Requests\Auth\Web;
 
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -22,7 +22,7 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-          'email'=> 'required|string|email|exists:users,email',
+          'email'=> 'required|string|exists:admins,email',
           'password'=> 'required|string',
         ];
     }

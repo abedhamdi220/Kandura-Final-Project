@@ -20,34 +20,22 @@
 
                             <!-- FORM -->
                             <div class="col-md-12">
-                                <form method="POST" action="{{ route('boxedSignIn.post') }}">
+                                <form method="POST" action="{{ route('boxedSignIn') }}">
                                     @csrf
 
                                     <div class="mb-3">
                                         <label class="form-label">Email</label>
-                                        <input
-                                            name="email"
-                                            type="email"
-                                            class="form-control @error('email') is-invalid @enderror"
-                                            value="{{ old('email') }}"
-                                            required
-                                            autofocus
-                                        >
+                                        <input name="email" type="email" class="form-control @error('email') is-invalid @enderror" value="{{ old('email') }}" required autofocus>
                                         @error('email')
-                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        <div class="invalid-feedback">{{ $message }}</div>
                                         @enderror
                                     </div>
 
                                     <div class="mb-4">
                                         <label class="form-label">Password</label>
-                                        <input
-                                            name="password"
-                                            type="password"
-                                            class="form-control @error('password') is-invalid @enderror"
-                                            required
-                                        >
+                                        <input name="password" type="password" class="form-control @error('password') is-invalid @enderror" required>
                                         @error('password')
-                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        <div class="invalid-feedback">{{ $message }}</div>
                                         @enderror
                                     </div>
 
@@ -56,13 +44,7 @@
 
                                     <div class="mb-3">
                                         <div class="form-check form-check-primary form-check-inline">
-                                            <input
-                                                class="form-check-input me-3"
-                                                type="checkbox"
-                                                id="form-check-default"
-                                                name="remember"
-                                                {{ old('remember') ? 'checked' : '' }}
-                                            >
+                                            <input class="form-check-input me-3" type="checkbox" id="form-check-default" name="remember" {{ old('remember') ? 'checked' : '' }}>
                                             <label class="form-check-label" for="form-check-default">
                                                 Remember me
                                             </label>

@@ -5,127 +5,44 @@ namespace Database\Seeders;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
+use Spatie\Permission\PermissionRegistrar;
 
 class RolesAndPermissionsSeeder extends Seeder
 {
-    public function run()
+    public function run(): void
     {
-        Permission::insert([
-            [
-                'name' => 'profile.manage',
-                'guard_name' => 'api'
-            ],
-            [
-                'name' => 'addresses.manage',
-                'guard_name' => 'api'
-            ],
-            [
-                'name' => 'addresses.manage-own',
-                'guard_name' => 'api'
-            ],
-            [
-                'name' => 'measurements.manage',
-                'guard_name' => 'api'
-            ],
-            [
-                'name' => 'designs.manage-own',
-                'guard_name' => 'api'
-            ],
-            [
-                'name' => 'orders.create',
-                'guard_name' => 'api'
-            ],
-            [
-                'name' => 'orders.view-own',
-                'guard_name' => 'api'
-            ],
-            [
-                'name' => 'wallet.view',
-                'guard_name' => 'api'
-            ],
-            [
-                'name' => 'reviews.create',
-                'guard_name' => 'api'
-            ],
-            [
-                'name' => 'notifications.view',
-                'guard_name' => 'api'
-            ],
-        ]);
+       
+        app()[PermissionRegistrar::class]->forgetCachedPermissions();
 
-        Permission::insert([
 
-            [
-                'name' => 'addresses.manage',
-                'guard_name' => 'web',
-            ],
+        $adminPermissionsList = [
+            'addresses.manage', 'addresses.manage-all',
+            'users.view', 'users.manage',
+            'orders.manage-all',
+            'designs.manage-all',
+            'coupons.manage',
+            'design-options.manage',
+            'reviews.manage',
+            'wallet.manage',
+            'notifications.send',
+            'admins.manage',
+            'settings.manage',
+            'reports.view',
+            'roles.manage',
+        ];
 
-            [
-                'name' => 'addresses.manage-all',
-                'guard_name' => 'web',
-            ],
-            [
-                'name' => 'users.view',
-                'guard_name' => 'web',
-            ],
-            [
-                'name' => 'users.manage',
-                'guard_name' => 'web',
-            ],
-            [
-                'name' => 'orders.manage-all',
-                'guard_name' => 'web',
-            ],
-            [
-                'name' => 'designs.manage-all',
-                'guard_name' => 'web',
-            ],
-            [
-                'name' => 'coupons.manage',
-                'guard_name' => 'web',
-            ],
-            [
-                'name' => 'design-options.manage',
-                'guard_name' => 'web',
-            ],
-            [
-                'name' => 'reviews.manage',
-                'guard_name' => 'web',
-            ],
-            [
-                'name' => 'wallet.manage',
-                'guard_name' => 'web',
-            ],
-            [
-                'name' => 'notifications.send',
-                'guard_name' => 'web',
-            ],
-        ]);
 
-        Permission::insert([
-            [
-                'name' => 'admins.manage',
-                'guard_name' => 'web'
-            ],
-            [
-                'name' => 'settings.manage',
-                'guard_name' => 'web'
-            ],
-            [
-                'name' => 'reports.view',
-                'guard_name' => 'web'
-            ],
-            [
-                'name' => 'roles.manage',
-                'guard_name' => 'web'
-            ],
-        ]);
+        $superAdminUniquePermissions = [
+            'permissions.manage',
+            'users.manage-all',
+            'roles.manage-all',
+            'settings.manage-all',
+        ];
 
-        $guest_role = Role::create(['name' => 'guest', 'guard_name' => 'api']);
 
-        $userRole = Role::create(['name' => 'user', 'guard_name' => 'api']);
-        $userRole->syncPermissions([
+        $customerPermissionsList = [
             'profile.manage',
+            'addresses.manage',
             'addresses.manage-own',
             'measurements.manage',
             'designs.manage-own',
@@ -134,26 +51,30 @@ class RolesAndPermissionsSeeder extends Seeder
             'wallet.view',
             'reviews.create',
             'notifications.view',
-        ]);
-        $adminRole = Role::create(['name' => 'admin', 'guard_name' => 'web']);
-        $adminApiRole = Role::create(['name' => 'admin', 'guard_name' => 'api']);
-        $adminApiRole->givePermissionTo(Permission::where('guard_name', 'api')->get());
+        ];
 
-        $adminRole->givePermissionTo([
-            'addresses.manage-all',
-            'users.view',
-            'users.manage',
-            'orders.manage-all',
-            'designs.manage-all',
-            'coupons.manage',
-            'design-options.manage',
-            'reviews.manage',
-            'wallet.manage',
-            'notifications.send',
-        ]);
-        $superAdminRole = Role::create(['name' => 'super_admin', 'guard_name' => 'web']);
-        $superAdminApiRole = Role::create(['name' => 'super_admin', 'guard_name' => 'api']);
-        $superAdminRole->givePermissionTo(Permission::where('guard_name', 'web')->get());
-        $superAdminApiRole->givePermissionTo(Permission::where('guard_name', 'api')->get());
+
+        foreach (array_merge($adminPermissionsList, $superAdminUniquePermissions) as $permission) {
+            Permission::firstOrCreate(['name' => $permission, 'guard_name' => 'admin']);
+        }
+
+
+        foreach ($customerPermissionsList as $permission) {
+            Permission::firstOrCreate(['name' => $permission, 'guard_name' => 'customer']);
+        }
+
+
+        $adminRole = Role::firstOrCreate(['name' => 'admin', 'guard_name' => 'admin']);
+        $adminRole->syncPermissions($adminPermissionsList);
+
+
+        $superAdminRole = Role::firstOrCreate(['name' => 'super_admin', 'guard_name' => 'admin']);
+
+        $allAdminPermissions = array_merge($adminPermissionsList, $superAdminUniquePermissions);
+        $superAdminRole->syncPermissions($allAdminPermissions);
+
+
+        $customerRole = Role::firstOrCreate(['name' => 'customer', 'guard_name' => 'customer']);
+        $customerRole->syncPermissions($customerPermissionsList);
     }
 }

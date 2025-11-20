@@ -13,7 +13,7 @@ class UpdateProfileRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return $user=Auth::check();
+        return $user = Auth::check();
     }
 
     /**
@@ -23,15 +23,15 @@ class UpdateProfileRequest extends FormRequest
      */
     public function rules(): array
     {
-                $supported_locales = config("app.supported_locales");
+        $supported_locales = config("app.supported_locales");
         $rules = [
-               'name' => ['sometimes','array'],
-            'email' =>['sometimes','string','email','max:255','unique:users'] ,
-            'password' => ['sometimes','string','min:8'],
-            'phone' => ['nullable','sometimes','string','min:8','unique:users'],
-            'profile_image' => ['nullable','sometimes','image','mimes:jpeg,png,jpg,gif,svg','max:2048'],
+            'name' => ['sometimes', 'array'],
+            'email' => ['sometimes', 'string', 'email', 'max:255', 'unique:admins'],
+            'password' => ['sometimes', 'string', 'min:8'],
+            'phone' => ['nullable', 'sometimes', 'string', 'min:8', 'unique:customers'],
+            'profile_image' => ['nullable', 'sometimes', 'image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
         ];
-                foreach ($supported_locales as $locale) {
+        foreach ($supported_locales as $locale) {
             $rules['name.' . $locale] = ['sometimes', 'string', 'max:255'];
         }
         return $rules;

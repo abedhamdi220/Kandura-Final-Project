@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests\Auth;
+namespace App\Http\Requests\Auth\Web;
 
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -25,9 +25,8 @@ class RegisterRequest extends FormRequest
         $supported_locales = config("app.supported_locales");
       $rules = [
             'name' => ['required','array'],
-            'email' =>['required','string','email','max:255','unique:users'] ,
+            'email' =>['required','string','max:25','unique:admins'] ,
             'password' => ['required','string','min:8','confirmed'],
-            'phone' => ['nullable','string','min:8','unique:users'],
             'profile_image' => ['nullable','image','mimes:jpeg,png,jpg,gif,svg','max:2048'],
 
         ];

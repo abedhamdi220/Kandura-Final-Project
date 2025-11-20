@@ -24,9 +24,10 @@ class Measurement extends Model
         'height' => 'decimal:2',
     ];
 
-    public function user()
+    
+     public function customer()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(Customer::class);
     }
 
     public function designs()

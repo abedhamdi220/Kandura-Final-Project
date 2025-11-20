@@ -12,19 +12,17 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('addresses', function (Blueprint $table) {
-          $table->id();
-            $table->foreignId('user_id')->constrained()->onDelete('cascade');
-            $table->json('country')->nullable();
-            $table->json('city');
-            $table->json('street')->nullable();
-            $table->string('house_number')->nullable();
-            $table->decimal('latitude', 10, 7)->nullable();
-            $table->decimal('longitude', 10, 7)->nullable();
+            $table->id();
+            $table->foreignId('customer_id')->constrained()->onDelete('cascade');
+            $table->foreignId('city_id')->constrained('cities')->onDelete('cascade');
+            $table->string('street');
+            $table->text('details')->nullable();
+            $table->decimal('latitude', 10, 8)->nullable();
+            $table->decimal('longitude', 11, 8)->nullable();
             $table->boolean('is_default')->default(false);
             $table->timestamps();
             $table->softDeletes();
-
-            $table->index(['user_id','is_default']);
+            $table->index(['customer_id', 'is_default']);
         });
     }
 
