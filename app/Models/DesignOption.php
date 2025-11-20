@@ -2,21 +2,27 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Spatie\Translatable\HasTranslations;
 
 class DesignOption extends Model
 {
-    use HasFactory;
-   protected $fillable = ['name', 'type', 'image_url', 'is_active', 'meta'];
-
-    protected $casts = [
-        'is_active' => 'boolean',
-        'meta' => 'array',
-    ];
-
-    public function selections()
+    use HasTranslations;
+    public $translatable = ['name'];
+    protected $fillable = ['name', 'type', 'price_adjustment'];
+    const TYPE_COLOR  = 'color';
+    const TYPE_FABRIC = 'fabric';
+    const TYPE_COLLAR = 'collar';
+    const TYPE_SLEEVE = 'sleeve';
+    const TYPE_BUTTON = 'button';
+    public static function getTypes()
     {
-        return $this->hasMany(DesignOptionSelection::class);
+        return [
+            self::TYPE_COLOR  => 'لون',
+            self::TYPE_FABRIC => 'نوع القماش',
+            self::TYPE_COLLAR => 'ياقة (قبة)',
+            self::TYPE_SLEEVE => 'كم',
+            self::TYPE_BUTTON => 'أزرار',
+        ];
     }
 }

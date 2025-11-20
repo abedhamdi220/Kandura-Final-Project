@@ -5,47 +5,39 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Spatie\Translatable\HasTranslations;
 
 class Design extends Model
 {
-   use SoftDeletes,HasFactory;
+    use HasFactory, HasTranslations, SoftDeletes;
+
+    public $translatable = ['name', 'description'];
 
     protected $fillable = [
-        'user_id', 'measurement_id', 'title', 'fabric', 'color',
-        'quantity', 'unit_price', 'embroidery_details', 'notes',
-        'images', 'is_active'
+        'customer_id',
+        'size_id',
+        'name',
+        'description',
+        'total_price',
+        'is_active'
     ];
 
-    protected $casts = [
-        'images' => 'array',
-        'is_active' => 'boolean',
-        'unit_price' => 'decimal:2'
-    ];
-
-    public function user()
+    public function customer()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(Customer::class);
     }
-
-    public function measurement()
+    public function size()
     {
-        return $this->belongsTo(Measurement::class);
+        return $this->belongsTo(Size::class);
     }
-
-    public function orders()
+    public function options()
     {
-        return $this->belongsToMany(Order::class)
-            ->withPivot(['quantity','unit_price','subtotal','notes'])
+        return $this->belongsToMany(DesignOption::class, 'design_design_option')
+            ->withPivot('quantity', 'price_at_purchase')
             ->withTimestamps();
     }
-
-    public function optionSelections()
+    public function media()
     {
-        return $this->hasMany(DesignOptionSelection::class);
-    }
-
-    public function reviews()
-    {
-        return $this->hasMany(Review::class);
+        return $this->morphMany(Media::class, 'mediable');
     }
 }

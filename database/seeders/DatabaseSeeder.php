@@ -11,7 +11,8 @@ class DatabaseSeeder extends Seeder
         $this->call([
             RolesAndPermissionsSeeder::class,
             UserSeeder::class,
-            CitySeeders::class
+            CitySeeders::class,
+            SizeSeeder::class
         ]);
     }
 }

@@ -11,13 +11,15 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('design_options', function (Blueprint $table) {
+        Schema::create('designs', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('customer_id')->constrained('customers')->cascadeOnDelete();
+            $table->foreignId('size_id')->constrained('sizes'); 
             $table->json('name');
-            $table->json('type')->nullable();
-            $table->string('image_url')->nullable()->index();
+            $table->json('description')->nullable();
+            $table->decimal('total_price', 10, 2);
             $table->boolean('is_active')->default(true);
-            $table->json('meta')->nullable();
+            $table->softDeletes();
             $table->timestamps();
         });
     }
@@ -27,6 +29,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('design_options');
+        Schema::dropIfExists('designs');
     }
 };

@@ -24,7 +24,7 @@ class User extends Model
         'userable_id',
         'userable_type'
     ];
-  public function userable()
+    public function userable()
     {
         return $this->morphTo();
     }
@@ -36,6 +36,4 @@ class User extends Model
         'email_verified_at' => 'datetime',
         'is_active' => 'boolean',
     ];
-
-
 }

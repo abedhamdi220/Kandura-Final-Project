@@ -11,10 +11,9 @@ class Media extends Model
     {
         return $this->morphTo();
     }
-      protected $appends = ['file_url'];
-   public function getFileUrlAttribute()
+    protected $appends = ['file_url'];
+    public function getFileUrlAttribute()
     {
-        
         return $this->file_path ? asset('storage/' . $this->file_path) : null;
     }
 }
