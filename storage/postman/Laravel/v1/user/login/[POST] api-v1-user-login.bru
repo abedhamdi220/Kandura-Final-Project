@@ -1,0 +1,36 @@
+meta {
+  name: [POST] api/v1/user/login
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/api/v1/user/login
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{Auth_Token}}
+}
+
+body:json {
+  {
+      "phone": "phone sample value",
+      "password": "password sample value"
+  }
+}
+
+vars:pre-request {
+  : 
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

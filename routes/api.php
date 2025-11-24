@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\Auth\UserAuthController;
 use App\Http\Controllers\Api\Customer\AddressController;
+use App\Http\Controllers\Api\Customer\DesignController;
 use App\Http\Controllers\Api\Customer\MeasurementController;
 use Illuminate\Support\Facades\Route;
 
@@ -16,7 +17,7 @@ Route::prefix('v1')->group(function () {
         Route::post('/profile/update/{user}', [UserAuthController::class, 'updateProfile']);
 
         Route::apiResource('addresses', AddressController::class);
-        
-         Route::apiResource('measurements', MeasurementController::class);
+
+         Route::apiResource('designs', DesignController::class);
     });
 });

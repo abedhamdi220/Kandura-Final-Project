@@ -1,0 +1,36 @@
+meta {
+  name: [GET] api/v1/user/designs
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/v1/user/designs
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{Auth_Token}}
+}
+
+body:json {
+  {
+      "search": "search sample value",
+      "min_price": 31,
+      "max_price": 31,
+      "size_id": "1",
+      "mine": true,
+      "others": true
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

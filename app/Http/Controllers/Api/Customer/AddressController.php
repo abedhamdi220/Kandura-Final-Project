@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Api\Customer;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Address\StoreAddressRequest;
 use App\Http\Requests\Address\UpdateAddressRequest;
-use App\Http\Resources\Global\AddressResource;
+use App\Http\Resources\AddressResource;
 use App\Http\Service\Customer\AddressService;
 use App\Models\Address;
 use Illuminate\Http\Request;

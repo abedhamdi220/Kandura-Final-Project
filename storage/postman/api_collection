@@ -44,7 +44,7 @@
                                         },
                                         "body": {
                                             "mode": "raw",
-                                            "raw": "{\n    \"name\": [],\n    \"email\": \"user10@example.com\",\n    \"password\": \"password sample value\",\n    \"phone\": \"phone sample value\",\n    \"profile_image\": \"profile_image sample value\",\n    \"name.en\": \"name.en sample value\",\n    \"name.ar\": \"name.ar sample value\"\n}",
+                                            "raw": "{\n    \"name\": [],\n    \"phone\": \"phone sample value\",\n    \"password\": \"password sample value\",\n    \"profile_image\": \"profile_image sample value\",\n    \"name.en\": \"name.en sample value\",\n    \"name.ar\": \"name.ar sample value\"\n}",
                                             "options": []
                                         }
                                     }
@@ -84,7 +84,7 @@
                                         },
                                         "body": {
                                             "mode": "raw",
-                                            "raw": "{\n    \"email\": \"user74@example.com\",\n    \"password\": \"password sample value\"\n}",
+                                            "raw": "{\n    \"phone\": \"phone sample value\",\n    \"password\": \"password sample value\"\n}",
                                             "options": []
                                         }
                                     }
@@ -121,15 +121,6 @@
                                                 "user",
                                                 "logout"
                                             ]
-                                        },
-                                        "auth": {
-                                            "type": "bearer",
-                                            "bearer": [
-                                                {
-                                                    "key": "token",
-                                                    "value": "{{auth_token}}"
-                                                }
-                                            ]
                                         }
                                     }
                                 }
@@ -164,15 +155,6 @@
                                                 "v1",
                                                 "user",
                                                 "profile"
-                                            ]
-                                        },
-                                        "auth": {
-                                            "type": "bearer",
-                                            "bearer": [
-                                                {
-                                                    "key": "token",
-                                                    "value": "{{auth_token}}"
-                                                }
                                             ]
                                         }
                                     }
@@ -212,17 +194,8 @@
                                                 },
                                                 "body": {
                                                     "mode": "raw",
-                                                    "raw": "{\n    \"name\": [],\n    \"email\": \"user61@example.com\",\n    \"password\": \"password sample value\",\n    \"phone\": \"phone sample value\",\n    \"profile_image\": \"profile_image sample value\",\n    \"name.en\": \"name.en sample value\",\n    \"name.ar\": \"name.ar sample value\"\n}",
+                                                    "raw": "{\n    \"name\": [],\n    \"email\": \"user100@example.com\",\n    \"password\": \"password sample value\",\n    \"phone\": \"phone sample value\",\n    \"profile_image\": \"profile_image sample value\",\n    \"name.en\": \"name.en sample value\",\n    \"name.ar\": \"name.ar sample value\"\n}",
                                                     "options": []
-                                                },
-                                                "auth": {
-                                                    "type": "bearer",
-                                                    "bearer": [
-                                                        {
-                                                            "key": "token",
-                                                            "value": "{{auth_token}}"
-                                                        }
-                                                    ]
                                                 }
                                             }
                                         }
@@ -260,15 +233,6 @@
                                                 "user",
                                                 "addresses"
                                             ]
-                                        },
-                                        "auth": {
-                                            "type": "bearer",
-                                            "bearer": [
-                                                {
-                                                    "key": "token",
-                                                    "value": "{{auth_token}}"
-                                                }
-                                            ]
                                         }
                                     }
                                 },
@@ -302,17 +266,8 @@
                                         },
                                         "body": {
                                             "mode": "raw",
-                                            "raw": "{\n    \"country\": [],\n    \"city\": [],\n    \"street\": [],\n    \"house_number\": \"house_number sample value\",\n    \"latitude\": 60,\n    \"longitude\": 71,\n    \"country.en\": \"country.en sample value\",\n    \"city.en\": \"city.en sample value\",\n    \"street.en\": \"street.en sample value\",\n    \"country.ar\": \"country.ar sample value\",\n    \"city.ar\": \"city.ar sample value\",\n    \"street.ar\": \"street.ar sample value\"\n}",
+                                            "raw": "{\n    \"country\": [],\n    \"city\": [],\n    \"street\": [],\n    \"house_number\": \"house_number sample value\",\n    \"latitude\": 27,\n    \"longitude\": 65,\n    \"country.en\": \"country.en sample value\",\n    \"city.en\": \"city.en sample value\",\n    \"street.en\": \"street.en sample value\",\n    \"country.ar\": \"country.ar sample value\",\n    \"city.ar\": \"city.ar sample value\",\n    \"street.ar\": \"street.ar sample value\"\n}",
                                             "options": []
-                                        },
-                                        "auth": {
-                                            "type": "bearer",
-                                            "bearer": [
-                                                {
-                                                    "key": "token",
-                                                    "value": "{{auth_token}}"
-                                                }
-                                            ]
                                         }
                                     }
                                 },
@@ -343,15 +298,6 @@
                                                 "user",
                                                 "addresses",
                                                 "{address}"
-                                            ]
-                                        },
-                                        "auth": {
-                                            "type": "bearer",
-                                            "bearer": [
-                                                {
-                                                    "key": "token",
-                                                    "value": "{{auth_token}}"
-                                                }
                                             ]
                                         }
                                     }
@@ -387,17 +333,8 @@
                                         },
                                         "body": {
                                             "mode": "raw",
-                                            "raw": "{\n    \"country\": [],\n    \"city\": [],\n    \"street\": [],\n    \"house_number\": \"house_number sample value\",\n    \"latitude\": 11,\n    \"longitude\": 11,\n    \"country.en\": \"country.en sample value\",\n    \"city.en\": \"city.en sample value\",\n    \"street.en\": \"street.en sample value\",\n    \"country.ar\": \"country.ar sample value\",\n    \"city.ar\": \"city.ar sample value\",\n    \"street.ar\": \"street.ar sample value\"\n}",
+                                            "raw": "{\n    \"country\": [],\n    \"city\": [],\n    \"street\": [],\n    \"house_number\": \"house_number sample value\",\n    \"latitude\": 83,\n    \"longitude\": 99,\n    \"country.en\": \"country.en sample value\",\n    \"city.en\": \"city.en sample value\",\n    \"street.en\": \"street.en sample value\",\n    \"country.ar\": \"country.ar sample value\",\n    \"city.ar\": \"city.ar sample value\",\n    \"street.ar\": \"street.ar sample value\"\n}",
                                             "options": []
-                                        },
-                                        "auth": {
-                                            "type": "bearer",
-                                            "bearer": [
-                                                {
-                                                    "key": "token",
-                                                    "value": "{{auth_token}}"
-                                                }
-                                            ]
                                         }
                                     }
                                 },
@@ -429,14 +366,178 @@
                                                 "addresses",
                                                 "{address}"
                                             ]
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "name": "designs",
+                            "item": [
+                                {
+                                    "name": "[GET] api/v1/user/designs",
+                                    "request": {
+                                        "method": "GET",
+                                        "header": [
+                                            {
+                                                "key": "Accept",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            },
+                                            {
+                                                "key": "Content-Type",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            }
+                                        ],
+                                        "url": {
+                                            "raw": "{{base_url}}/api/v1/user/designs",
+                                            "host": [
+                                                "{{base_url}}"
+                                            ],
+                                            "path": [
+                                                "api",
+                                                "v1",
+                                                "user",
+                                                "designs"
+                                            ]
                                         },
-                                        "auth": {
-                                            "type": "bearer",
-                                            "bearer": [
-                                                {
-                                                    "key": "token",
-                                                    "value": "{{auth_token}}"
-                                                }
+                                        "body": {
+                                            "mode": "raw",
+                                            "raw": "{\n    \"search\": \"search sample value\",\n    \"min_price\": 31,\n    \"max_price\": 31,\n    \"size_id\": \"size_id sample value\",\n    \"mine\": true,\n    \"others\": true\n}",
+                                            "options": []
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "[POST] api/v1/user/designs",
+                                    "request": {
+                                        "method": "POST",
+                                        "header": [
+                                            {
+                                                "key": "Accept",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            },
+                                            {
+                                                "key": "Content-Type",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            }
+                                        ],
+                                        "url": {
+                                            "raw": "{{base_url}}/api/v1/user/designs",
+                                            "host": [
+                                                "{{base_url}}"
+                                            ],
+                                            "path": [
+                                                "api",
+                                                "v1",
+                                                "user",
+                                                "designs"
+                                            ]
+                                        },
+                                        "body": {
+                                            "mode": "raw",
+                                            "raw": "{\n    \"name\": [],\n    \"description\": [],\n    \"size_id\": \"size_id sample value\",\n    \"total_price\": 63,\n    \"options\": [],\n    \"options.id\": [],\n    \"options.quantity\": [],\n    \"images\": [],\n    \"name.en\": \"name.en sample value\",\n    \"description.en\": \"description.en sample value\",\n    \"name.ar\": \"name.ar sample value\",\n    \"description.ar\": \"description.ar sample value\"\n}",
+                                            "options": []
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "[GET] api/v1/user/designs/{design}",
+                                    "request": {
+                                        "method": "GET",
+                                        "header": [
+                                            {
+                                                "key": "Accept",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            },
+                                            {
+                                                "key": "Content-Type",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            }
+                                        ],
+                                        "url": {
+                                            "raw": "{{base_url}}/api/v1/user/designs/{design}",
+                                            "host": [
+                                                "{{base_url}}"
+                                            ],
+                                            "path": [
+                                                "api",
+                                                "v1",
+                                                "user",
+                                                "designs",
+                                                "{design}"
+                                            ]
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "[PUT] api/v1/user/designs/{design}",
+                                    "request": {
+                                        "method": "PUT",
+                                        "header": [
+                                            {
+                                                "key": "Accept",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            },
+                                            {
+                                                "key": "Content-Type",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            }
+                                        ],
+                                        "url": {
+                                            "raw": "{{base_url}}/api/v1/user/designs/{design}",
+                                            "host": [
+                                                "{{base_url}}"
+                                            ],
+                                            "path": [
+                                                "api",
+                                                "v1",
+                                                "user",
+                                                "designs",
+                                                "{design}"
+                                            ]
+                                        },
+                                        "body": {
+                                            "mode": "raw",
+                                            "raw": "{\n    \"name\": [],\n    \"description\": [],\n    \"size_id\": \"size_id sample value\",\n    \"total_price\": 5,\n    \"options\": [],\n    \"options.id\": [],\n    \"options.quantity\": [],\n    \"images\": [],\n    \"name.en\": \"name.en sample value\",\n    \"description.en\": \"description.en sample value\",\n    \"name.ar\": \"name.ar sample value\",\n    \"description.ar\": \"description.ar sample value\"\n}",
+                                            "options": []
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "[DELETE] api/v1/user/designs/{design}",
+                                    "request": {
+                                        "method": "DELETE",
+                                        "header": [
+                                            {
+                                                "key": "Accept",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            },
+                                            {
+                                                "key": "Content-Type",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            }
+                                        ],
+                                        "url": {
+                                            "raw": "{{base_url}}/api/v1/user/designs/{design}",
+                                            "host": [
+                                                "{{base_url}}"
+                                            ],
+                                            "path": [
+                                                "api",
+                                                "v1",
+                                                "user",
+                                                "designs",
+                                                "{design}"
                                             ]
                                         }
                                     }

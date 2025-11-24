@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Resources\Global;
+namespace App\Http\Resources;
 
 use App\Models\User;
 use Illuminate\Http\Request;

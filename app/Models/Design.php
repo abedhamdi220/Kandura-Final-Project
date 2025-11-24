@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -21,7 +22,10 @@ class Design extends Model
         'total_price',
         'is_active'
     ];
-
+    protected $casts = [
+        'is_active' => 'boolean',
+        'total_price' => 'decimal:2',
+    ];
     public function customer()
     {
         return $this->belongsTo(Customer::class);
@@ -39,5 +43,40 @@ class Design extends Model
     public function media()
     {
         return $this->morphMany(Media::class, 'mediable');
+    }
+
+
+
+    public function scopeActive(Builder $query)
+    {
+        return $query->where('is_active', true);
+    }
+    public function scopeOwnedBy(Builder $query, $customerId)
+    {
+        return $query->where('customer_id', $customerId);
+    }
+    public function scopeNotOwnedBy(Builder $query, $customerId)
+    {
+        return $query->where('customer_id', '!=', $customerId);
+    }
+    public function scopeFilter(Builder $query, array $filters)
+    {
+
+        if (isset($filters['min_price'])) {
+            $query->where('total_price', '>=', $filters['min_price']);
+        }
+        if (isset($filters['max_price'])) {
+            $query->where('total_price', '<=', $filters['max_price']);
+        }
+        if (isset($filters['size_id'])) {
+            $query->where('size_id', $filters['size_id']);
+        }
+        if (isset($filters['search'])) {
+            $query->where(function ($q) use ($filters) {
+                $q->where('name', 'like', '%' . $filters['search'] . '%')
+                    ->orWhere('description', 'like', '%' . $filters['search'] . '%');
+            });
+        }
+        return $query;
     }
 }

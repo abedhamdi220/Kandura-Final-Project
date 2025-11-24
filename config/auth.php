@@ -20,17 +20,12 @@ return [
     */
 
     'guards' => [
-        // 1. Dashboard Guard (Admin)
-        // قمنا بتسميته admin للوضوح، ويمكن استخدامه في الـ Web Routes
         'admin' => [
             'driver' => 'session',
             'provider' => 'admins',
         ],
-
-        // 2. API Guard (Customer)
-        // هذا للـ Mobile App / Frontend
         'customer' => [
-            'driver' => 'passport', // أو sanctum حسب المستخدم
+            'driver' => 'passport',
             'provider' => 'customers',
         ],
         'api' => [
@@ -50,8 +45,7 @@ return [
     */
 
     'providers' => [
-        // 'users' => [...] // لم نعد بحاجة له إذا لم يكن لدينا مودل User عام
-
+       
         'admins' => [
             'driver' => 'eloquent',
             'model' => App\Models\Admin::class,

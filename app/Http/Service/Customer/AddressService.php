@@ -12,7 +12,6 @@ class AddressService
 {
     public function list(array $filters = [], int $perPage = 15): LengthAwarePaginator
     {
-
         $q = Address::with('customer')->filter($filters);
         $q->when(!empty($filters['sort_by']), fn(Builder $q) => $q->sort($filters['sort_by'], $filters['sort_dir'] ?? 'asc'));
         if (!empty($filters['customer_id'])) {
@@ -21,10 +20,8 @@ class AddressService
         if (empty($filters['customer_id']) && Auth::check()) {
             $q->where('customer_id', Auth::id());
         }
-
         return $q->paginate($perPage);
     }
-
     public function createAddress(array $data): Address
     {
         return DB::transaction(function () use ($data) {
@@ -36,11 +33,9 @@ class AddressService
             if (!empty($data['is_default']) && $data['is_default']) {
                 $user->addresses()->where('is_default', true)->update(['is_default' => false]);
             }
-
             return Address::create($data);
         });
     }
-
     public function updateAddress(array $data, Address $address): Address
     {
         DB::transaction(function () use ($data, $address) {
@@ -51,10 +46,8 @@ class AddressService
             }
             $address->update($data);
         });
-
         return $address->fresh();
     }
-
     public function deleteAddress(Address $address)
     {
         return $address->delete();

@@ -26,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('design_design_option_value');
+        Schema::dropIfExists('design_design_option');
     }
 };

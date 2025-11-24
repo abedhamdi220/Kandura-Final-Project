@@ -26,9 +26,9 @@ class UpdateProfileRequest extends FormRequest
         $supported_locales = config("app.supported_locales");
         $rules = [
             'name' => ['sometimes', 'array'],
-            'email' => ['sometimes', 'string', 'email', 'max:255', 'unique:admins'],
+            'email' => ['sometimes', 'string', 'email', 'max:255', 'unique:admins,email'],
             'password' => ['sometimes', 'string', 'min:8'],
-            'phone' => ['nullable', 'sometimes', 'string', 'min:8', 'unique:customers'],
+            'phone' => ['nullable', 'sometimes', 'string', 'min:8', 'unique:customers,phone'],
             'profile_image' => ['nullable', 'sometimes', 'image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
         ];
         foreach ($supported_locales as $locale) {
