@@ -5,13 +5,12 @@ namespace App\Http\Controllers\Api\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\Api\LoginRequest;
 use App\Http\Requests\Auth\Api\RegisterRequest;
-use App\Http\Requests\Auth\UpdateProfileRequest;
-use App\Http\Service\Customer\AuthUserService;
+use App\Http\Service\AuthService;
 use Illuminate\Validation\ValidationException;
 
-class UserAuthController extends Controller
+class AuthController extends Controller
 {
-    public function __construct(protected AuthUserService $Service) {}
+    public function __construct(protected AuthService $Service) {}
 
     public function register(RegisterRequest $request)
     {

@@ -13,7 +13,6 @@ class Design extends Model
     use HasFactory, HasTranslations, SoftDeletes;
 
     public $translatable = ['name', 'description'];
-
     protected $fillable = [
         'customer_id',
         'size_id',
@@ -71,10 +70,19 @@ class Design extends Model
         if (isset($filters['size_id'])) {
             $query->where('size_id', $filters['size_id']);
         }
-        if (isset($filters['search'])) {
+        if (isset($filters['option_id']) && $filters['option_id']) {
+            $query->whereHas('options', function ($q) use ($filters) {
+                $q->where('design_options.id', $filters['option_id']);
+            });
+        }
+        if (isset($filters['search']) && $filters['search']) {
             $query->where(function ($q) use ($filters) {
                 $q->where('name', 'like', '%' . $filters['search'] . '%')
-                    ->orWhere('description', 'like', '%' . $filters['search'] . '%');
+                    ->orWhere('description', 'like', '%' . $filters['search'] . '%')
+                    ->orWhereHas('customer', function ($c) use ($filters) {
+                        $c->where('name', 'like', '%' . $filters['search'] . '%')
+                            ->orWhere('phone', 'like', '%' . $filters['search'] . '%');
+                    });
             });
         }
         return $query;

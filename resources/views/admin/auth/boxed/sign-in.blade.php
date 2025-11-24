@@ -20,7 +20,7 @@
 
                             <!-- FORM -->
                             <div class="col-md-12">
-                                <form method="POST" action="{{ route('boxedSignIn') }}">
+                                <form method="POST" action="{{ route("boxedSignIn") }}">
                                     @csrf
 
                                     <div class="mb-3">

@@ -5,19 +5,20 @@ namespace App\Http\Controllers\Api\Customer;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Address\StoreAddressRequest;
 use App\Http\Requests\Address\UpdateAddressRequest;
+use App\Http\Requests\Designs\FilterAddressRequest;
 use App\Http\Resources\AddressResource;
-use App\Http\Service\Customer\AddressService;
+use App\Http\Service\AddressService;
 use App\Models\Address;
-use Illuminate\Http\Request;
+
 
 class AddressController extends Controller
 {
     public function __construct(protected AddressService $service) {}
 
-    public function index(Request $request)
+    public function index(FilterAddressRequest $request)
     {
-        $filters = $request->only(['city', 'country', 'user_name', 'sort_by', 'sort_dir', 'customer_id']);
-        $perPage = $request->get('per_page', 10);
+        $filters = $request->validated();
+       $perPage = $filters['per_page'] ?? 10;
 
         $list = $this->service->list($filters, $perPage);
 

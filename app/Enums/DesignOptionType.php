@@ -9,9 +9,7 @@ enum DesignOptionType: string
     case COLLAR = 'collar';
     case SLEEVE = 'sleeve';
     case BUTTON = 'button';
-    // أضف أي أنواع أخرى هنا
-
-    // دالة مساعدة لترجمة الأنواع في لوحة التحكم
+  
     public function label(): string
     {
         return match ($this) {

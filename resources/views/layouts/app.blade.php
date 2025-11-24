@@ -7,9 +7,9 @@
     <title>
         @isset($title)
             @if ($title !== '')
-                {{$title}} | Multipurpose Bootstrap Dashboard Template
+                {{$title}}
             @else
-                CORK Admin | Multipurpose Bootstrap Dashboard Template
+                Kandura Store
             @endif
         @endisset
     </title>
@@ -29,7 +29,7 @@
     @vite(['resources/scss/layouts/semi-dark-menu/light/structure.scss'])
     @vite(['resources/scss/layouts/semi-dark-menu/dark/structure.scss'])
     <link rel="stylesheet" href="{{asset('plugins/src/highlight/styles/monokai-sublime.css')}}">
-    
+
     <style>
         body:not(.dark) .logo-light {
             display: block;
@@ -44,7 +44,7 @@
             display: block;
         }
     </style>
-   
+
 
     @isset($scrollspy)
         @if ($scrollspy)
@@ -62,37 +62,37 @@
 <body class="
     {{ Request::routeIs('error404') ? 'error text-center' : '' }}
     {{ Request::routeIs('maintenance') ? 'maintanence text-center' : '' }}
-    {{ 
-        (Request::routeIs('boxedSignIn') || 
-        Request::routeIs('boxedSignUp') || 
-        Request::routeIs('boxedLockscreen') || 
-        Request::routeIs('boxedPasswordReset') || 
-        Request::routeIs('boxed2sv')) ? 'form' : '' 
+    {{
+        (Request::routeIs('boxedSignIn') ||
+        Request::routeIs('boxedSignUp') ||
+        Request::routeIs('boxedLockscreen') ||
+        Request::routeIs('boxedPasswordReset') ||
+        Request::routeIs('boxed2sv')) ? 'form' : ''
     }}
 
-    {{ 
-        (Request::routeIs('coverSignIn') || 
-        Request::routeIs('coverSignUp') || 
-        Request::routeIs('coverLockscreen') || 
-        Request::routeIs('coverPasswordReset') || 
-        Request::routeIs('cover2sv')) ? 'form' : '' 
+    {{
+        (Request::routeIs('coverSignIn') ||
+        Request::routeIs('coverSignUp') ||
+        Request::routeIs('coverLockscreen') ||
+        Request::routeIs('coverPasswordReset') ||
+        Request::routeIs('cover2sv')) ? 'form' : ''
     }}
     {{ Request::routeIs('collapsed') ? 'alt-menu' : '' }}
-    
-    
+
+
 " layout="{{ Request::routeIs('boxed') ? 'boxed' : 'full-width' }}" >
     <!-- BEGIN LOADER -->
     <div id="load_screen"> <div class="loader"> <div class="loader-content">
         <div class="spinner-grow align-self-center"></div>
     </div></div></div>
     <!--  END LOADER -->
-    
+
     @isset($simplePage)
 
         @if ($simplePage)
 
             @yield('content')
-            
+
         @else
 
         @if (!Request::routeIs('blank'))
@@ -110,23 +110,23 @@
                 @if (!Request::routeIs('blank'))
                     <!--  BEGIN SIDEBAR  -->
                     @include('layouts.sidebar')
-                    <!--  END SIDEBAR  -->                    
+                    <!--  END SIDEBAR  -->
                 @endif
 
                 <!--  BEGIN CONTENT AREA  -->
                 <div id="content" class="main-content {{ Request::routeIs('blank') ? 'ms-0 mt-0' : '' }}">
 
                     @isset($scrollspy)
-                        
+
                         @if ($scrollspy)
                             <div class="container">
-                                <div class="container">                
+                                <div class="container">
                                     <div class="middle-content container-xxl p-0">
-            
+
                                         <!--  BEGIN BREADCRUMBS  -->
                                         {{-- @include('layouts.secondaryNav') --}}
                                         <!--  END BREADCRUMBS  -->
-                                        
+
                                         <!--  BEGIN CONTENT  -->
                                         @yield('content')
                                         <!--  END CONTENT  -->
@@ -142,7 +142,7 @@
                                         {{-- @include('layouts.secondaryNav') --}}
                                         <!--  END BREADCRUMBS  -->
                                     @endif
-                                                            
+
                                     <!--  BEGIN CONTENT  -->
                                     @yield('content')
                                     <!--  END CONTENT  -->
@@ -152,7 +152,7 @@
                         @endif
 
                     @endisset
-                    
+
                     @if (!Request::routeIs('blank'))
                         <!--  BEGIN FOOTER  -->
                         @include('layouts.footer')
@@ -163,9 +163,9 @@
 
             </div>
             <!-- END MAIN CONTAINER -->
-            
+
         @endif
-        
+
     @endisset
 
     <!-- BEGIN GLOBAL MANDATORY SCRIPTS -->
@@ -175,13 +175,13 @@
     <script src="{{asset('plugins/src/waves/waves.min.js')}}"></script>
     <script src="{{asset('plugins/src/highlight/highlight.pack.js')}}"></script>
     @vite(['resources/layouts/semi-dark-menu/app.js'])
-    
+
     @isset($scrollspy)
         @if ($scrollspy)
             @vite(['resources/js/scrollspyNav.js'])
         @endif
     @endisset
-    
+
     <!-- END GLOBAL MANDATORY SCRIPTS -->
 
     <!-- BEGIN PAGE LEVEL PLUGINS/CUSTOM SCRIPTS -->

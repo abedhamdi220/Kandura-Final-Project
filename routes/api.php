@@ -1,20 +1,19 @@
 <?php
 
-use App\Http\Controllers\Api\Auth\UserAuthController;
+use App\Http\Controllers\Api\Auth\AuthController;
 use App\Http\Controllers\Api\Customer\AddressController;
 use App\Http\Controllers\Api\Customer\DesignController;
-use App\Http\Controllers\Api\Customer\MeasurementController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('v1')->group(function () {
     Route::prefix('user')->group(function () {
-        Route::post('/register', [UserAuthController::class, 'register']);
-        Route::post('/login', [UserAuthController::class, 'login']);
+        Route::post('/register', [AuthController::class, 'register']);
+        Route::post('/login', [AuthController::class, 'login']);
     });
     Route::middleware('auth:customer')->prefix('user')->group(function () {
-        Route::post('/logout', [UserAuthController::class, 'logout']);
-        Route::get('/profile', [UserAuthController::class, 'profile']);
-        Route::post('/profile/update/{user}', [UserAuthController::class, 'updateProfile']);
+        Route::post('/logout', [AuthController::class, 'logout']);
+        Route::get('/profile', [AuthController::class, 'profile']);
+        Route::post('/profile/update/{user}', [AuthController::class, 'updateProfile']);
 
         Route::apiResource('addresses', AddressController::class);
 

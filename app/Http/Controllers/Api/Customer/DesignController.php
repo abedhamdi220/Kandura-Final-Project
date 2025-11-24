@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Designs\FilterDesignRequest;
 use App\Http\Requests\Designs\StoreDesignRequest;
 use App\Http\Requests\Designs\UpdateDesignRequest;
-use App\Http\Service\Global\DesignService;
+use App\Http\Service\DesignService;
 use App\Models\Design;
 use Illuminate\Support\Facades\Auth;
 
@@ -19,12 +19,8 @@ class DesignController extends Controller
     {
         $filters = $request->validated();
         try {
-            $user = Auth::guard('admin')->check()
-                ? Auth::guard('admin')->user()
-                : Auth::guard('customer')->user();
-
-            $guard = Auth::guard('admin')->check() ? 'admin' : 'customer';
-            $designs = $this->service->getDesigns($filters, $user, $guard);
+            $user = Auth::guard('customer')->user();
+            $designs = $this->service->getDesigns($filters, $user);
             return api_paginate($designs);
         } catch (\Exception $e) {
             return api_error($e->getMessage(), 400);

@@ -2,8 +2,10 @@
 
 namespace App\Http\Requests\Designs;
 
+use App\Rules\UniqueDesignOptionType;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
+
 
 class StoreDesignRequest extends FormRequest
 {
@@ -29,7 +31,7 @@ class StoreDesignRequest extends FormRequest
             'description' => ['array', 'nullable'],
             'size_id' => ['required', 'integer', 'exists:sizes,id'],
             'total_price' => ['required', 'numeric', 'min:0'],
-            'options'            => ['nullable', 'array'],
+            'options'            => ['nullable', 'array',new UniqueDesignOptionType],
             'options.*.id'       => ['required_with:options', 'integer', 'exists:design_options,id'],
             'options.*.quantity' => ['nullable', 'integer', 'min:1'],
             'images'   => ['nullable', 'array'],
@@ -50,4 +52,5 @@ class StoreDesignRequest extends FormRequest
             'images.*.max'          => 'يجب ألا يتجاوز حجم الصورة 2 ميجابايت.',
         ];
     }
+
 }
