@@ -13,7 +13,7 @@ use Spatie\Permission\Models\Role;
 
 class AuthService
 {
-    protected const GUARD = 'customer';
+    // protected const GUARD = 'customer';
 
     public function register(array $attrs)
     {
@@ -26,7 +26,7 @@ class AuthService
                 'name' => $attrs['name'] ?? [],
                 'is_active' => true,
             ]);
-            $userRole = Role::where('name', 'customer')->where('guard_name', self::GUARD)->first();
+            $userRole = Role::where('name', 'customer')->where('guard_name', 'customer')->first();
             if ($userRole) {
                 $customer->assignRole($userRole);
             }
@@ -34,6 +34,7 @@ class AuthService
                 store_media($customer, $attrs['profile_image'], 'profile_images', 'public');
             }
             $customer->load('profile');
+
             $customer->access_token = $customer->createToken('API_Token')->accessToken;
             return $customer;
         });
@@ -51,9 +52,8 @@ class AuthService
         return $customer;
     }
 
-    public function logout()
+    public function logout($user): bool
     {
-        $user = Auth::guard(self::GUARD)->user();
         if ($user) {
             $token = $user->token();
             if ($token) {

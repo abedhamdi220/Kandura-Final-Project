@@ -9,7 +9,7 @@ class DesignService
 {
     public function __construct(protected DesignOptionService $service) {}
 
-    public function getDesigns(array $filters, $user, $guard = 'customer')
+    public function getDesigns(array $filters, $user)
     {
         $query = Design::with(['size', 'options', 'media', 'customer']);
         if (isset($filters['mine']) && $filters['mine']) {
@@ -38,7 +38,7 @@ class DesignService
             if (isset($data['images'])) {
                 store_media($design, $data['images'], 'uploads/designs');
             }
-            return $design->load(['options', 'media']);
+            return $design->load(['options','media','size','customer']);
         });
     }
     public function updateDesign(array $data, Design $design)
@@ -57,10 +57,10 @@ class DesignService
             if (isset($data['images'])) {
                 update_media($design, $data['images'], 'uploads/designs', true);
             }
-            return $design->refresh()->load(['options', 'media']);
+            return $design->refresh()->load(['options','media','size','customer']);
         });
     }
-    public function deleteDesign($design)
+    public function deleteDesign(Design $design)
     {
         delete_media($design);
         $design->delete();

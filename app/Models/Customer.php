@@ -12,7 +12,7 @@ class Customer extends Authenticatable
 {
     use Notifiable, HasRoles, HasApiTokens;
 
-    protected $guard = 'customer';
+  protected $guard_name = 'customer';
 
     protected $fillable = ['phone', 'password'];
 

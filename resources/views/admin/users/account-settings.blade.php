@@ -63,11 +63,6 @@
                                         <div class="row">
                                             <div class="col-xl-2 col-lg-12 col-md-4">
                                                 <div class="profile-image  mt-4 pe-md-4">
-
-                                                    <!-- // The classic file input element we'll enhance
-                                                    // to a file pond, we moved the configuration
-                                                    // properties to JavaScript -->
-                                
                                                     <div class="img-uploader-content">
                                                         <input type="file" class="filepond"
                                                             name="filepond" accept="image/png, image/jpeg, image/gif"/>
@@ -117,7 +112,22 @@
                                                         <div class="col-md-6">
                                                             <div class="form-group">
                                                                 <label for="location">Location</label>
-                                                                <input type="text" class="form-control mb-3" id="location" placeholder="Location">
+                                                 ="d-flex w-100">
+                                            <div class="billing-radio me-2">
+                                                <div class="form-check">
+                                                    <input class="form-check-input" type="radio" name="billingAddress" id="billingAddress1" checked>
+                                                </div>
+                                            </div>
+                                            <div class="billing-content">
+                                                <div class="fw-bold">Address #1</div>
+                                                <p>2249 Caynor Circle, New Brunswick, New Jersey</p>
+                                            </div>
+                                            <div class="billing-edit align-self-center ms-auto">
+                                                <button class="btn btn-dark">Edit</button>
+                                            </div>
+                                        </div>
+                                    </label>
+                                                  <input type="text" class="form-control mb-3" id="location" placeholder="Location">
                                                             </div>
                                                         </div>
                                                         <div class="col-md-6">
@@ -220,22 +230,7 @@
 
                                 <div class="list-group mt-4">
                                     <label class="list-group-item">
-                                        <div class="d-flex w-100">
-                                            <div class="billing-radio me-2">
-                                                <div class="form-check">
-                                                    <input class="form-check-input" type="radio" name="billingAddress" id="billingAddress1" checked>
-                                                </div>
-                                            </div>
-                                            <div class="billing-content">
-                                                <div class="fw-bold">Address #1</div>
-                                                <p>2249 Caynor Circle, New Brunswick, New Jersey</p>
-                                            </div>
-                                            <div class="billing-edit align-self-center ms-auto">
-                                                <button class="btn btn-dark">Edit</button>
-                                            </div>
-                                        </div>
-                                    </label>
-                                   
+                                        <div class
                                     <label class="list-group-item">
                                         <div class="d-flex w-100">
                                             <div class="billing-radio me-2">

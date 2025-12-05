@@ -7,14 +7,14 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
 class ProfileService{
-    protected const GUARD = 'customer';
+
     public function showProfile()
     {
-        return Auth::guard(self::GUARD)->user()->load(['profile', 'media']);
+        return Auth::guard('customer')->user()->load(['profile', 'media']);
     }
     public function updateProfile(array $attrs)
     {
-        $customer = Auth::guard(self::GUARD)->user();
+        $customer = Auth::guard('customer')->user();
         return DB::transaction(function () use ($customer, $attrs) {
             if (!empty($attrs['password'])) {
                 $attrs['password'] = Hash::make($attrs['password']);
@@ -26,7 +26,7 @@ class ProfileService{
                 ]);
             }
             if (isset($attrs['profile_image'])) {
-                update_media($customer, $attrs['profile_image'], 'profile_images', 'public');
+                update_media($customer, $attrs['profile_image'], 'profile_images', true);
             }
             return $customer->load(['profile', 'media']);
         });

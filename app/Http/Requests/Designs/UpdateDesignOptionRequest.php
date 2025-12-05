@@ -29,9 +29,10 @@ class UpdateDesignOptionRequest extends FormRequest
             'type' => ['sometimes', Rule::enum(DesignOptionType::class)],
             'name' => ['sometimes', 'array'],
             'price_adjustment' => ['sometimes', 'numeric', 'min:0'],
+            'is_active' => ['sometimes','boolean'],
         ];
           foreach ($supported_locales as $locale) {
-            $rules['name.' . $locale] = ['req', 'string', 'max:255','min:6'];
+            $rules['name.' . $locale] = ['required', 'string', 'max:255','min:6'];
         }
 
         return $rules;

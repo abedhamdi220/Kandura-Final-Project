@@ -14,7 +14,7 @@ class StoreDesignRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return Auth::guard('customer')->check();
+        return true;
     }
 
     /**
@@ -31,11 +31,10 @@ class StoreDesignRequest extends FormRequest
             'description' => ['array', 'nullable'],
             'size_id' => ['required', 'integer', 'exists:sizes,id'],
             'total_price' => ['required', 'numeric', 'min:0'],
-            'options'            => ['nullable', 'array',new UniqueDesignOptionType],
+            'options'            => ['nullable', 'array'],
             'options.*.id'       => ['required_with:options', 'integer', 'exists:design_options,id'],
-            'options.*.quantity' => ['nullable', 'integer', 'min:1'],
             'images'   => ['nullable', 'array'],
-            'images.*' => ['image', 'mimes:jpeg,png,jpg,gif', 'max:2048'],
+            'images.*' => ['image', 'mimes:jpeg,png,jpg,gif', 'max:5000'],
         ];
         foreach ($supported_locales as $locale) {
             $rules['name.' . $locale]        = ['required', 'string', 'max:255'];

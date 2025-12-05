@@ -10,11 +10,10 @@ class DesignOption extends Model
 {
     use HasTranslations;
     public $translatable = ['name'];
-    protected $fillable = ['name', 'type', 'price_adjustment'];
+    protected $fillable = ['name', 'type','is_active'];
 
         protected $casts = [
         'type' => DesignOptionType::class,
-        'price_adjustment' => 'decimal:2',
         'is_active' => 'boolean',
         ];
 }

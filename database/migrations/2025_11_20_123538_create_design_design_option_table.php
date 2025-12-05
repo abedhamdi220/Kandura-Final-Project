@@ -15,8 +15,6 @@ return new class extends Migration
             $table->id();
             $table->foreignId('design_id')->constrained()->cascadeOnDelete();
             $table->foreignId('design_option_id')->constrained('design_options')->cascadeOnDelete();
-            $table->integer('quantity')->default(1);
-            $table->decimal('price_at_purchase', 8, 2)->nullable();
             $table->timestamps();
         });
     }

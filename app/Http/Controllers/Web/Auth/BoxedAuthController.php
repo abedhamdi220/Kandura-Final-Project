@@ -49,7 +49,7 @@ class BoxedAuthController extends Controller
     $request->session()->invalidate();
     $request->session()->regenerateToken();
 
-    return redirect()->route('boxedSignIn');
+    return redirect()->route('sign-in');
 }
 
 }

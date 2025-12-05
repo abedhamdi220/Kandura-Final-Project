@@ -10,7 +10,7 @@ class DashboardController extends Controller
     {
         return view('admin.dashboard.analytics', [
             'catName'    => 'dashboard',
-            'title'      => 'CORK Admin - Multipurpose Bootstrap Dashboard Template',
+            'title'      => 'Admin Dashboard',
             'breadcrumbs' => ['Dashboard', 'Analytics'],
             'scrollspy'  => 0,
             'simplePage' => 0

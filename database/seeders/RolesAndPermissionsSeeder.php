@@ -11,12 +11,12 @@ class RolesAndPermissionsSeeder extends Seeder
 {
     public function run(): void
     {
-       
+
         app()[PermissionRegistrar::class]->forgetCachedPermissions();
 
 
         $adminPermissionsList = [
-            'addresses.manage', 'addresses.manage-all',
+             'addresses.manage-all',
             'users.view', 'users.manage',
             'orders.manage-all',
             'designs.manage-all',
@@ -51,6 +51,7 @@ class RolesAndPermissionsSeeder extends Seeder
             'wallet.view',
             'reviews.create',
             'notifications.view',
+            'designs.view',
         ];
 
 
@@ -75,6 +76,6 @@ class RolesAndPermissionsSeeder extends Seeder
 
 
         $customerRole = Role::firstOrCreate(['name' => 'customer', 'guard_name' => 'customer']);
-        $customerRole->syncPermissions($customerPermissionsList);
+        $customerRole->syncPermissions( ['profile.manage','designs.view']);
     }
 }

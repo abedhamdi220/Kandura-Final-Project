@@ -2,65 +2,77 @@
 
 namespace App\Http\Controllers\Web\Admin;
 
+use App\Enums\DesignOptionType;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Designs\StoreDesignOptionRequest;
+use App\Http\Requests\Designs\UpdateDesignOptionRequest;
+use App\Models\DesignOption;
 use Illuminate\Http\Request;
 
 class DesignOptionController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(Request $request)
     {
+        $query = DesignOption::query();
 
+        if ($request->filled('type')) {
+            $query->where('type', $request->type);
+        }
+
+        $options = $query->latest()->paginate(10);
+        $types = DesignOptionType::cases();
+        return view('admin.design-options.index', [
+            'catName' => 'design-options',
+            'Options' => $options,
+            'types' => $types,
+            'scrollspy' => 0,
+            'simplePage' => 0,
+            'title' => 'Design Options'
+        ]);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-
+        return view('admin.design-options.create', [
+            'catName' => 'design-options',
+            'types' => DesignOptionType::cases(),
+            'title' => 'Create Design Option',
+            'scrollspy' => 0,
+            'simplePage' => 0,
+        ]);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    public function store(StoreDesignOptionRequest $request)
     {
-
-
+        DesignOption::create($request->validated());
+        return redirect()->route('admin.design-options.index')
+            ->with('success', 'Design Option Created Successfully');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function edit(DesignOption $designOption)
     {
-        //
+        return view('admin.design-options.edit', [
+            'catName' => 'design-options',
+            'designOption' => $designOption,
+            'types' => DesignOptionType::cases(),
+            'currentDesignOptionId' => $designOption->id,
+            'title' => 'Edit Design Option',
+            'scrollspy' => 0,
+            'simplePage' => 0,
+        ]);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function update(UpdateDesignOptionRequest $request, DesignOption $designOption)
     {
-        //
+        $designOption->update($request->validated());
+        return redirect()->route('admin.design-options.index')
+            ->with('success', 'Design Option Updated Successfully');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function destroy(DesignOption $designOption)
     {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        $designOption->delete();
+        return redirect()->route('admin.design-options.index')
+            ->with('success', 'Design Option Deleted Successfully');
     }
 }

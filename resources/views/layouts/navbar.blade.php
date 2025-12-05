@@ -26,10 +26,10 @@
                     <img src="{{Vite::asset('resources/images/1x1/us.svg')}}" class="flag-width" alt="flag">
                 </a>
                 <div class="dropdown-menu position-absolute" aria-labelledby="language-dropdown">
-                    <a class="dropdown-item d-flex" href="javascript:void(0);"><img src="{{Vite::asset('resources/images/1x1/us.svg')}}" class="flag-width" alt="flag"> <span class="align-self-center">&nbsp;English</span></a>
+                    <a class="dropdown-item d-flex" href="{{ route('language',['locale'=>'en']) }}"><img src="{{Vite::asset('resources/images/1x1/us.svg')}}" class="flag-width" alt="flag"> <span class="align-self-center">&nbsp;English</span></a>
                     <a class="dropdown-item d-flex" href="javascript:void(0);"><img src="{{Vite::asset('resources/images/1x1/tr.svg')}}" class="flag-width" alt="flag"> <span class="align-self-center">&nbsp;Turkish</span></a>
                     <a class="dropdown-item d-flex" href="javascript:void(0);"><img src="{{Vite::asset('resources/images/1x1/br.svg')}}" class="flag-width" alt="flag"> <span class="align-self-center">&nbsp;Portuguese</span></a>
-                    <a class="dropdown-item d-flex" href="javascript:void(0);"><img src="{{Vite::asset('resources/images/1x1/in.svg')}}" class="flag-width" alt="flag"> <span class="align-self-center">&nbsp;Hindi</span></a>
+                    <a class="dropdown-item d-flex" href="{{ route('language',['locale'=>'ar']) }}"><img src="{{Vite::asset('resources/images/1x1/in.svg')}}" class="flag-width" alt="flag"> <span class="align-self-center">&nbsp;Arabic</span></a>
                     <a class="dropdown-item d-flex" href="javascript:void(0);"><img src="{{Vite::asset('resources/images/1x1/de.svg')}}" class="flag-width" alt="flag"> <span class="align-self-center">&nbsp;German</span></a>
                 </div>
             </li>
@@ -59,14 +59,14 @@
                                         <h6 class="">Kara Young</h6>
                                         <p class="">1 hr ago</p>
                                     </div>
-                                    
+
                                     <div class="icon-status">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        
+
                         <div class="dropdown-item">
                             <div class="media ">
                                 <img src="{{Vite::asset('resources/images/profile-15.jpeg')}}" class="img-fluid me-2" alt="avatar">
@@ -98,7 +98,7 @@
                                 </div>
                             </div>
                         </div>
-                        
+
                         <div class="drodpown-title notification mt-2">
                             <h6 class="d-flex justify-content-between"><span class="align-self-center">Notifications</span> <span class="badge badge-secondary">16 New</span></h6>
                         </div>
@@ -150,10 +150,10 @@
                                 </div>
                             </div>
                         </div>
-                        
+
                     </div>
                 </div>
-                
+
             </li>
 
             <li class="nav-item dropdown user-profile-dropdown  order-lg-0 order-1">
@@ -198,7 +198,7 @@
                         </a>
                     </div>
                 </div>
-                
+
             </li>
         </ul>
     </header>

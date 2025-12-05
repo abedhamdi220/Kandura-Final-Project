@@ -11,7 +11,7 @@ return [
     */
     'name' => env('APP_NAME', 'Laravel API'),
     'description' => env('API_DESCRIPTION', 'API Documentation'),
-    'base_url' => env('APP_URL', 'http://localhost'),
+    'base_url' => env('APP_URL', 'http://127.0.0.1:8000'),
 
     /*
     |--------------------------------------------------------------------------
@@ -62,7 +62,7 @@ return [
         'folders' => [
             // Grouping strategy: 'prefix', 'nested_path', 'controller'
             'strategy' => 'nested_path',
-            'max_depth' => 5, //  when strategy is nested_path 
+            'max_depth' => 5, //  when strategy is nested_path
 
             // Custom name mapping for folders
             'mapping' => [

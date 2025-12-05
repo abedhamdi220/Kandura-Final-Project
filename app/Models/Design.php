@@ -35,9 +35,8 @@ class Design extends Model
     }
     public function options()
     {
-        return $this->belongsToMany(DesignOption::class, 'design_design_option')
-            ->withPivot('quantity', 'price_at_purchase')
-            ->withTimestamps();
+        return $this->belongsToMany(DesignOption::class, 'design_design_option');
+
     }
     public function media()
     {

@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Api\Customer;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Address\StoreAddressRequest;
 use App\Http\Requests\Address\UpdateAddressRequest;
-use App\Http\Requests\Designs\FilterAddressRequest;
+use App\Http\Requests\Address\FilterAddressRequest;
 use App\Http\Resources\AddressResource;
 use App\Http\Service\AddressService;
 use App\Models\Address;
@@ -18,6 +18,7 @@ class AddressController extends Controller
     public function index(FilterAddressRequest $request)
     {
         $filters = $request->validated();
+        $filters['customer_id'] = auth()->id();
        $perPage = $filters['per_page'] ?? 10;
 
         $list = $this->service->list($filters, $perPage);
@@ -27,7 +28,9 @@ class AddressController extends Controller
 
     public function store(StoreAddressRequest $request)
     {
+        
         $data = $request->validated();
+        $data['customer_id'] = auth()->id();
         $add = $this->service->createAddress($data);
 
         return api_success(new AddressResource($add), "Address created successfully", 201);

@@ -44,11 +44,11 @@
                 <div class="col-md-8">
                     <label for="product-images">Upload Images</label>
                     <div class="multiple-file-upload">
-                        <input type="file" 
+                        <input type="file"
                             class="filepond file-upload-multiple"
                             name="filepond"
-                            id="product-images" 
-                            multiple 
+                            id="product-images"
+                            multiple
                             data-allow-reorder="true"
                             data-max-file-size="3MB"
                             data-max-files="5">
@@ -61,11 +61,11 @@
                         <label class="switch-label" for="showPublicly">Display publicly</label>
                     </div>
                 </div>
-                
+
             </div>
 
         </div>
-        
+
     </div>
 
     <div class="col-xxl-3 col-xl-12 col-lg-12 col-md-12 col-sm-12">
@@ -136,7 +136,7 @@
                         <div class="col-sm-12">
                             <button class="btn btn-success w-100">Add Product</button>
                         </div>
-                    </div>                                            
+                    </div>
                 </div>
             </div>
         </div>

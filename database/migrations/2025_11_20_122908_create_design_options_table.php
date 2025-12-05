@@ -15,7 +15,6 @@ return new class extends Migration
             $table->id();
             $table->string('type')->index();
             $table->json('name');
-            $table->decimal('price_adjustment', 8, 2)->default(0);
             $table->string('image_path')->nullable();
             $table->boolean('is_active')->default(true);
             $table->timestamps();

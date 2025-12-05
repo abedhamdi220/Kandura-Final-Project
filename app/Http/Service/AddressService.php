@@ -5,37 +5,37 @@ namespace App\Http\Service;
 use App\Models\Address;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class AddressService
 {
     public function list(array $filters = [], int $perPage = 15): LengthAwarePaginator
     {
-        $q = Address::with('customer')->filter($filters);
+        $q = Address::with('customer', 'city')->filter($filters);
         $q->when(!empty($filters['sort_by']), fn(Builder $q) => $q->sort($filters['sort_by'], $filters['sort_dir'] ?? 'asc'));
         if (!empty($filters['customer_id'])) {
             $q->where('customer_id', $filters['customer_id']);
-        }
-        if (empty($filters['customer_id']) && Auth::check()) {
-            $q->where('customer_id', Auth::id());
         }
         return $q->paginate($perPage);
     }
     public function createAddress(array $data): Address
     {
         return DB::transaction(function () use ($data) {
-            $user = Auth::user();
-            $data['customer_id'] = $user->id;
-            if (! $user->addresses()->exists()) {
+            $customerId = $data['customer_id'] ?? auth('customer')->id();
+            $data['customer_id'] = $customerId;
+            $hasAddresses = Address::where('customer_id', $customerId)->exists();
+            if (! $hasAddresses) {
                 $data['is_default'] = true;
             }
             if (!empty($data['is_default']) && $data['is_default']) {
-                $user->addresses()->where('is_default', true)->update(['is_default' => false]);
+                Address::where('customer_id', $customerId)
+                    ->where('is_default', true)
+                    ->update(['is_default' => false]);
             }
             return Address::create($data);
         });
     }
+
     public function updateAddress(array $data, Address $address): Address
     {
         DB::transaction(function () use ($data, $address) {

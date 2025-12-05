@@ -1,0 +1,75 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Builder;
+
+class Order extends Model
+{
+    use HasFactory, SoftDeletes;
+
+    protected $fillable = [
+        'customer_id',
+        'address_id',
+        'designs_total',
+        'shipping_cost',
+        'tax',
+        'grand_total',
+        'status',
+        'payment_method',
+        'note'
+    ];
+
+
+    public function customer()
+    {
+        return $this->belongsTo(Customer::class);
+    }
+    public function items()
+    {
+        return $this->hasMany(Item::class);
+    }
+    public function scopeFilter(Builder $query, array $filters): Builder
+    {
+        $query->when($filters['search'] ?? null, function ($q, $search) {
+            $q->where(function ($subQ) use ($search) {
+                if (is_numeric($search)) {
+                    $subQ->where('id', $search);
+                }
+
+                $subQ->orWhereHas('customer', function ($c) use ($search) {
+                    $c->where('phone', 'like', "%{$search}%")
+                        ->orWhereHas('profile', function ($p) use ($search) {
+                            $locale = app()->getLocale();
+                            $p->where("name->{$locale}", 'like', "%{$search}%");
+                        });
+                });
+            });
+        });
+
+        $query->when($filters['status'] ?? null, fn($q, $status) => $q->where('status', $status));
+
+        if (!empty($filters['date_from'])) {
+            $query->whereDate('created_at', '>=', $filters['date_from']);
+        }
+        if (!empty($filters['date_to'])) {
+            $query->whereDate('created_at', '<=', $filters['date_to']);
+        }
+
+        if (!empty($filters['min_total']) && is_numeric($filters['min_total'])) {
+            $query->where('grand_total', '>=', (float) $filters['min_total']);
+        }
+        if (!empty($filters['max_total']) && is_numeric($filters['max_total'])) {
+            $query->where('grand_total', '<=', (float) $filters['max_total']);
+        }
+
+        $query->when($filters['design_id'] ?? null, function ($q, $designId) {
+            $q->whereHas('items', fn($itemQ) => $itemQ->where('design_id', $designId));
+        });
+
+        return $query;
+    }
+}

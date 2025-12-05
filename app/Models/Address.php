@@ -22,28 +22,42 @@ class Address extends Model
     ];
 
     protected $casts = [
-        'latitude' => 'decimal:7',
-        'longitude' => 'decimal:7',
+        'latitude' => 'float',
+        'longitude' => 'float',
         'is_default' => 'boolean'
     ];
 
-    public function scopeFilter(Builder $q, array $filters)
-    {
-        if (!empty($filters['city'])) {
-            $q->where('city->' . app()->getLocale(), 'like', '%' . $filters['city'] . '%');
-        }
-        if (!empty($filters['country'])) {
-            $q->where('country', 'like', '%' . $filters['country'] . '%');
-        }
-        if (!empty($filters['street'])) {
-            $q->where('street', 'like', '%' . $filters['street'] . '%');
-        }
-        if (!empty($filters['user_name'])) {
-            $q->whereHas('customer.profile', fn($u) => $u->where('name', 'like', '%' . $filters['user_name'] . '%'));
-        }
-        return $q;
+   public function scopeFilter(Builder $q, array $filters)
+{
+    // بحث عام q
+    if (!empty($filters['q'])) {
+        $q->where(function($sub) use ($filters) {
+            $sub->where('street', 'like', '%' . $filters['q'] . '%')
+                ->orWhere('details', 'like', '%' . $filters['q'] . '%')
+                ->orWhereHas('customer.profile', function($u) use ($filters) {
+                    $u->where('name->' . app()->getLocale(), 'like', '%' . $filters['q'] . '%');
+                });
+        });
     }
 
+    if (!empty($filters['city'])) {
+        $q->whereHas('city', function ($query) use ($filters) {
+            $query->where('name->' . app()->getLocale(), 'like', '%' . $filters['city'] . '%');
+        });
+    }
+    if (!empty($filters['country'])) {
+        $q->where('country', 'like', '%' . $filters['country'] . '%');
+    }
+
+    if (!empty($filters['street'])) {
+        $q->where('street', 'like', '%' . $filters['street'] . '%');
+    }
+
+    if (!empty($filters['user_name'])) {
+        $q->whereHas('customer.profile', fn($u) => $u->where('name->'.app()->getLocale(), 'like', '%' . $filters['user_name'] . '%'));
+    }
+    return $q;
+}
     public function scopeSort(Builder $q, ?string $sortBy, ?string $sortDir)
     {
         if ($sortBy) {
@@ -51,17 +65,12 @@ class Address extends Model
         }
         return $q->orderBy('id', 'desc');
     }
-
     public function city()
     {
         return $this->belongsTo(City::class);
     }
-
     public function customer()
     {
         return $this->belongsTo(Customer::class);
     }
-
-
 }
-

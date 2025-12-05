@@ -28,9 +28,10 @@ class StoreDesignOptionRequest extends FormRequest
             'type' => ['required', Rule::enum(DesignOptionType::class)],
             'name' => ['required', 'array'],
             'price_adjustment' => ['required', 'numeric', 'min:0'],
+             'is_active' => 'boolean',
         ];
           foreach ($supported_locales as $locale) {
-            $rules['name.' . $locale] = ['required', 'string', 'max:255','min:6'];
+            $rules['name.' . $locale] = ['required', 'string', 'max:255','min:3'];
         }
 
         return $rules;

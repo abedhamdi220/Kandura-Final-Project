@@ -2,10 +2,10 @@
 
 namespace App\Http\Resources\Global;
 
-use App\Http\Resources\MediaResource;
+use App\Http\Resources\Global\MediaResource;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Illuminate\Support\Facades\Storage;
+
 
 class ProfileResource extends JsonResource
 {
@@ -22,7 +22,6 @@ class ProfileResource extends JsonResource
         return [
             'id' => $this->id,
             'name' => $this->name,
-            'name_translated' => $this->translate('name'),
             'email' => $this->email,
             'phone' => $this->phone,
             'media'   => MediaResource::collection($this->whenLoaded('media')),

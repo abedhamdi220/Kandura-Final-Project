@@ -3,7 +3,7 @@
 namespace App\Http\Requests\Address;
 
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Facades\Auth;
+
 
 class StoreAddressRequest extends FormRequest
 {
@@ -12,7 +12,7 @@ class StoreAddressRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return Auth::check();
+        return true;
     }
 
     /**
@@ -24,18 +24,17 @@ class StoreAddressRequest extends FormRequest
     {
         $supported_locales = config("app.supported_locales");
         $rules = [
-            'country' => ['array', 'required'],
-            'city' => ['array', 'nullable'],
-            'street' => ['array', 'nullable'],
+            'city_id' => [ 'required','nullable','exists:cities,id'],
+            'street' => ['string', 'nullable'],
             'house_number' => ['nullable', 'string', 'max:50'],
             'latitude' => ['nullable', 'numeric'],
             'longitude' => ['nullable', 'numeric'],
         ];
-        foreach ($supported_locales as $locale) {
-            $rules['country.' . $locale] = ['required', 'string', 'max:255'];
-            $rules['city.' . $locale] = ['nullable', 'string', 'max:255'];
-            $rules['street.' . $locale] = ['nullable', 'string', 'max:255'];
-        }
+        // foreach ($supported_locales as $locale) {
+        //     $rules['country.' . $locale] = ['required', 'string', 'max:255'];
+        //     $rules['city.' . $locale] = ['nullable', 'string', 'max:255'];
+        //     $rules['street.' . $locale] = ['nullable', 'string', 'max:255'];
+        // }
         return $rules;
     }
 }

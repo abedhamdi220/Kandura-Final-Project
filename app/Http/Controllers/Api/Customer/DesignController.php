@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Designs\FilterDesignRequest;
 use App\Http\Requests\Designs\StoreDesignRequest;
 use App\Http\Requests\Designs\UpdateDesignRequest;
+use App\Http\Resources\DesignResource;
 use App\Http\Service\DesignService;
 use App\Models\Design;
 use Illuminate\Support\Facades\Auth;
@@ -21,7 +22,7 @@ class DesignController extends Controller
         try {
             $user = Auth::guard('customer')->user();
             $designs = $this->service->getDesigns($filters, $user);
-            return api_paginate($designs);
+            return api_paginate( DesignResource::collection($designs));
         } catch (\Exception $e) {
             return api_error($e->getMessage(), 400);
         }
@@ -32,7 +33,7 @@ class DesignController extends Controller
         $customerId = Auth::guard('customer')->id();
         try {
             $design = $this->service->createDesign($val, $customerId);
-            return api_success($design);
+            return api_success(new DesignResource($design));
         } catch (\Exception $e) {
             return api_error($e->getMessage(), 400);
         }
@@ -40,14 +41,14 @@ class DesignController extends Controller
     public function show(Design $design)
     {
         $design->load(['size', 'options', 'customer', 'media']);
-        return api_success($design);
+        return api_success(new DesignResource($design));
     }
     public function update(UpdateDesignRequest $request, Design $design)
     {
         $val = $request->validated();
         try {
             $updateDesign = $this->service->updateDesign($val, $design);
-            return api_success($updateDesign);
+            return api_success(new DesignResource($updateDesign));
         } catch (\Exception $e) {
             return api_error($e->getMessage(), 400);
         }

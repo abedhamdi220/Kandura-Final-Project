@@ -17,8 +17,6 @@
                                 <h2>Sign In</h2>
                                 <p>Enter your email and password to login</p>
                             </div>
-
-                            <!-- FORM -->
                             <div class="col-md-12">
                                 <form method="POST" action="{{ route("boxedSignIn") }}">
                                     @csrf
@@ -38,8 +36,6 @@
                                         <div class="invalid-feedback">{{ $message }}</div>
                                         @enderror
                                     </div>
-
-                                    {{-- device_name (مرّر user agent أو قيمة افتراضية) --}}
                                     <input type="hidden" name="device_name" value="{{ $device_name ?? request()->header('User-Agent') ?? 'web' }}">
 
                                     <div class="mb-3">
@@ -56,7 +52,7 @@
                                     </div>
                                 </form>
                             </div>
-                            <!-- /FORM -->
+                    
 
                             <div class="col-12 mb-4">
                                 <div class="">
@@ -100,9 +96,9 @@
                                 </div>
                             </div>
 
-                        </div> <!-- row -->
-                    </div> <!-- card-body -->
-                </div> <!-- card -->
+                        </div> 
+                    </div> 
+                </div> 
             </div>
         </div>
     </div>

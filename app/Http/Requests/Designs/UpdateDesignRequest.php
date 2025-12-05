@@ -31,7 +31,6 @@ class UpdateDesignRequest extends FormRequest
             'total_price' => ['sometimes', 'numeric', 'min:0'],
             'options'            => ['sometimes', 'nullable', 'array'],
             'options.*.id'       => ['required_with:options', 'integer', 'exists:design_options,id'],
-            'options.*.quantity' => ['nullable', 'integer', 'min:1'],
             'images'   => ['sometimes', 'nullable', 'array'],
             'images.*' => ['image', 'mimes:jpeg,png,jpg,gif', 'max:2048'],
         ];

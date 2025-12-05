@@ -1,0 +1,20 @@
+meta {
+  name: [POST] api/v1/user/logout
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/api/v1/user/logout
+  body: none
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+settings {
+  encodeUrl: true
+}

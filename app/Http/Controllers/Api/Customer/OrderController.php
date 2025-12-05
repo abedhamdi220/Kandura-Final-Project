@@ -1,0 +1,86 @@
+<?php
+
+namespace App\Http\Controllers\Api\Customer;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Order\FilterOrderRequest;
+use App\Http\Requests\Order\StoreOrderRequest;
+use App\Http\Requests\Order\UpdateOrderRequest;
+use App\Http\Resources\OrderResource;
+use App\Http\Service\OrderService;
+use App\Models\Order;
+use Illuminate\Http\Request;
+
+class OrderController extends Controller
+{
+    public function __construct(protected OrderService $orderService) {}
+    /**
+     * Display a listing of the resource.
+     */
+    public function index(FilterOrderRequest $request)
+    {
+        $filters = $request->validated();
+        $perPage = $filters['per_page'] ?? 10;
+
+        try {
+            $orders = $this->orderService->filterOrders($filters, $perPage);
+            return api_success( OrderResource::collection($orders), 'Orders retrieved successfully');
+        } catch (\Exception $e) {
+            return api_error($e->getMessage());
+        }
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(StoreOrderRequest $request)
+    {
+
+        try {
+            $order = $this->orderService->createOrder($request->validated());
+            return api_success(new OrderResource($order), 'Order created successfully', 201);
+        } catch (\Exception $e) {
+            return api_error($e->getMessage());
+        }
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(Order $order)
+    {
+        try {
+
+            $order->load(['items.design', 'items.size', 'items.selectedOptions', 'address']);
+            return api_success(new OrderResource($order) ,'Order retrieved successfully');
+        } catch (\Exception $e) {
+            return api_error($e->getMessage());
+        }
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(UpdateOrderRequest $request, Order $order)
+    {
+        try {
+            $updatedOrder = $this->orderService->updateOrder($order, $request->validated());
+            return api_success(new OrderResource($updatedOrder), 'Order updated successfully', 201);
+        } catch (\Exception $e) {
+            return api_error($e->getMessage());
+        }
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(Order $order)
+    {
+        try {
+            $this->orderService->deleteOrder($order);
+            return api_success(null, 'Order deleted successfully');
+        } catch (\Exception $e) {
+            return api_error($e->getMessage());
+        }
+    }
+}

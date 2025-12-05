@@ -14,7 +14,7 @@ class Admin extends Authenticatable
 
     protected $guard = 'admin';
 
-    protected $fillable = ['email', 'password'];
+    protected $fillable = ['email', 'password','is_super_admin'];
 
     protected $hidden = ['password'];
 
@@ -26,5 +26,9 @@ class Admin extends Authenticatable
     public function profile(): MorphOne
     {
         return $this->morphOne(User::class, 'userable');
+    }
+    public function media()
+    {
+        return $this->morphMany(Media::class, "mediable");
     }
 }

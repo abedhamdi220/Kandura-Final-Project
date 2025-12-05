@@ -28,7 +28,7 @@ class AddressResource extends JsonResource
             'latitude' => $this->whenNotNull($this->latitude, fn() => (float) $this->latitude),
             'longitude' => $this->whenNotNull($this->longitude, fn() => (float) $this->longitude),
             'is_default' => (bool) $this->is_default,
-            'created_at' => optional($this->created_at)?->toIso8601String(),
+            'created_at' => optional($this->created_at)?->format("Y-m-d H:i:s"),
         ];
     }
 }

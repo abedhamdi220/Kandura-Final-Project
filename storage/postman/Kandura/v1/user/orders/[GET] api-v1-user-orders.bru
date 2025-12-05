@@ -1,0 +1,27 @@
+meta {
+  name: [GET] api/v1/user/orders
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/v1/user/orders
+  body: json
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+      
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

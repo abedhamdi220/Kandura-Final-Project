@@ -3,6 +3,7 @@
 namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
+use App\Http\Resources\Global\MediaResource;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class DesignResource extends JsonResource
@@ -37,7 +38,7 @@ class DesignResource extends JsonResource
             }),
             'options' => DesignOptionResource::collection($this->whenLoaded('options')),
             'media'   => MediaResource::collection($this->whenLoaded('media')),
-            'created_at' => $this->created_at->toDateTimeString(),
+            'created_at' => $this->created_at->format("Y-m-d H:i:s"),
         ];
     }
 }

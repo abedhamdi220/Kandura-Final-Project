@@ -1,0 +1,31 @@
+meta {
+  name: [GET] api/v1/user/addresses
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/v1/user/addresses
+  body: json
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+      "city": "city sample value",
+      "user_name": "user_name sample value",
+      "street": "street sample value",
+      "sort_by": "sort_by sample value",
+      "sort_dir": "sort_dir sample value",
+      "per_page": "per_page sample value"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

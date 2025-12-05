@@ -1,0 +1,35 @@
+meta {
+  name: [POST] api/v1/user/addresses
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/api/v1/user/addresses
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiJhMDdmNWY5Yy0wMTI0LTQxYzMtOGE4ZS01NzAwZjZiMGQ4MTIiLCJqdGkiOiJiNTA4ZTA1YjhiYzJjZTI0MzNiNDkwYWUzYmFlNGU4YWE0NTJhNWFhYzU1Y2I0Njk5YmFjMzgwZWE2ZmNiNWFiYTU5YTM5MWMyM2IwMzQ0NyIsImlhdCI6MTc2NDY4OTU0Ny44NTQxODEsIm5iZiI6MTc2NDY4OTU0Ny44NTQxOSwiZXhwIjoxNzk2MjI1NTQ3LjY0ODE1Nywic3ViIjoiMiIsInNjb3BlcyI6W119.GD66MOUb39Ruyymg8UlJUjWBonX62a6HBYGGcjZgd4IRSxnCrqG2iqavHx7t5VoSHsWT8aRKhfbqaBiDRy3vTIBO4gKU8MOr6hWGFxBri2uGv_i37xbe04BQg3QCkJdcRFHWioo5Ft6WuFj_CkJopbPWwTvImuuHJaioMqXwF_AhTb4-c5K7qqXxPOa05yWayozTyBaaEDwylrY93ofI3vy3ystWBWECGE7THMYZGtKFc-S3vMf6H3JQfF-BHGFbao7bF8C7xSaDmEcrLWPAAvMomZoxVyjq6xELvbnTRfKmRVOGiczfVkzNMgobXNLKO2YOPBv5j3SyoKZTgH_d_maSJM0C-qw4z6atbJDx2He_jPEevXBlsDk-xZwEG88J2Tbhnljw8JByP9JXuxSNVrnP0XGXVMBwybV4JMSrRWotAUGqvyNqA9bN6dC2CUL1s5f81d4Bsi8K_s5JWI09muPKNzeHNnWwnO-y3Aw7bBHiLU0B7CiVUNZQDgCL1pHduqvoMdaLianj8EUJESm2BwbO4MM1b5IY9fXBf_gj0PdxUWwsHTWX3stuR3HPH1Jo8VJVIX6Xn1DCVjq7RVElcO08oPEEH3pR5cTZkT7w-_WIDTrk0DqQssDSghDsr4rpIOu8z-YxPB05IM5LamwPsCkMN-Oxog7xgd-DyfRVJ2w
+}
+
+body:json {
+  {
+      "city_id": 3,
+      "street": "street sample value",
+      "house_number": "house_number sample value",
+      "latitude": 71,
+      "longitude": 75
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

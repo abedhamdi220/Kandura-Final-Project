@@ -1,0 +1,32 @@
+meta {
+  name: [POST] api/v1/user/profile
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/api/v1/user/profile
+  body: json
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+      "name": [],
+      "email": "user42@example.com",
+      "password": "password sample value",
+      "phone": "phone sample value",
+      "profile_image": "profile_image sample value",
+      "name.en": "name.en sample value",
+      "name.ar": "name.ar sample value"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

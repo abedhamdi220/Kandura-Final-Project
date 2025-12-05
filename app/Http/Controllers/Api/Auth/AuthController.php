@@ -40,8 +40,12 @@ class AuthController extends Controller
     public function logout()
     {
         try {
-            $this->Service->logout();
-            return api_success(null, 'User logged out successfully');
+            $customer = auth()->guard('customer')->user();
+            $loggedOut = $this->Service->logout($customer);
+            if ($loggedOut) {
+                return api_success(null, 'User logged out successfully');
+            }
+            return api_error('No active session found', 400);
         } catch (\Exception $e) {
             return api_error($e->getMessage(), 400);
         }
