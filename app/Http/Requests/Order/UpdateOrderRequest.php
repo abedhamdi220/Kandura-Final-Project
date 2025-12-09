@@ -30,6 +30,7 @@ class UpdateOrderRequest extends FormRequest
             'items.*.size_id' => ['nullable', 'exists:sizes,id'],
             'items.*.options' => ['nullable', 'array'],
             'items.*.options.*' => ['exists:design_options,id'],
+            'payment_method' => ['nullable', 'in:cash,wallet,card'],
         ];
     }
 }

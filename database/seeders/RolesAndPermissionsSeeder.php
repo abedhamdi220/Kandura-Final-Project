@@ -41,17 +41,46 @@ class RolesAndPermissionsSeeder extends Seeder
 
 
         $customerPermissionsList = [
-            'profile.manage',
-            'addresses.manage',
-            'addresses.manage-own',
-            'measurements.manage',
-            'designs.manage-own',
+
+             'profile.view',
+            'profile.update',
+
+            // Addresses
+            'addresses.view-own',
+            'addresses.create',
+            'addresses.update-own',
+            'addresses.delete-own',
+
+
+            // Designs
+            'designs.view',
+            'designs.view-own',
+            'designs.create',
+            'designs.update-own',
+            'designs.delete-own',
+            'designs.purchase',
+
+            // Orders
             'orders.create',
             'orders.view-own',
+            'orders.cancel-own',
+            'orders.track-own',
+            'orders.reorder-own',
+
+            // Reviews
+            'reviews.create-own',
+            'reviews.view-own',
+            'reviews.delete-own',
+
+            // Wallet
             'wallet.view',
-            'reviews.create',
-            'notifications.view',
-            'designs.view',
+            'wallet.deposit',
+            'wallet.withdraw',
+            'wallet.transactions-own',
+
+            // Notifications
+            'notifications.view-own',
+            'notifications.manage-own',
         ];
 
 
@@ -76,6 +105,17 @@ class RolesAndPermissionsSeeder extends Seeder
 
 
         $customerRole = Role::firstOrCreate(['name' => 'customer', 'guard_name' => 'customer']);
-        $customerRole->syncPermissions( ['profile.manage','designs.view']);
+        $customerRole->syncPermissions( [  
+            'profile.view',
+            'profile.update',
+            'addresses.view-own',
+            'addresses.create',
+            'designs.view',
+            'designs.purchase',
+            'orders.create',
+            'orders.view-own',
+            'wallet.view',
+            'wallet.transactions-own',
+            'reviews.create-own']);
     }
 }

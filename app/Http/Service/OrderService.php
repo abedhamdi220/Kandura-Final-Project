@@ -2,51 +2,60 @@
 
 namespace App\Http\Service;
 
+use App\Http\Service\Payment\PaymentFactory;
+use App\Models\Design;
 use App\Models\Item;
 use App\Models\Order;
-use App\Models\Design;
-use App\Models\OrderDesign;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Auth;
 
 class OrderService
-{
+{  const TAX_RATE = 0.15;
+    const SHIPPING_COST = 20.00;
+    public function __construct(protected PaymentFactory $paymentFactory){}
     public function filterOrders(array $filters = [], int $perPage = 10)
     {
-        $query = Order::with(['items.design', 'items.size', 'items.selectedOptions', 'customer.profile', 'address'])
+        $query = Order::with(['items.design', 'items.size', 'items.selectedOptions', 'customer.profile'])
             ->filter($filters)
             ->orderBy('created_at', 'desc');
 
         return $query->paginate($perPage);
     }
-    public function createOrder(array $data)
+     public function handleOrderCreation(array $data, $customer)
     {
-        $shippingCost = 20.00;
-
+       
         DB::beginTransaction();
         try {
             $order = Order::create([
-                'customer_id' => Auth::guard('customer')->id(),
+                'customer_id' =>  $customer->id,
                 'address_id' => $data['address_id'],
                 'note' => $data['note'] ?? null,
                 'status' => 'pending',
-                'shipping_cost' => $shippingCost,
+                'payment_method' => $data['payment_method'] ??'cash',
+                'shipping_cost' => self::SHIPPING_COST,
                 'designs_total' => 0,
                 'grand_total' => 0,
+                'payment_status' => 'unpaid',
             ]);
-            $designsTotal = $this->procesOrderItems($order, $data['items']);
+
+            $designsTotal = $this->processOrderItems($order, $data['items']);
 
             $order->update([
                 'designs_total' => $designsTotal,
-                'grand_total' => $designsTotal + $shippingCost,
+                'grand_total' => $designsTotal + self::SHIPPING_COST,
             ]);
+            $paymentStrategy=$this->paymentFactory->make($order->payment_method);
+            $paymentResult=$paymentStrategy->pay($order,$customer);
             DB::commit();
-            return $order->load(['items.design', 'items.size', 'items.selectedOptions']);
+           return [
+             'order' => $order->fresh()->load('items.selectedOptions', 'items.design', 'items.size'),
+             'payment' => $paymentResult
+                  ];
         } catch (\Exception $e) {
             DB::rollBack();
             throw $e;
         }
     }
+
     public function updateOrder(Order $order, array $data): Order
     {
         $shippingCost = $order->shipping_cost ?? 20.00;
@@ -63,7 +72,7 @@ class OrderService
             if (isset($data['items'])) {
 
                 $order->items()->delete();
-                $designsTotal = $this->procesOrderItems($order, $data['items']);
+                $designsTotal = $this->processOrderItems($order, $data['items']);
             }
             $order->designs_total = $designsTotal;
             $order->grand_total = $designsTotal + $shippingCost;
@@ -84,14 +93,14 @@ class OrderService
         $order->delete();
     }
 
-    private function procesOrderItems(Order $order, array $itemsData)
+     private function processOrderItems(Order $order, array $itemsData)
     {
         $totalPrice = 0;
         foreach ($itemsData as $itemData) {
             $design = Design::findOrFail($itemData['design_id']);
 
             $unitPrice = $design->total_price;
-            $quantity = $designData['quantity'] ?? 1;
+            $quantity = $itemData['quantity'] ?? 1;
             $lineSubtotal = $unitPrice * $quantity;
 
             $item = Item::create([
@@ -102,6 +111,7 @@ class OrderService
                 'unit_price' => $unitPrice,
                 'subtotal' => $lineSubtotal,
             ]);
+
             if (isset($itemData['options']) && !empty($itemData['options'])) {
                 $item->selectedOptions()->attach($itemData['options']);
             } else {

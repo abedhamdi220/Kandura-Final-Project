@@ -12,7 +12,7 @@ class UpdateDesignRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return Auth::guard('customer')->check();
+        return true;
     }
 
     /**

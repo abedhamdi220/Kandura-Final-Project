@@ -74,16 +74,19 @@ class Design extends Model
                 $q->where('design_options.id', $filters['option_id']);
             });
         }
-        if (isset($filters['search']) && $filters['search']) {
-            $query->where(function ($q) use ($filters) {
-                $q->where('name', 'like', '%' . $filters['search'] . '%')
-                    ->orWhere('description', 'like', '%' . $filters['search'] . '%')
-                    ->orWhereHas('customer', function ($c) use ($filters) {
-                        $c->where('name', 'like', '%' . $filters['search'] . '%')
-                            ->orWhere('phone', 'like', '%' . $filters['search'] . '%');
-                    });
-            });
-        }
+       if (isset($filters['search']) && $filters['search']) {
+    $query->where(function ($q) use ($filters) {
+        $locale = app()->getLocale(); 
+
+
+        $q->where("name->{$locale}", 'like', '%' . $filters['search'] . '%')
+          ->orWhere("description->{$locale}", 'like', '%' . $filters['search'] . '%')
+          ->orWhereHas('customer', function ($c) use ($filters) {
+              $c->where('name', 'like', '%' . $filters['search'] . '%')
+                ->orWhere('phone', 'like', '%' . $filters['search'] . '%');
+          });
+    });
+}
         return $query;
     }
 }

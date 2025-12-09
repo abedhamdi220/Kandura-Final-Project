@@ -30,11 +30,7 @@ class StoreAddressRequest extends FormRequest
             'latitude' => ['nullable', 'numeric'],
             'longitude' => ['nullable', 'numeric'],
         ];
-        // foreach ($supported_locales as $locale) {
-        //     $rules['country.' . $locale] = ['required', 'string', 'max:255'];
-        //     $rules['city.' . $locale] = ['nullable', 'string', 'max:255'];
-        //     $rules['street.' . $locale] = ['nullable', 'string', 'max:255'];
-        // }
+      
         return $rules;
     }
 }

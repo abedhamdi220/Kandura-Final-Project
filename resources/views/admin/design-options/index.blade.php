@@ -22,20 +22,39 @@
                             <a href="{{ route('admin.design-options.create') }}" class="btn btn-primary">{{ __('menu.Create New') }}</a>
                         </div>
                     </div>
+
                     <form action="{{ route('admin.design-options.index') }}" method="GET" class="px-3 mb-4">
-                        <div class="row">
+                        <div class="row g-2">
                             <div class="col-md-4">
                                 <select name="type" class="form-select" onchange="this.form.submit()">
                                     <option value="">{{ __('menu.All Types') }}</option>
                                     @foreach($types as $type)
-                                    <option value="{{ $type->value }}" {{ request('type') == $type->value ? 'selected' : '' }}>
-                                        {{ $type->label() }}
-                                    </option>
+                                        <option value="{{ $type->value }}" {{ request('type') == $type->value ? 'selected' : '' }}>
+                                            {{ $type->label() }}
+                                        </option>
                                     @endforeach
                                 </select>
                             </div>
+
+                            <div class="col-md-4">
+                                <input type="text" name="search" class="form-control" placeholder="{{ __('menu.Search') }}" value="{{ request('search') }}">
+                            </div>
+
+                            <div class="col-md-2">
+                                <select name="per_page" class="form-select" onchange="this.form.submit()">
+                                    <option value="10" {{ request('per_page', 10) == 10 ? 'selected' : '' }}>10</option>
+                                    <option value="25" {{ request('per_page') == 25 ? 'selected' : '' }}>25</option>
+                                    <option value="50" {{ request('per_page') == 50 ? 'selected' : '' }}>50</option>
+                                    <option value="100" {{ request('per_page') == 100 ? 'selected' : '' }}>100</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-2 text-end">
+                                <a href="{{ route('admin.design-options.index') }}" class="btn btn-outline-secondary">{{ __('menu.Reset') }}</a>
+                            </div>
                         </div>
                     </form>
+
 
                     <div class="table-responsive">
                         <table id="design-options-list" class="table dt-table-hover" style="width:100%">

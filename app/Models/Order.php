@@ -20,6 +20,9 @@ class Order extends Model
         'grand_total',
         'status',
         'payment_method',
+        'session_id',
+        'transaction_id',
+        'payment_status',
         'note'
     ];
 

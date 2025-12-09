@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('styles')
-{{-- Style Here --}}
+
 <link rel="stylesheet" href="{{asset('plugins/src/bootstrap-touchspin/jquery.bootstrap-touchspin.min.css')}}">
 <link rel="stylesheet" href="{{asset('plugins/src/glightbox/glightbox.min.css')}}">
 <link rel="stylesheet" href="{{asset('plugins/src/splide/splide.min.css')}}">
@@ -150,7 +150,7 @@
 @endsection
 
 @section('scripts')
-{{-- Scripts Here --}}
+
 <script src="{{asset('plugins/src/global/vendors.min.js')}}"></script>
 <script src="{{asset('plugins/src/bootstrap-touchspin/jquery.bootstrap-touchspin.min.js')}}"></script>
 <script src="{{asset('plugins/src/glightbox/glightbox.min.js')}}"></script>

@@ -29,7 +29,8 @@ class StoreOrderRequest extends FormRequest
             'items.*.quantity' => ['required', 'integer', 'min:1'],
             'items.*.size_id' => ['nullable', 'exists:sizes,id'],
             'items.*.options' => ['nullable', 'array'],
-            'items.*.options.*' => ['exists:design_options,id']
+            'items.*.options.*' => ['exists:design_options,id'],
+            'payment_method' => ['required', 'in:cash,wallet,card'],
         ];
     }
 }

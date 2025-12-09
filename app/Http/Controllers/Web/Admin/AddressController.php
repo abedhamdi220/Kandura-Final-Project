@@ -12,7 +12,7 @@ class AddressController extends Controller
     public function __construct(protected AddressService $service) {}
     public function index(FilterAddressRequest $request)
     {
-         $filters = $request->validated();
+        $filters = $request->validated();
         $cities = City::select('id', 'name')->get();
         $addresses = $this->service->list( $filters, 10);
         return view('admin.apps.Addresses.index', [

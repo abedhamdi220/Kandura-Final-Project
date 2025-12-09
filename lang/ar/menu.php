@@ -84,7 +84,7 @@ return [
     'is_active' => 'هل هو نشط؟',
 
     //Account
-     "Search..."=> "بحث...",
+     "Search...."=> "بحث...",
     "Results"=> "النتائج",
     "Add New"=> "إضافة جديد",
     "Delete"=> "حذف",
@@ -182,6 +182,12 @@ return [
     "Order number, customer name, phone..."=> "رقم الطلب، اسم العميل، الهاتف...",
     "Unit Price"=> "سعر الوحدة",
     'Design' => 'التصميم',
-    "Street"=>"الشارع"
+    "Street"=>"الشارع",
+    "store_management"=>"اعدادات المتجر",
+     "settings"=>"الاعدادات",
+     "my_account"=>"حسابي",
+     'Admin Management'=>'ادارة المسؤولين',
+      "Customer Management"=>"ادارة الزبائن",
+        "Reset"=>"اعادة تعيين"
   
 ];

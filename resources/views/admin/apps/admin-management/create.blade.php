@@ -11,11 +11,11 @@
                     <div class="row mb-4">
                         <div class="col-md-6">
                             <label>{{ __('menu.Name') }}</label>
-                            <input type="text" name="name" class="form-control" placeholder="Full Name" value="{{ old({{ __('menu.Name') }}) }}" required>
+                            <input type="text" name="name" class="form-control" placeholder="Full Name" value="{{ old( __('menu.Name') ) }}" required>
                         </div>
                         <div class="col-md-6">
                             <label>{{ __('menu.Email') }}</label>
-                            <input type="email" name="email" class="form-control" placeholder="Email Address" value="{{ old({{ __('menu.Email') }}) }}" required>
+                            <input type="email" name="email" class="form-control" placeholder="Email Address" value="{{ old( __('menu.Email') ) }}" required>
                         </div>
                     </div>
 

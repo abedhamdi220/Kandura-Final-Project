@@ -18,7 +18,11 @@ return new class extends Migration
             $table->decimal('designs_total', 10, 2)->default(0);
             $table->decimal('shipping_cost', 10, 2)->default(0);
             $table->decimal('grand_total', 10, 2)->default(0);
+            $table->enum('payment_method', ['cash', 'wallet', 'card']);
             $table->enum('status', ['pending', 'processing', 'completed', 'cancelled'])->default('pending');
+            $table->enum('payment_status', ['paid', 'unpaid'])->default('unpaid');
+            $table->string('session_id',100)->nullable();
+             $table->string('transaction_id')->nullable();;
             $table->text('note')->nullable();
             $table->timestamps();
             $table->softDeletes();

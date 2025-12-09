@@ -9,17 +9,12 @@ class DesignService
 {
     public function __construct(protected DesignOptionService $service) {}
 
-    public function getDesigns(array $filters, $user)
+    public function getDesigns(array $filters)
     {
         $query = Design::with(['size', 'options', 'media', 'customer']);
-        if (isset($filters['mine']) && $filters['mine']) {
-                $query->ownedBy($user->id);
-            } elseif (isset($filters['others']) && $filters['others']) {
-                $query->notOwnedBy($user->id)->active();
-            } else {
-                $query->active();
-            }
-        return $query->filter($filters)->paginate(10);
+        return $query->filter($filters)
+                     ->latest() 
+                     ->paginate($filters['per_page'] ?? 10);
     }
     public function createDesign(array $data, $customerId)
     {

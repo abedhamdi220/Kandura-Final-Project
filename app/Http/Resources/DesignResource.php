@@ -23,10 +23,7 @@ class DesignResource extends JsonResource
                 'amount' => (float) $this->total_price,
                 'currency' => 'SAR',
             ],
-
             'is_active' => $this->is_active,
-
-
             'size' => $this->whenLoaded('size', function () {
                 return $this->size->type;
             }),
@@ -38,7 +35,7 @@ class DesignResource extends JsonResource
             }),
             'options' => DesignOptionResource::collection($this->whenLoaded('options')),
             'media'   => MediaResource::collection($this->whenLoaded('media')),
-            'created_at' => $this->created_at->format("Y-m-d H:i:s"),
+            'created_at' => $this->created_at,
         ];
     }
 }

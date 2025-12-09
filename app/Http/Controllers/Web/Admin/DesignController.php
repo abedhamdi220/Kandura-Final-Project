@@ -4,21 +4,21 @@ namespace App\Http\Controllers\Web\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Designs\FilterDesignRequest;
+use App\Http\Service\DesignService;
 use App\Models\Design;
 use App\Models\DesignOption;
 use App\Models\Size;
 
 class DesignController extends Controller
 {
+    public function __construct(protected DesignService $designService) {}
  public function index(FilterDesignRequest $request)
     {
         $filters = $request->validated();
 
-        $designs = Design::query()
-            ->filter($filters)
-            ->with(['customer', 'size', 'media', 'options']) 
-            ->latest() 
-            ->paginate(12);
+  $designs = $this->designService->getDesigns(
+            filters: $filters, 
+        );
 
         $sizes = Size::all();
         $designOptions = DesignOption::where('is_active', true)->get();

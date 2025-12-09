@@ -28,36 +28,45 @@ class Address extends Model
     ];
 
    public function scopeFilter(Builder $q, array $filters)
-{
-    // بحث عام q
-    if (!empty($filters['q'])) {
-        $q->where(function($sub) use ($filters) {
-            $sub->where('street', 'like', '%' . $filters['q'] . '%')
-                ->orWhere('details', 'like', '%' . $filters['q'] . '%')
-                ->orWhereHas('customer.profile', function($u) use ($filters) {
-                    $u->where('name->' . app()->getLocale(), 'like', '%' . $filters['q'] . '%');
+    {
+        if (!empty($filters['q'])) {
+            $q->where(function($sub) use ($filters) {
+                $sub->where('street', 'like', '%' . $filters['q'] . '%')
+                    ->orWhere('details', 'like', '%' . $filters['q'] . '%')
+                    ->orWhereHas('customer.profile', function($u) use ($filters) {
+                        $u->where('name->' . app()->getLocale(), 'like', '%' . $filters['q'] . '%');
+                    })
+                    ->orWhereHas('customer', function($u) use ($filters) {
+                        $u->where('name', 'like', '%' . $filters['q'] . '%');
+                    });
+            });
+        }
+
+        if (!empty($filters['city'])) {
+            if (is_numeric($filters['city'])) {
+                $q->where('city_id', $filters['city']);
+            } else {
+                $q->whereHas('city', function ($query) use ($filters) {
+                    $query->where('name->' . app()->getLocale(), 'like', '%' . $filters['city'] . '%');
                 });
-        });
+            }
+        }
+
+        if (!empty($filters['country'])) {
+            $q->where('country', 'like', '%' . $filters['country'] . '%');
+        }
+
+        if (!empty($filters['street'])) {
+            $q->where('street', 'like', '%' . $filters['street'] . '%');
+        }
+
+        if (!empty($filters['user_name'])) {
+            $q->whereHas('customer.profile', fn($u) => $u->where('name->'.app()->getLocale(), 'like', '%' . $filters['user_name'] . '%'));
+        }
+
+        return $q;
     }
 
-    if (!empty($filters['city'])) {
-        $q->whereHas('city', function ($query) use ($filters) {
-            $query->where('name->' . app()->getLocale(), 'like', '%' . $filters['city'] . '%');
-        });
-    }
-    if (!empty($filters['country'])) {
-        $q->where('country', 'like', '%' . $filters['country'] . '%');
-    }
-
-    if (!empty($filters['street'])) {
-        $q->where('street', 'like', '%' . $filters['street'] . '%');
-    }
-
-    if (!empty($filters['user_name'])) {
-        $q->whereHas('customer.profile', fn($u) => $u->where('name->'.app()->getLocale(), 'like', '%' . $filters['user_name'] . '%'));
-    }
-    return $q;
-}
     public function scopeSort(Builder $q, ?string $sortBy, ?string $sortDir)
     {
         if ($sortBy) {

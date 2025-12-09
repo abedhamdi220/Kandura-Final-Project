@@ -9,10 +9,13 @@ use Spatie\Permission\Models\Permission;
 
 class CustomerManagementController extends Controller
 {
- public function index()
+ public function index(Request $request)
 {
-    $customers = Customer::with(['profile', 'roles', 'permissions', 'media'])->paginate(10);
-
+        $perPage = (int) $request->get('perPage', 10);
+          $q = $request->get('q');
+        $customers = Customer::filterCustomers( $q)->paginate($perPage); 
+       
+     
     return view('admin.customers.index', [
         
         'catName' => 'customers',

@@ -13,18 +13,25 @@ use Illuminate\Validation\Rule;
 
 class AdminManagementController extends Controller
 {
-    public function index()
-    {
-        $admins = Admin::with('profile')->where('is_super_admin', false)->paginate(10);
-        return view("admin.apps.admin-management.index", [
-            'admins' => $admins,
-            'catName' => 'app',
-            'title' => 'Admin Management',
-            "breadcrumbs" => ["Apps", "Admins"],
-            'scrollspy' => 0,
-            'simplePage' => 0
-        ]);
-    }
+   public function index(Request $request)
+{
+    $perPage = (int) $request->get('perPage', 10);
+        $q = $request->get('q');
+      $query = Admin::with('profile')->where('is_super_admin', false);
+      
+        $admins = Admin::filterAdmins($q)->paginate($perPage);
+
+    $admins = $query->paginate($perPage);
+
+    return view("admin.apps.admin-management.index", [
+        'admins' => $admins,
+        'catName' => 'app',
+        'title' => 'Admin Management',
+        "breadcrumbs" => ["Apps", "Admins"],
+        'scrollspy' => 0,
+        'simplePage' => 0
+    ]);
+}
 
     public function create()
     {

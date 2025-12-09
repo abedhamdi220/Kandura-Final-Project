@@ -22,16 +22,10 @@ class RegisterRequest extends FormRequest
      */
     public function rules()
     {
-        // تم حذف حلقة الـ foreach والتعامل مع الاسم كمصفوفة
         $rules = [
-            // 1. التعديل: الاسم حقل مطلوب ونوع نصي (String)
             'name' => ['required', 'string', 'max:255'],
-
-            // 2. التعديل: زيادة الطول الأقصى للبريد الإلكتروني إلى 255 (القيمة القياسية)
             'email' =>['required', 'string', 'email', 'max:255', 'unique:admins'] ,
-
             'password' => ['required', 'string', 'min:8', 'confirmed'],
-
             'profile_image' => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
 
         ];

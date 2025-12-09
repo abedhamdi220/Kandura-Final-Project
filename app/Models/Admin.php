@@ -23,6 +23,23 @@ class Admin extends Authenticatable
         'is_super_admin' => 'boolean',
     ];
 
+    public function scopeFilterAdmins($query, ?string $q = null)
+    {
+        // Always filter out super admins
+        $query->where('is_super_admin', false)->with('profile');
+
+        if ($q) {
+            $query->where(function ($qBuilder) use ($q) {
+                $qBuilder->where('email', 'like', "%{$q}%")
+                    ->orWhereHas('profile', function ($p) use ($q) {
+                        $p->where('name->en', 'like', "%{$q}%")
+                            ->orWhere('name->ar', 'like', "%{$q}%");
+                    });
+            });
+        }
+
+        return $query;
+    }
     public function profile(): MorphOne
     {
         return $this->morphOne(User::class, 'userable');
@@ -31,4 +48,5 @@ class Admin extends Authenticatable
     {
         return $this->morphMany(Media::class, "mediable");
     }
+    
 }

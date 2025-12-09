@@ -10,10 +10,14 @@ use App\Http\Resources\OrderResource;
 use App\Http\Service\OrderService;
 use App\Models\Order;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Stripe\Stripe;
 
 class OrderController extends Controller
 {
-    public function __construct(protected OrderService $orderService) {}
+    public function __construct(protected OrderService $orderService) {
+        
+    }
     /**
      * Display a listing of the resource.
      */
@@ -35,13 +39,24 @@ class OrderController extends Controller
      */
     public function store(StoreOrderRequest $request)
     {
-
+ $customer = Auth::guard('customer')->user();
         try {
-            $order = $this->orderService->createOrder($request->validated());
-            return api_success(new OrderResource($order), 'Order created successfully', 201);
-        } catch (\Exception $e) {
-            return api_error($e->getMessage());
+        $result = $this->orderService->handleOrderCreation($request->validated(),$customer);
+
+        if (is_array($result) && isset($result['order'])) {
+            $order = $result['order'];
+            $paymentInfo = $result;
+            unset($paymentInfo['order']);
+
+            return api_success([
+                'order' => new OrderResource($order),
+                'payment' => $paymentInfo
+            ], 'Order created successfully', 201);
         }
+        return api_success(new OrderResource($result), 'Order created successfully', 201);
+    } catch (\Exception $e) {
+        return api_error($e->getMessage());
+    }
     }
 
     /**
@@ -51,7 +66,7 @@ class OrderController extends Controller
     {
         try {
 
-            $order->load(['items.design', 'items.size', 'items.selectedOptions', 'address']);
+            $order->load(['items.design', 'items.size', 'items.selectedOptions']);
             return api_success(new OrderResource($order) ,'Order retrieved successfully');
         } catch (\Exception $e) {
             return api_error($e->getMessage());

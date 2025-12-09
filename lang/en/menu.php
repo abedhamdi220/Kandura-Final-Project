@@ -86,7 +86,7 @@ return [
     // 
     
   
-    "Search..."=> "Search...",
+    "Search...."=> "Search....",
     "Results"=> "Results",
     "Add New"=> "Add New",
     "Delete"=> "Delete",
@@ -185,6 +185,12 @@ return [
     "Order number, customer name, phone..."=> "Order number, customer name, phone...",
     "Unit Price"=> "Unit Price",
     'Design' => 'Design',
-    "Street"=>"Street"
+    "Street"=>"Street",
+    "store_management"=>"Store Management",
+    "settings"=>"Settings",
+    "my_account"=>"My Account",
+    'Admin Management'=>'Admin Management',
+    "Customer Management"=>"Customer Management",
+    "Reset"=>"Reset"
 
 ];

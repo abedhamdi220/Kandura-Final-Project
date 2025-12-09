@@ -22,13 +22,14 @@ class FilterAddressRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'city'=>['nullable','integer','max:255'],
-            // 'country'=>['nullable','string','max:255'],
-            'user_name'=>['nullable','string','max:255'],
-            'street'=>['nullable','string','max:255'],
-            'sort_by'=>['nullable','string','in:id,created_at,city_id,is_default'],
-            'sort_dir'    => ['nullable', 'string', 'in:asc,desc,ASC,DESC'],
-            'per_page'    => ['nullable', 'integer', 'min:1', 'max:100'],
+                'q' => ['nullable', 'string', 'max:255'],
+            'city' => ['nullable', 'integer'],
+            'user_name' => ['nullable', 'string', 'max:255'],
+            'street' => ['nullable', 'string', 'max:255'],
+            'sort_by' => ['nullable', 'string', 'in:id,created_at,city_id,is_default'],
+            'sort_dir' => ['nullable', 'string', 'in:asc,desc'],
+            'per_page' => ['nullable', 'integer', 'min:1', 'max:100'],
+            'page' => ['nullable', 'integer', 'min:1'],
         ];
     }
 }

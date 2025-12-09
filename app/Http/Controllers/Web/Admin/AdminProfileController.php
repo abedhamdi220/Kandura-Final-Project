@@ -15,8 +15,6 @@ class AdminProfileController extends Controller
     public function profile()
     {
         $admin = $this->adminProfileService->showProfile();
-        // $admin = Auth::guard('admin')->user()->load('profile');
-        // $isSuperAdmin = $admin->is_super_admin;
         return view('admin.users.profile', [
             'catName'     => 'user',
             'title'       => 'User Profile',
@@ -30,8 +28,6 @@ class AdminProfileController extends Controller
     public function accountSettings()
     {
         $admin = $this->adminProfileService->showProfile();
-        // $admin = Auth::guard('admin')->user();
-
         return view('admin.users.account-settings', [
             'catName'     => 'user',
             'title'       => 'Account Settings',
