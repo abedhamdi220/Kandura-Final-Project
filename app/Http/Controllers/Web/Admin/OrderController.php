@@ -36,7 +36,7 @@ class OrderController extends Controller
             'items.size',
             'items.selectedOptions'
         ])->findOrFail($id);
-     $statuses = $order->pluck('status')->unique()->toArray();
+        $statuses = $order->pluck('status')->unique()->toArray();
 
         return view('admin.apps.ecommerce.product', [
             'catName' => 'orders',
@@ -53,10 +53,10 @@ class OrderController extends Controller
         $order = Order::findOrFail($id);
         $request->validate([
             'status' => 'required|in:pending,processing,shipped,completed,cancelled,refunded',
-            'note'   => 'nullable|string|max:500', 
+            'note'   => 'nullable|string|max:500',
         ]);
 
-       
+
         $updateData = [
             'status' => $request->status,
         ];

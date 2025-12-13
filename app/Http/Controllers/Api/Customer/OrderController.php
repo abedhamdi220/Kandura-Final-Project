@@ -9,9 +9,8 @@ use App\Http\Requests\Order\UpdateOrderRequest;
 use App\Http\Resources\OrderResource;
 use App\Http\Service\OrderService;
 use App\Models\Order;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Stripe\Stripe;
+
 
 class OrderController extends Controller
 {
@@ -64,8 +63,8 @@ class OrderController extends Controller
      */
     public function show(Order $order)
     {
+        $this->authorize('view', $order);
         try {
-
             $order->load(['items.design', 'items.size', 'items.selectedOptions']);
             return api_success(new OrderResource($order) ,'Order retrieved successfully');
         } catch (\Exception $e) {
@@ -91,6 +90,7 @@ class OrderController extends Controller
      */
     public function destroy(Order $order)
     {
+        $this->authorize('delete', $order);
         try {
             $this->orderService->deleteOrder($order);
             return api_success(null, 'Order deleted successfully');

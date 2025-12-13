@@ -17,11 +17,7 @@ class AuthUser
     public function handle(Request $request, Closure $next): Response
     {
         if (!Auth::guard('admin')->check()) {
-
-            if ($request->expectsJson()) {
-                 return $next($request);
-            }
-           
+            
             return redirect()->route('boxedSignIn');
         }
 

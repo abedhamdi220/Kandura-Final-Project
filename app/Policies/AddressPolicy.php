@@ -29,7 +29,7 @@ class AddressPolicy
     /**
      * Determine whether the user can create models.
      */
-    public function create(User $customer): bool
+    public function create(Customer $customer): bool
     {
         return true;
     }

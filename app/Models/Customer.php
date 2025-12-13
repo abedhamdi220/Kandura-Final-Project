@@ -2,17 +2,18 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Laravel\Passport\HasApiTokens;
+use MichaelRubel\Couponables\Traits\HasCoupons;
 use Spatie\Permission\Traits\HasRoles;
 
 class Customer extends Authenticatable
 {
-    use Notifiable, HasRoles, HasApiTokens;
+    use Notifiable, HasRoles, HasApiTokens, HasCoupons;
 
-  protected $guard_name = 'customer';
+    protected $guard_name = 'customer';
 
     protected $fillable = ['phone', 'password'];
 
@@ -22,7 +23,7 @@ class Customer extends Authenticatable
         'password' => 'hashed',
     ];
 
-public function scopeFilterCustomers($query, ?string $q = null)
+    public function scopeFilterCustomers($query, ?string $q = null)
     {
         // التحميل المسبق للعلاقات المطلوبة
         $query->with(['profile', 'permissions', 'media']);

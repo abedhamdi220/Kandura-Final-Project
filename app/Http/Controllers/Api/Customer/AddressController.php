@@ -18,7 +18,7 @@ class AddressController extends Controller
     public function index(FilterAddressRequest $request)
     {
         $filters = $request->validated();
-        $filters['customer_id'] = auth()->id();
+        $filters['customer_id'] = auth('customer')->id();
        $perPage = $filters['per_page'] ?? 10;
 
         $list = $this->service->list($filters, $perPage);
@@ -30,7 +30,7 @@ class AddressController extends Controller
     {
         
         $data = $request->validated();
-        $data['customer_id'] = auth()->id();
+        $data['customer_id'] = auth('customer')->id();
         $add = $this->service->createAddress($data);
 
         return api_success(new AddressResource($add), "Address created successfully", 201);
@@ -38,6 +38,7 @@ class AddressController extends Controller
 
     public function update(UpdateAddressRequest $request, Address $address)
     {
+
         $data = $request->validated();
         $updated_data = $this->service->updateAddress($data, $address);
 
@@ -46,11 +47,13 @@ class AddressController extends Controller
 
     public function show(Address $address)
     {
+        $this->authorize('view', $address);
         return api_success(new AddressResource($address->load('customer')));
     }
 
     public function destroy(Address $address)
     {
+        $this->authorize('delete', $address);
         $this->service->deleteAddress($address);
         return api_success(null, "Address deleted successfully");
     }

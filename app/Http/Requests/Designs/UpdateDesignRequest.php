@@ -12,7 +12,8 @@ class UpdateDesignRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        $design = $this->route('design');
+        return $this->user()->can('update', $design);
     }
 
     /**

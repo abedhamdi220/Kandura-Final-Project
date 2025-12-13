@@ -21,6 +21,8 @@ class Order extends Model
         'status',
         'payment_method',
         'session_id',
+        'coupon_id',
+        'discount_amount',
         'transaction_id',
         'payment_status',
         'note'
@@ -35,6 +37,7 @@ class Order extends Model
     {
         return $this->hasMany(Item::class);
     }
+
     public function scopeFilter(Builder $query, array $filters): Builder
     {
         $query->when($filters['search'] ?? null, function ($q, $search) {

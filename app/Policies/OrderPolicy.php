@@ -38,7 +38,7 @@ class OrderPolicy
      */
     public function update(Customer $customer, Order $order): bool
     {
-        return $customer->id === $order->customer_id;
+        return $customer->id === $order->customer_id && $order->status === 'pending';
     }
 
     /**

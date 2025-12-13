@@ -2,24 +2,22 @@
 
 namespace App\Http\Service;
 
+use App\Models\Customer;
 use App\Models\Wallet;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class WalletService
 {
-    public function getWalletBalance()
+    public function getWalletBalance(Customer $customer)
     {
-       $customer= Auth::guard('customer')->user();
         $wallet = Wallet::firstOrCreate(
             ['customer_id' => $customer->id],
             ['balance' => 0]
         );
         return $wallet;
     }
-     public function getTransactions($limit = 20)
+     public function getTransactions(string $customerId,$limit = 20)
     {
-        $customerId= Auth::guard('customer')->id();
         $wallet = Wallet::where('customer_id', $customerId)->first();
         if (!$wallet) {
             return collect([]);

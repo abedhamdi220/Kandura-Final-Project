@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\Customer\StripeWebhookController;
 use App\Http\Controllers\Web\Admin\AddressController;
 use App\Http\Controllers\Web\Admin\AdminManagementController;
 use App\Http\Controllers\Web\Admin\AdminProfileController;
+use App\Http\Controllers\Web\Admin\CouponController;
 use App\Http\Controllers\Web\Admin\CustomerManagementController;
 use App\Http\Controllers\Web\Admin\DashboardController;
 use App\Http\Controllers\Web\Admin\DesignController;
@@ -18,14 +19,20 @@ use Illuminate\Support\Facades\Route;
 
 
 
+
 Route::get('/checkout/success', [CheckoutController::class, 'success'])
-     ->name('checkout.success');
+    ->name('checkout.success');
 
 Route::get('/checkout/cancel', [CheckoutController::class, 'cancel'])
-     ->name('checkout.cancel');
+    ->name('checkout.cancel');
 
 Route::post('/stripe/webhook', [StripeWebhookController::class, 'handle'])->name('stripe.webhook');
-     Route::get('/', function () { return view('home'); })->name('home');
+Route::get('/', function () {
+    return view('home');
+})->name('home');
+
+
+
 
 Route::get('/language/{locale}', function ($locale) {
     if (!in_array($locale, ['en', 'ar'])) {
@@ -45,7 +52,7 @@ Route::prefix('authentication/boxed')->middleware(['guest'])->group(function () 
     Route::post('/sign-up', [BoxedAuthController::class, 'signUp']);
 });
 
-Route::middleware(['auth:admin','admin'])->group(function () {
+Route::middleware(['auth:admin', 'admin'])->group(function () {
 
 
     Route::prefix('dashboard')->as('dashboard.')->group(function () {
@@ -54,32 +61,40 @@ Route::middleware(['auth:admin','admin'])->group(function () {
     });
 
     Route::prefix('admin')->as('admin.')->group(function () {
+
         Route::resource('designs', DesignController::class);
+
         Route::resource('design-options', DesignOptionController::class)
             ->parameters(['design-options' => 'designOption']);
 
         Route::resource('addresses', AddressController::class)
-            ->only(['index'])
-            ->parameters(['addresses' => 'addresses']);
+            ->only(['index']);
+          
 
         Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
         Route::get('/orders/{id}', [OrderController::class, 'show'])->name('orders.show');
         Route::post('/orders/{id}/status', [OrderController::class, 'updateStatus'])->name('orders.updateStatus');
 
-         Route::middleware(['role:super_admin'])->group(function () {
+        Route::middleware(['role:super_admin'])->group(function () {
             Route::resource('admins', AdminManagementController::class);
-         });
+        });
 
-         Route::middleware(['permission:users.manage'])->group(function () {
+        Route::middleware(['permission:users.manage'])->group(function () {
             Route::get('/customers', [CustomerManagementController::class, 'index'])->name('customers.index');
             Route::get('/customers/{customer}/permissions', [CustomerManagementController::class, 'editPermissions'])->name('customers.edit_permissions');
             Route::put('/customers/{customer}/permissions', [CustomerManagementController::class, 'updatePermissions'])->name('customers.update_permissions');
-         });
-             Route::get('wallets', [WalletController::class, 'index'])->name('wallet.index');
-Route::post('wallets/deposit', [WalletController::class, 'deposit'])->name('wallet.deposit');
-Route::post('wallets/withdraw', [WalletController::class, 'withdraw'])->name('wallet.withdraw');
+        });
 
-    Route::resource('designs', DesignController::class);
+        // Route::get('wallets', [WalletController::class, 'index'])->name('wallet.index');
+        // Route::post('wallets/deposit', [WalletController::class, 'deposit'])->name('wallet.deposit');
+        // Route::post('wallets/withdraw', [WalletController::class, 'withdraw'])->name('wallet.withdraw');
+
+      
+    Route::get('/', [WalletController::class, 'index'])->name('wallet.index');
+    Route::get('/{id}/history', [WalletController::class, 'show'])->name('wallet.show'); 
+    Route::post('/deposit', [WalletController::class, 'deposit'])->name('wallet.deposit');
+    Route::post('/withdraw', [WalletController::class, 'withdraw'])->name('wallet.withdraw');
+
     });
 
     Route::prefix('user')->name('user.')->group(function () {
@@ -89,176 +104,5 @@ Route::post('wallets/withdraw', [WalletController::class, 'withdraw'])->name('wa
     });
 
 
+    Route::resource('/coupons', CouponController::class);
 });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/**
- * =======================
- *          Apps
- * =======================
-  */
-// Route::prefix('app')->group(function () {
-//     Route::get('/calendar', function () {
-//         return view(
-//             'admin/apps/calendar',
-//             [
-//                 'catName' => 'app',
-//                 'title' => 'Javascript Calendar',
-//                 "breadcrumbs" => ["Apps", "Calendar"],
-//                 'scrollspy' => 0,
-//                 'simplePage' => 0
-//             ]
-//         );
-//     })->name('calendar');
-//     Route::get('/chat', function () {
-//         return view(
-//             'admin/apps/chat',
-//             [
-//                 'catName' => 'app',
-//                 'title' => 'Chat Application',
-//                 "breadcrumbs" => ["Apps", "Chat"],
-//                 'scrollspy' => 0,
-//                 'simplePage' => 0
-//             ]
-//         );
-//     })->name('chat');
-//     Route::get('/mailbox', function () {
-//         return view(
-//             'admin/apps/mailbox',
-//             [
-//                 'catName' => 'app',
-//                 'title' => 'Mailbox',
-//                 "breadcrumbs" => ["Apps", "analytics"],
-//                 'scrollspy' => 0,
-//                 'simplePage' => 0
-//             ]
-//         );
-//     })->name('mailbox');
-//     Route::get('/notes', function () {
-//         return view(
-//             'admin/apps/notes',
-//             [
-//                 'catName' => 'app',
-//                 'title' => 'Notes',
-//                 "breadcrumbs" => ["Apps", "analytics"],
-//                 'scrollspy' => 0,
-//                 'simplePage' => 0
-//             ]
-//         );
-//     })->name('notes');
-//     Route::get('/scrumboard', function () {
-//         return view(
-//             'admin/apps/scrumboard',
-//             [
-//                 'catName' => 'app',
-//                 'title' => 'Scrum Task Board',
-//                 "breadcrumbs" => ["Apps", "Scrumboard"],
-//                 'scrollspy' => 0,
-//                 'simplePage' => 0
-//             ]
-//         );
-//     })->name('scrumboard');
-//     Route::get('/todolist', function () {
-//         return view(
-//             'admin/apps/todo-list',
-//             [
-//                 'catName' => 'app',
-//                 'title' => 'Todo List',
-//                 "breadcrumbs" => ["Apps", "Todo List"],
-//                 'scrollspy' => 0,
-//                 'simplePage' => 0
-//             ]
-//         );
-//     })->name('todolist');
-
-//     // Apps => Invoice
-//     Route::prefix('invoice')->group(function () {
-//         Route::get('/create', function () {
-//             return view(
-//                 'admin/apps/invoice/create',
-//                 [
-//                     'catName' => 'app',
-//                     'submenu' => 'invoice',
-//                     'title' => 'Invoice Add',
-//                     "breadcrumbs" => ["Apps", "Invoice", "Create"],
-//                     'scrollspy' => 0,
-//                     'simplePage' => 0
-//                 ]
-//             );
-//         })->name('icreate');
-//         Route::get('/edit', function () {
-//             return view(
-//                 'admin/apps/invoice/edit',
-//                 [
-//                     'catName' => 'app',
-//                     'submenu' => 'invoice',
-//                     'title' => 'Invoice Edit',
-//                     "breadcrumbs" => ["Apps", "Invoice", "Edit"],
-//                     'scrollspy' => 0,
-//                     'simplePage' => 0
-//                 ]
-//             );
-//         })->name('iedit');
-//         Route::get('/list', function () {
-//             return view(
-//                 'admin/apps/invoice/list',
-//                 [
-//                     'catName' => 'app',
-//                     'submenu' => 'invoice',
-//                     'title' => 'Invoice List',
-//                     "breadcrumbs" => ["Apps", "Invoice", "List"],
-//                     'scrollspy' => 0,
-//                     'simplePage' => 0
-//                 ]
-//             );
-//         })->name('ilist');
-//         Route::get('/preview', function () {
-//             return view(
-//                 'admin/apps/invoice/preview',
-//                 [
-//                     'catName' => 'app',
-//                     'submenu' => 'invoice',
-//                     'title' => 'Invoice Preview',
-//                     "breadcrumbs" => ["Apps", "Invoice", "Preview"],
-//                     'scrollspy' => 0,
-//                     'simplePage' => 0
-//                 ]
-//             );
-//         })->name('ipreview');
-//     });
-//     });
-

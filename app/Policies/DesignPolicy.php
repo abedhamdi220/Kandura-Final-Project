@@ -14,7 +14,7 @@ class DesignPolicy
      */
     public function viewAny(Customer $customer): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -22,7 +22,7 @@ class DesignPolicy
      */
     public function view(Customer $customer, Design $design): bool
     {
-        return $customer->id===$design->customer_id;
+        return true;
     }
 
     /**

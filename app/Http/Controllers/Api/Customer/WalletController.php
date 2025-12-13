@@ -7,6 +7,7 @@ use App\Http\Resources\WalletResource;
 use App\Http\Resources\WalletTransactionResource;
 use App\Http\Service\WalletService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Auth;
 
 
 class WalletController extends Controller
@@ -15,13 +16,15 @@ class WalletController extends Controller
 
     public function balance(): JsonResponse
     {
-        $wallet = $this->walletService->getWalletBalance();
+        $customer = Auth::guard('customer')->user();
+        $wallet = $this->walletService->getWalletBalance($customer);
         return api_success(new WalletResource($wallet),'Wallet balance retrieved successfully');
     }
     
     public function transactions()
     {
-        $transactions = $this->walletService->getTransactions();
+        $customerId=Auth::guard('customer')->user()->id;
+        $transactions = $this->walletService->getTransactions($customerId);
         return api_success(WalletTransactionResource::collection($transactions));
     }
 }

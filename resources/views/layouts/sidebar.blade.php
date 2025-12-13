@@ -168,7 +168,37 @@
                     </li>
                 </ul>
             </li>
+            {{-- Coupons menu (place under Store Management, e.g. after Design Options) --}}
+            <li class="menu {{ Request::routeIs('admin.coupons.*') || Request::routeIs('coupons.*') || ($catName === 'coupons') ? 'active' : '' }}">
+                <a href="#coupons" data-bs-toggle="collapse" aria-expanded="{{ Request::routeIs('admin.coupons.*') || Request::routeIs('coupons.*') || ($catName === 'coupons') ? 'true' : 'false' }}" class="dropdown-toggle">
+                    <div class="">
+                        <!-- coupon icon (feather style like others) -->
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-tag">
+                            <path d="M20.59 13.41L11 3 3 11l9.59 9.59a2 2 0 0 0 2.83 0l5.17-5.17a2 2 0 0 0 0-2.83z"></path>
+                            <circle cx="7.5" cy="7.5" r="1.5"></circle>
+                        </svg>
+                        <span>{{ __('menu.coupons', [], app()->getLocale()) ?: 'Coupons' }}</span>
+                    </div>
+                    <div>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
+                            <polyline points="9 18 15 12 9 6"></polyline>
+                        </svg>
+                    </div>
+                </a>
 
+                <ul class="collapse submenu list-unstyled {{ Request::routeIs('admin.coupons.*') || Request::routeIs('coupons.*') || ($catName === 'coupons') ? 'show' : '' }}" id="coupons" data-bs-parent="#accordionExample">
+                    <li class="{{ Request::routeIs('admin.coupons.index') || Request::routeIs('coupons.index') ? 'active' : '' }}">
+                        <a href="{{ Route::has('admin.coupons.index') ? route('admin.coupons.index') : (Route::has('coupons.index') ? route('coupons.index') : '#') }}">
+                            {{ __('menu.list') ?: 'List' }}
+                        </a>
+                    </li>
+                    <li class="{{ Request::routeIs('admin.coupons.create') || Request::routeIs('coupons.create') ? 'active' : '' }}">
+                        <a href="{{ Route::has('admin.coupons.create') ? route('admin.coupons.create') : (Route::has('coupons.create') ? route('coupons.create') : '#') }}">
+                            {{ __('menu.create') ?: 'Create' }}
+                        </a>
+                    </li>
+                </ul>
+            </li>
             {{-- ================= USER MANAGEMENT ================= --}}
             <li class="menu menu-heading">
                 <div class="heading">
@@ -239,18 +269,15 @@
 
             {{-- Wallets --}}
             @can('wallet.manage')
-            <li class="menu {{ Request::routeIs('admin.wallet.*') || Request::routeIs('wallet.*') || ($catName === 'wallets') ? 'active' : '' }}">
-                <a href="{{ (Route::has('admin.wallet.index') ? route('admin.wallet.index') : (Route::has('wallet.index') ? route('wallet.index') : '#')) }}"
-                   aria-expanded="{{ Request::routeIs('admin.wallet.*') || Request::routeIs('wallet.*') || ($catName === 'wallets') ? 'true' : 'false' }}"
-                   class="dropdown-toggle"
-                   @if(Request::routeIs('admin.wallet.*') || Request::routeIs('wallet.*') || ($catName === 'wallets')) aria-current="page" @endif>
-                    <div class="">
-                        <!-- أيقونة محفظة (قابلة للتغيير) -->
+            <li class="menu {{ (Request::routeIs('admin.wallet.*') || Request::routeIs('wallet.*') || Request::is('admin/wallets*') || Request::is('wallets*') || ($catName === 'wallets')) ? 'active' : '' }}">
+                <a href="{{ Route::has('admin.wallet.index') ? route('admin.wallet.index') : (Route::has('wallet.index') ? route('wallet.index') : '#') }}" aria-expanded="{{ (Request::routeIs('admin.wallet.*') || Request::routeIs('wallet.*') || Request::is('admin/wallets*') || Request::is('wallets*') || ($catName === 'wallets')) ? 'true' : 'false' }}" class="dropdown-toggle" @if(Request::routeIs('admin.wallet.*') || Request::routeIs('wallet.*') || Request::is('admin/wallets*') || Request::is('wallets*') || ($catName==='wallets' )) aria-current="page" @endif>
+                    <div class="menu-content d-flex align-items-center">
+                        <!-- أيقونة المحفظة -->
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-credit-card">
                             <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
                             <line x1="1" y1="10" x2="23" y2="10"></line>
                         </svg>
-                        <span>{{ __('menu.wallets') }}</span>
+                        <span class="menu-text">{{ __('menu.wallets') }}</span>
                     </div>
                 </a>
             </li>

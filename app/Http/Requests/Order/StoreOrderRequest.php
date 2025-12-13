@@ -31,6 +31,7 @@ class StoreOrderRequest extends FormRequest
             'items.*.options' => ['nullable', 'array'],
             'items.*.options.*' => ['exists:design_options,id'],
             'payment_method' => ['required', 'in:cash,wallet,card'],
+            'coupon_code' => ['nullable', 'string', 'exists:coupons,code'],
         ];
     }
 }

@@ -55,6 +55,7 @@ class DesignController extends Controller
     }
     public function destroy(Design $design)
     {
+        $this->authorize('delete', $design);
         try {
             $this->service->deleteDesign($design);
             return api_success(null, 'Design deleted successfully');
