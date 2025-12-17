@@ -17,9 +17,9 @@ class AddressResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'user' => $this->whenLoaded('user', fn() => [
-                'id' => $this->user->id,
-                'name' => $this->user->name,
+            'customer' => $this->whenLoaded('customer', fn() => [
+                'id' => $this->customer->id,
+                'name' => $this->customer->name,
             ]),
             'country' => $this->country,
             'city' => $this->city,

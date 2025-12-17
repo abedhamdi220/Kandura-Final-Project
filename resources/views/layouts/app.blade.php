@@ -7,44 +7,39 @@
     <title>
         @isset($title)
             @if ($title !== '')
-                {{$title}}
+                {{ $title }}
             @else
                 Kandura Store
             @endif
         @endisset
     </title>
-    <link rel="icon" type="image/x-icon" href="{{Vite::asset('resources/images/favicon.ico')}}"/>
+    <link rel="icon" type="image/x-icon" href="{{ Vite::asset('resources/images/favicon.ico') }}"/>
     @vite(['resources/scss/layouts/semi-dark-menu/light/loader.scss'])
     @vite(['resources/scss/layouts/semi-dark-menu/dark/loader.scss'])
     @vite(['resources/layouts/semi-dark-menu/loader.js'])
 
     <!-- BEGIN GLOBAL MANDATORY STYLES -->
     <link href="https://fonts.googleapis.com/css?family=Nunito:400,600,700" rel="stylesheet">
-    <link rel="stylesheet" href="{{asset('plugins/src/bootstrap/css/bootstrap.min.css')}}">
+    <link rel="stylesheet" href="{{ asset('plugins/src/bootstrap/css/bootstrap.min.css') }}">
     @vite(['resources/scss/light/assets/main.scss'])
     @vite(['resources/scss/dark/assets/main.scss'])
     @vite(['resources/scss/light/plugins/perfect-scrollbar/perfect-scrollbar.scss'])
     @vite(['resources/scss/dark/plugins/perfect-scrollbar/perfect-scrollbar.scss'])
-    <link rel="stylesheet" href="{{asset('plugins/src/waves/waves.min.css')}}">
+    <link rel="stylesheet" href="{{ asset('plugins/src/waves/waves.min.css') }}">
     @vite(['resources/scss/layouts/semi-dark-menu/light/structure.scss'])
     @vite(['resources/scss/layouts/semi-dark-menu/dark/structure.scss'])
-    <link rel="stylesheet" href="{{asset('plugins/src/highlight/styles/monokai-sublime.css')}}">
+    <link rel="stylesheet" href="{{ asset('plugins/src/highlight/styles/monokai-sublime.css') }}">
+
+    <!-- AOS & SweetAlert (moved here to avoid per-view duplication) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
 
     <style>
-        body:not(.dark) .logo-light {
-            display: block;
-        }
-        body:not(.dark) .logo-dark {
-            display: none;
-        }
-        body.dark .logo-light {
-            display: none;
-        }
-        body.dark .logo-dark {
-            display: block;
-        }
+        body:not(.dark) .logo-light { display: block; }
+        body:not(.dark) .logo-dark  { display: none; }
+        body.dark .logo-light       { display: none; }
+        body.dark .logo-dark        { display: block; }
     </style>
-
 
     @isset($scrollspy)
         @if ($scrollspy)
@@ -57,7 +52,6 @@
     <!-- BEGIN PAGE LEVEL PLUGINS/CUSTOM STYLES -->
     @yield('styles')
     <!-- END PAGE LEVEL PLUGINS/CUSTOM STYLES -->
-
 </head>
 <body class="
     {{ Request::routeIs('error404') ? 'error text-center' : '' }}
@@ -69,7 +63,6 @@
         Request::routeIs('boxedPasswordReset') ||
         Request::routeIs('boxed2sv')) ? 'form' : ''
     }}
-
     {{
         (Request::routeIs('coverSignIn') ||
         Request::routeIs('coverSignUp') ||
@@ -78,59 +71,49 @@
         Request::routeIs('cover2sv')) ? 'form' : ''
     }}
     {{ Request::routeIs('collapsed') ? 'alt-menu' : '' }}
-
-
-" layout="{{ Request::routeIs('boxed') ? 'boxed' : 'full-width' }}" >
+" layout="{{ Request::routeIs('boxed') ? 'boxed' : 'full-width' }}">
     <!-- BEGIN LOADER -->
-    <div id="load_screen"> <div class="loader"> <div class="loader-content">
-        <div class="spinner-grow align-self-center"></div>
-    </div></div></div>
-    <!--  END LOADER -->
+    <div id="load_screen">
+        <div class="loader">
+            <div class="loader-content">
+                <div class="spinner-grow align-self-center"></div>
+            </div>
+        </div>
+    </div>
+    <!-- END LOADER -->
 
     @isset($simplePage)
-
         @if ($simplePage)
-
             @yield('content')
-
         @else
+            @if (!Request::routeIs('blank'))
+                <!-- BEGIN NAVBAR -->
+                @include('layouts.navbar')
+                <!-- END NAVBAR -->
+            @endif
 
-        @if (!Request::routeIs('blank'))
-            <!--  BEGIN NAVBAR  -->
-            @include('layouts.navbar')
-            <!--  END NAVBAR  -->
-        @endif
-
-            <!--  BEGIN MAIN CONTAINER  -->
+            <!-- BEGIN MAIN CONTAINER -->
             <div class="main-container" id="container">
-
                 <div class="overlay"></div>
                 <div class="search-overlay"></div>
 
                 @if (!Request::routeIs('blank'))
-                    <!--  BEGIN SIDEBAR  -->
+                    <!-- BEGIN SIDEBAR -->
                     @include('layouts.sidebar')
-                    <!--  END SIDEBAR  -->
+                    <!-- END SIDEBAR -->
                 @endif
 
-                <!--  BEGIN CONTENT AREA  -->
+                <!-- BEGIN CONTENT AREA -->
                 <div id="content" class="main-content {{ Request::routeIs('blank') ? 'ms-0 mt-0' : '' }}">
 
                     @isset($scrollspy)
-
                         @if ($scrollspy)
                             <div class="container">
                                 <div class="container">
                                     <div class="middle-content container-xxl p-0">
-
-                                        <!--  BEGIN BREADCRUMBS  -->
-                                        {{-- @include('layouts.secondaryNav') --}}
-                                        <!--  END BREADCRUMBS  -->
-
-                                        <!--  BEGIN CONTENT  -->
+                                        <!-- BEGIN CONTENT -->
                                         @yield('content')
-                                        <!--  END CONTENT  -->
-
+                                        <!-- END CONTENT -->
                                     </div>
                                 </div>
                             </div>
@@ -138,42 +121,35 @@
                             <div class="layout-px-spacing">
                                 <div class="middle-content {{ Request::routeIs('boxed') ? 'container-xxl' : '' }} p-0">
                                     @if (!Request::routeIs('blank'))
-                                        <!--  BEGIN BREADCRUMBS  -->
                                         {{-- @include('layouts.secondaryNav') --}}
-                                        <!--  END BREADCRUMBS  -->
                                     @endif
 
-                                    <!--  BEGIN CONTENT  -->
+                                    <!-- BEGIN CONTENT -->
                                     @yield('content')
-                                    <!--  END CONTENT  -->
+                                    <!-- END CONTENT -->
                                 </div>
-
                             </div>
                         @endif
-
                     @endisset
 
                     @if (!Request::routeIs('blank'))
-                        <!--  BEGIN FOOTER  -->
+                        <!-- BEGIN FOOTER -->
                         @include('layouts.footer')
-                        <!--  END FOOTER  -->
+                        <!-- END FOOTER -->
                     @endif
                 </div>
-                <!--  END CONTENT AREA  -->
-
+                <!-- END CONTENT AREA -->
             </div>
             <!-- END MAIN CONTAINER -->
-
         @endif
-
     @endisset
 
     <!-- BEGIN GLOBAL MANDATORY SCRIPTS -->
-    <script src="{{asset('plugins/src/bootstrap/js/bootstrap.bundle.min.js')}}"></script>
-    <script src="{{asset('plugins/src/perfect-scrollbar/perfect-scrollbar.min.js')}}"></script>
-    <script src="{{asset('plugins/src/mousetrap/mousetrap.min.js')}}"></script>
-    <script src="{{asset('plugins/src/waves/waves.min.js')}}"></script>
-    <script src="{{asset('plugins/src/highlight/highlight.pack.js')}}"></script>
+    <script src="{{ asset('plugins/src/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    <script src="{{ asset('plugins/src/perfect-scrollbar/perfect-scrollbar.min.js') }}"></script>
+    <script src="{{ asset('plugins/src/mousetrap/mousetrap.min.js') }}"></script>
+    <script src="{{ asset('plugins/src/waves/waves.min.js') }}"></script>
+    <script src="{{ asset('plugins/src/highlight/highlight.pack.js') }}"></script>
     @vite(['resources/layouts/semi-dark-menu/app.js'])
 
     @isset($scrollspy)
@@ -182,11 +158,14 @@
         @endif
     @endisset
 
+    <!-- AOS & SweetAlert JS (moved here) -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <!-- END GLOBAL MANDATORY SCRIPTS -->
 
     <!-- BEGIN PAGE LEVEL PLUGINS/CUSTOM SCRIPTS -->
     @yield('scripts')
-    <!-- BEGIN PAGE LEVEL PLUGINS/CUSTOM SCRIPTS -->
-
+    <!-- END PAGE LEVEL PLUGINS/CUSTOM SCRIPTS -->
 </body>
 </html>
+

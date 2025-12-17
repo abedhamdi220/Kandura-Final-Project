@@ -13,7 +13,7 @@ class UpdateAddressRequest extends FormRequest
     public function authorize(): bool
     {
          $address=$this->route('address');
-        return $this->user()->can('update', $address);
+      return auth('customer')->check() && auth('customer')->user()->can('update', $address);
     }
 
     /**

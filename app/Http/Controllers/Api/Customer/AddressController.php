@@ -3,16 +3,18 @@
 namespace App\Http\Controllers\Api\Customer;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Address\FilterAddressRequest;
 use App\Http\Requests\Address\StoreAddressRequest;
 use App\Http\Requests\Address\UpdateAddressRequest;
-use App\Http\Requests\Address\FilterAddressRequest;
 use App\Http\Resources\AddressResource;
 use App\Http\Service\AddressService;
 use App\Models\Address;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 
 class AddressController extends Controller
 {
+    use AuthorizesRequests;
     public function __construct(protected AddressService $service) {}
 
     public function index(FilterAddressRequest $request)

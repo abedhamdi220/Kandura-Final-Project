@@ -62,7 +62,7 @@ class Wallet extends Model
   public function payOrder($customer, float $amount, int $orderId)
   {
     if ($this->balance < $amount) {
-      throw new Exception('رصيد المحفظة غير كافٍ لإتمام الطلب');
+      throw new Exception('Insufficient wallet balance');
     }
 
     $this->transactions()->create([

@@ -9,12 +9,14 @@ use App\Http\Requests\Designs\UpdateDesignRequest;
 use App\Http\Resources\DesignResource;
 use App\Http\Service\DesignService;
 use App\Models\Design;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Facades\Auth;
 
 
 
 class DesignController extends Controller
 {
+     use AuthorizesRequests;
     public function __construct(protected DesignService $service) {}
     public function index(FilterDesignRequest $request)
     {
@@ -22,7 +24,7 @@ class DesignController extends Controller
         try {
             $user = Auth::guard('customer')->user();
             $designs = $this->service->getDesigns($filters, $user);
-            return api_paginate( DesignResource::collection($designs));
+            return api_paginate(DesignResource::collection($designs));
         } catch (\Exception $e) {
             return api_error($e->getMessage(), 400);
         }
@@ -45,6 +47,7 @@ class DesignController extends Controller
     }
     public function update(UpdateDesignRequest $request, Design $design)
     {
+        $this->authorize('update', $design);
         $val = $request->validated();
         try {
             $updateDesign = $this->service->updateDesign($val, $design);

@@ -7,7 +7,7 @@ use Illuminate\Validation\Rule;
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Service\AdminProfileService;
-use App\Http\Requests\Auth\UpdateProfileRequest;
+
 
 class AdminProfileController extends Controller
 {
@@ -52,8 +52,8 @@ class AdminProfileController extends Controller
 
             return back()->with('success', 'Profile updated successfully!');
         } catch (\Exception $e) {
-
-            return back()->with('error', 'An error occurred: ' . $e->getMessage());
+            
+            return back()->with('error', 'An error occurred: ');
         }
     }
 }

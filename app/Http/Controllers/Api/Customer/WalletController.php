@@ -12,20 +12,19 @@ use Illuminate\Support\Facades\Auth;
 
 class WalletController extends Controller
 {
-    public function __construct( protected WalletService $walletService) {}
+    public function __construct(protected WalletService $walletService) {}
 
     public function balance(): JsonResponse
     {
         $customer = Auth::guard('customer')->user();
         $wallet = $this->walletService->getWalletBalance($customer);
-        return api_success(new WalletResource($wallet),'Wallet balance retrieved successfully');
+        return api_success(new WalletResource($wallet), 'Wallet balance retrieved successfully');
     }
-    
+
     public function transactions()
     {
-        $customerId=Auth::guard('customer')->user()->id;
+        $customerId = Auth::guard('customer')->user()->id;
         $transactions = $this->walletService->getTransactions($customerId);
         return api_success(WalletTransactionResource::collection($transactions));
     }
 }
-

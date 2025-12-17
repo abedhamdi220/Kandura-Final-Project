@@ -21,10 +21,9 @@ class ProfileResource extends JsonResource
 
         return [
             'id' => $this->id,
-            'name' => $this->name,
-            'email' => $this->email,
+            'name' => $this->profile ? $this->profile->name : null,
             'phone' => $this->phone,
-            'media'   => MediaResource::collection($this->whenLoaded('media')),
+             'media' => $this->media ? new MediaResource($this->whenLoaded('media')) : null,
             'is_active' => $this->is_active,
             'email_verified_at' => $this->email_verified_at?->toIso8601String(),
             "created_at" => $this->created_at->format("Y-m-d H:i:s"),

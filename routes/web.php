@@ -16,23 +16,13 @@ use App\Http\Controllers\Web\Auth\BoxedAuthController;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Route;
 
-
-
-
-
-Route::get('/checkout/success', [CheckoutController::class, 'success'])
-    ->name('checkout.success');
-
-Route::get('/checkout/cancel', [CheckoutController::class, 'cancel'])
-    ->name('checkout.cancel');
-
+Route::get('/checkout/success', [CheckoutController::class, 'success'])->name('checkout.success');
+Route::get('/checkout/cancel', [CheckoutController::class, 'cancel'])->name('checkout.cancel');
 Route::post('/stripe/webhook', [StripeWebhookController::class, 'handle'])->name('stripe.webhook');
+
 Route::get('/', function () {
     return view('home');
 })->name('home');
-
-
-
 
 Route::get('/language/{locale}', function ($locale) {
     if (!in_array($locale, ['en', 'ar'])) {
@@ -43,17 +33,14 @@ Route::get('/language/{locale}', function ($locale) {
     return redirect()->back();
 })->name('language');
 
-
 Route::prefix('authentication/boxed')->middleware(['guest'])->group(function () {
     Route::get('/sign-in',  [BoxedAuthController::class, 'showSignInForm'])->name('boxedSignIn');
     Route::post('/sign-in', [BoxedAuthController::class, 'signIn']);
-
     Route::get('/sign-up',  [BoxedAuthController::class, 'showSignUpForm'])->name('boxedSignUp');
     Route::post('/sign-up', [BoxedAuthController::class, 'signUp']);
 });
 
 Route::middleware(['auth:admin', 'admin'])->group(function () {
-
 
     Route::prefix('dashboard')->as('dashboard.')->group(function () {
         Route::get('/analytics', [DashboardController::class, 'analytics'])->name('analytics');
@@ -70,7 +57,6 @@ Route::middleware(['auth:admin', 'admin'])->group(function () {
         Route::resource('addresses', AddressController::class)
             ->only(['index']);
           
-
         Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
         Route::get('/orders/{id}', [OrderController::class, 'show'])->name('orders.show');
         Route::post('/orders/{id}/status', [OrderController::class, 'updateStatus'])->name('orders.updateStatus');
@@ -85,16 +71,13 @@ Route::middleware(['auth:admin', 'admin'])->group(function () {
             Route::put('/customers/{customer}/permissions', [CustomerManagementController::class, 'updatePermissions'])->name('customers.update_permissions');
         });
 
-        // Route::get('wallets', [WalletController::class, 'index'])->name('wallet.index');
-        // Route::post('wallets/deposit', [WalletController::class, 'deposit'])->name('wallet.deposit');
-        // Route::post('wallets/withdraw', [WalletController::class, 'withdraw'])->name('wallet.withdraw');
-
-      
-    Route::get('/', [WalletController::class, 'index'])->name('wallet.index');
-    Route::get('/{id}/history', [WalletController::class, 'show'])->name('wallet.show'); 
-    Route::post('/deposit', [WalletController::class, 'deposit'])->name('wallet.deposit');
-    Route::post('/withdraw', [WalletController::class, 'withdraw'])->name('wallet.withdraw');
-
+        // --- تصحيح مسارات المحفظة (تجميعها داخل prefix) ---
+        Route::prefix('wallets')->group(function () {
+            Route::get('/', [WalletController::class, 'index'])->name('wallet.index');
+            Route::get('/{id}/history', [WalletController::class, 'show'])->name('wallet.show'); 
+            Route::post('/deposit', [WalletController::class, 'deposit'])->name('wallet.deposit');
+            Route::post('/withdraw', [WalletController::class, 'withdraw'])->name('wallet.withdraw');
+        });
     });
 
     Route::prefix('user')->name('user.')->group(function () {
@@ -102,7 +85,6 @@ Route::middleware(['auth:admin', 'admin'])->group(function () {
         Route::get('/account-setting', [AdminProfileController::class, 'accountSettings'])->name('accountSetting');
         Route::post('/profile', [AdminProfileController::class, 'updateProfile'])->name('profile.update');
     });
-
 
     Route::resource('/coupons', CouponController::class);
 });

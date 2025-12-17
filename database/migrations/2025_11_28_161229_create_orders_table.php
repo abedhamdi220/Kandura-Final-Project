@@ -20,6 +20,7 @@ return new class extends Migration
             $table->decimal('shipping_cost', 10, 2)->default(0);
             $table->decimal('discount_amount', 10, 2)->default(0);
             $table->decimal('grand_total', 10, 2)->default(0);
+            $table->decimal('tax', 10, 2)->default(0);
             $table->enum('payment_method', ['cash', 'wallet', 'card']);
             $table->enum('status', ['pending', 'processing', 'completed', 'cancelled'])->default('pending');
             $table->enum('payment_status', ['paid', 'unpaid'])->default('unpaid');

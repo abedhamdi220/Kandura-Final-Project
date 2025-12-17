@@ -67,6 +67,7 @@ class Address extends Model
         return $q;
     }
 
+
     public function scopeSort(Builder $q, ?string $sortBy, ?string $sortDir)
     {
         if ($sortBy) {

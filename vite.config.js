@@ -164,6 +164,7 @@ export default defineConfig({
                 'resources/scss/light/assets/forms/switches.scss',
                 
                 // --- Pages
+
                 'resources/scss/light/assets/pages/contact_us.scss',
                 'resources/scss/light/assets/pages/faq.scss',
                 'resources/scss/light/assets/pages/knowledge_base.scss',
@@ -235,6 +236,9 @@ export default defineConfig({
                 'resources/scss/dark/assets/forms/switches.scss',
                 
                 // --- Pages
+                  'resources/scss/light/assets/pages/customer-list.scss',
+                // ملف الوضع الداكن (الجديد)
+                'resources/scss/dark/assets/pages/customer-list.scss',
                 'resources/scss/dark/assets/pages/contact_us.scss',
                 'resources/scss/dark/assets/pages/faq.scss',
                 'resources/scss/dark/assets/pages/knowledge_base.scss',
@@ -261,6 +265,7 @@ export default defineConfig({
                  */
                 
                 // Outer Files
+                 'resources/js/pages/customer-list.js', 
                 'resources/js/custom.js',
                 'resources/js/scrollspyNav.js',
                 

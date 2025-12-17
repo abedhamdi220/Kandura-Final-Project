@@ -12,11 +12,11 @@ class Coupon extends Model
 
     protected $fillable = [
         'code',
-        'type', // 'fixed' or 'percentage'
+        'type', 
         'value',
-        'limit', // Global usage limit
-        'quantity', // Current global usage count
-        'max_usage_per_user', // Per user limit
+        'limit', 
+        'quantity', 
+        'max_usage_per_user', 
         'expires_at',
         'is_enabled',
     ];

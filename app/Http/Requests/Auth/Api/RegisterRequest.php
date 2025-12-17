@@ -24,7 +24,7 @@ class RegisterRequest extends FormRequest
     {
         $supported_locales = config("app.supported_locales");
       $rules = [
-            'name' => ['nullable','array'],
+            'name' => ['required','array'],
             'phone' =>['required','string','max:25','unique:customers'] ,
             'password' => ['required','string','min:8','confirmed'],
             'profile_image' => ['nullable','image','mimes:jpeg,png,jpg,gif,svg','max:2048'],

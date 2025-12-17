@@ -25,14 +25,13 @@ class Customer extends Authenticatable
 
     public function scopeFilterCustomers($query, ?string $q = null)
     {
-        // التحميل المسبق للعلاقات المطلوبة
+       
         $query->with(['profile', 'permissions', 'media']);
 
         if ($q) {
             $query->where(function ($qBuilder) use ($q) {
                 $qBuilder->where('id', 'like', "%{$q}%")
                     ->orWhere('phone', 'like', "%{$q}%")
-                    ->orWhere('email', 'like', "%{$q}%")
                     ->orWhereHas('profile', function ($p) use ($q) {
                         $p->where('name', 'like', "%{$q}%");
                     });
@@ -52,7 +51,7 @@ class Customer extends Authenticatable
     }
     public function media()
     {
-        return $this->morphMany(Media::class, "mediable");
+        return $this->morphOne(Media::class, "mediable");
     }
     public function wallet()
     {

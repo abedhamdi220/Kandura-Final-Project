@@ -9,15 +9,20 @@ use Illuminate\Support\Facades\DB;
 
 class AddressService
 {
-    public function list(array $filters = [], int $perPage = 15): LengthAwarePaginator
-    {
-        $q = Address::with('customer', 'city')->filter($filters);
-        $q->when(!empty($filters['sort_by']), fn(Builder $q) => $q->sort($filters['sort_by'], $filters['sort_dir'] ?? 'asc'));
-        if (!empty($filters['customer_id'])) {
-            $q->where('customer_id', $filters['customer_id']);
-        }
-        return $q->paginate($perPage);
+
+   public function list(array $filters = [], int $perPage = 15): LengthAwarePaginator
+{
+    $q = Address::with('customer', 'city')->filter($filters);
+
+    // التحقق من وجود معرف العميل لتقييد النتائج
+    if (!empty($filters['customer_id'])) {
+        $q->where('customer_id', $filters['customer_id']);
     }
+
+    $q->when(!empty($filters['sort_by']), fn(Builder $q) => $q->sort($filters['sort_by'], $filters['sort_dir'] ?? 'asc'));
+
+    return $q->paginate($perPage);
+}
     public function createAddress(array $data): Address
     {
         return DB::transaction(function () use ($data) {

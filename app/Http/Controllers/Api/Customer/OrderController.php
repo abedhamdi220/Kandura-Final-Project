@@ -9,14 +9,14 @@ use App\Http\Requests\Order\UpdateOrderRequest;
 use App\Http\Resources\OrderResource;
 use App\Http\Service\OrderService;
 use App\Models\Order;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Facades\Auth;
 
 
 class OrderController extends Controller
 {
-    public function __construct(protected OrderService $orderService) {
-        
-    }
+     use AuthorizesRequests;
+    public function __construct(protected OrderService $orderService) {}
     /**
      * Display a listing of the resource.
      */
@@ -27,7 +27,7 @@ class OrderController extends Controller
 
         try {
             $orders = $this->orderService->filterOrders($filters, $perPage);
-            return api_success( OrderResource::collection($orders), 'Orders retrieved successfully');
+            return api_paginate(OrderResource::collection($orders), 'Orders retrieved successfully');
         } catch (\Exception $e) {
             return api_error($e->getMessage());
         }
@@ -38,24 +38,24 @@ class OrderController extends Controller
      */
     public function store(StoreOrderRequest $request)
     {
- $customer = Auth::guard('customer')->user();
+        $customer = Auth::guard('customer')->user();
         try {
-        $result = $this->orderService->handleOrderCreation($request->validated(),$customer);
+            $result = $this->orderService->handleOrderCreation($request->validated(), $customer);
 
-        if (is_array($result) && isset($result['order'])) {
-            $order = $result['order'];
-            $paymentInfo = $result;
-            unset($paymentInfo['order']);
+            if (is_array($result) && isset($result['order'])) {
+                $order = $result['order'];
+                $paymentInfo = $result;
+                unset($paymentInfo['order']);
 
-            return api_success([
-                'order' => new OrderResource($order),
-                'payment' => $paymentInfo
-            ], 'Order created successfully', 201);
+                return api_success([
+                    'order' => new OrderResource($order),
+                    'payment' => $paymentInfo
+                ], 'Order created successfully', 201);
+            }
+            return api_success(new OrderResource($result), 'Order created successfully', 201);
+        } catch (\Exception $e) {
+            return api_error($e->getMessage());
         }
-        return api_success(new OrderResource($result), 'Order created successfully', 201);
-    } catch (\Exception $e) {
-        return api_error($e->getMessage());
-    }
     }
 
     /**
@@ -66,7 +66,7 @@ class OrderController extends Controller
         $this->authorize('view', $order);
         try {
             $order->load(['items.design', 'items.size', 'items.selectedOptions']);
-            return api_success(new OrderResource($order) ,'Order retrieved successfully');
+            return api_success(new OrderResource($order), 'Order retrieved successfully');
         } catch (\Exception $e) {
             return api_error($e->getMessage());
         }

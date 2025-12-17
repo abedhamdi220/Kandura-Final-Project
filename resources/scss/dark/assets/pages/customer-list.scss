@@ -1,0 +1,197 @@
+/* Dark Mode Styles
+    المسار: resources/scss/dark/assets/pages/customer-list.scss
+    هنا نقوم بتعديل الألوان لتناسب الخلفية الداكنة وضمان وضوح الجدول وترقيم الصفحات
+*/
+
+// استيراد متغيرات القالب الأساسية (اختياري حسب الحاجة، لكن سنكتب القيم مباشرة للتسهيل)
+$dark-bg: #191e3a; 
+$dark-border: #3b3f5c;
+$dark-text: #bfc9d4;
+$dark-placeholder: #6c758d; // لون مائل للرمادي الداكن قليلاً للقائمة والقيم الوهمية
+$table-bg: #212844; // خلفية أغمق قليلاً للجدول داخل الـ widget
+
+// --- 1. تنسيقات شريط الفلترة (نسخة الداكن) ---
+.filter-bar {
+    display: flex;
+    gap: .75rem;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: .6rem;
+    border-radius: .6rem;
+    background: #0e1726; // خلفية داكنة جداً للبار
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    border: 1px solid $dark-border;
+    margin-bottom: 1rem;
+}
+
+.filter-item {
+    &.input-with-icon {
+        flex: 1 1 200px;
+        min-width: 160px;
+        position: relative;
+    }
+}
+
+.search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    font-size: 14px;
+    color: $dark-text; // لون الأيقونة فاتح
+}
+
+.filter-input {
+    padding-left: 36px;
+    height: 44px;
+    border-radius: .45rem;
+    background-color: $dark-bg; // خلفية الحقل
+    border: 1px solid $dark-border;
+    color: $dark-text;
+    
+    &::placeholder {
+        color: $dark-placeholder; // استخدام قيمة ثابتة للـ placeholder
+    }
+    
+    &:focus {
+        border-color: #00ab55;
+        background-color: $dark-bg;
+        color: $dark-text;
+    }
+}
+
+.filter-select {
+    height: 44px;
+    border-radius: .45rem;
+    background-color: $dark-bg;
+    border: 1px solid $dark-border;
+    color: $dark-text;
+    
+    option {
+        background-color: $dark-bg;
+    }
+}
+
+.filter-btn {
+    height: 44px;
+    border-radius: .45rem;
+}
+
+// --- 2. التنسيقات الأخرى (نسخة الداكن) ---
+
+// *********** تنسيقات حاوية الـ Widget والجدول ***********
+.widget-content.widget-content-area {
+    background: $table-bg; /* خلفية الـ widget */
+    border: 1px solid $dark-border;
+}
+
+.table {
+    // تعريف متغيرات Bootstrap للوضع الداكن (يفترض أن القالب يستخدم هذه المتغيرات)
+    --bs-table-bg: #{$table-bg};
+    --bs-table-color: #{$dark-text};
+    --bs-table-border-color: #{$dark-border};
+
+    th, td {
+        border-color: $dark-border;
+    }
+
+    // تنسيق ترويسة الجدول (الـ header)
+    thead th {
+        color: #fff; // لون أبيض ساطع لتمييز العناوين
+        background-color: #151932; // خلفية أغمق للرأس
+        border-bottom-width: 2px;
+        border-color: $dark-border;
+    }
+    
+    // تأثير التمرير (hover)
+    &.dt-table-hover tbody tr:hover {
+        background-color: lighten($table-bg, 5%); 
+    }
+}
+
+
+.usr-img-frame {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-right: 10px;
+    display: inline-block;
+    vertical-align: middle;
+    border: 2px solid $dark-border; // تغيير الحدود لتناسب الداكن
+    box-shadow: none;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+}
+
+// تعديل ألوان الشارات للوضع الداكن (حدود شفافة)
+.badge-light-success {
+    background: transparent;
+    color: #00ab55;
+    border: 1px solid #00ab55;
+}
+.badge-light-warning {
+    background: transparent;
+    color: #e2a03f;
+    border: 1px solid #e2a03f;
+}
+.badge-light-info {
+    background: transparent;
+    color: #2196f3;
+    border: 1px solid #2196f3;
+}
+
+.badge {
+    border-radius: .5rem;
+    padding: .25rem .6rem;
+    font-size: .8125rem;
+    font-weight: 600;
+}
+
+.table-responsive {
+    overflow-x: auto;
+    overflow-y: visible;
+}
+.table td, .table th {
+    overflow: visible;
+    vertical-align: middle;
+}
+
+// *********** تنسيقات ترقيم الصفحات (Pagination) للوضع الداكن ***********
+.pagination {
+    .page-item {
+        .page-link {
+            background-color: $table-bg;
+            border-color: $dark-border;
+            color: $dark-text;
+
+            &:hover {
+                background-color: $dark-bg;
+                border-color: $dark-border;
+                color: #fff;
+            }
+        }
+
+        &.active .page-link {
+            background-color: #00ab55;
+            border-color: #00ab55;
+            color: #fff;
+        }
+
+        &.disabled .page-link {
+            background-color: $table-bg;
+            border-color: $dark-border;
+            color: $dark-placeholder;
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .usr-img-frame { width: 32px; height: 32px; }
+}

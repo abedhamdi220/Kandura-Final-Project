@@ -65,7 +65,7 @@ class OrderController extends Controller
             $updateData['note'] = $request->note;
         }
         $order->update($updateData);
-        return redirect()->back()->with('success', 'تم تحديث حالة الطلب بنجاح.');
+        return redirect()->back()->with('success', 'Status updated successfully');
     }
 
     public function destroy($id)
@@ -73,6 +73,6 @@ class OrderController extends Controller
         $order = Order::findOrFail($id);
         $order->delete();
 
-        return redirect()->route('admin.orders.index')->with('success', 'تم نقل الطلب إلى سلة المهملات.');
+        return redirect()->route('admin.orders.index')->with('success', 'Order deleted successfully');
     }
 }

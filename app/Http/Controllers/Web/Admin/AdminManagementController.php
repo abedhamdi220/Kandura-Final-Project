@@ -13,15 +13,35 @@ use Illuminate\Validation\Rule;
 
 class AdminManagementController extends Controller
 {
-   public function index(Request $request)
+  public function index(Request $request)
 {
-    $perPage = (int) $request->get('perPage', 10);
-        $q = $request->get('q');
-      $query = Admin::with('profile')->where('is_super_admin', false);
-      
-        $admins = Admin::filterAdmins($q)->paginate($perPage);
+    // احصل على القيم من الريكوست
+    $perPage = (int) $request->get('perPage', 7); // default to 7 as view shows
+    $perPage = max(1, min($perPage, 200)); // امنع قيم غير منطقية
+    $q = $request->get('q');
 
-    $admins = $query->paginate($perPage);
+    // ابني الاستعلام الأساسي مع eager loading للعلاقات المستخدمة في الـ view
+    $query = Admin::with(['profile', 'media', 'roles'])
+                  ->where('is_super_admin', false);
+
+    // إذا كان لديك scope محلي باسم scopeFilterAdmins في الـ Model، استخدمه هكذا:
+    if (!empty($q)) {
+        // إذا كان FilterAdmins هو scope: $query->filterAdmins($q);
+        // وإلا يمكنك فلترة يدوياً مثلاً على البريد أو الاسم:
+        $query->where(function($sub) use ($q) {
+            $sub->where('email', 'like', "%{$q}%")
+                ->orWhereHas('profile', function($p) use ($q) {
+                    $p->where('name->en', 'like', "%{$q}%")
+                      ->orWhere('name->ar', 'like', "%{$q}%");
+                });
+        });
+    }
+
+    // ترتيب اختياري (مناسب للعرض)
+    $query->orderBy('created_at', 'desc');
+
+    // pagination
+    $admins = $query->paginate($perPage)->withQueryString();
 
     return view("admin.apps.admin-management.index", [
         'admins' => $admins,

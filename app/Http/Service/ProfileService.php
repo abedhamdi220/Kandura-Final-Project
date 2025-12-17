@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Service;
 
 use Illuminate\Support\Arr;
@@ -6,7 +7,8 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 
-class ProfileService{
+class ProfileService
+{
 
     public function showProfile()
     {
@@ -21,14 +23,15 @@ class ProfileService{
             }
             $customer->update(Arr::only($attrs, ['phone', 'password']));
             if (isset($attrs['name'])) {
-                $customer->profile()->update([
-                    'name' => $attrs['name']
-                ]);
+                $customer->profile()->updateOrCreate(
+                    [],
+                    ['name' => $attrs['name']]
+                );
             }
             if (isset($attrs['profile_image'])) {
-                update_media($customer, $attrs['profile_image'], 'profile_images', true);
+                update_media($customer, $attrs['profile_image'], 'profile_image', true);
             }
-            return $customer->load(['profile', 'media']);
+           return $customer->fresh(['profile', 'media']);
         });
     }
 }

@@ -1,10 +1,8 @@
 <?php
 
 namespace App\Http\Requests\Designs;
-
-use App\Rules\UniqueDesignOptionType;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Facades\Auth;
+
 
 
 class StoreDesignRequest extends FormRequest
@@ -46,9 +44,7 @@ class StoreDesignRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'size_id.exists'        => 'المقاس المختار غير صحيح.',
-            'options.*.id.exists'   => 'أحد الخيارات المختارة غير موجود في النظام.',
-            'images.*.max'          => 'يجب ألا يتجاوز حجم الصورة 2 ميجابايت.',
+        //
         ];
     }
 

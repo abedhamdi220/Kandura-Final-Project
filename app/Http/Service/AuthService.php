@@ -46,7 +46,7 @@ class AuthService
                 'phone' => ['These credentials do not match our records.'],
             ]);
         }
-        $customer->load('profile');
+        $customer->load('profile','media');
         $customer->access_token = $customer->createToken('API_Token')->accessToken;
         return $customer;
     }

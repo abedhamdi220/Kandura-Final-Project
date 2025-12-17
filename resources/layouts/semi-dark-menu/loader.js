@@ -12,7 +12,7 @@ window.addEventListener("load", function(){
             layout: {
                 name: layoutName,
                 toggle: true,
-                darkMode: false,
+                darkMode: true,
                 boxed: false,
                 logo: {
                     darkLogo: '../src/assets/img/logo.svg',
