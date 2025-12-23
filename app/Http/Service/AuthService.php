@@ -12,8 +12,6 @@ use Spatie\Permission\Models\Role;
 
 class AuthService
 {
-    // protected const GUARD = 'customer';
-
     public function register(array $attrs)
     {
         $attrs['password'] = Hash::make($attrs['password']);

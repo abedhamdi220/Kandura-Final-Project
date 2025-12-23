@@ -13,8 +13,6 @@ class AddressService
    public function list(array $filters = [], int $perPage = 15): LengthAwarePaginator
 {
     $q = Address::with('customer', 'city')->filter($filters);
-
-    // التحقق من وجود معرف العميل لتقييد النتائج
     if (!empty($filters['customer_id'])) {
         $q->where('customer_id', $filters['customer_id']);
     }

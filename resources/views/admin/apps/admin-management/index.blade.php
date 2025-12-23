@@ -71,7 +71,7 @@
                                 <th>{{ __('menu.Status') }}</th>
                                 <th>{{ __('menu.Roles') }}</th>
                                 <th>{{ __('menu.Date') }}</th>
-                                <th class="action-column">{{ __('menu.Actions') }}</th>
+                                <th class="text-center">{{ __('menu.Actions') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -99,43 +99,28 @@
                                 <td><span class="badge badge-light-info">{{ $admin->getRoleNames()->count() }}</span></td>
                                 <td>{{ optional($admin->created_at)->format('d M') }}</td>
 
-                                {{-- Action dropdown --}}
-                                <td class="action-column">
+                                {{-- Action dropdown updated --}}
+                                <td class="text-center">
                                     <div class="dropdown">
-                                        {{-- تم إضافة data-bs-boundary="viewport" --}}
-                                        <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" id="actionsDropdown{{ $admin->id }}" data-bs-toggle="dropdown" aria-expanded="false" title="{{ __('menu.Actions') }}" data-bs-boundary="viewport">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-horizontal">
-                                                <circle cx="12" cy="12" r="1"></circle>
-                                                <circle cx="19" cy="12" r="1"></circle>
-                                                <circle cx="5" cy="12" r="1"></circle>
-                                            </svg>
-                                        </button>
+                                        <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink{{ $admin->id }}" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-horizontal"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+                                        </a>
 
-                                        <ul class="dropdown-menu" aria-labelledby="actionsDropdown{{ $admin->id }}">
-                                            <li>
-                                                <a class="dropdown-item" href="{{ route('admin.admins.edit', $admin->id) }}">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-edit">
-                                                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
-                                                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
-                                                    </svg>
-                                                    {{ __('menu.edit') }}
-                                                </a>
-                                            </li>
+                                        <div class="dropdown-menu" aria-labelledby="dropdownMenuLink{{ $admin->id }}">
+                                            <a class="dropdown-item" href="{{ route('admin.admins.edit', $admin->id) }}">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-edit me-2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                                                {{ __('menu.edit') }}
+                                            </a>
 
-                                            <li>
-                                                <form action="{{ route('admin.admins.destroy', $admin->id) }}" method="POST" class="delete-admin m-0">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="dropdown-item text-danger">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-trash">
-                                                            <polyline points="3 6 5 6 21 6"></polyline>
-                                                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-                                                        </svg>
-                                                        {{ __('menu.Delete') }}
-                                                    </button>
-                                                </form>
-                                            </li>
-                                        </ul>
+                                            <form action="{{ route('admin.admins.destroy', $admin->id) }}" method="POST" class="delete-admin m-0">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="dropdown-item text-danger">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-trash me-2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                                                    {{ __('menu.Delete') }}
+                                                </button>
+                                            </form>
+                                        </div>
                                     </div>
                                 </td>
 

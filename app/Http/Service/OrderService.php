@@ -15,7 +15,7 @@ class OrderService
     public function __construct(protected PaymentFactory $paymentFactory, protected CouponService $couponService) {}
     public function filterOrders(array $filters = [], int $perPage = 10)
     {
-        $query = Order::with(['items.design', 'items.size', 'items.selectedOptions', 'customer.profile'])
+        $query = Order::with(['items.design', 'items.size', 'items.selectedOptions', 'customer.profile','reviews'])
             ->filter($filters)
             ->orderBy('created_at', 'desc');
 
@@ -64,7 +64,7 @@ class OrderService
             DB::commit();
 
             return [
-                'order'   => $order->fresh()->load('items.selectedOptions', 'items.design', 'items.size'),
+                'order'   => $order->fresh()->load('items.selectedOptions', 'items.design', 'items.size','reviews'),
                 'payment' => $paymentResult
             ];
         } catch (\Exception $e) {
@@ -109,7 +109,7 @@ class OrderService
 
             DB::commit();
 
-            return $order->load('items.selectedOptions', 'items.design', 'items.size');
+            return $order->load('items.selectedOptions', 'items.design', 'items.size','reviews');
         } catch (\Exception $e) {
             DB::rollBack();
             throw $e;

@@ -4,7 +4,7 @@
     @vite(['resources/scss/light/assets/apps/invoice-list.scss'])
     @vite(['resources/scss/dark/assets/apps/invoice-list.scss'])
 
-    {{-- إضافة ملفات الـ Customer List لتوحيد التصميم --}}
+    {{-- تم تفعيل ملف الوضع الداكن وإصلاح الاستدعاء --}}
     @vite(['resources/scss/light/assets/pages/customer-list.scss'])
     @vite(['resources/scss/dark/assets/pages/customer-list.scss'])
 
@@ -85,15 +85,11 @@
                                     </span>
                                 </td>
                                 <td class="text-center">
-                                    {{-- توحيد زر الإجراءات (Dropdown Icon) --}}
                                     <div class="dropdown">
-                                        <a class="dropdown-toggle btn btn-sm btn-outline-secondary" href="#" role="button" id="dropdownMenuLink{{ $customer->id }}" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-horizontal">
-                                                <circle cx="12" cy="12" r="1"></circle>
-                                                <circle cx="19" cy="12" r="1"></circle>
-                                                <circle cx="5" cy="12" r="1"></circle>
-                                            </svg>
+                                        <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink{{ $customer->id }}" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true" data-bs-boundary="viewport">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-horizontal"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
                                         </a>
+
                                         <ul class="dropdown-menu" aria-labelledby="dropdownMenuLink{{ $customer->id }}">
                                             <li>
                                                 <a href="{{ route('admin.wallet.show', $customer->id) }}" class="dropdown-item">
@@ -102,71 +98,25 @@
                                                 </a>
                                             </li>
                                             <li><hr class="dropdown-divider"></li>
+                                            
+                                            {{-- تم التعديل: الانتقال إلى صفحة الإيداع المنفصلة --}}
                                             <li>
-                                                <a href="javascript:void(0);" class="dropdown-item text-success" data-bs-toggle="modal" data-bs-target="#depositModal{{$customer->id}}">
+                                                <a href="{{ route('admin.wallet.deposit.view', $customer->id) }}" class="dropdown-item text-success">
                                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-plus-circle me-2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
                                                     {{ __('menu.Deposit') }}
                                                 </a>
                                             </li>
+                                            
+                                            {{-- تم التعديل: الانتقال إلى صفحة السحب المنفصلة --}}
                                             <li>
-                                                <a href="javascript:void(0);" class="dropdown-item text-danger" data-bs-toggle="modal" data-bs-target="#withdrawModal{{$customer->id}}">
+                                                <a href="{{ route('admin.wallet.withdraw.view', $customer->id) }}" class="dropdown-item text-danger">
                                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-minus-circle me-2"><circle cx="12" cy="12" r="10"></circle><line x1="8" y1="12" x2="16" y2="12"></line></svg>
                                                     {{ __('menu.Withdraw') }}
                                                 </a>
                                             </li>
                                         </ul>
                                     </div>
-
-                                    {{-- Modals remain unchanged --}}
-                                    <div class="modal fade" id="depositModal{{$customer->id}}" tabindex="-1" aria-hidden="true">
-                                        <div class="modal-dialog modal-dialog-centered">
-                                            <form action="{{ route('admin.wallet.deposit') }}" method="POST" class="modal-content">
-                                                @csrf
-                                                <div class="modal-header">
-                                                    <h5 class="modal-title">{{ __('Deposit to') }} {{ $customer->name }}</h5>
-                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                                </div>
-                                                <div class="modal-body text-start">
-                                                    <input type="hidden" name="customer_id" value="{{ $customer->id }}">
-                                                    <div class="mb-3">
-                                                        <label class="form-label">{{ __('Amount') }}</label>
-                                                        <input type="number" step="0.01" name="amount" class="form-control" required placeholder="0.00">
-                                                    </div>
-                                                    <div class="mb-3">
-                                                        <label class="form-label">{{ __('Description') }}</label>
-                                                        <input type="text" name="description" class="form-control" placeholder="Optional">
-                                                    </div>
-                                                </div>
-                                                <div class="modal-footer">
-                                                    <button type="submit" class="btn btn-success">{{ __('Confirm') }}</button>
-                                                </div>
-                                            </form>
-                                        </div>
-                                    </div>
-
-                                    <div class="modal fade" id="withdrawModal{{$customer->id}}" tabindex="-1" aria-hidden="true">
-                                        <div class="modal-dialog modal-dialog-centered">
-                                            <form action="{{ route('admin.wallet.withdraw') }}" method="POST" class="modal-content">
-                                                @csrf
-                                                <div class="modal-header">
-                                                    <h5 class="modal-title">{{ __('Withdraw from') }} {{ $customer->name }}</h5>
-                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                                                </div>
-                                                <div class="modal-body text-start">
-                                                    <input type="hidden" name="customer_id" value="{{ $customer->id }}">
-                                                    <div class="alert alert-light-info mb-3">{{ __('Current Balance') }}: ${{ number_format($customer->wallet->balance ?? 0, 2) }}</div>
-                                                    <div class="mb-3">
-                                                        <label class="form-label">{{ __('Amount') }}</label>
-                                                        <input type="number" step="0.01" name="amount" class="form-control" required placeholder="0.00">
-                                                    </div>
-                                                </div>
-                                                <div class="modal-footer">
-                                                    <button type="submit" class="btn btn-danger">{{ __('Confirm') }}</button>
-                                                </div>
-                                            </form>
-                                        </div>
-                                    </div>
-
+                                    {{-- تم حذف الـ Modals القديمة من هنا لأننا نستخدم الصفحات المنفصلة الآن --}}
                                 </td>
                             </tr>
                             @empty

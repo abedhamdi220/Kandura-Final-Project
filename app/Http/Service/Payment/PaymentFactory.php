@@ -15,7 +15,7 @@ class PaymentFactory{
             'wallet' => app(WalletPaymentStrategy::class), 
             'card', 'stripe' => app(StripePaymentStrategy::class),
             'cash', 'cod' => app(CashPaymentStrategy::class),
-            default => throw new InvalidArgumentException("طريقة الدفع غير مدعومة: {$paymentMethod}"),
+            default => throw new InvalidArgumentException("payment method not supported: {$paymentMethod}"),
         };
     }
 }

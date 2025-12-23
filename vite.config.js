@@ -253,7 +253,7 @@ export default defineConfig({
 
                 // --- Widgets
                 'resources/scss/dark/assets/widgets/modules-widgets.scss',
-
+'resources/scss/_theme-bridge.scss',
 
 
 

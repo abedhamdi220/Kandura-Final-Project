@@ -28,6 +28,7 @@ class OrderResource extends JsonResource
             'designs_total' => (float) ($this->designs_total ?? 0),
             'grand_total' => (float) ($this->grand_total ?? 0),
             'items' => ItemResource::collection($this->whenLoaded('items')),
+            'reviews'=> ReviewResource::collection($this->whenLoaded('reviews')),
             "created_at" => $this->created_at->format("Y-m-d H:i:s"),
             "updated_at" => $this->updated_at->format("Y-m-d H:i:s"),
         ];

@@ -28,8 +28,9 @@ Route::get('/language/{locale}', function ($locale) {
     if (!in_array($locale, ['en', 'ar'])) {
         abort(400, 'Language not supported');
     }
+     session()->put('locale', $locale);
     App::setLocale($locale);
-    session()->put('locale', $locale);
+   
     return redirect()->back();
 })->name('language');
 
@@ -40,7 +41,7 @@ Route::prefix('authentication/boxed')->middleware(['guest'])->group(function () 
     Route::post('/sign-up', [BoxedAuthController::class, 'signUp']);
 });
 
-Route::middleware(['auth:admin', 'admin'])->group(function () {
+Route::middleware(['admin'])->group(function () {
 
     Route::prefix('dashboard')->as('dashboard.')->group(function () {
         Route::get('/analytics', [DashboardController::class, 'analytics'])->name('analytics');
@@ -72,9 +73,13 @@ Route::middleware(['auth:admin', 'admin'])->group(function () {
         });
 
         // --- تصحيح مسارات المحفظة (تجميعها داخل prefix) ---
-        Route::prefix('wallets')->group(function () {
+         Route::prefix('wallets')->group(function () {
             Route::get('/', [WalletController::class, 'index'])->name('wallet.index');
             Route::get('/{id}/history', [WalletController::class, 'show'])->name('wallet.show'); 
+            
+            Route::get('/{id}/deposit', [WalletController::class, 'depositView'])->name('wallet.deposit.view');
+            Route::get('/{id}/withdraw', [WalletController::class, 'withdrawView'])->name('wallet.withdraw.view');
+            
             Route::post('/deposit', [WalletController::class, 'deposit'])->name('wallet.deposit');
             Route::post('/withdraw', [WalletController::class, 'withdraw'])->name('wallet.withdraw');
         });

@@ -16,33 +16,32 @@
     <div class="col-xl-8 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing">
         <div class="widget widget-chart-one">
             <div class="widget-heading">
-                <h5 class="">Revenue</h5>
+                <h5 class="">{{ __('menu.revenue') }}</h5>
                 <div class="task-action">
                     <div class="dropdown">
                         <a class="dropdown-toggle" href="#" role="button" id="renvenue" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-horizontal"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
                         </a>
                         <div class="dropdown-menu left" aria-labelledby="renvenue" style="will-change: transform;">
-                            <a class="dropdown-item" href="javascript:void(0);">Weekly</a>
-                            <a class="dropdown-item" href="javascript:void(0);">Monthly</a>
-                            <a class="dropdown-item" href="javascript:void(0);">Yearly</a>
+                            <a class="dropdown-item" href="javascript:void(0);">{{ __('menu.weekly') }}</a>
+                            <a class="dropdown-item" href="javascript:void(0);">{{ __('menu.monthly') }}</a>
+                            <a class="dropdown-item" href="javascript:void(0);">{{ __('menu.yearly') }}</a>
                         </div>
                     </div>
                 </div>
             </div>
 
             <div class="widget-content">
-                {{-- Placeholder for chart - requires JS data injection --}}
                 <div id="revenueMonthly"></div>
             </div>
         </div>
     </div>
 
-    {{-- Sales by Category (Can be Sizes or Types) --}}
+    {{-- Sales by Category --}}
     <div class="col-xl-4 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing">
         <div class="widget widget-chart-two">
             <div class="widget-heading">
-                <h5 class="">Sales Overview</h5>
+                <h5 class="">{{ __('menu.sales_overview') }}</h5>
             </div>
             <div class="widget-content">
                 <div id="chart-2" class=""></div>
@@ -56,8 +55,8 @@
             <div class="widget-content">
                 <div class="w-numeric-value">
                     <div class="w-content">
-                        <span class="w-value">Daily sales</span>
-                        <span class="w-numeric-title">Check reports for details.</span>
+                        <span class="w-value">{{ __('menu.daily_sales') }}</span>
+                        <span class="w-numeric-title">{{ __('menu.check_reports') }}</span>
                     </div>
                     <div class="w-icon">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-dollar-sign"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
@@ -70,29 +69,25 @@
         </div>
     </div>
 
-    {{-- Summary Widget (Income, Profit, Expenses) --}}
+    {{-- Summary Widget --}}
     <div class="col-xl-4 col-lg-6 col-md-6 col-sm-6 col-12 layout-spacing">
         <div class="widget widget-three">
             <div class="widget-heading">
-                <h5 class="">Summary</h5>
+                <h5 class="">{{ __('menu.summary') }}</h5>
             </div>
             <div class="widget-content">
-
                 <div class="order-summary">
-
                     <div class="summary-list">
                         <div class="w-icon">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shopping-bag"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
                         </div>
                         <div class="w-summary-details">
                             <div class="w-summary-info">
-                                <h6>Income</h6>
-                                <p class="summary-count">${{ number_format($totalRevenue, 2) }}</p>
+                                <h6>{{ __('menu.income') }}</h6>
+                                <p class="summary-count">{{ __('menu.AED') }} {{ number_format($totalRevenue, 2) }}</p>
                             </div>
                             <div class="w-summary-stats">
-                                <div class="progress">
-                                    <div class="progress-bar bg-gradient-secondary" role="progressbar" style="width: 100%" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-                                </div>
+                                <div class="progress"><div class="progress-bar bg-gradient-secondary" role="progressbar" style="width: 100%"></div></div>
                             </div>
                         </div>
                     </div>
@@ -103,13 +98,11 @@
                         </div>
                         <div class="w-summary-details">
                             <div class="w-summary-info">
-                                <h6>Net Profit (Est.)</h6>
-                                <p class="summary-count">${{ number_format($netProfit, 2) }}</p>
+                                <h6>{{ __('menu.net_profit') }}</h6>
+                                <p class="summary-count">{{ __('menu.AED') }} {{ number_format($netProfit, 2) }}</p>
                             </div>
                             <div class="w-summary-stats">
-                                <div class="progress">
-                                    <div class="progress-bar bg-gradient-success" role="progressbar" style="width: 65%" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
-                                </div>
+                                <div class="progress"><div class="progress-bar bg-gradient-success" role="progressbar" style="width: 65%"></div></div>
                             </div>
                         </div>
                     </div>
@@ -120,19 +113,15 @@
                         </div>
                         <div class="w-summary-details">
                             <div class="w-summary-info">
-                                <h6>Tax & Shipping</h6>
-                                <p class="summary-count">${{ number_format($totalExpenses, 2) }}</p>
+                                <h6>{{ __('menu.tax_shipping') }}</h6>
+                                <p class="summary-count">{{ __('menu.AED') }} {{ number_format($totalExpenses, 2) }}</p>
                             </div>
                             <div class="w-summary-stats">
-                                <div class="progress">
-                                    <div class="progress-bar bg-gradient-warning" role="progressbar" style="width: 80%" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
-                                </div>
+                                <div class="progress"><div class="progress-bar bg-gradient-warning" role="progressbar" style="width: 80%"></div></div>
                             </div>
                         </div>
                     </div>
-                    
                 </div>
-                
             </div>
         </div>
     </div>
@@ -147,7 +136,7 @@
                     </div>
                     <div class="w-content">
                         <span class="w-value">{{ $totalOrders }}</span>
-                        <span class="w-numeric-title">Total Orders</span>
+                        <span class="w-numeric-title">{{ __('menu.total_orders') }}</span>
                     </div>
                 </div>
                 <div class="w-chart">
@@ -157,40 +146,37 @@
         </div>
     </div>
 
-    {{-- Recent Activities (Placeholder) --}}
+    {{-- Recent Activities --}}
     <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-12 layout-spacing">
         <div class="widget widget-activity-four">
             <div class="widget-heading">
-                <h5 class="">Recent Activities</h5>
+                <h5 class="">{{ __('menu.recent_activities') }}</h5>
             </div>
             <div class="widget-content">
                 <div class="mt-container-ra mx-auto">
                     <div class="timeline-line">
-                        {{-- Static placeholders for activities as no general activity model was provided --}}
                         <div class="item-timeline timeline-primary">
                             <div class="t-dot"></div>
                             <div class="t-text">
-                                <p><span>System</span> Status Check</p>
-                                <span class="badge">Running</span>
+                                <p><span>System</span> {{ __('menu.system_status_check') }}</p>
+                                <span class="badge">{{ __('menu.running') }}</span>
                                 <p class="t-time">Just Now</p>
                             </div>
                         </div>
-                        {{-- Add more dynamic activities here if Activity Log model exists --}}
                     </div>
                 </div>
             </div>
         </div>
     </div>
 
-    {{-- Transactions (Optional - can be Wallet transactions) --}}
+    {{-- System Info --}}
     <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-12 layout-spacing">
         <div class="widget widget-table-one">
             <div class="widget-heading">
-                <h5 class="">System Info</h5>
+                <h5 class="">{{ __('menu.system_info') }}</h5>
             </div>
             <div class="widget-content">
                 <div class="transactions-list">
-                    {{-- Placeholder content --}}
                     <div class="t-item">
                         <div class="t-company-name">
                             <div class="t-icon">
@@ -199,8 +185,8 @@
                                 </div>
                             </div>
                             <div class="t-name">
-                                <h4>Server Status</h4>
-                                <p class="meta-date">Online</p>
+                                <h4>{{ __('menu.server_status') }}</h4>
+                                <p class="meta-date">{{ __('menu.online') }}</p>
                             </div>
                         </div>
                     </div>
@@ -209,31 +195,31 @@
         </div>
     </div>
 
-    {{-- Wallet Balance (Optional) --}}
+    {{-- Total Orders Value --}}
     <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-12 layout-spacing">
         <div class="widget widget-wallet-one">
             <div class="wallet-info text-center mb-3">
-                <p class="wallet-title mb-3">Total Orders Value</p>
-                <p class="total-amount mb-3">${{ number_format($totalRevenue, 2) }}</p>
+                <p class="wallet-title mb-3">{{ __('menu.total_orders_value') }}</p>
+                <p class="total-amount mb-3">{{ __('menu.AED') }} {{ number_format($totalRevenue, 2) }}</p>
             </div>
         </div>
     </div>
     
-    {{-- Recent Orders Table (Dynamic) --}}
+    {{-- Recent Orders Table --}}
     <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing">
         <div class="widget widget-table-two">
             <div class="widget-heading">
-                <h5 class="">Recent Orders</h5>
+                <h5 class="">{{ __('menu.recent_orders') }}</h5>
             </div>
             <div class="widget-content">
                 <div class="table-responsive">
                     <table class="table">
                         <thead>
                             <tr>
-                                <th><div class="th-content">Customer</div></th>
-                                <th><div class="th-content">Order ID</div></th>
-                                <th><div class="th-content th-heading">Price</div></th>
-                                <th><div class="th-content">Status</div></th>
+                                <th><div class="th-content">{{ __('menu.customer') }}</div></th>
+                                <th><div class="th-content">{{ __('menu.order_id') }}</div></th>
+                                <th><div class="th-content th-heading">{{ __('menu.price') }}</div></th>
+                                <th><div class="th-content">{{ __('menu.status') }}</div></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -241,24 +227,23 @@
                             <tr>
                                 <td>
                                     <div class="td-content customer-name">
-                                        {{-- Fallback image logic --}}
                                         <img src="{{ Vite::asset('resources/images/profile-1.jpeg') }}" alt="avatar">
-                                        <span>{{ $order->customer->name ?? 'Guest' }}</span>
+                                        <span>{{ $order->customer->name ?? __('menu.guest') }}</span>
                                     </div>
                                 </td>
                                 <td><div class="td-content product-invoice">#{{ $order->id }}</div></td>
-                                <td><div class="td-content pricing"><span class="">${{ number_format($order->grand_total, 2) }}</span></div></td>
+                                <td><div class="td-content pricing"><span class="">{{ __('menu.AED') }} {{ number_format($order->grand_total, 2) }}</span></div></td>
                                 <td>
                                     <div class="td-content">
                                         <span class="badge badge-{{ $order->status == 'completed' || $order->status == 'paid' ? 'success' : ($order->status == 'pending' ? 'warning' : 'primary') }}">
-                                            {{ ucfirst($order->status) }}
+                                            {{ __('menu.' . $order->status) }}
                                         </span>
                                     </div>
                                 </td>
                             </tr>
                             @empty
                             <tr>
-                                <td colspan="4" class="text-center">No recent orders found.</td>
+                                <td colspan="4" class="text-center">{{ __('menu.no_recent_orders') }}</td>
                             </tr>
                             @endforelse
                         </tbody>
@@ -268,21 +253,21 @@
         </div>
     </div>
 
-    {{-- Top Selling Products (Dynamic) --}}
+    {{-- Top Selling Products --}}
     <div class="col-xl-6 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing">
         <div class="widget widget-table-three">
             <div class="widget-heading">
-                <h5 class="">Top Selling Designs</h5>
+                <h5 class="">{{ __('menu.top_selling_designs') }}</h5>
             </div>
             <div class="widget-content">
                 <div class="table-responsive">
                     <table class="table table-scroll">
                         <thead>
                             <tr>
-                                <th><div class="th-content">Design</div></th>
-                                <th><div class="th-content th-heading">Price</div></th>
-                                <th><div class="th-content">Sold</div></th>
-                                <th><div class="th-content">Action</div></th>
+                                <th><div class="th-content">{{ __('menu.designs') }}</div></th>
+                                <th><div class="th-content th-heading">{{ __('menu.price') }}</div></th>
+                                <th><div class="th-content">{{ __('menu.sold') }}</div></th>
+                                <th><div class="th-content">{{ __('menu.Action') }}</div></th>
                             </tr>
                         </thead>
                         <tbody>
@@ -290,25 +275,23 @@
                             <tr>
                                 <td>
                                     <div class="td-content product-name">
-                                        {{-- Check for media or use placeholder --}}
                                         <img src="{{ $item->design->media->first()?->url ?? Vite::asset('resources/images/product-camera.jpg') }}" alt="product">
                                         <div class="align-self-center">
-                                            <p class="prd-name">{{ $item->design->name ?? 'Unknown Design' }}</p>
-                                            <p class="prd-category text-primary">Size: {{ $item->design->size_id ?? 'N/A' }}</p>
+                                            <p class="prd-name">{{ $item->design->name ?? 'Unknown' }}</p>
                                         </div>
                                     </div>
                                 </td>
-                                <td><div class="td-content"><span class="pricing">${{ number_format($item->design->total_price ?? 0, 2) }}</span></div></td>
+                                <td><div class="td-content"><span class="pricing">{{ __('menu.AED') }} {{ number_format($item->design->total_price ?? 0, 2) }}</span></div></td>
                                 <td><div class="td-content">{{ $item->total_sold }}</div></td>
                                 <td>
                                     <div class="td-content">
-                                        <a href="javascript:void(0);" class="text-primary">View</a>
+                                        <a href="javascript:void(0);" class="text-primary">{{ __('menu.view') }}</a>
                                     </div>
                                 </td>
                             </tr>
                             @empty
                             <tr>
-                                <td colspan="4" class="text-center">No sales data yet.</td>
+                                <td colspan="4" class="text-center">{{ __('menu.no_sales_data') }}</td>
                             </tr>
                             @endforelse
                         </tbody>

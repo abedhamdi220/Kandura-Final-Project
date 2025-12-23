@@ -1,0 +1,54 @@
+<?php
+
+namespace App\Http\Controllers\Api\Customer;
+
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Review\StoreReviewRequest;
+use App\Http\Requests\Review\UpdateReviewRequest;
+use App\Http\Resources\ReviewResource;
+use App\Http\Service\ReviewService;
+use App\Models\Review;
+use Illuminate\Support\Facades\Auth;
+
+
+class ReviewController extends Controller
+{
+    public function __construct(protected ReviewService $reviewService) {}
+
+    public function store(StoreReviewRequest $request)
+    {
+        try {
+            $review = $this->reviewService->createReview(Auth::guard('customer')->user(), $request->validated());
+            return api_success(new ReviewResource($review), 'Review created successfully.');
+        } catch (\Exception $e) {
+            return api_error($e->getMessage(), 400);
+        }
+    }
+    public function show(Review $review)
+    {
+        try {
+            $review = $this->reviewService->getReview(Auth::guard('customer')->user(),$review);
+            return api_success(new ReviewResource($review));
+        } catch (\Exception $e) {
+            return api_error('Review not found.', 404);
+        }
+    }
+    public function update(UpdateReviewRequest $request,Review $review)
+    {
+        try {
+            $review = $this->reviewService->updateReview(Auth::guard('customer')->user(),$review,$request->validated(),);
+            return api_success(new ReviewResource($review), 'Review updated successfully.');
+        } catch (\Exception $e) {
+            return api_error($e->getMessage(), 400);
+        }
+    }
+    public function delete(Review $review)
+    {
+        try {
+            $review = $this->reviewService->deleteReview(Auth::guard('customer')->user(),$review);
+            return api_success(null, 'Review deleted successfully.');
+        } catch (\Exception $e) {
+            return api_error($e->getMessage(), 400);
+        }
+    }
+}

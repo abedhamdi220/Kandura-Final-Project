@@ -4,12 +4,8 @@
     <link rel="stylesheet" href="{{asset('plugins/src/table/datatable/datatables.css')}}">
     @vite(['resources/scss/light/plugins/table/datatable/dt-global_style.scss'])
     @vite(['resources/scss/dark/plugins/table/datatable/dt-global_style.scss'])
-
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    @vite(['resources/scss/light/assets/pages/customer-list.scss'])
-    @vite(['resources/scss/dark/assets/pages/customer-list.scss'])
     <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
-
 @endsection
 
 @section('content')
@@ -17,20 +13,20 @@
     <div class="col-xl-12 col-lg-12 col-sm-12 layout-spacing">
         <div class="widget-content widget-content-area br-8">
             <div class="d-flex justify-content-between align-items-center p-3">
-                 <h4 class="mb-0">{{ __('menu.Coupons') }}</h4>
-                <a href="{{ route('coupons.create') }}" class="btn btn-primary">{{ __('menu.Add New Coupon') }}</a>
+                 <h4 class="mb-0">{{ __('menu.coupons') }}</h4>
+                <a href="{{ route('coupons.create') }}" class="btn btn-primary">{{ __('menu.add_new_coupon') }}</a>
             </div>
 
             <div class="table-responsive">
                 <table id="coupon-list" class="table table-hover mb-0" style="width:100%">
                     <thead>
                         <tr>
-                            <th>{{ __('menu.Code') }}</th>
-                            <th>{{ __('menu.Type') }}</th>
-                            <th>{{ __('menu.Value') }}</th>
-                            <th>{{ __('menu.Limit / Used') }}</th>
-                            <th>{{ __('menu.Status') }}</th>
-                            <th>{{ __('menu.Expires At') }}</th>
+                            <th>{{ __('menu.code') }}</th>
+                            <th>{{ __('menu.type') }}</th>
+                            <th>{{ __('menu.value') }}</th>
+                            <th>{{ __('menu.usage_limit') }}</th>
+                            <th>{{ __('menu.status') }}</th>
+                            <th>{{ __('menu.expires_at') }}</th>
                             <th class="text-center">{{ __('menu.Actions') }}</th>
                         </tr>
                     </thead>
@@ -44,51 +40,37 @@
                                 <span class="badge badge-light-secondary">{{ ucfirst($coupon->type) }}</span>
                             </td>
                             <td>
-                                {{ $coupon->value }}
-                                @if($coupon->type == 'percentage')
-                                    %
+                                {{ $coupon->value }} {{ $coupon->type == 'percentage' ? '%' : __('menu.AED') }}
+                            </td>
+                            <td>
+                                {{-- تم تعديل المسميات هنا لتطابق الموديل --}}
+                                <span class="text-info">{{ $coupon->quantity }}</span> / {{ $coupon->limit > 0 ? $coupon->limit : __('menu.unlimited') }}
+                            </td>
+                            <td>
+                                {{-- تم تعديل التحقق هنا ليعتمد على is_enabled --}}
+                                @if($coupon->is_enabled)
+                                    <span class="badge badge-light-success">{{ __('menu.active') }}</span>
                                 @else
-                                    SAR
+                                    <span class="badge badge-light-danger">{{ __('menu.inactive') }}</span>
                                 @endif
                             </td>
                             <td>
-                                {{ $coupon->used_count }} / {{ $coupon->usage_limit ?? 'Unlimited' }}
-                            </td>
-                            <td>
-                                @if($coupon->status == 'active')
-                                    <span class="badge badge-light-success">{{ __('menu.Active') }}</span>
-                                @else
-                                    <span class="badge badge-light-danger">{{ __('menu.Inactive') }}</span>
-                                @endif
-                            </td>
-                            <td>
-                                @if($coupon->expires_at)
-                                    {{ \Carbon\Carbon::parse($coupon->expires_at)->format('Y-m-d') }}
-                                @else
-                                    {{ __('menu.Never') }}
-                                @endif
+                                {{ $coupon->expires_at ? $coupon->expires_at->format('Y-m-d') : __('menu.Never') }}
                             </td>
                             <td class="text-center">
-                                {{-- توحيد زر الإجراءات (Dropdown Icon) بدلاً من الأزرار المتناثرة --}}
                                 <div class="dropdown">
-                                    <a class="dropdown-toggle btn btn-sm btn-outline-secondary" href="#" role="button" id="dropdownMenuLink{{ $coupon->id }}" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-horizontal">
-                                            <circle cx="12" cy="12" r="1"></circle>
-                                            <circle cx="19" cy="12" r="1"></circle>
-                                            <circle cx="5" cy="12" r="1"></circle>
-                                        </svg>
+                                    <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink{{ $coupon->id }}" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-horizontal"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
                                     </a>
+
                                     <div class="dropdown-menu" aria-labelledby="dropdownMenuLink{{ $coupon->id }}">
                                         <a class="dropdown-item" href="{{ route('coupons.edit', $coupon->id) }}">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-edit me-2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
-                                            {{ __('menu.Edit') }}
+                                            {{ __('menu.edit') }}
                                         </a>
-                                        
-                                        <form action="{{ route('coupons.destroy', $coupon->id) }}" method="POST" class="delete-form d-inline-block w-100">
+                                        <form action="{{ route('coupons.destroy', $coupon->id) }}" method="POST" class="delete-form">
                                             @csrf
                                             @method('DELETE')
-                                            <button type="submit" class="dropdown-item text-danger delete-item">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-trash-2 me-2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
+                                            <button type="button" class="dropdown-item text-danger confirm-delete">
                                                 {{ __('menu.Delete') }}
                                             </button>
                                         </form>
@@ -106,18 +88,36 @@
 @endsection
 
 @section('scripts')
-
-<script type="module" src="{{ asset('plugins/src/global/vendors.min.js') }}"></script>
-<script type="module" src="{{ asset('plugins/src/table/datatable/datatables.js') }}"></script>
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
 <script>
-    window.laravelData = {
-        success: @json(session('success')),
-        error: @json(session('error'))
-    };
-</script>
+    document.addEventListener('DOMContentLoaded', function() {
+        AOS.init();
 
-@vite(['resources/js/pages/customer-list.js'])
+        // تشغيل التنبيهات
+        const successMsg = @json(session('success'));
+        if(successMsg) {
+            Swal.fire({ icon: 'success', title: 'Success', text: successMsg });
+        }
+
+        // تأكيد الحذف
+        document.querySelectorAll('.confirm-delete').forEach(button => {
+            button.addEventListener('click', function() {
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, delete it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        this.closest('form').submit();
+                    }
+                });
+            });
+        });
+    });
+</script>
 @endsection

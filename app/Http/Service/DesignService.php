@@ -11,7 +11,7 @@ class DesignService
 
     public function getDesigns(array $filters)
     {
-        $query = Design::with(['size', 'options', 'media', 'customer']);
+        $query = Design::with(['size', 'options', 'media', 'customer','reviews']);
         return $query->filter($filters)
                      ->latest() 
                      ->paginate($filters['per_page'] ?? 10);
@@ -33,7 +33,7 @@ class DesignService
             if (isset($data['images'])) {
                 store_media($design, $data['images'], 'uploads/designs');
             }
-            return $design->load(['options','media','size','customer']);
+            return $design->load(['options','media','size','customer','reviews']);
         });
     }
     public function updateDesign(array $data, Design $design)
@@ -52,7 +52,7 @@ class DesignService
             if (isset($data['images'])) {
                 update_media($design, $data['images'], 'uploads/designs', true);
             }
-            return $design->refresh()->load(['options','media','size','customer']);
+            return $design->refresh()->load(['options','media','size','customer','reviews']);
         });
     }
     public function deleteDesign(Design $design)

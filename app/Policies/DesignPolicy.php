@@ -9,6 +9,11 @@ use Illuminate\Auth\Access\Response;
 
 class DesignPolicy
 {
+     public function review(Customer $customer, Design $design, ?string $orderNumber = null)
+    {
+        return $design->is_active === true 
+            && $design->customer_id !== $customer->id;
+    }
     /**
      * Determine whether the user can view any models.
      */

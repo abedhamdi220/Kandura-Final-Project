@@ -1,9 +1,9 @@
-/* _theme-vars.scss
-   متغيرات Theme مركزية — Light by default, Dark overrides في selector واحد
+/* resources/scss/_theme-vars.scss
+   Central theme variables — Light default, Dark overrides
 */
 
 :root {
-  /* Light (افتراضي) */
+  /* Light (default) */
   --bg: #ffffff;
   --page-bg: #fbfbff;
   --filter-bg: linear-gradient(180deg, #ffffff, #fbfbff);
@@ -26,26 +26,26 @@
   --filter-box-shadow: 0 8px 30px rgba(12, 38, 63, 0.04);
 }
 
-/* Dark overrides — ينطبق عند وجود data-theme="dark" أو body.dark */
+/* Dark overrides — applies when html[data-theme="dark"] or body.dark */
 html[data-theme="dark"], body.dark {
   --bg: #0e1726;
   --page-bg: #191e3a;
-  --filter-bg: #0e1726;
+  --filter-bg: linear-gradient(180deg,#0b2130,#0c2436);
   --table-bg: #212844;
   --widget-bg: #151932;
   --text: #bfc9d4;
-  --muted: #6c758d;
-  --border: #3b3f5c;
+  --muted: #9aa3b3;
+  --border: rgba(255,255,255,0.06);
   --accent: #00ab55;
   --header-bg: #151932;
-  --badge-success-bg: transparent;
-  --badge-success-color: #00ab55;
-  --badge-warning-bg: transparent;
-  --badge-warning-color: #e2a03f;
-  --badge-info-bg: transparent;
-  --badge-info-color: #2196f3;
+  --badge-success-bg: rgba(0,171,85,0.12);
+  --badge-success-color: #7bf0ad;
+  --badge-warning-bg: rgba(226,160,63,0.06);
+  --badge-warning-color: #ffd79a;
+  --badge-info-bg: rgba(33,150,243,0.06);
+  --badge-info-color: #9fcffd;
   --user-img-border: var(--border);
   --table-head-text: #ffffff;
-  --table-hover: rgba(255,255,255,0.03); /* نفّذ تدرج بسيط */
+  --table-hover: rgba(255,255,255,0.03);
   --filter-box-shadow: 0 4px 6px rgba(0,0,0,0.3);
 }

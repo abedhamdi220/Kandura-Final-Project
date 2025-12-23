@@ -1,38 +1,41 @@
 @extends('layouts.app')
 
 @section('styles')
-    @vite(['resources/scss/light/assets/apps/invoice-list.scss'])
-    @vite(['resources/scss/dark/assets/apps/invoice-list.scss'])
+@vite(['resources/scss/light/assets/apps/invoice-list.scss'])
+@vite(['resources/scss/dark/assets/apps/invoice-list.scss'])
 
-    @vite(['resources/scss/light/assets/pages/customer-list.scss'])
-    @vite(['resources/scss/dark/assets/pages/customer-list.scss'])
-    
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+@vite(['resources/scss/light/assets/pages/customer-list.scss'])
+@vite(['resources/scss/dark/assets/pages/customer-list.scss'])
+
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 @endsection
 
 @section('content')
 <div class="layout-px-spacing">
     <div class="d-flex justify-content-between align-items-center mb-3">
-        <h4 class="mb-0">{{ __('menu.Addresses') }}</h4>
+        <h4 class="mb-0">{{ __('menu.addresses') }}</h4>
     </div>
 
     <div class="row layout-top-spacing">
         <div class="col-12">
-            
+
             <form method="GET" action="{{ request()->url() }}">
                 <div class="filter-bar">
                     <div class="filter-item input-with-icon">
-                        <span class="search-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span>
-                        <input type="text" name="q" class="form-control filter-input" placeholder="{{ __('menu.Search Address or Customer...') }}" value="{{ request('q') }}">
+                        <span class="search-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg></span>
+                        <input type="text" name="q" class="form-control filter-input" placeholder="{{ __('menu.Search Customers or Address...') }}" value="{{ request('q') }}">
                     </div>
 
                     <div class="filter-item">
                         <select name="city" class="form-select filter-select" onchange="this.form.submit()">
                             <option value="">{{ __('menu.All Cities') }}</option>
                             @foreach($cities as $city)
-                                <option value="{{ $city->id }}" {{ ($filters['city'] ?? '') == $city->id ? 'selected' : '' }}>
-                                    {{ $city->name }}
-                                </option>
+                            <option value="{{ $city->id }}" {{ ($filters['city'] ?? '') == $city->id ? 'selected' : '' }}>
+                                {{ $city->name }}
+                            </option>
                             @endforeach
                         </select>
                     </div>
@@ -53,17 +56,16 @@
                                 <th>{{ __('menu.City') }}</th>
                                 <th>{{ __('menu.Street Address') }}</th>
                                 <th>{{ __('menu.Phone') }}</th>
-                                 <th>{{ __('menu.Is_Default') }}</th>
-                                <th class="text-end">{{ __('menu.Actions') }}</th>
+                                <th>{{ __('menu.Is_Default') }}</th>
                             </tr>
                         </thead>
                         <tbody>
                             @forelse($addresses as $address)
                             @php
-                                $customer = $address->customer;
-                                $profile = $customer ? $customer->profile : null;
-                                $name = $profile->name ?? ($customer->name ?? 'Unknown');
-                                $imgSrc = ($profile && $profile->profile_image) ? asset('storage/' . $profile->profile_image) : Vite::asset('resources/images/profile-7.jpeg');
+                            $customer = $address->customer;
+                            $profile = $customer ? $customer->profile : null;
+                            $name = $profile->name ?? ($customer->name ?? 'Unknown');
+                            $imgSrc = ($profile && $profile->profile_image) ? asset('storage/' . $profile->profile_image) : Vite::asset('resources/images/profile-7.jpeg');
                             @endphp
                             <tr data-aos="fade-up" class="fade-in">
                                 <td>
@@ -73,6 +75,7 @@
                                         </div>
                                         <div class="d-flex flex-column">
                                             <span class="fw-bold text-dark">{{ $name }}</span>
+                                            <span class="text-muted small">ID: #{{ $customer->id ?? '0' }}</span>
                                             <span class="text-muted small">{{ $address->details ?? 'Customer' }}</span>
                                         </div>
                                     </div>
@@ -80,18 +83,23 @@
                                 <td>
                                     <span class="badge badge-light-info">{{ $address->city->name ?? 'N/A' }}</span>
                                 </td>
-                                <td><span class="text-dark">{{ $address->street ?? 'No Street Info' }}</span></td>
+                                <td>
+                                    <div style="max-width: 250px;" class="text-truncate text-dark" title="{{ $address->street }}">
+                                        {{ $address->street ?? 'No Street Info' }}
+                                    </div>
+                                    <small class="text-muted d-block">{{ $address->details }}</small>
+                                </td>
                                 <td><span class="text-muted">{{ $customer->phone ?? 'N/A' }}</span></td>
                                 <td>
-                                    <span class="badge badge-light-info">{{ $address->is_default ?? 'N/A' }}</span>
-                                </td>
-                                <td class="text-end">
-                                    {{-- بما أن لدينا إجراء واحد فقط وهو العرض، نستخدم زر مباشر (Outline) لسهولة الوصول --}}
-                                    {{-- لكن إذا أردت توحيدها لتصبح قائمة منسدلة مثل البقية، يمكن تغييرها بسهولة. هنا أبقيتها زر واضح --}}
-                                    <button class="btn btn-sm btn-outline-secondary">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-eye me-1"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
-                                        {{ __('menu.View') }}
-                                    </button>
+                                    @if($address->is_default)
+                                    <span class="badge badge-light-success">
+                                        <i class="ph ph-check-circle me-1"></i> {{ __('menu.Default') }}
+                                    </span>
+                                    @else
+                                    <span class="badge badge-light-secondary text-muted">
+                                        {{ __('menu.secondary') }}
+                                    </span>
+                                    @endif
                                 </td>
                             </tr>
                             @empty
@@ -107,7 +115,7 @@
 
                 <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2 px-3 pb-3">
                     <div class="small text-muted">
-                        {{ __('menu.Showing results') }}
+                        {{ __('menu.showing details') }}
                     </div>
                     <div>
                         {{ $addresses->appends(request()->query())->links('pagination::bootstrap-5') }}
@@ -128,9 +136,10 @@
 
 <script>
     window.laravelData = {
-        success: @json(session('success')),
-        error: @json(session('error'))
+        success: @json(session('success'))
+        , error: @json(session('error'))
     };
+
 </script>
 
 @vite(['resources/js/pages/customer-list.js'])

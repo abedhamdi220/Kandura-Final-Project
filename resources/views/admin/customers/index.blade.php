@@ -69,7 +69,7 @@
                                 <th>{{ __('menu.Phone') }} / {{ __('menu.Email') }}</th>
                                 <th>{{ __('menu.Permissions') }}</th>
                                 <th>{{ __('menu.Date') }}</th>
-                                <th class="text-end">{{ __('menu.Actions') }}</th>
+                                <th class="text-center">{{ __('menu.Actions') }}</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -121,13 +121,20 @@
                                     <td>
                                         <span class="text-muted">{{ optional($customer->created_at)->format('d M, Y') }}</span>
                                     </td>
-                                    <td class="text-end">
-                                        <a href="{{ route('admin.customers.edit_permissions', $customer->id) }}"
-                                           class="btn btn-sm btn-outline-primary"
-                                           title="{{ __('menu.Edit Permissions') }}">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shield me-1"><path d="M12 2l6 3v5c0 5-3.58 9.74-6 12-2.42-2.26-6-7-6-12V5l6-3z"></path></svg>
-                                            {{ __('menu.Permissions') }}
-                                        </a>
+                                    
+                                    {{-- تم تحديث عمود الإجراءات --}}
+                                    <td class="text-center">
+                                        <div class="dropdown">
+                                            <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink{{ $customer->id }}" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-horizontal"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+                                            </a>
+                                            <div class="dropdown-menu" aria-labelledby="dropdownMenuLink{{ $customer->id }}">
+                                                <a class="dropdown-item" href="{{ route('admin.customers.edit_permissions', $customer->id) }}">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shield me-2"><path d="M12 2l6 3v5c0 5-3.58 9.74-6 12-2.42-2.26-6-7-6-12V5l6-3z"></path></svg>
+                                                    {{ __('menu.Permissions') }}
+                                                </a>
+                                            </div>
+                                        </div>
                                     </td>
                                 </tr>
                             @empty

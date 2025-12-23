@@ -25,7 +25,8 @@ class Order extends Model
         'discount_amount',
         'transaction_id',
         'payment_status',
-        'note'
+        'note',
+        'order_number'
     ];
 
 
@@ -36,6 +37,10 @@ class Order extends Model
     public function items()
     {
         return $this->hasMany(Item::class);
+    }
+    public function reviews()
+    {
+        return $this->morphMany(Review::class, 'reviewable');
     }
 
     public function scopeFilter(Builder $query, array $filters): Builder

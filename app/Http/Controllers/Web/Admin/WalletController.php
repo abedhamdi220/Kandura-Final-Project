@@ -7,7 +7,7 @@ use App\Http\Requests\Payments\WalletDepositRequest;
 use App\Http\Requests\Payments\WalletWithdrawRequest;
 use App\Http\Service\WalletService;
 use App\Models\Customer;
-
+use Illuminate\Support\Facades\DB;
 
 class WalletController extends Controller
 {
@@ -15,7 +15,6 @@ class WalletController extends Controller
 
     public function index()
     {
-        // Eager load wallet to avoid N+1 queries
         $customers = Customer::with('wallet')->latest()->paginate(10);
 
         return view('admin.apps.wallet.list', [
@@ -29,9 +28,6 @@ class WalletController extends Controller
         ]);
     }
 
-    /**
-     * Show wallet preview / history for a specific customer
-     */
     public function show($id)
     {
         $customer = Customer::findOrFail($id);
@@ -51,6 +47,36 @@ class WalletController extends Controller
         ]);
     }
 
+    public function depositView($id)
+    {
+        $customer = Customer::with('wallet')->findOrFail($id);
+
+        return view('admin.apps.wallet.deposit', [
+            'catName'     => 'wallets',
+            'submenu'     => 'invoice',
+            'customer'    => $customer,
+            'title'       => 'Wallet Deposit',
+            'breadcrumbs' => ["Apps", "Wallets", "Deposit"],
+            'scrollspy'   => 0,
+            'simplePage'  => 0,
+        ]);
+    }
+
+    public function withdrawView($id)
+    {
+        $customer = Customer::with('wallet')->findOrFail($id);
+
+        return view('admin.apps.wallet.withdraw', [
+            'catName'     => 'wallets',
+            'submenu'     => 'invoice',
+            'customer'    => $customer,
+            'title'       => 'Wallet Withdraw',
+            'breadcrumbs' => ["Apps", "Wallets", "Withdraw"],
+            'scrollspy'   => 0,
+            'simplePage'  => 0,
+        ]);
+    }
+
     public function deposit(WalletDepositRequest $request)
     {
         try {
@@ -64,8 +90,7 @@ class WalletController extends Controller
                 auth('admin')->id(),
                 'admin'
             );
-
-            return redirect()->back()->with('success', 'successfully deposited');
+            return redirect()->route('admin.wallet.index')->with('success', 'Successfully deposited');
         } catch (\Exception $e) {
             return redirect()->back()->with('error', "Failed to deposit: ");
         }
@@ -85,9 +110,9 @@ class WalletController extends Controller
                 'admin'
             );
 
-            return redirect()->back()->with('success', 'successfully withdraw');
+            return redirect()->route('admin.wallet.index')->with('success', 'Successfully withdrawn');
         } catch (\Exception $e) {
-            return redirect()->back()->with('error',  'failed to withdraw: ');
+            return redirect()->back()->with('error', 'Failed to withdraw: ');
         }
     }
 }

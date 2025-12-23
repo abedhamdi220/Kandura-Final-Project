@@ -5,6 +5,8 @@
 <link rel="stylesheet" href="{{asset('plugins/src/bootstrap-touchspin/jquery.bootstrap-touchspin.min.css')}}">
 <link rel="stylesheet" href="{{asset('plugins/src/glightbox/glightbox.min.css')}}">
 <link rel="stylesheet" href="{{asset('plugins/src/splide/splide.min.css')}}">
+<!-- Adding Bootstrap Icons if not already present for stars -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
 
 @vite(['resources/scss/light/assets/components/tabs.scss'])
 @vite(['resources/scss/light/assets/components/accordions.scss'])
@@ -65,6 +67,15 @@
 
                         <div class="review mb-3">
                             <p class="meta-price mb-0"><strong class="text-primary h2">{{ number_format($design->total_price, 2) }} {{ __('menu.SAR') }}</strong></p>
+                            <!-- Average Rating Display Summary -->
+                            @if($design->reviews->count() > 0)
+                                <div class="d-flex align-items-center mt-2">
+                                    <span class="text-warning me-2">
+                                        <i class="bi bi-star-fill"></i> {{ number_format($design->reviews->avg('rating'), 1) }}
+                                    </span>
+                                    <span class="text-muted">({{ $design->reviews->count() }} {{ __('menu.Reviews') }})</span>
+                                </div>
+                            @endif
                         </div>
                         <p class="product-text mb-4">{{ $design->description }}</p>
 
@@ -135,6 +146,53 @@
                                         </div>
                                     </div>
                                 </div>
+
+                                {{-- قسم التقييمات الجديد --}}
+                                <div class="accordion-item">
+                                    <h2 class="accordion-header" id="headingReviews">
+                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseReviews" aria-expanded="false" aria-controls="collapseReviews">
+                                            {{ __('menu.Reviews') }} 
+                                            @if($design->reviews->count() > 0)
+                                                <span class="badge badge-light-primary ms-2">{{ $design->reviews->count() }}</span>
+                                            @endif
+                                        </button>
+                                    </h2>
+                                    <div id="collapseReviews" class="accordion-collapse collapse" aria-labelledby="headingReviews" data-bs-parent="#DesignDetailsAccordion">
+                                        <div class="accordion-body">
+                                            @forelse($design->reviews as $review)
+                                                <div class="card mb-3 shadow-sm border-0 bg-light">
+                                                    <div class="card-body p-3">
+                                                        <div class="d-flex justify-content-between align-items-start mb-2">
+                                                            <div>
+                                                                <h6 class="fw-bold mb-0">
+                                                                    {{ $review->customer->name ?? $review->customer->profile->name ?? __('menu.Unknown') }}
+                                                                </h6>
+                                                                <small class="text-muted">{{ $review->created_at->format('Y-m-d H:i') }}</small>
+                                                            </div>
+                                                            <div class="text-warning">
+                                                                @for($i = 1; $i <= 5; $i++)
+                                                                    @if($i <= $review->rating)
+                                                                        <i class="bi bi-star-fill"></i>
+                                                                    @else
+                                                                        <i class="bi bi-star"></i>
+                                                                    @endif
+                                                                @endfor
+                                                            </div>
+                                                        </div>
+                                                        <p class="mb-0 text-dark">{{ $review->comment }}</p>
+                                                    </div>
+                                                </div>
+                                            @empty
+                                                <div class="text-center py-4">
+                                                    <i class="bi bi-chat-square-text text-muted fs-3"></i>
+                                                    <p class="mt-2 text-muted">{{ __('menu.No reviews available for this design') }}</p>
+                                                </div>
+                                            @endforelse
+                                        </div>
+                                    </div>
+                                </div>
+                                {{-- نهاية قسم التقييمات --}}
+
                             </div>
                         </div>
                     </div>

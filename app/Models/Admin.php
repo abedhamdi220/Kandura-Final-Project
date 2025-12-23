@@ -25,7 +25,7 @@ class Admin extends Authenticatable
 
     public function scopeFilterAdmins($query, ?string $q = null)
     {
-        // Always filter out super admins
+      
         $query->where('is_super_admin', false)->with('profile');
 
         if ($q) {

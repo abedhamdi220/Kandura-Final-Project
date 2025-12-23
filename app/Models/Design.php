@@ -36,11 +36,14 @@ class Design extends Model
     public function options()
     {
         return $this->belongsToMany(DesignOption::class, 'design_design_option');
-
     }
     public function media()
     {
         return $this->morphMany(Media::class, 'mediable');
+    }
+    public function reviews()
+    {
+        return $this->morphMany(Review::class, 'reviewable');
     }
 
 
@@ -74,19 +77,19 @@ class Design extends Model
                 $q->where('design_options.id', $filters['option_id']);
             });
         }
-       if (isset($filters['search']) && $filters['search']) {
-    $query->where(function ($q) use ($filters) {
-        $locale = app()->getLocale(); 
+        if (isset($filters['search']) && $filters['search']) {
+            $query->where(function ($q) use ($filters) {
+                $locale = app()->getLocale();
 
 
-        $q->where("name->{$locale}", 'like', '%' . $filters['search'] . '%')
-          ->orWhere("description->{$locale}", 'like', '%' . $filters['search'] . '%')
-          ->orWhereHas('customer', function ($c) use ($filters) {
-              $c->where('name', 'like', '%' . $filters['search'] . '%')
-                ->orWhere('phone', 'like', '%' . $filters['search'] . '%');
-          });
-    });
-}
+                $q->where("name->{$locale}", 'like', '%' . $filters['search'] . '%')
+                    ->orWhere("description->{$locale}", 'like', '%' . $filters['search'] . '%')
+                    ->orWhereHas('customer', function ($c) use ($filters) {
+                        $c->where('name', 'like', '%' . $filters['search'] . '%')
+                            ->orWhere('phone', 'like', '%' . $filters['search'] . '%');
+                    });
+            });
+        }
         return $query;
     }
 }

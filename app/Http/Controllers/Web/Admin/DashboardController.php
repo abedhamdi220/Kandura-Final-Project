@@ -19,21 +19,17 @@ public function analytics()
         $newCustomers = Customer::where('created_at', '>=', now()->subDays(7))->count();
         $totalUserBalance = Wallet::sum('balance');
 
-        // تحسين: إضافة profile للعلاقة لجلب اسم العميل بدون استعلامات زائدة
         $transactions = WalletTransaction::with(['wallet.customer.profile'])
             ->latest()
             ->take(6)
             ->get();
 
         $activeDesignsCount = Design::where('is_active', true)->count();
-        
-        // 🟢 متغيرات التخطيط المضافة (Layout Variables)
         $catName = 'dashboard';
         $title = 'CORK Admin - Multipurpose Bootstrap Dashboard Template';
         $breadcrumbs = ['Dashboard', 'Analytics'];
         $scrollspy = 0;
         $simplePage = 0;
-
 
         return view('admin.dashboard.analytics', compact(
             'totalCustomers',
@@ -41,7 +37,6 @@ public function analytics()
             'totalUserBalance',
             'transactions',
             'activeDesignsCount',
-            // 🟢 تم إضافة متغيرات التخطيط
             'catName',
             'title',
             'breadcrumbs',
@@ -54,17 +49,13 @@ public function analytics()
     {
         $totalRevenue = Order::where('status', '!=', 'cancelled')->sum('grand_total');
         $totalOrders = Order::count();
-
-        // تحسين: إضافة customer.profile لجلب اسم العميل
         $recentOrders = Order::with(['customer.profile', 'items'])
             ->latest()
             ->take(6)
             ->get();
-
-        // تحسين: التعامل مع التصاميم المحذوفة (withTrashed) لأن العنصر المباع قد يكون تصميمه محذوفاً
         $topDesigns = Item::select('design_id', DB::raw('sum(quantity) as total_sold'))
             ->with(['design' => function($q) {
-                $q->withTrashed()->with('media'); // withTrashed مهمة جدا هنا
+                $q->withTrashed()->with('media'); 
             }])
             ->groupBy('design_id')
             ->orderByDesc('total_sold')
@@ -72,22 +63,15 @@ public function analytics()
             ->get();
 
         $totalShipping = Order::where('status', '!=', 'cancelled')->sum('shipping_cost');
-        // 🔴 ملاحظة: هذا السطر سيسبب خطأ في قاعدة البيانات لأن عمود 'tax' غير موجود.
-        // يجب إضافة العمود 'tax' إلى جدول 'orders' في قاعدة البيانات.
         $totalTax = Order::where('status', '!=', 'cancelled')->sum('tax'); 
-        
-        // 🟢 تم إضافة حساب المصاريف الكلية ليعمل مع sales.blade.php
         $totalExpenses = $totalShipping + $totalTax;
         
-        $netProfit = $totalRevenue - $totalExpenses; // تم تحديث الحساب باستخدام $totalExpenses
-        
-        // 🟢 متغيرات التخطيط المضافة (Layout Variables)
+        $netProfit = $totalRevenue - $totalExpenses; 
         $catName = 'dashboard';
         $title = 'Sales Admin';
         $breadcrumbs = ['Dashboard', 'Sales'];
         $scrollspy = 0;
         $simplePage = 0;
-
 
         return view('admin.dashboard.sales', compact(
             'totalRevenue',
@@ -97,9 +81,7 @@ public function analytics()
             'netProfit',
             'totalShipping',
             'totalTax',
-            // 🟢 تم إضافة $totalExpenses ليعمل مع العرض
             'totalExpenses', 
-            // 🟢 تم إضافة متغيرات التخطيط
             'catName',
             'title',
             'breadcrumbs',

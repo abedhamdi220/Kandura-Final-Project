@@ -41,7 +41,7 @@ class DesignController extends Controller
     public function show($id)
     {
      
-        $design = Design::with(['customer', 'size', 'media', 'options'])
+        $design = Design::with(['customer', 'size', 'media', 'options','reviews'])
             ->findOrFail($id);
 
         return view('admin.designs.show',   [

@@ -18,7 +18,7 @@ public function pay(Order $order,Customer $customer):array
             'action_required' => false,
             'action_type' => 'none',
             'redirect_url' => null,
-            'message' => 'تم الدفع بنجاح من المحفظة'
+            'message' => 'success payment using wallet'
         ];
 }
 }

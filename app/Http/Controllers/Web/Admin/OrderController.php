@@ -15,7 +15,7 @@ class OrderController extends Controller
         $query->filter($request->all());
         $query->latest();
         $orders = $query->paginate(10);
-        $statuses = $orders->pluck('status')->unique()->toArray();
+        $statuses = Order::pluck('status')->unique()->toArray();
 
         return view('admin.apps.ecommerce.list', [
             'catName' => 'orders',
@@ -29,13 +29,17 @@ class OrderController extends Controller
 
     public function show($id)
     {
+        // تم إضافة reviews.customer و reviews.customer.profile لضمان تحميل بيانات صاحب التقييم
         $order = Order::with([
             'customer.profile',
             'customer.addresses',
             'items.design.media',
             'items.size',
-            'items.selectedOptions'
+            'items.selectedOptions',
+            'reviews.customer',         // Load reviews and their authors
+            'reviews.customer.profile'  // Load profile if name is stored there
         ])->findOrFail($id);
+        
         $statuses = $order->pluck('status')->unique()->toArray();
 
         return view('admin.apps.ecommerce.product', [

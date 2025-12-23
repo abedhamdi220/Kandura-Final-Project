@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\Customer\AddressController;
 use App\Http\Controllers\Api\Customer\DesignController;
 use App\Http\Controllers\Api\Customer\OrderController;
 use App\Http\Controllers\Api\Customer\ProfileController;
+use App\Http\Controllers\Api\Customer\ReviewController;
 use App\Http\Controllers\Api\Customer\WalletController;
 use Illuminate\Support\Facades\Route;
 
@@ -15,13 +16,13 @@ Route::prefix('v1')->group(function () {
         Route::post('register', [AuthController::class, 'register']);
         Route::post('login',    [AuthController::class, 'login']);
 
-        // Logout requires token
+        // Logout 
         Route::middleware('auth:customer')->post('logout', [AuthController::class, 'logout']);
     });
 
     Route::middleware('auth:customer')->group(function () {
 
-        // 2. Account Module (User Settings & Wallet)
+        // 2. Account 
         Route::prefix('account')->group(function () {
             // Profile
             Route::get('profile',  [ProfileController::class, 'show'])->middleware('permission:profile.view');
@@ -63,9 +64,11 @@ Route::prefix('v1')->group(function () {
                     'update' => 'permission:orders.reorder-own',
                     'destroy' => 'permission:orders.cancel-own',
                 ]);
+                // Order Reviews
+            Route::post('reviews', [ReviewController::class, 'store'])
+                ->middleware('permission:reviews.create-own');
         });
+        
     });
 });
-  // Order Reviews
-            // Route::post('orders/{order}/reviews', [OrderController::class, 'addReview'])
-            //     ->middleware('permission:reviews.create-own');
+ 

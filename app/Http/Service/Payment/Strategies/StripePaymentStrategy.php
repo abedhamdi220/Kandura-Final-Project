@@ -61,16 +61,16 @@ private function prepareLineItems(Order $order): array
             ];
         }
 
-        if ($order->shipping_cost > 0) {
-            $lineItems[] = [
-                'price_data' => [
-                    'currency' => $currency,
-                    'unit_amount' => (int)($order->shipping_cost * 100),
-                    'product_data' => ['name' => 'Shipping Cost'],
-                ],
-                'quantity' => 1,
-            ];
-        }
+        // if ($order->shipping_cost > 0) {
+        //     $lineItems[] = [
+        //         'price_data' => [
+        //             'currency' => $currency,
+        //             'unit_amount' => (int)($order->shipping_cost * 100),
+        //             'product_data' => ['name' => 'Shipping Cost'],
+        //         ],
+        //         'quantity' => 1,
+        //     ];
+        // }
 
         return $lineItems;
     }

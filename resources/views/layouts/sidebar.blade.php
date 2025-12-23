@@ -90,7 +90,7 @@
             </li>
 
             {{-- Invoices --}}
-            <li class="menu {{ isset($submenu) && $submenu === 'invoice' ? 'active' : '' }}">
+            {{-- <li class="menu {{ isset($submenu) && $submenu === 'invoice' ? 'active' : '' }}">
                 <a href="#invoice" data-bs-toggle="collapse" aria-expanded="{{ isset($submenu) && $submenu === 'invoice' ? 'true' : 'false' }}" class="dropdown-toggle">
                     <div class="">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-dollar-sign">
@@ -113,7 +113,7 @@
                         <a href="{{ getRouterValue() }}app/invoice/create"> {{ __('menu.add_new') }}</a>
                     </li>
                 </ul>
-            </li>
+            </li> --}}
 
             {{-- Designs --}}
             <li class="menu {{ Request::routeIs('admin.designs.*') || ($catName === 'designs') ? 'active' : '' }}">
@@ -271,13 +271,13 @@
             @can('wallet.manage')
             <li class="menu {{ (Request::routeIs('admin.wallet.*') || Request::routeIs('wallet.*') || Request::is('admin/wallets*') || Request::is('wallets*') || ($catName === 'wallets')) ? 'active' : '' }}">
                 <a href="{{ Route::has('admin.wallet.index') ? route('admin.wallet.index') : (Route::has('wallet.index') ? route('wallet.index') : '#') }}" aria-expanded="{{ (Request::routeIs('admin.wallet.*') || Request::routeIs('wallet.*') || Request::is('admin/wallets*') || Request::is('wallets*') || ($catName === 'wallets')) ? 'true' : 'false' }}" class="dropdown-toggle" @if(Request::routeIs('admin.wallet.*') || Request::routeIs('wallet.*') || Request::is('admin/wallets*') || Request::is('wallets*') || ($catName==='wallets' )) aria-current="page" @endif>
-                    <div class="menu-content d-flex align-items-center">
+                    <div class="">
                         <!-- أيقونة المحفظة -->
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-credit-card">
                             <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
                             <line x1="1" y1="10" x2="23" y2="10"></line>
                         </svg>
-                        <span class="menu-text">{{ __('menu.Wallets') }}</span>
+                        <span >{{ __('menu.Wallets') }}</span>
                     </div>
                 </a>
             </li>

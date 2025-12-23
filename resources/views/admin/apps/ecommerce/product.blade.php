@@ -26,7 +26,7 @@
                             <th>{{ __('menu.Design') }}</th>
                             <th>{{ __('menu.Size') }}</th>
                             <th>{{ __('menu.Unit Price') }}</th>
-                            <th>{{ __('menu.SAR') }}</th>
+                            <th>{{ __('menu.AED') }}</th>
                             <th class="text-end">{{ __('menu.Total') }}</th>
                         </tr>
                     </thead>
@@ -78,6 +78,62 @@
                 </div>
             </div>
         </div>
+
+        {{-- قسم التقييمات الجديد --}}
+        <div class="widget-content widget-content-area br-8 mt-4">
+            <h5 class="mb-4">
+                {{ __('menu.Order Reviews') }}
+                @if($order->reviews->count() > 0)
+                    <span class="badge badge-light-primary ms-2">{{ $order->reviews->count() }}</span>
+                @endif
+            </h5>
+            
+            <div class="table-responsive">
+                <table class="table table-hover table-bordered mb-0">
+                    <thead>
+                        <tr>
+                            <th>{{ __('menu.Customer') }}</th>
+                            <th>{{ __('menu.Rating') }}</th>
+                            <th>{{ __('menu.Comment') }}</th>
+                            <th>{{ __('menu.Date') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse($order->reviews as $review)
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <span class="fw-bold">{{ $review->customer->name ?? $review->customer->profile->name ?? __('menu.Unknown') }}</span>
+                                </div>
+                            </td>
+                            <td style="min-width: 120px;">
+                                <div class="text-warning">
+                                    @for($i = 1; $i <= 5; $i++)
+                                        @if($i <= $review->rating)
+                                            <i class="bi bi-star-fill"></i>
+                                        @else
+                                            <i class="bi bi-star"></i>
+                                        @endif
+                                    @endfor
+                                    <span class="text-muted small ms-1">({{ $review->rating }})</span>
+                                </div>
+                            </td>
+                            <td>{{ $review->comment }}</td>
+                            <td>{{ $review->created_at->format('Y-m-d') }}</td>
+                        </tr>
+                        @empty
+                        <tr>
+                            <td colspan="4" class="text-center py-3">
+                                <span class="text-muted">{{ __('menu.No reviews found for this order') }}</span>
+                            </td>
+                        </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        {{-- نهاية قسم التقييمات --}}
+
     </div>
 
     <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 layout-spacing">

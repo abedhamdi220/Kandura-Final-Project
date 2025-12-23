@@ -6,18 +6,17 @@ use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Passport\HasApiTokens;
-use MichaelRubel\Couponables\Traits\HasCoupons;
 use Spatie\Permission\Traits\HasRoles;
 
 class Customer extends Authenticatable
 {
-    use Notifiable, HasRoles, HasApiTokens, HasCoupons;
+    use Notifiable, HasRoles, HasApiTokens;
 
     protected $guard_name = 'customer';
 
     protected $fillable = ['phone', 'password'];
 
-    protected $hidden = ['password'];
+    protected $hidden = ['password','remember_token'];
 
     protected $casts = [
         'password' => 'hashed',
@@ -57,8 +56,8 @@ class Customer extends Authenticatable
     {
         return $this->hasOne(Wallet::class);
     }
-    public function getWallet()
+     public function reviews()
     {
-        return $this->wallet ?? $this->wallet()->create(['balance' => 0]);
+       return $this->hasMany(Review::class); 
     }
 }
