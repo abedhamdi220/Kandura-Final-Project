@@ -72,7 +72,6 @@ Route::middleware(['admin'])->group(function () {
             Route::put('/customers/{customer}/permissions', [CustomerManagementController::class, 'updatePermissions'])->name('customers.update_permissions');
         });
 
-        // --- تصحيح مسارات المحفظة (تجميعها داخل prefix) ---
          Route::prefix('wallets')->group(function () {
             Route::get('/', [WalletController::class, 'index'])->name('wallet.index');
             Route::get('/{id}/history', [WalletController::class, 'show'])->name('wallet.show'); 

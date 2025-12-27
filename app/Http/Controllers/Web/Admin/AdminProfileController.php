@@ -2,16 +2,14 @@
 
 namespace App\Http\Controllers\Web\Admin;
 
-use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Auth;
+use App\Http\Requests\Admin\UpdateProfileRequest; 
 use App\Http\Service\AdminProfileService;
-
 
 class AdminProfileController extends Controller
 {
     public function __construct(protected AdminProfileService $adminProfileService) {}
+
     public function profile()
     {
         $admin = $this->adminProfileService->showProfile();
@@ -25,6 +23,7 @@ class AdminProfileController extends Controller
             'profile'     => $admin->profile,
         ]);
     }
+
     public function accountSettings()
     {
         $admin = $this->adminProfileService->showProfile();
@@ -37,23 +36,14 @@ class AdminProfileController extends Controller
             'admin'       => $admin
         ]);
     }
-    public function updateProfile(Request $request)
+
+    public function updateProfile(UpdateProfileRequest $request)
     {
-        $adminId = Auth::guard('admin')->id();
-        $validatedData = $request->validate([
-            'name'          => 'required|string|max:255',
-            'email'         => ['required', 'email', Rule::unique('admins', 'email')->ignore($adminId)],
-            'password'      => 'nullable|string|min:8|confirmed',
-            'profile_image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
-        ]);
-
         try {
-            $this->adminProfileService->updateProfile($validatedData);
-
+            $this->adminProfileService->updateProfile($request->validated());
             return back()->with('success', 'Profile updated successfully!');
         } catch (\Exception $e) {
-            
-            return back()->with('error', 'An error occurred: ');
+            return back()->with('error', 'An error occurred while updating profile.');
         }
     }
 }

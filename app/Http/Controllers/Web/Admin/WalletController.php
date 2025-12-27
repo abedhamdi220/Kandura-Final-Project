@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers\Web\Admin;
 
+use \Log;
+use App\Enums\WalletTransactionType; 
+use App\Events\WalletTransactionProcessed;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Payments\WalletDepositRequest;
 use App\Http\Requests\Payments\WalletWithdrawRequest;
 use App\Http\Service\WalletService;
 use App\Models\Customer;
-use Illuminate\Support\Facades\DB;
 
 class WalletController extends Controller
 {
@@ -90,9 +92,13 @@ class WalletController extends Controller
                 auth('admin')->id(),
                 'admin'
             );
-            return redirect()->route('admin.wallet.index')->with('success', 'Successfully deposited');
+            WalletTransactionProcessed::dispatch($customer, $request->amount, WalletTransactionType::DEPOSIT->value);
+            
+            return redirect()->route('admin.wallet.index')->with('success', 'Successfully deposited amount: $' . $request->amount);
         } catch (\Exception $e) {
-            return redirect()->back()->with('error', "Failed to deposit: ");
+            // FIX: Log the error for developer and show message to user
+            Log::error("Wallet Deposit Error: " . $e->getMessage());
+            return redirect()->back()->with('error', "Failed to deposit: " . $e->getMessage());
         }
     }
 
@@ -109,10 +115,12 @@ class WalletController extends Controller
                 auth('admin')->id(),
                 'admin'
             );
-
-            return redirect()->route('admin.wallet.index')->with('success', 'Successfully withdrawn');
+            WalletTransactionProcessed::dispatch($customer, $request->amount, WalletTransactionType::WITHDRAW->value);
+            
+            return redirect()->route('admin.wallet.index')->with('success', 'Successfully withdrawn amount: $' . $request->amount);
         } catch (\Exception $e) {
-            return redirect()->back()->with('error', 'Failed to withdraw: ');
+            // FIX: Show the specific error (like Insufficient balance)
+            return redirect()->back()->with('error', $e->getMessage());
         }
     }
 }

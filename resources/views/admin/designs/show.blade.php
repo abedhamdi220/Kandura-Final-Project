@@ -14,6 +14,27 @@
 @vite(['resources/scss/dark/assets/components/tabs.scss'])
 @vite(['resources/scss/dark/assets/components/accordions.scss'])
 @vite(['resources/scss/dark/assets/apps/ecommerce-details.scss'])
+
+<style>
+    /* تنسيقات خاصة للوضع الليلي لأن هذا الملف لا يرث customer-list.scss */
+    .card-review {
+        background-color: #f8f9fa; /* فاتح افتراضي */
+        border: none;
+    }
+    
+    body.dark .card-review, body.layout-dark .card-review {
+        background-color: #1b2e4b; /* داكن للوضع الليلي */
+        color: #bfc9d4;
+    }
+
+    body.dark .text-dark, body.layout-dark .text-dark {
+        color: #bfc9d4 !important; /* تحويل النصوص الداكنة إلى فاتحة */
+    }
+    
+    body.dark .bg-light, body.layout-dark .bg-light {
+        background-color: #1b2e4b !important;
+    }
+</style>
 @endsection
 
 @section('content')
@@ -86,19 +107,20 @@
                                 <ul class="list-unstyled">
                                     <li class="d-flex justify-content-between align-items-center mb-2">
                                         <span><i class="bi bi-person-fill me-2 text-primary"></i> {{ __('menu.Customer Name') }}:</span>
-                                        <strong class="text-dark">{{ $design->customer->name ??   __('menu.Empty') }}</strong>
+                                        {{-- إزالة text-dark للسماح بالتكيف --}}
+                                        <strong>{{ $design->customer->name ??   __('menu.Empty') }}</strong>
                                     </li>
                                     <li class="d-flex justify-content-between align-items-center mb-2">
                                         <span><i class="bi bi-fullscreen-exit me-2 text-primary"></i> {{ __('menu.Size') }}:</span>
-                                        <strong class="text-dark">{{ $design->size->name ??   __('menu.Empty') }}</strong>
+                                        <strong>{{ $design->size->name ??   __('menu.Empty') }}</strong>
                                     </li>
                                     <li class="d-flex justify-content-between align-items-center mb-2">
                                         <span><i class="bi bi-palette-fill me-2 text-primary"></i> {{ __('menu.Design Options') }}:</span>
-                                        <strong class="text-dark">{{ $design->options->pluck('name')->implode(', ') ?: __('menu.Empty')  }}</strong>
+                                        <strong>{{ $design->options->pluck('name')->implode(', ') ?: __('menu.Empty')  }}</strong>
                                     </li>
                                     <li class="d-flex justify-content-between align-items-center mb-2">
                                         <span><i class="bi bi-calendar-check-fill me-2 text-primary"></i> {{ __('menu.Date Of Creat') }}:</span>
-                                        <strong class="text-dark">{{ $design->created_at }}</strong>
+                                        <strong>{{ $design->created_at }}</strong>
                                     </li>
                                 </ul>
                             </div>
@@ -160,7 +182,8 @@
                                     <div id="collapseReviews" class="accordion-collapse collapse" aria-labelledby="headingReviews" data-bs-parent="#DesignDetailsAccordion">
                                         <div class="accordion-body">
                                             @forelse($design->reviews as $review)
-                                                <div class="card mb-3 shadow-sm border-0 bg-light">
+                                                {{-- استخدام كلاس card-review بدلاً من bg-light --}}
+                                                <div class="card mb-3 shadow-sm card-review">
                                                     <div class="card-body p-3">
                                                         <div class="d-flex justify-content-between align-items-start mb-2">
                                                             <div>
@@ -179,7 +202,8 @@
                                                                 @endfor
                                                             </div>
                                                         </div>
-                                                        <p class="mb-0 text-dark">{{ $review->comment }}</p>
+                                                        {{-- إزالة text-dark --}}
+                                                        <p class="mb-0">{{ $review->comment }}</p>
                                                     </div>
                                                 </div>
                                             @empty

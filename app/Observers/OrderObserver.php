@@ -10,9 +10,9 @@ class OrderObserver
     /**
      * Handle the Order "created" event.
      */
-    public function created(Order $order): void
+    public function creating(Order $order): void
     {
-        $order->order_number ='KAN-'.now()->timestamp.'-'.random_int(1000,9999);
+       $order->order_number ='KAN-'.now()->timestamp.'-'.random_int(1000,9999); 
     }
 
     /**

@@ -13,13 +13,13 @@ class DesignOptionController extends Controller
 {
     public function index(Request $request)
     {
-    $perPage = min(max((int)$request->input('per_page', 10), 1), 100);
+        $perPage = min(max((int)$request->input('per_page', 10), 1), 100);
         $type = $request->input('type');
         $search = $request->input('search');
 
         $options = DesignOption::filterDesignOptions($type, $search)
-                               ->latest()
-                               ->paginate($perPage);
+            ->latest()
+            ->paginate($perPage);
 
         $types = DesignOptionType::cases();
         return view('admin.design-options.index', [

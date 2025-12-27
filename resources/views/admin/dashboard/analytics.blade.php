@@ -65,7 +65,7 @@
                     </div>
                 </div>
 
-                <div class="w-progress-stats">                                            
+                <div class="w-progress-stats">                              
                     <div class="progress">
                         <div class="progress-bar bg-gradient-secondary" role="progressbar" style="width: 80%" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
                     </div>
@@ -133,14 +133,15 @@
                         @forelse($transactions as $txn)
                         <div class="item-timeline timeline-new">
                             <div class="t-dot">
-                                <div class="t-{{ $txn->type == 'deposit' ? 'success' : ($txn->type == 'withdraw' ? 'danger' : 'secondary') }}">
+                                {{-- FIX: Use ->value for comparison --}}
+                                <div class="t-{{ $txn->type->value == 'deposit' ? 'success' : ($txn->type->value == 'withdraw' ? 'danger' : 'secondary') }}">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check"><polyline points="20 6 9 17 4 12"></polyline></svg>
                                 </div>
                             </div>
                             <div class="t-content">
                                 <div class="t-uppercontent">
-                                    {{-- ترجمة ديناميكية لنوع المعاملة (إيداع/سحب) --}}
-                                    <h5>{{ __('menu.' . $txn->type) }} : <span>{{ __('menu.AED') }} {{ number_format($txn->amount, 2) }}</span></h5>
+                                    {{-- FIX: Use ->value for translation key concatenation --}}
+                                    <h5>{{ __('menu.' . $txn->type->value) }} : <span>{{ __('menu.AED') }} {{ number_format($txn->amount, 2) }}</span></h5>
                                 </div>
                                 <p>{{ $txn->created_at->format('d M, H:i') }} - {{ $txn->wallet->customer->profile->name ?? __('menu.user') }}</p>
                             </div>
@@ -150,7 +151,7 @@
                             <p class="p-3">{{ __('menu.no_recent_transactions') }}</p>
                         </div>
                         @endforelse
-                    </div>                                    
+                    </div>                                      
                 </div>
                 <div class="w-shadow-bottom"></div>
             </div>

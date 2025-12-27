@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\DeviceTokenController;
 use App\Http\Controllers\Api\Auth\AuthController;
 use App\Http\Controllers\Api\Customer\AddressController;
 use App\Http\Controllers\Api\Customer\DesignController;
@@ -8,6 +9,10 @@ use App\Http\Controllers\Api\Customer\ProfileController;
 use App\Http\Controllers\Api\Customer\ReviewController;
 use App\Http\Controllers\Api\Customer\WalletController;
 use Illuminate\Support\Facades\Route;
+
+
+
+
 
 
 Route::prefix('v1')->group(function () {
@@ -21,6 +26,9 @@ Route::prefix('v1')->group(function () {
     });
 
     Route::middleware('auth:customer')->group(function () {
+
+        Route::post('/fcm-token', [DeviceTokenController::class, 'store']);
+        Route::post('/fcm-token/remove', [DeviceTokenController::class, 'destroy']);
 
         // 2. Account 
         Route::prefix('account')->group(function () {
@@ -64,11 +72,9 @@ Route::prefix('v1')->group(function () {
                     'update' => 'permission:orders.reorder-own',
                     'destroy' => 'permission:orders.cancel-own',
                 ]);
-                // Order Reviews
+            // Order Reviews
             Route::post('reviews', [ReviewController::class, 'store'])
                 ->middleware('permission:reviews.create-own');
         });
-        
     });
 });
- 

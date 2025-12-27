@@ -8,7 +8,14 @@
 @vite(['resources/scss/light/assets/pages/customer-list.scss'])
 @vite(['resources/scss/dark/assets/pages/customer-list.scss'])
 <style>
-
+    /* تنسيق إضافي لصور التصاميم لضمان ظهورها بشكل جيد في الوضعين */
+    .card-img-top-placeholder {
+        background-color: #f8f9fa;
+    }
+    body.dark .card-img-top-placeholder {
+        background-color: #1b2e4b;
+        color: #bfc9d4;
+    }
 </style>
 @endsection
 @section('content')
@@ -19,7 +26,8 @@
     </div>
 
     <div class="card mb-4">
-        <div class="card-header bg-white">
+        {{-- تمت إزالة bg-white للسماح للثيم بالتحكم في لون الخلفية --}}
+        <div class="card-header">
             <h5 class="mb-0"> {{ __('menu.Filtering and Search') }}</h5>
         </div>
         <div class="card-body">
@@ -89,7 +97,8 @@
                     @if($imageUrl)
                     <img src="{{ $imageUrl }}" class="card-img-top object-fit-cover" style="height: 200px;" alt="{{ $design->name }}">
                     @else
-                    <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height:200px;">
+                    {{-- تم استبدال bg-light بـ card-img-top-placeholder --}}
+                    <div class="card-img-top card-img-top-placeholder d-flex align-items-center justify-content-center" style="height:200px;">
                         <span class="text-muted"><i class="bi bi-image"></i> {{ __('menu.No photo') }}</span>
                     </div>
                     @endif
@@ -105,7 +114,8 @@
                         {{ Str::limit($design->description ?? '', 80) }}
                     </p>
 
-                    <ul class="list-unstyled mb-3 small bg-light p-2 rounded">
+                    {{-- تم استبدال bg-light بـ bg-subtle-custom --}}
+                    <ul class="list-unstyled mb-3 small bg-subtle-custom p-2 rounded">
                         <li class="d-flex justify-content-between mb-1">
                             <span>: {{ __('menu.Customer') }}</span>
                             <strong>{{ optional($design->customer)->name ??  __('menu.Unknown')  }}</strong>
@@ -127,7 +137,8 @@
                     </div>
                 </div>
 
-                <div class="card-footer bg-white text-muted small d-flex justify-content-between">
+                {{-- تمت إزالة bg-white --}}
+                <div class="card-footer text-muted small d-flex justify-content-between">
                     <span><i class="bi bi-clock"></i> {{ optional($design->created_at)->format('Y-m-d H:i') }}</span>
                     <span>#{{ $design->id }}</span>
                 </div>

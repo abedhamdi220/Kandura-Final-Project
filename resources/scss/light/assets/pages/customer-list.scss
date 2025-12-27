@@ -1,10 +1,16 @@
 /* Light Mode Styles - Scoped
    المسار: resources/scss/light/assets/pages/customer-list.scss
-   تم التحديث: تخصيص الستايل ليعمل فقط في الوضع الفاتح
+   الوصف: تنسيقات الوضع الفاتح للصفحة، معزولة داخل كلاسات الـ body المخصصة للفاتح.
 */
 
-// نطبق هذه التنسيقات فقط إذا كان الـ body يحمل كلاس light أو لا يحمل كلاس dark
+// تطبيق التنسيقات فقط إذا كان الـ body يحمل كلاس light أو لا يحمل كلاس dark
 body.light, body.layout-light, body:not(.dark):not(.layout-dark) {
+
+    // --- كلاس جديد للخلفيات الخفيفة المتغيرة (لحل مشاكل التضارب) ---
+    .bg-subtle-custom {
+        background-color: #f8f9fa; // رمادي فاتح جداً ومريح للعين
+        color: #3b3f5c;
+    }
 
     // --- 1. تنسيقات شريط الفلترة ---
     .filter-bar {
@@ -20,7 +26,7 @@ body.light, body.layout-light, body:not(.dark):not(.layout-dark) {
         margin-bottom: 1rem;
         position: relative;
         z-index: 5;
-        border: 1px solid rgba(15, 23, 42, 0.06); // حدود خفيفة للفاتح
+        border: 1px solid rgba(15, 23, 42, 0.06); 
     }
 
     .filter-item {

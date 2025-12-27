@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\Customer;
 
+use App\Events\DesignCreated;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Designs\FilterDesignRequest;
 use App\Http\Requests\Designs\StoreDesignRequest;
@@ -16,7 +17,7 @@ use Illuminate\Support\Facades\Auth;
 
 class DesignController extends Controller
 {
-     use AuthorizesRequests;
+    use AuthorizesRequests;
     public function __construct(protected DesignService $service) {}
     public function index(FilterDesignRequest $request)
     {
@@ -35,7 +36,10 @@ class DesignController extends Controller
         $customerId = Auth::guard('customer')->id();
         try {
             $design = $this->service->createDesign($val, $customerId);
-            return api_success(new DesignResource($design));
+
+            event(new DesignCreated($design));
+
+            return api_success(data: new DesignResource($design));
         } catch (\Exception $e) {
             return api_error($e->getMessage(), 400);
         }

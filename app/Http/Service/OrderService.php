@@ -7,20 +7,24 @@ use App\Models\Coupon;
 use App\Models\Design;
 use App\Models\Item;
 use App\Models\Order;
+use App\Enums\OrderStatus;     
+use App\Enums\PaymentMethod;   
+use App\Enums\PaymentStatus;   
 use Illuminate\Support\Facades\DB;
-
 
 class OrderService
 {
     public function __construct(protected PaymentFactory $paymentFactory, protected CouponService $couponService) {}
+
     public function filterOrders(array $filters = [], int $perPage = 10)
     {
-        $query = Order::with(['items.design', 'items.size', 'items.selectedOptions', 'customer.profile','reviews'])
+        $query = Order::with(['items.design', 'items.size', 'items.selectedOptions', 'customer.profile', 'reviews'])
             ->filter($filters)
             ->orderBy('created_at', 'desc');
 
         return $query->paginate($perPage);
     }
+
     public function handleOrderCreation(array $data, $customer)
     {
         $coupon = $this->couponService->validate($data['coupon_code'] ?? null, $customer);
@@ -28,18 +32,18 @@ class OrderService
         DB::beginTransaction();
 
         try {
-            $shippingCost = config('shop.shipping_cost', 10.00);
+            $shippingCost = config('shop.shipping_cost');
 
             $order = Order::create([
                 'customer_id'    => $customer->id,
                 'address_id'     => $data['address_id'],
                 'note'           => $data['note'] ?? null,
-                'status'         => 'pending',
-                'payment_method' => $data['payment_method'] ?? 'cash',
+                'status'         => OrderStatus::PENDING, 
+                'payment_method' => $data['payment_method'] ?? PaymentMethod::CASH->value,
                 'shipping_cost'  => $shippingCost,
                 'designs_total'  => 0,
                 'grand_total'    => 0,
-                'payment_status' => 'unpaid',
+                'payment_status' => PaymentStatus::UNPAID,
                 'coupon_id'      => $coupon?->id,
             ]);
 
@@ -58,13 +62,15 @@ class OrderService
                 'discount_amount' => $discountAmount,
             ]);
 
-            $paymentStrategy = $this->paymentFactory->make($order->payment_method);
+            $method = $order->payment_method instanceof PaymentMethod ? $order->payment_method->value : $order->payment_method;
+            $paymentStrategy = $this->paymentFactory->make($method);
+            
             $paymentResult = $paymentStrategy->pay($order, $customer);
 
             DB::commit();
 
             return [
-                'order'   => $order->fresh()->load('items.selectedOptions', 'items.design', 'items.size','reviews'),
+                'order'   => $order->fresh()->load('items.selectedOptions', 'items.design', 'items.size', 'reviews'),
                 'payment' => $paymentResult
             ];
         } catch (\Exception $e) {
@@ -72,7 +78,6 @@ class OrderService
             throw $e;
         }
     }
-
 
     public function updateOrder(Order $order, array $data): Order
     {
@@ -109,12 +114,13 @@ class OrderService
 
             DB::commit();
 
-            return $order->load('items.selectedOptions', 'items.design', 'items.size','reviews');
+            return $order->load('items.selectedOptions', 'items.design', 'items.size', 'reviews');
         } catch (\Exception $e) {
             DB::rollBack();
             throw $e;
         }
     }
+
     public function deleteOrder(Order $order)
     {
         $this->couponService->revertUsage($order);

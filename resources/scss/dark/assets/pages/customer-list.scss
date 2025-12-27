@@ -1,268 +1,272 @@
 /* Dark Mode Styles - Scoped
-   المسار: resources/scss/dark/assets/pages/customer-list-dark.scss
-   تم التحديث: حصر التنسيقات داخل كلاس body.dark لمنع التداخل مع الفاتح
+المسار: resources/scss/dark/assets/pages/customer-list-dark.scss
 */
 
-// المتغيرات (يمكن أن تبقى خارج النطاق إذا كانت locale)
-$dark-bg: #191e3a; 
+$dark-bg: #191e3a;
 $dark-border: #3b3f5c;
 $dark-text: #bfc9d4;
 $dark-placeholder: #6c758d;
 $table-bg: #212844;
-$active-row-bg: lighten($table-bg, 5%); 
+$active-row-bg: lighten($table-bg, 5%);
 
-// تطبيق التنسيقات فقط عند وجود كلاس dark أو layout-dark في الـ body
 body.dark, body.layout-dark {
 
-    // --- 1. تنسيقات شريط الفلترة ---
-    .filter-bar {
-        display: flex;
-        gap: .75rem;
-        align-items: center;
-        flex-wrap: wrap;
-        padding: .6rem;
-        border-radius: .6rem;
-        
-        // إعادة تعيين الخلفية للداكن
-        background-color: #0e1726; 
-        background-image: none !important; 
-        
-        box-shadow: 0 4px 6px rgba(0,0,0,0.3);
-        border: 1px solid $dark-border;
-        margin-bottom: 1rem;
+// --- كلاس جديد للخلفيات الداكنة المتغيرة ---
+.bg-subtle-custom {
+    background-color: #1b2e4b; // لون داكن يتناسب مع الثيم
+    color: $dark-text;
+    border: 1px solid $dark-border;
+}
+
+// --- 1. تنسيقات شريط الفلترة ---
+.filter-bar {
+    display: flex;
+    gap: .75rem;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: .6rem;
+    border-radius: .6rem;
+    
+    background-color: #0e1726; 
+    background-image: none !important; 
+    
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+    border: 1px solid $dark-border;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 5;
+}
+
+.filter-item {
+    &.input-with-icon {
+        flex: 1 1 200px;
+        min-width: 160px;
         position: relative;
-        z-index: 5;
+    }
+}
+
+.search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    font-size: 14px;
+    color: $dark-text; 
+}
+
+.filter-input {
+    padding-left: 36px;
+    height: 44px;
+    border-radius: .45rem;
+    background-color: $dark-bg; 
+    border: 1px solid $dark-border;
+    color: $dark-text;
+    transition: all 0.2s ease;
+    
+    &::placeholder {
+        color: $dark-placeholder;
+    }
+    
+    &:focus {
+        border-color: #00ab55;
+        background-color: $dark-bg;
+        color: $dark-text;
+        box-shadow: 0 0 0 2px rgba(0, 171, 85, 0.1);
+    }
+}
+
+.filter-select {
+    height: 44px;
+    border-radius: .45rem;
+    background-color: $dark-bg;
+    border: 1px solid $dark-border;
+    color: $dark-text;
+    
+    option {
+        background-color: $dark-bg;
+        color: $dark-text;
+    }
+}
+
+.filter-btn {
+    height: 44px;
+    border-radius: .45rem;
+    border: 1px solid $dark-border;
+    color: $dark-text;
+    
+    &:hover {
+        background-color: $dark-border;
+        color: #fff;
+    }
+}
+
+// --- 2. تنسيقات الجدول والصفوف ---
+.widget-content.widget-content-area {
+    background: $table-bg;
+    border: 1px solid $dark-border;
+}
+
+.table {
+    --bs-table-bg: #{$table-bg};
+    --bs-table-color: #{$dark-text};
+    --bs-table-border-color: #{$dark-border};
+    background-color: $table-bg; 
+
+    th, td {
+        border-color: $dark-border;
+        vertical-align: middle;
+        background-color: inherit;
+        color: $dark-text;
     }
 
-    .filter-item {
-        &.input-with-icon {
-            flex: 1 1 200px;
-            min-width: 160px;
+    thead th {
+        color: #fff;
+        background-color: #151932;
+        border-bottom-width: 2px;
+        border-color: $dark-border;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+    }
+    
+    tbody tr {
+        position: relative;
+        background-color: $table-bg; 
+        transition: background-color 0.2s ease;
+
+        &:hover,
+        &:focus-within {
+            z-index: 100;
             position: relative;
+            background-color: $active-row-bg; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4); 
         }
     }
+}
 
-    .search-icon {
-        position: absolute;
-        left: 12px;
-        top: 50%;
-        transform: translateY(-50%);
-        pointer-events: none;
-        font-size: 14px;
-        color: $dark-text; 
+.usr-img-frame {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-right: 10px;
+    display: inline-block;
+    vertical-align: middle;
+    border: 2px solid $dark-border;
+    box-shadow: none;
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
     }
+}
 
-    .filter-input {
-        padding-left: 36px;
-        height: 44px;
-        border-radius: .45rem;
-        background-color: $dark-bg; 
-        border: 1px solid $dark-border;
-        color: $dark-text;
-        transition: all 0.2s ease;
+.badge-light-success { background: transparent; color: #00ab55; border: 1px solid #00ab55; }
+.badge-light-warning { background: transparent; color: #e2a03f; border: 1px solid #e2a03f; }
+.badge-light-info { background: transparent; color: #2196f3; border: 1px solid #2196f3; }
+.badge-light-danger { background: transparent; color: #e7515a; border: 1px solid #e7515a; }
+
+.badge {
+    border-radius: .5rem;
+    padding: .25rem .6rem;
+    font-size: .8125rem;
+    font-weight: 600;
+}
+
+// --- 3. إصلاحات الـ Responsive ---
+.table-responsive {
+    overflow: visible; 
+    padding-bottom: 0;
+    margin-bottom: 0;
+    min-height: 300px;
+
+    @media (max-width: 991.98px) {
+        overflow-x: auto;
+        padding-bottom: 160px;
+        margin-bottom: -150px;
         
-        &::placeholder {
+        &::-webkit-scrollbar {
+            height: 6px;
+        }
+        &::-webkit-scrollbar-track {
+            background: $dark-bg;
+        }
+        &::-webkit-scrollbar-thumb {
+            background: $dark-border;
+            border-radius: 10px;
+        }
+    }
+}
+
+.dropdown-menu {
+    background-color: $dark-bg; 
+    border: 1px solid $dark-border;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    z-index: 9999;
+    border-radius: 8px;
+    padding: 8px;
+
+    .dropdown-item {
+        color: $dark-text;
+        border-radius: 6px;
+        padding: 8px 12px;
+        font-weight: 500;
+        
+        &:hover, &:focus {
+            background-color: lighten($dark-bg, 8%);
+            color: #fff;
+        }
+
+        svg {
+            width: 16px;
+            height: 16px;
+            margin-right: 8px;
+            vertical-align: text-bottom;
             color: $dark-placeholder;
         }
-        
-        &:focus {
+
+        &:hover svg {
+            color: #fff;
+        }
+    }
+    
+    .dropdown-divider {
+        border-top-color: $dark-border;
+        margin: 6px 0;
+    }
+}
+
+.pagination {
+    margin-top: 1rem;
+    .page-item {
+        .page-link {
+            background-color: $table-bg;
+            border-color: $dark-border;
+            color: $dark-text;
+
+            &:hover {
+                background-color: $dark-bg;
+                border-color: $dark-border;
+                color: #fff;
+            }
+        }
+
+        &.active .page-link {
+            background-color: #00ab55;
             border-color: #00ab55;
-            background-color: $dark-bg;
-            color: $dark-text;
-            box-shadow: 0 0 0 2px rgba(0, 171, 85, 0.1);
-        }
-    }
-
-    .filter-select {
-        height: 44px;
-        border-radius: .45rem;
-        background-color: $dark-bg;
-        border: 1px solid $dark-border;
-        color: $dark-text;
-        
-        option {
-            background-color: $dark-bg;
-            color: $dark-text;
-        }
-    }
-
-    .filter-btn {
-        height: 44px;
-        border-radius: .45rem;
-        // أزرار الداكن قد تحتاج حدود أفتح قليلاً
-        border: 1px solid $dark-border;
-        color: $dark-text;
-        
-        &:hover {
-            background-color: $dark-border;
             color: #fff;
         }
-    }
 
-    // --- 2. تنسيقات الجدول والصفوف ---
-    .widget-content.widget-content-area {
-        background: $table-bg;
-        border: 1px solid $dark-border;
-    }
-
-    .table {
-        --bs-table-bg: #{$table-bg};
-        --bs-table-color: #{$dark-text};
-        --bs-table-border-color: #{$dark-border};
-        background-color: $table-bg; 
-
-        th, td {
+        &.disabled .page-link {
+            background-color: $table-bg;
             border-color: $dark-border;
-            vertical-align: middle;
-            background-color: inherit;
-            color: $dark-text;
-        }
-
-        thead th {
-            color: #fff;
-            background-color: #151932;
-            border-bottom-width: 2px;
-            border-color: $dark-border;
-            text-transform: uppercase;
-            font-size: 0.75rem;
-            letter-spacing: 1px;
-        }
-        
-        tbody tr {
-            position: relative;
-            background-color: $table-bg; 
-            transition: background-color 0.2s ease;
-
-            &:hover,
-            &:focus-within {
-                z-index: 100;
-                position: relative;
-                background-color: $active-row-bg; 
-                box-shadow: 0 4px 12px rgba(0,0,0,0.4); 
-            }
+            color: $dark-placeholder;
         }
     }
+}
 
-    .usr-img-frame {
-        width: 36px;
-        height: 36px;
-        border-radius: 50%;
-        overflow: hidden;
-        margin-right: 10px;
-        display: inline-block;
-        vertical-align: middle;
-        border: 2px solid $dark-border;
-        box-shadow: none;
 
-        img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-    }
-
-    .badge-light-success { background: transparent; color: #00ab55; border: 1px solid #00ab55; }
-    .badge-light-warning { background: transparent; color: #e2a03f; border: 1px solid #e2a03f; }
-    .badge-light-info { background: transparent; color: #2196f3; border: 1px solid #2196f3; }
-    .badge-light-danger { background: transparent; color: #e7515a; border: 1px solid #e7515a; }
-
-    .badge {
-        border-radius: .5rem;
-        padding: .25rem .6rem;
-        font-size: .8125rem;
-        font-weight: 600;
-    }
-
-    // --- 3. إصلاحات الـ Responsive ---
-    .table-responsive {
-        overflow: visible; 
-        padding-bottom: 0;
-        margin-bottom: 0;
-        min-height: 300px;
-
-        @media (max-width: 991.98px) {
-            overflow-x: auto;
-            padding-bottom: 160px;
-            margin-bottom: -150px;
-            
-            &::-webkit-scrollbar {
-                height: 6px;
-            }
-            &::-webkit-scrollbar-track {
-                background: $dark-bg;
-            }
-            &::-webkit-scrollbar-thumb {
-                background: $dark-border;
-                border-radius: 10px;
-            }
-        }
-    }
-
-    .dropdown-menu {
-        background-color: $dark-bg; 
-        border: 1px solid $dark-border;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.6);
-        z-index: 9999;
-        border-radius: 8px;
-        padding: 8px;
-
-        .dropdown-item {
-            color: $dark-text;
-            border-radius: 6px;
-            padding: 8px 12px;
-            font-weight: 500;
-            
-            &:hover, &:focus {
-                background-color: lighten($dark-bg, 8%);
-                color: #fff;
-            }
-
-            svg {
-                width: 16px;
-                height: 16px;
-                margin-right: 8px;
-                vertical-align: text-bottom;
-                color: $dark-placeholder;
-            }
-
-            &:hover svg {
-                color: #fff;
-            }
-        }
-        
-        .dropdown-divider {
-            border-top-color: $dark-border;
-            margin: 6px 0;
-        }
-    }
-
-    .pagination {
-        margin-top: 1rem;
-        .page-item {
-            .page-link {
-                background-color: $table-bg;
-                border-color: $dark-border;
-                color: $dark-text;
-
-                &:hover {
-                    background-color: $dark-bg;
-                    border-color: $dark-border;
-                    color: #fff;
-                }
-            }
-
-            &.active .page-link {
-                background-color: #00ab55;
-                border-color: #00ab55;
-                color: #fff;
-            }
-
-            &.disabled .page-link {
-                background-color: $table-bg;
-                border-color: $dark-border;
-                color: $dark-placeholder;
-            }
-        }
-    }
 }

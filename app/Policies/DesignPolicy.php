@@ -2,10 +2,9 @@
 
 namespace App\Policies;
 
-use App\Models\Admin;
 use App\Models\Design;
 use App\Models\Customer;
-use Illuminate\Auth\Access\Response;
+
 
 class DesignPolicy
 {

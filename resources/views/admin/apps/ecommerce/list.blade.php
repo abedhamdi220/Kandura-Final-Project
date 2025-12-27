@@ -73,7 +73,8 @@
                                 <td>
                                     <div class="d-flex align-items-center">
                                         <div class="d-flex flex-column">
-                                            <span class="fw-bold text-dark">{{ $order->customer->profile->name ?? __('menu.Unknown') }}</span>
+                                            {{-- تمت إزالة text-dark ليعمل الوضع الليلي بشكل صحيح --}}
+                                            <span class="fw-bold">{{ $order->customer->profile->name ?? __('menu.Unknown') }}</span>
                                             <span class="text-muted small">{{ $order->customer->phone }}</span>
                                         </div>
                                     </div>
@@ -142,5 +143,3 @@
 </script>
 @vite(['resources/js/pages/customer-list.js'])
 @endsection
-
-

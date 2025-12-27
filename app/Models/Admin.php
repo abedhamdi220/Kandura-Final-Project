@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Traits\HasDeviceTokens;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
@@ -10,7 +11,7 @@ use Spatie\Permission\Traits\HasRoles;
 
 class Admin extends Authenticatable
 {
-    use Notifiable,HasRoles,HasApiTokens;
+    use Notifiable,HasRoles,HasApiTokens, HasDeviceTokens;
 
     protected $guard = 'admin';
 
@@ -48,5 +49,18 @@ class Admin extends Authenticatable
     {
         return $this->morphOne(Media::class, "mediable");
     }
-    
+     public function scopeSearch($query, $term)
+    {
+        if (empty($term)) {
+            return $query;
+        }
+
+        return $query->where(function ($sub) use ($term) {
+            $sub->where('email', 'like', "%{$term}%")
+                ->orWhereHas('profile', function ($p) use ($term) {
+                    $p->where('name->en', 'like', "%{$term}%")
+                        ->orWhere('name->ar', 'like', "%{$term}%");
+                });
+        });
+    }
 }

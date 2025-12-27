@@ -10,7 +10,6 @@ use App\Models\Review;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\Rules\Can;
 use Illuminate\Validation\ValidationException;
 
 class ReviewService

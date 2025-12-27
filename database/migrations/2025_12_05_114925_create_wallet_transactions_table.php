@@ -3,6 +3,9 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+// استيراد الـ Enums لاستخدام قيمها
+use App\Enums\WalletTransactionType;
+use App\Enums\WalletTransactionStatus;
 
 return new class extends Migration
 {
@@ -14,10 +17,11 @@ return new class extends Migration
         Schema::create('wallet_transactions', function (Blueprint $table) {
             $table->id();
             $table->foreignId('wallet_id')->constrained()->onDelete('cascade');
-            $table->enum('type', ['deposit', 'withdraw', 'payment', 'refund']); 
+            $table->enum('type', WalletTransactionType::values()); 
             $table->decimal('amount', 10, 2); 
             $table->string('method')->nullable(); 
-            $table->enum('status', ['pending', 'confirmed', 'failed', 'rejected'])->default('pending');
+            $table->enum('status', WalletTransactionStatus::values())
+                  ->default(WalletTransactionStatus::PENDING->value);
             $table->string('reference_id')->nullable(); 
             $table->json('meta')->nullable(); 
             $table->timestamps();

@@ -6,58 +6,49 @@ use App\Models\Customer;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use Spatie\Permission\Models\Permission;
+use App\Http\Requests\Customers\UpdateCustomerPermissionsRequest; 
 
 class CustomerManagementController extends Controller
 {
- public function index(Request $request)
-{
-        $perPage = (int) $request->get('perPage', 10);
-          $q = $request->get('q');
-        $customers = Customer::filterCustomers( $q)->paginate($perPage); 
-       
-     
-    return view('admin.customers.index', [
-        
-        'catName' => 'customers',
-        'title' => 'Customers',
-        'customers' => $customers,
-        "breadcrumbs" => ["Customers", "Index"],
-        'scrollspy' => 0,
-        'simplePage' => 0
-    ]);
-}
-
-
-public function editPermissions(Customer $customer)
-{
-$permissions = Permission::where('guard_name', 'customer')->get();
-$customerPermissions = $customer->permissions->pluck('name')->toArray();
-
-
-  return view('admin.customers.permissions', [
-  'catName' => 'customers',
-  'title' => 'customer managment',
-  'customer' => $customer,
-  'permissions' => $permissions,
-  'customerPermissions' => $customerPermissions,
-  "breadcrumbs" => ["User", "Profile"],
-  'scrollspy' => 0,
-  'simplePage' => 0
-]);
-}
-
-
-public function updatePermissions(Request $request, Customer $customer)
+  public function index(Request $request)
   {
-     $request->validate([
-     'permissions' => 'array',
-     'permissions.*' => 'exists:permissions,name',
-   ]);
+    $perPage = $request->integer('perPage', 10);
+    $q = $request->get('q');
+    
+    $customers = Customer::filterCustomers($q)->paginate($perPage);
 
+    return view('admin.customers.index', [
+      'catName'     => 'customers',
+      'title'       => 'Customers',
+      'customers'   => $customers,
+      "breadcrumbs" => ["Customers", "Index"],
+      'scrollspy'   => 0,
+      'simplePage'  => 0
+    ]);
+  }
+
+  public function editPermissions(Customer $customer)
+  {
+    $permissions = Permission::where('guard_name', 'customer')->get();
+    $customerPermissions = $customer->permissions->pluck('name')->toArray();
+
+    return view('admin.customers.permissions', [
+      'catName'             => 'customers',
+      'title'               => 'customer managment',
+      'customer'            => $customer,
+      'permissions'         => $permissions,
+      'customerPermissions' => $customerPermissions,
+      "breadcrumbs"         => ["User", "Profile"],
+      'scrollspy'           => 0,
+      'simplePage'          => 0
+    ]);
+  }
+
+  public function updatePermissions(UpdateCustomerPermissionsRequest $request, Customer $customer)
+  {
     $customer->syncPermissions($request->permissions ?? []);
 
-
     return redirect()->route('admin.customers.index')
-    ->with('success', 'Customer permissions updated successfully.');
-}
+      ->with('success', 'Customer permissions updated successfully.');
+  }
 }

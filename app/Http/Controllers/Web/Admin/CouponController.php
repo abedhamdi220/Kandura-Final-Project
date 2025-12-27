@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Web\Admin;
 
+use \App\Events\CouponCreated;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Coupon\StoreCouponRequest;
 use App\Http\Requests\Coupon\UpdateCouponRequest;
@@ -41,7 +42,8 @@ class CouponController extends Controller
 
     public function store(StoreCouponRequest $request)
     {
-        $this->couponService->createCoupon($request->validated());
+        $couponData = $this->couponService->createCoupon($request->validated());
+        event(new CouponCreated($couponData));
         return redirect()->route('coupons.index')->with('success', 'Coupon created successfully');
     }
 

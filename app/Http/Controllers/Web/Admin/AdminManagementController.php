@@ -7,50 +7,41 @@ use Illuminate\Http\Request;
 use Spatie\Permission\Models\Role;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\Web\RegisterRequest;
+use App\Http\Requests\Admin\UpdateAdminRequest; // New Request
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\Rule;
-
 
 class AdminManagementController extends Controller
 {
-  public function index(Request $request)
-{
-    $perPage = (int) $request->get('perPage', 7); 
-    $perPage = max(1, min($perPage, 200)); 
-    $q = $request->get('q');
+    public function index(Request $request)
+    {
+        $perPage = $request->integer('perPage', 7);
+        $perPage = max(1, min($perPage, 200));
+        
+        $admins = Admin::with(['profile', 'media', 'roles'])
+            ->where('is_super_admin', false)
+            ->search($request->get('q')) 
+            ->orderBy('created_at', 'desc')
+            ->paginate($perPage)
+            ->withQueryString();
 
-    $query = Admin::with(['profile', 'media', 'roles'])
-                  ->where('is_super_admin', false);
-    if (!empty($q)) {
-        $query->where(function($sub) use ($q) {
-            $sub->where('email', 'like', "%{$q}%")
-                ->orWhereHas('profile', function($p) use ($q) {
-                    $p->where('name->en', 'like', "%{$q}%")
-                      ->orWhere('name->ar', 'like', "%{$q}%");
-                });
-        });
+        return view("admin.apps.admin-management.index", [
+            'admins'      => $admins,
+            'catName'     => 'app',
+            'title'       => 'Admin Management',
+            "breadcrumbs" => ["Apps", "Admins"],
+            'scrollspy'   => 0,
+            'simplePage'  => 0
+        ]);
     }
-    $query->orderBy('created_at', 'desc');
-    $admins = $query->paginate($perPage)->withQueryString();
-
-    return view("admin.apps.admin-management.index", [
-        'admins' => $admins,
-        'catName' => 'app',
-        'title' => 'Admin Management',
-        "breadcrumbs" => ["Apps", "Admins"],
-        'scrollspy' => 0,
-        'simplePage' => 0
-    ]);
-}
 
     public function create()
     {
         return view('admin.apps.admin-management.create', [
-            'catName' => 'app',
-            'title' => 'Create Admin',
+            'catName'     => 'app',
+            'title'       => 'Create Admin',
             "breadcrumbs" => ["Apps", "Admins", "Create"],
-            'scrollspy' => 0,
-            'simplePage' => 0
+            'scrollspy'   => 0,
+            'simplePage'  => 0
         ]);
     }
 
@@ -59,8 +50,8 @@ class AdminManagementController extends Controller
         $cred = $request->validated();
 
         $admin = Admin::create([
-            'email' => $cred['email'],
-            'password' => Hash::make($cred['password']),
+            'email'          => $cred['email'],
+            'password'       => Hash::make($cred['password']),
             'is_super_admin' => false,
         ]);
 
@@ -83,33 +74,31 @@ class AdminManagementController extends Controller
     public function edit(Admin $admin)
     {
         return view('admin.apps.admin-management.edit', [
-            'admin' => $admin,
-            'catName' => 'admins',
-            'title' => 'Edit Admin',
-             'currentAdminId' => $admin->id,
-            "breadcrumbs" => ["Apps", "Admins", "Edit"],
-            'scrollspy' => 0,
-            'simplePage' => 0
+            'admin'          => $admin,
+            'catName'        => 'admins',
+            'title'          => 'Edit Admin',
+            'currentAdminId' => $admin->id,
+            "breadcrumbs"    => ["Apps", "Admins", "Edit"],
+            'scrollspy'      => 0,
+            'simplePage'     => 0
         ]);
     }
 
-    public function update(Request $request, Admin $admin)
+    public function update(UpdateAdminRequest $request, Admin $admin)
     {
-        $request->validate([
-            'name' => 'required|string|max:255',
-            'email' => ['required', 'email', Rule::unique('admins')->ignore($admin->id)],
-            'password' => 'nullable|min:8|confirmed',
-        ]);
-        $admin->email = $request['email'];
-        if ($request->filled('password')) {
-            $admin->password = Hash::make($request['password']);
+        $data = $request->validated();
+
+        $admin->email = $data['email'];
+        
+        if (!empty($data['password'])) {
+            $admin->password = Hash::make($data['password']);
         }
         $admin->save();
 
         $admin->profile()->update([
             'name' => [
-                'en' => $request['name'],
-                'ar' => $request['name'],
+                'en' => $data['name'],
+                'ar' => $data['name'],
             ]
         ]);
 

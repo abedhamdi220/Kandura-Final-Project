@@ -63,20 +63,22 @@
                                                         <tr>
                                                             <td>{{ $transaction->created_at->format('d M Y, h:i A') }}</td>
                                                             <td>
-                                                                @if($transaction->type == 'deposit')
+                                                                {{-- FIX: Access ->value because type is an Enum object --}}
+                                                                @if($transaction->type->value === 'deposit')
                                                                     <span class="badge badge-light-success">{{ __('menu.deposit') }}</span>
-                                                                @elseif($transaction->type == 'withdraw')
+                                                                @elseif($transaction->type->value === 'withdraw')
                                                                     <span class="badge badge-light-danger">{{ __('menu.withdraw') }}</span>
-                                                                @elseif($transaction->type == 'payment')
+                                                                @elseif($transaction->type->value === 'payment')
                                                                     <span class="badge badge-light-warning">{{ __('menu.payment') }}</span>
                                                                 @else
-                                                                    <span class="badge badge-light-info">{{ ucfirst($transaction->type) }}</span>
+                                                                    <span class="badge badge-light-info">{{ ucfirst($transaction->type->value) }}</span>
                                                                 @endif
                                                             </td>
                                                             <td>{{ ucfirst($transaction->method) }}</td>
                                                             <td>{{ $transaction->meta['descriptions'] ?? ($transaction->meta['description'] ?? __('menu.na')) }}</td>
                                                             <td class="text-end">
-                                                                @if($transaction->type == 'deposit')
+                                                                {{-- FIX: Access ->value for comparison --}}
+                                                                @if($transaction->type->value === 'deposit')
                                                                     <span class="text-success">+ ${{ number_format($transaction->amount, 2) }}</span>
                                                                 @else
                                                                     <span class="text-danger">- ${{ number_format($transaction->amount, 2) }}</span>
