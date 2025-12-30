@@ -88,7 +88,7 @@ class WalletController extends Controller
                 $customer,
                 $request->amount,
                 $request->description ?? 'Deposit by Admin',
-                'admin_deposit',
+                WalletTransactionType::DEPOSIT->value,
                 auth('admin')->id(),
                 'admin'
             );
@@ -111,7 +111,7 @@ class WalletController extends Controller
                 $customer,
                 $request->amount,
                 $request->description ?? 'Withdraw by Admin',
-                'admin_withdraw',
+                 WalletTransactionType::WITHDRAW->value,
                 auth('admin')->id(),
                 'admin'
             );

@@ -44,7 +44,7 @@ class ReviewController extends Controller
             return api_error($e->getMessage(), 400);
         }
     }
-    public function delete(Review $review)
+    public function destroy(Review $review)
     {
         try {
             $review = $this->reviewService->deleteReview(Auth::guard('customer')->user(),$review);

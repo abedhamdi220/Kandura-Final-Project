@@ -12,7 +12,7 @@ class FirebaseNotificationService
     protected $messaging;
     public function __construct()
     {
-        $credentialsPath = env('FIREBASE_CREDENTIALS');
+       $credentialsPath = config('services.firebase.credentials');
         $factory = (new Factory())->withServiceAccount($credentialsPath);
         $this->messaging = $factory->createMessaging();
     }

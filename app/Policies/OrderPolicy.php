@@ -2,9 +2,11 @@
 
 namespace App\Policies;
 
-use App\Models\Order;
-use App\Models\Customer;
 use App\Enums\OrderStatus;
+use App\Enums\PaymentMethod;
+use App\Enums\PaymentStatus;
+use App\Models\Customer;
+use App\Models\Order;
 
 class OrderPolicy
 {
@@ -40,13 +42,16 @@ class OrderPolicy
     public function update(Customer $customer, Order $order): bool
     {
 
-        return $customer->id === $order->customer_id && $order->status === OrderStatus::PENDING;
+        return $customer->id === $order->customer_id && $order->status === OrderStatus::PENDING
+            && $order->payment_method === PaymentMethod::CASH && $order->payment_status === PaymentStatus::UNPAID;
     }
 
     public function delete(Customer $customer, Order $order): bool
     {
-     
-        return $customer->id === $order->customer_id && $order->status === OrderStatus::PENDING;
+
+        return $customer->id === $order->customer_id
+            && $order->status === OrderStatus::PENDING
+            && $order->payment_status === PaymentStatus::UNPAID;
     }
 
     public function restore(Customer $customer, Order $order): bool

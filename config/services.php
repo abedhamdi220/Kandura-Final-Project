@@ -2,6 +2,9 @@
 
 return [
 
+    'firebase' => [
+    'credentials' => env('FIREBASE_CREDENTIALS', base_path('storage/app/firebase/fcm-key.json')),
+],
     /*
     |--------------------------------------------------------------------------
     | Third Party Services

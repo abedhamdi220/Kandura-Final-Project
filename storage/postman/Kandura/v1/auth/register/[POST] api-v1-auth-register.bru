@@ -1,0 +1,31 @@
+meta {
+  name: [POST] api/v1/auth/register
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/api/v1/auth/register
+  body: json
+  auth: inherit
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+body:json {
+  {
+      "name": [],
+      "phone": "phone sample value",
+      "password": "password sample value",
+      "profile_image": "profile_image sample value",
+      "name.en": "name.en sample value",
+      "name.ar": "name.ar sample value"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

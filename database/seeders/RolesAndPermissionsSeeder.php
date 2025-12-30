@@ -71,6 +71,7 @@ class RolesAndPermissionsSeeder extends Seeder
             'reviews.create-own',
             'reviews.view-own',
             'reviews.delete-own',
+            'reviews.update-own',
 
             // Wallet
             'wallet.view',

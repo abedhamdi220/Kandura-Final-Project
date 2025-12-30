@@ -1,0 +1,36 @@
+meta {
+  name: [GET] api/v1/shop/orders
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/v1/shop/orders
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{auth_token}}
+}
+
+body:json {
+  {
+      "search": "search sample value",
+      "status": "status sample value",
+      "date_from": "date_from sample value",
+      "date_to": "date_to sample value",
+      "min_total": 23,
+      "max_total": 24,
+      "design_id": "design_id sample value"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

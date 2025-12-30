@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Api;
+namespace App\Http\Controllers\Api\Customer;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
@@ -67,4 +67,5 @@ class DeviceTokenController extends Controller
         }
         return response()->json(['status' => true, 'message' => 'Token removed successfully']);
     }
+    
 }

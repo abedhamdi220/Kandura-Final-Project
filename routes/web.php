@@ -10,11 +10,13 @@ use App\Http\Controllers\Web\Admin\CustomerManagementController;
 use App\Http\Controllers\Web\Admin\DashboardController;
 use App\Http\Controllers\Web\Admin\DesignController;
 use App\Http\Controllers\Web\Admin\DesignOptionController;
+use App\Http\Controllers\Web\Admin\InvoiceController;
 use App\Http\Controllers\Web\Admin\OrderController;
 use App\Http\Controllers\Web\Admin\WalletController;
 use App\Http\Controllers\Web\Auth\BoxedAuthController;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Route;
+
 
 Route::get('/checkout/success', [CheckoutController::class, 'success'])->name('checkout.success');
 Route::get('/checkout/cancel', [CheckoutController::class, 'cancel'])->name('checkout.cancel');
@@ -28,9 +30,9 @@ Route::get('/language/{locale}', function ($locale) {
     if (!in_array($locale, ['en', 'ar'])) {
         abort(400, 'Language not supported');
     }
-     session()->put('locale', $locale);
+    session()->put('locale', $locale);
     App::setLocale($locale);
-   
+
     return redirect()->back();
 })->name('language');
 
@@ -57,10 +59,23 @@ Route::middleware(['admin'])->group(function () {
 
         Route::resource('addresses', AddressController::class)
             ->only(['index']);
-          
+
         Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
         Route::get('/orders/{id}', [OrderController::class, 'show'])->name('orders.show');
         Route::post('/orders/{id}/status', [OrderController::class, 'updateStatus'])->name('orders.updateStatus');
+        
+        // --- تصحيح مسارات الفواتير ---
+        // 1. تم تعديل مسار المعاينة ليستخدم {invoice} ليتطابق مع InvoiceController@preview
+        Route::get('/invoices/{invoice}/preview', [InvoiceController::class, 'preview'])->name('invoice.preview');
+        
+        // 2. مسار الإرسال يعتمد على Order حسب الكود الأصلي، وهذا صحيح
+        Route::post('/orders/{order}/invoice/send', [InvoiceController::class, 'send'])->name('invoice.send');
+        
+        Route::get('invoices', [InvoiceController::class, 'index'])->name('invoices.index');
+        
+        // 3. تم تفعيل هذا المسار لأنه مستخدم في القائمة
+        Route::get('/invoice/{order}/{hash}', [InvoiceController::class, 'downloadPublic'])->name('invoice.download.public');
+
 
         Route::middleware(['role:super_admin'])->group(function () {
             Route::resource('admins', AdminManagementController::class);
@@ -72,13 +87,13 @@ Route::middleware(['admin'])->group(function () {
             Route::put('/customers/{customer}/permissions', [CustomerManagementController::class, 'updatePermissions'])->name('customers.update_permissions');
         });
 
-         Route::prefix('wallets')->group(function () {
+        Route::prefix('wallets')->group(function () {
             Route::get('/', [WalletController::class, 'index'])->name('wallet.index');
-            Route::get('/{id}/history', [WalletController::class, 'show'])->name('wallet.show'); 
-            
+            Route::get('/{id}/history', [WalletController::class, 'show'])->name('wallet.show');
+
             Route::get('/{id}/deposit', [WalletController::class, 'depositView'])->name('wallet.deposit.view');
             Route::get('/{id}/withdraw', [WalletController::class, 'withdrawView'])->name('wallet.withdraw.view');
-            
+
             Route::post('/deposit', [WalletController::class, 'deposit'])->name('wallet.deposit');
             Route::post('/withdraw', [WalletController::class, 'withdraw'])->name('wallet.withdraw');
         });

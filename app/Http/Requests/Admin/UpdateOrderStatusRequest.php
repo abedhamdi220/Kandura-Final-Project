@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Requests\Orders;
+namespace App\Http\Requests\Admin;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rules\Enum;

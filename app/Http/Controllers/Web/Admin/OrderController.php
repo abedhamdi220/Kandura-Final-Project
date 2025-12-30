@@ -2,12 +2,13 @@
 
 namespace App\Http\Controllers\Web\Admin;
 
-use App\Events\OrderStatusUpdated;
-use App\Models\Order;
 use App\Enums\OrderStatus;
-use Illuminate\Http\Request;
+use App\Events\OrderStatusUpdated;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Orders\UpdateOrderStatusRequest; 
+use App\Http\Requests\Admin\UpdateOrderStatusRequest;
+use App\Models\Order;
+use Illuminate\Http\Request;
+
 
 class OrderController extends Controller
 {

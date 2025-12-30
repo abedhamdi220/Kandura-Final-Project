@@ -1,0 +1,38 @@
+meta {
+  name: [GET] api/v1/shop/designs
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/v1/shop/designs
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{auth_token}}
+}
+
+body:json {
+  {
+      "page": "page sample value",
+      "per_page": "per_page sample value",
+      "mine": false,
+      "others": false,
+      "search": "search sample value",
+      "min_price": 32,
+      "max_price": 25,
+      "size_id": "size_id sample value",
+      "option_id": "option_id sample value"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

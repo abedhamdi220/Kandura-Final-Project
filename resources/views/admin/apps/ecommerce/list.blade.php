@@ -38,7 +38,7 @@
                                 <option value="">{{ __('menu.All Statuses') }}</option>
                                 @foreach($statuses as $status)
                                     <option value="{{ $status }}" {{ request('status') == $status ? 'selected' : '' }}>
-                                        {{ ucfirst($status) }}
+                                        {{ $status }}
                                     </option>
                                 @endforeach
                             </select>
@@ -55,6 +55,7 @@
                     <table class="table table-hover mb-0">
                         <thead>
                             <tr>
+                                <th>{{ __('menu.Order Number') }}</th>
                                 <th>{{ __('menu.Order ID') }}</th>
                                 <th>{{ __('menu.Customer') }}</th>
                                 <th>{{ __('menu.Items') }}</th>
@@ -79,6 +80,7 @@
                                         </div>
                                     </div>
                                 </td>
+                                 <td><span class="badge badge-light-secondary">{{ $order->order_number }}</span></td>
                                 <td><span class="badge badge-light-secondary">{{ $order->items_count }}</span></td>
                                 <td><span class="fw-bold">{{ number_format($order->grand_total, 2) }}</span></td>
                                 <td>
@@ -93,7 +95,7 @@
                                             default => 'badge-light-secondary'
                                         };
                                     @endphp
-                                    <span class="badge {{ $badgeClass }}">{{ ucfirst($order->status) }}</span>
+                                    <span class="badge {{ $badgeClass }}">{{ $order->status }}</span>
                                 </td>
                                 <td>{{ $order->created_at->format('Y/m/d H:i') }}</td>
                                 <td class="text-center">

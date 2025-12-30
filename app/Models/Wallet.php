@@ -12,7 +12,6 @@ class Wallet extends Model
 {
   protected $fillable = ['customer_id', 'balance'];
 
-  // Casting balance to double ensures PHP treats it as a float/number, not string
   protected $casts = [
       'balance' => 'double',
   ];
@@ -29,7 +28,6 @@ class Wallet extends Model
 
   public function addBalance($amount, $description = null, $referenceType = null, $referenceId = null, $method = 'system')
   {
-    // Rounding helps avoid floating point precision errors
     $this->balance = round($this->balance + $amount, 2);
     $this->save();
 
@@ -40,7 +38,7 @@ class Wallet extends Model
     ];
 
     $this->transactions()->create([
-      'type' => WalletTransactionType::DEPOSIT->value, // Use Enum value explicitly
+      'type' => WalletTransactionType::DEPOSIT->value, 
       'amount' => $amount,
       'method' => $method,
       'status' => WalletTransactionStatus::CONFIRMED->value,
@@ -51,7 +49,6 @@ class Wallet extends Model
 
   public function deductBalance($amount, $description = null, $type = null, $referenceType = null, $referenceId = null, $method = 'system')
   {
-    // Use default value if null, ensuring we get the Enum Value
     $typeValue = $type ?? WalletTransactionType::WITHDRAW->value;
 
     if ($this->balance < $amount) {
