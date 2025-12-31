@@ -5,9 +5,10 @@ namespace App\Http\Controllers\Web\Admin;
 use App\Models\Admin;
 use Illuminate\Http\Request;
 use Spatie\Permission\Models\Role;
+use Spatie\Permission\Models\Permission; 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\Web\RegisterRequest;
-use App\Http\Requests\Admin\UpdateAdminRequest; // New Request
+use App\Http\Requests\Admin\UpdateAdminRequest;
 use Illuminate\Support\Facades\Hash;
 
 class AdminManagementController extends Controller
@@ -113,5 +114,32 @@ class AdminManagementController extends Controller
         $admin->profile()->delete();
         $admin->delete();
         return redirect()->route('admin.admins.index')->with('success', 'Admin deleted successfully.');
+    }
+
+ 
+    public function editPermissions(Admin $admin)
+    {
+        $permissions = Permission::where('guard_name', 'admin')->get();
+        
+        $adminPermissions = $admin->permissions->pluck('name')->toArray();
+
+        return view('admin.apps.admin-management.permissions', [
+            'catName'          => 'admins',
+            'title'            => 'Manage Permissions',
+            'admin'            => $admin,
+            'permissions'      => $permissions,
+            'adminPermissions' => $adminPermissions,
+            "breadcrumbs"      => ["Apps", "Admins", "Permissions"],
+            'scrollspy'        => 0,
+            'simplePage'       => 0
+        ]);
+    }
+
+    public function updatePermissions(Request $request, Admin $admin)
+    {
+        $admin->syncPermissions($request->permissions ?? []);
+
+        return redirect()->route('admin.admins.index')
+            ->with('success', 'Admin permissions updated successfully.');
     }
 }

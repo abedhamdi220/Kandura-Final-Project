@@ -64,21 +64,18 @@ Route::middleware(['admin'])->group(function () {
         Route::get('/orders/{id}', [OrderController::class, 'show'])->name('orders.show');
         Route::post('/orders/{id}/status', [OrderController::class, 'updateStatus'])->name('orders.updateStatus');
         
-        // --- تصحيح مسارات الفواتير ---
-        // 1. تم تعديل مسار المعاينة ليستخدم {invoice} ليتطابق مع InvoiceController@preview
         Route::get('/invoices/{invoice}/preview', [InvoiceController::class, 'preview'])->name('invoice.preview');
-        
-        // 2. مسار الإرسال يعتمد على Order حسب الكود الأصلي، وهذا صحيح
         Route::post('/orders/{order}/invoice/send', [InvoiceController::class, 'send'])->name('invoice.send');
-        
         Route::get('invoices', [InvoiceController::class, 'index'])->name('invoices.index');
-        
-        // 3. تم تفعيل هذا المسار لأنه مستخدم في القائمة
         Route::get('/invoice/{order}/{hash}', [InvoiceController::class, 'downloadPublic'])->name('invoice.download.public');
 
 
         Route::middleware(['role:super_admin'])->group(function () {
+     
             Route::resource('admins', AdminManagementController::class);
+    
+            Route::get('/admins/{admin}/permissions', [AdminManagementController::class, 'editPermissions'])->name('admins.edit_permissions');
+            Route::put('/admins/{admin}/permissions', [AdminManagementController::class, 'updatePermissions'])->name('admins.update_permissions');
         });
 
         Route::middleware(['permission:users.manage'])->group(function () {

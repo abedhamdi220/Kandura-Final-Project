@@ -1,0 +1,145 @@
+/* Dark Mode Styles - Permissions Page
+   المسار: resources/scss/dark/assets/apps/permissions-dark.scss
+*/
+
+$dark-bg: #191e3a;
+$dark-card: #0e1726;
+$dark-border: #3b3f5c;
+$dark-text: #bfc9d4;
+$dark-placeholder: #888ea8;
+
+body.dark, body.layout-dark {
+    
+    --perm-card-bg: #0e1726;
+    --perm-card-border: #3b3f5c;
+    --perm-header-bg: #191e3a;
+    --perm-text-main: #bfc9d4;
+    --perm-text-secondary: #e0e6ed;
+    --perm-text-muted: #888ea8;
+    --perm-switch-hover: #1b2e4b;
+    --perm-input-bg: #191e3a;
+    --perm-input-border: #3b3f5c;
+    --perm-footer-bg: #0e1726;
+    --perm-footer-border: #3b3f5c;
+
+    /* تحسينات الكروت */
+    .permission-group-card {
+        background: var(--perm-card-bg);
+        border: 1px solid var(--perm-card-border);
+        border-radius: 12px;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        transition: all 0.3s ease;
+        height: 100%;
+        overflow: hidden;
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+            border-color: #4361ee;
+        }
+    }
+
+    /* رأس الكرت */
+    .group-header {
+        background-color: var(--perm-header-bg);
+        padding: 15px 20px;
+        border-bottom: 1px solid var(--perm-card-border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .group-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #fff; /* أبيض ناصع للعناوين في الدارك مود */
+        margin: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-transform: capitalize;
+    }
+
+    /* جسم الكرت */
+    .group-body {
+        padding: 20px;
+    }
+
+    /* تصميم الـ Toggle Switch */
+    .custom-switch {
+        display: flex;
+        align-items: center;
+        margin-bottom: 12px;
+        padding: 8px;
+        border-radius: 8px;
+        transition: background-color 0.2s;
+
+        &:hover {
+            background-color: var(--perm-switch-hover);
+        }
+    }
+
+    .permission-label {
+        font-weight: 500;
+        color: var(--perm-text-secondary);
+        cursor: pointer;
+        user-select: none;
+        text-transform: capitalize;
+        font-size: 0.9rem;
+        
+        small.text-muted {
+            color: $dark-placeholder !important;
+        }
+    }
+
+    /* شريط البحث */
+    .search-input {
+        padding: 12px 45px;
+        border-radius: 10px;
+        border: 1px solid var(--perm-input-border);
+        background-color: var(--perm-input-bg);
+        width: 100%;
+        font-size: 1rem;
+        transition: border-color 0.3s;
+        color: var(--perm-text-main);
+
+        &::placeholder {
+            color: $dark-placeholder;
+        }
+
+        &:focus {
+            border-color: #4361ee;
+            box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.1);
+            outline: none;
+            background-color: var(--perm-input-bg);
+        }
+    }
+
+    .search-icon {
+        color: var(--perm-text-muted);
+    }
+
+    /* الشارات */
+    .badge-count {
+        background: #3b3f5c;
+        color: #bfc9d4;
+        font-size: 0.75rem;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-left: 5px;
+    }
+    
+    /* الشريط السفلي العائم */
+    .permission-footer {
+        background-color: var(--perm-footer-bg) !important;
+        border-top: 1px solid var(--perm-footer-border) !important;
+    }
+
+    /* نصوص عامة */
+    .text-dark {
+        color: #bfc9d4 !important; /* عكس اللون الداكن ليكون فاتحاً في الدارك مود */
+    }
+    .text-muted {
+        color: $dark-placeholder !important;
+    }
+}

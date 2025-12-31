@@ -1,12 +1,11 @@
 @extends('layouts.app')
 
 @section('styles')
-
 <link rel="stylesheet" href="{{asset('plugins/src/bootstrap-touchspin/jquery.bootstrap-touchspin.min.css')}}">
 <link rel="stylesheet" href="{{asset('plugins/src/glightbox/glightbox.min.css')}}">
 <link rel="stylesheet" href="{{asset('plugins/src/splide/splide.min.css')}}">
-<!-- Adding Bootstrap Icons if not already present for stars -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
 
 @vite(['resources/scss/light/assets/components/tabs.scss'])
 @vite(['resources/scss/light/assets/components/accordions.scss'])
@@ -16,223 +15,325 @@
 @vite(['resources/scss/dark/assets/apps/ecommerce-details.scss'])
 
 <style>
-    /* تنسيقات خاصة للوضع الليلي لأن هذا الملف لا يرث customer-list.scss */
-    .card-review {
-        background-color: #f8f9fa; /* فاتح افتراضي */
-        border: none;
-    }
-    
-    body.dark .card-review, body.layout-dark .card-review {
-        background-color: #1b2e4b; /* داكن للوضع الليلي */
-        color: #bfc9d4;
+    :root {
+        --custom-card-bg: #ffffff;
+        --custom-text-main: #3b3f5c;
+        --custom-text-muted: #888ea8;
+        --custom-border: #e0e6ed;
+        --custom-review-bg: #f9f9f9;
+        --custom-info-box-bg: #f8f9fa;
     }
 
-    body.dark .text-dark, body.layout-dark .text-dark {
-        color: #bfc9d4 !important; /* تحويل النصوص الداكنة إلى فاتحة */
+    body.dark, body.layout-dark {
+        --custom-card-bg: #191e3a; 
+        --custom-text-main: #bfc9d4;
+        --custom-text-muted: #888ea8;
+        --custom-border: #1b2e4b;
+        --custom-review-bg: #0e1726; /
+        --custom-info-box-bg: #0e1726;
+    }
+    .widget-content-area {
+        background-color: var(--custom-card-bg);
+        color: var(--custom-text-main);
+    }
+
+    .product-title {
+        color: var(--custom-text-main) !important;
+        font-weight: 700;
+    }
+
+    .product-price {
+        color: #00ab55; 
+        font-weight: 800;
+    }
+
+    .info-box-item {
+        background-color: var(--custom-info-box-bg);
+        border: 1px solid var(--custom-border);
+        border-radius: 8px;
+        padding: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .info-box-item:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .info-label {
+        color: var(--custom-text-muted);
+        font-size: 0.85rem;
+        margin-bottom: 0.25rem;
+        display: block;
+    }
+
+    .info-value {
+        color: var(--custom-text-main);
+        font-weight: 600;
+        font-size: 1rem;
+    }
+
+    .card-review {
+        background-color: var(--custom-review-bg);
+        border: 1px solid var(--custom-border);
+        border-radius: 8px;
     }
     
-    body.dark .bg-light, body.layout-dark .bg-light {
-        background-color: #1b2e4b !important;
+    .card-review .review-author {
+        color: var(--custom-text-main);
+    }
+    
+    .card-review .review-text {
+        color: var(--custom-text-main);
+    }
+
+    .splide__slide img {
+        border-radius: 12px;
+        width: 100%;
+        object-fit: contain; 
+        max-height: 500px;
+    }
+    
+    .thumbnail-img {
+        border: 2px solid transparent;
+        border-radius: 8px;
+        transition: border-color 0.2s;
+    }
+    
+    .splide__slide.is-active .thumbnail-img {
+        border-color: #4361ee;
+    }
+
+    hr {
+        border-color: var(--custom-border);
     }
 </style>
 @endsection
 
 @section('content')
-<div class="row layout-top-spacing">
-
-    <div class="col-xxl-12 col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-4">
-
-        <div class="widget-content widget-content-area br-8">
-
-            <div class="row justify-content-center">
-                <div class="col-xxl-5 col-xl-6 col-lg-7 col-md-7 col-sm-9 col-12 pe-3">
-
-                    <div id="design-media-slider" class="splide">
-                        <div class="splide__track">
-                            <ul class="splide__list">
-                                @forelse ($design->media as $mediaItem)
-                                <li class="splide__slide">
-                                    <a href="{{ $mediaItem->getUrl() }}" class="glightbox" data-gallery="gallery">
-                                        <img src="{{ $mediaItem->getUrl() }}" class="img-fluid" alt="  {{ __('menu.Design Image') }}">
-                                    </a>
-                                </li>
-                                @empty
-                                <li class="splide__slide">
-                                    <img src="https://placehold.co/600x400/D9D9D9/333333?text=لا+يوجد+صورة" class="img-fluid" alt="{{ __('menu.No Design Images') }}">
-                                </li>
-                                @endforelse
-                            </ul>
-                        </div>
-                    </div>
-                    <div id="design-media-thumbnails" class="splide mt-3">
-                        <div class="splide__track">
-                            <ul class="splide__list">
-                                @forelse ($design->media as $mediaItem)
-                                <li class="splide__slide">
-                                    <img src="{{ $mediaItem->getUrl('thumb') }}" class="img-fluid border rounded cursor-pointer" alt="صورة مصغرة">
-                                </li>
-                                @empty
-                                <li class="splide__slide">
-                                    <img src="https://placehold.co/100x70/D9D9D9/333333?text=صورة+بديلة" class="img-fluid border rounded" alt="صورة مصغرة بديلة">
-                                </li>
-                                @endforelse
-                            </ul>
-                        </div>
-                    </div>
+<div class="layout-px-spacing">
+    
+    <div class="row layout-top-spacing">
+        
+        <div class="col-12 mb-4">
+            <div class="d-flex justify-content-between align-items-center">
+                <div>
+                    <h3 class="fw-bold mb-0 text-truncate" style="max-width: 80vw;">{{ $design->name }}</h3>
+                    <nav class="breadcrumb-style-one" aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0 p-0 bg-transparent">
+                            <li class="breadcrumb-item"><a href="{{ route('admin.designs.index') }}">{{ __('menu.Designs Managament') }}</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">#{{ $design->id }}</li>
+                        </ol>
+                    </nav>
                 </div>
+                <a href="{{ route('admin.designs.index') }}" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left"></i> {{ __('menu.Back') }}
+                </a>
+            </div>
+        </div>
 
-                <div class="col-xxl-7 col-xl-6 col-lg-5 col-md-5 col-sm-9 col-12 mt-sm-0 mt-3 align-self-center">
+        <div class="col-xxl-12 col-xl-12 col-lg-12 col-md-12 col-sm-12 mb-4">
+            <div class="widget-content widget-content-area br-8 p-4">
 
-                    <div class="product-details-content">
-                        <h3 class="product-title mb-3">{{ $design->name }}</h3>
-
-                        <div class="review mb-3">
-                            <p class="meta-price mb-0"><strong class="text-primary h2">{{ number_format($design->total_price, 2) }} {{ __('menu.SAR') }}</strong></p>
-                            <!-- Average Rating Display Summary -->
-                            @if($design->reviews->count() > 0)
-                                <div class="d-flex align-items-center mt-2">
-                                    <span class="text-warning me-2">
-                                        <i class="bi bi-star-fill"></i> {{ number_format($design->reviews->avg('rating'), 1) }}
-                                    </span>
-                                    <span class="text-muted">({{ $design->reviews->count() }} {{ __('menu.Reviews') }})</span>
-                                </div>
-                            @endif
-                        </div>
-                        <p class="product-text mb-4">{{ $design->description }}</p>
-
-                        <hr class="mb-4">
-
-                        <div class="d-flex align-items-center mb-4">
-                            <div class="product-quantity me-4">
-                                <ul class="list-unstyled">
-                                    <li class="d-flex justify-content-between align-items-center mb-2">
-                                        <span><i class="bi bi-person-fill me-2 text-primary"></i> {{ __('menu.Customer Name') }}:</span>
-                                        {{-- إزالة text-dark للسماح بالتكيف --}}
-                                        <strong>{{ $design->customer->name ??   __('menu.Empty') }}</strong>
+                <div class="row">
+                    <div class="col-lg-6 col-md-12 mb-4 mb-lg-0">
+                        <div id="design-media-slider" class="splide main-slider mb-2">
+                            <div class="splide__track">
+                                <ul class="splide__list">
+                                    @forelse ($design->media as $mediaItem)
+                                    <li class="splide__slide">
+                                        <a href="{{ $mediaItem->getUrl() }}" class="glightbox" data-gallery="gallery">
+                                            <img src="{{ $mediaItem->getUrl() }}" alt="{{ __('menu.Design Image') }}">
+                                        </a>
                                     </li>
-                                    <li class="d-flex justify-content-between align-items-center mb-2">
-                                        <span><i class="bi bi-fullscreen-exit me-2 text-primary"></i> {{ __('menu.Size') }}:</span>
-                                        <strong>{{ $design->size->name ??   __('menu.Empty') }}</strong>
+                                    @empty
+                                    <li class="splide__slide">
+                                        <img src="https://placehold.co/600x400/e0e6ed/3b3f5c?text={{ __('menu.No photo') }}" alt="No Image">
                                     </li>
-                                    <li class="d-flex justify-content-between align-items-center mb-2">
-                                        <span><i class="bi bi-palette-fill me-2 text-primary"></i> {{ __('menu.Design Options') }}:</span>
-                                        <strong>{{ $design->options->pluck('name')->implode(', ') ?: __('menu.Empty')  }}</strong>
-                                    </li>
-                                    <li class="d-flex justify-content-between align-items-center mb-2">
-                                        <span><i class="bi bi-calendar-check-fill me-2 text-primary"></i> {{ __('menu.Date Of Creat') }}:</span>
-                                        <strong>{{ $design->created_at }}</strong>
-                                    </li>
+                                    @endforelse
                                 </ul>
                             </div>
                         </div>
-
-                    </div>
-                </div>
-            </div>
-            <div class="product-information-tabs mt-5">
-
-                <div class="row">
-                    <div class="col-xxl-12 col-xl-12 col-lg-12 col-md-12 col-sm-12">
-                        <div class="default-accordion accordion-shadow">
-                            <div class="accordion" id="DesignDetailsAccordion">
-
-                                <div class="accordion-item">
-                                    <h2 class="accordion-header" id="headingOne">
-                                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
-                                            {{ __('menu.Design Notes') }}
-                                        </button>
-                                    </h2>
-                                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#DesignDetailsAccordion">
-                                        <div class="accordion-body">
-                                            <p>{{ $design->notes ??  __('menu.Thers Is No Aadditional Note For This Design') }}</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="accordion-item">
-                                    <h2 class="accordion-header" id="headingTwo">
-                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
-                                            {{ __('menu.Customer Information') }}
-                                        </button>
-                                    </h2>
-                                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#DesignDetailsAccordion">
-                                        <div class="accordion-body">
-                                            @if ($design->customer)
-                                            <ul class="list-unstyled">
-                                                <li><strong>{{ __('menu.Name') }}:</strong> {{ $design->customer->name }}</li>
-                                                <li><strong> {{ __('menu.email') }}:</strong> {{ $design->customer->email ??  __('menu.Unknown')  }}</li>
-                                                <li><strong> {{ __('menu.phone') }}:</strong> {{ $design->customer->phone ??  __('menu.Unknown')  }}</li>
-                                            </ul>
-                                            @else
-                                            <p> {{ __('menu.There Is No Customer Information') }}.</p>
-                                            @endif
-                                        </div>
-                                    </div>
-                                </div>
-
-                                {{-- قسم التقييمات الجديد --}}
-                                <div class="accordion-item">
-                                    <h2 class="accordion-header" id="headingReviews">
-                                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseReviews" aria-expanded="false" aria-controls="collapseReviews">
-                                            {{ __('menu.Reviews') }} 
-                                            @if($design->reviews->count() > 0)
-                                                <span class="badge badge-light-primary ms-2">{{ $design->reviews->count() }}</span>
-                                            @endif
-                                        </button>
-                                    </h2>
-                                    <div id="collapseReviews" class="accordion-collapse collapse" aria-labelledby="headingReviews" data-bs-parent="#DesignDetailsAccordion">
-                                        <div class="accordion-body">
-                                            @forelse($design->reviews as $review)
-                                                {{-- استخدام كلاس card-review بدلاً من bg-light --}}
-                                                <div class="card mb-3 shadow-sm card-review">
-                                                    <div class="card-body p-3">
-                                                        <div class="d-flex justify-content-between align-items-start mb-2">
-                                                            <div>
-                                                                <h6 class="fw-bold mb-0">
-                                                                    {{ $review->customer->name ?? $review->customer->profile->name ?? __('menu.Unknown') }}
-                                                                </h6>
-                                                                <small class="text-muted">{{ $review->created_at->format('Y-m-d H:i') }}</small>
-                                                            </div>
-                                                            <div class="text-warning">
-                                                                @for($i = 1; $i <= 5; $i++)
-                                                                    @if($i <= $review->rating)
-                                                                        <i class="bi bi-star-fill"></i>
-                                                                    @else
-                                                                        <i class="bi bi-star"></i>
-                                                                    @endif
-                                                                @endfor
-                                                            </div>
-                                                        </div>
-                                                        {{-- إزالة text-dark --}}
-                                                        <p class="mb-0">{{ $review->comment }}</p>
-                                                    </div>
-                                                </div>
-                                            @empty
-                                                <div class="text-center py-4">
-                                                    <i class="bi bi-chat-square-text text-muted fs-3"></i>
-                                                    <p class="mt-2 text-muted">{{ __('menu.No reviews available for this design') }}</p>
-                                                </div>
-                                            @endforelse
-                                        </div>
-                                    </div>
-                                </div>
-                                {{-- نهاية قسم التقييمات --}}
-
+                        <div id="design-media-thumbnails" class="splide thumbnail-slider">
+                            <div class="splide__track">
+                                <ul class="splide__list">
+                                    @forelse ($design->media as $mediaItem)
+                                    <li class="splide__slide">
+                                        <img src="{{ $mediaItem->getUrl('thumb') }}" class="thumbnail-img cursor-pointer" alt="Thumbnail">
+                                    </li>
+                                    @empty
+ 
+                                    @endforelse
+                                </ul>
                             </div>
                         </div>
                     </div>
 
+                 
+                    <div class="col-lg-6 col-md-12">
+                        <div class="product-details-content ms-lg-4">
+                            
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                    <span class="badge {{ $design->is_active ? 'badge-light-success' : 'badge-light-danger' }} mb-2">
+                                        {{ $design->is_active ? __('menu.active') : __('menu.inactive') }}
+                                    </span>
+                                    <h2 class="product-title display-6">{{ $design->name }}</h2>
+                                </div>
+                                <div class="text-end">
+                                    <div class="product-price h3">{{ number_format($design->total_price, 2) }} <small class="fs-6 text-muted">{{ __('menu.SAR') }}</small></div>
+                                </div>
+                            </div>
+
+             
+                            @if($design->reviews->count() > 0)
+                            <div class="d-flex align-items-center mb-4">
+                                <div class="text-warning me-2 fs-5">
+                                    @for($i=1; $i<=5; $i++)
+                                        @if($i <= round($design->reviews->avg('rating')))
+                                            <i class="bi bi-star-fill"></i>
+                                        @else
+                                            <i class="bi bi-star"></i>
+                                        @endif
+                                    @endfor
+                                </div>
+                                <span class="text-muted">({{ $design->reviews->count() }} {{ __('menu.Reviews') }})</span>
+                            </div>
+                            @endif
+
+                            <p class="product-text mb-4 text-muted" style="line-height: 1.6;">
+                                {{ $design->description }}
+                            </p>
+
+                          
+                            <div class="row g-3 mb-4">
+                                <div class="col-6 col-md-6">
+                                    <div class="info-box-item">
+                                        <i class="bi bi-person text-primary mb-2 fs-4 d-block"></i>
+                                        <span class="info-label">{{ __('menu.Customer Name') }}</span>
+                                        <span class="info-value">{{ $design->customer->name ?? __('menu.Unknown') }}</span>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-md-6">
+                                    <div class="info-box-item">
+                                        <i class="bi bi-aspect-ratio text-info mb-2 fs-4 d-block"></i>
+                                        <span class="info-label">{{ __('menu.Size') }}</span>
+                                        <span class="info-value">{{ $design->size->name ?? '-' }}</span>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="info-box-item">
+                                        <i class="bi bi-layers text-warning mb-2 fs-4 d-block"></i>
+                                        <span class="info-label">{{ __('menu.Design Options') }}</span>
+                                        <span class="info-value">
+                                            @if($design->options->count() > 0)
+                                                @foreach($design->options as $option)
+                                                    <span class="badge badge-light-secondary me-1 mb-1">{{ $option->name }}</span>
+                                                @endforeach
+                                            @else
+                                                -
+                                            @endif
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="mt-4 pt-4 border-top">
+                                <small class="text-muted d-block mb-1">
+                                    <i class="bi bi-calendar3 me-1"></i> {{ __('menu.Date Of Creat') }}: {{ $design->created_at->format('Y-m-d h:i A') }}
+                                </small>
+                            </div>
+
+                        </div>
+                    </div>
                 </div>
+
+                <div class="product-information-tabs mt-5">
+                    <ul class="nav nav-tabs mb-3" id="designTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="notes-tab" data-bs-toggle="tab" data-bs-target="#notes" type="button" role="tab" aria-controls="notes" aria-selected="true">
+                                <i class="bi bi-card-text me-2"></i>{{ __('menu.Design Notes') }}
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="customer-tab" data-bs-toggle="tab" data-bs-target="#customer" type="button" role="tab" aria-controls="customer" aria-selected="false">
+                                <i class="bi bi-person-badge me-2"></i>{{ __('menu.Customer Information') }}
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#reviews" type="button" role="tab" aria-controls="reviews" aria-selected="false">
+                                <i class="bi bi-star me-2"></i>{{ __('menu.Reviews') }} 
+                                @if($design->reviews->count() > 0) <span class="badge bg-primary ms-1 rounded-pill">{{ $design->reviews->count() }}</span> @endif
+                            </button>
+                        </li>
+                    </ul>
+                    <div class="tab-content p-3 border rounded" id="designTabsContent" style="border-color: var(--custom-border) !important;">
+                        
+
+                        <div class="tab-pane fade show active" id="notes" role="tabpanel" aria-labelledby="notes-tab">
+                            <h5 class="mb-3">{{ __('menu.Design Notes') }}</h5>
+                            <p class="text-muted">{{ $design->notes ?? __('menu.Thers Is No Aadditional Note For This Design') }}</p>
+                        </div>
+
+                        <div class="tab-pane fade" id="customer" role="tabpanel" aria-labelledby="customer-tab">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <ul class="list-group list-group-flush bg-transparent">
+                                        <li class="list-group-item bg-transparent px-0 d-flex justify-content-between">
+                                            <span class="fw-bold">{{ __('menu.Name') }}:</span>
+                                            <span>{{ $design->customer->name ?? '-' }}</span>
+                                        </li>
+                                        <li class="list-group-item bg-transparent px-0 d-flex justify-content-between">
+                                            <span class="fw-bold">{{ __('menu.email') }}:</span>
+                                            <span>{{ $design->customer->email ?? '-' }}</span>
+                                        </li>
+                                        <li class="list-group-item bg-transparent px-0 d-flex justify-content-between">
+                                            <span class="fw-bold">{{ __('menu.phone') }}:</span>
+                                            <span>{{ $design->customer->phone ?? '-' }}</span>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tab-pane fade" id="reviews" role="tabpanel" aria-labelledby="reviews-tab">
+                            <div class="row">
+                                @forelse($design->reviews as $review)
+                                <div class="col-md-6 mb-3">
+                                    <div class="card-review p-3 h-100">
+                                        <div class="d-flex justify-content-between mb-2">
+                                            <h6 class="review-author fw-bold mb-0">
+                                                {{ $review->customer->name ?? $review->customer->profile->name ?? __('menu.Unknown') }}
+                                            </h6>
+                                            <div class="text-warning small">
+                                                @for($i=1; $i<=5; $i++)
+                                                    <i class="bi bi-star{{ $i <= $review->rating ? '-fill' : '' }}"></i>
+                                                @endfor
+                                            </div>
+                                        </div>
+                                        <p class="review-text text-muted mb-2">{{ $review->comment }}</p>
+                                        <small class="text-muted opacity-50">{{ $review->created_at->format('Y-m-d') }}</small>
+                                    </div>
+                                </div>
+                                @empty
+                                <div class="col-12 text-center py-4">
+                                    <i class="bi bi-chat-left-dots text-muted display-4 mb-3 d-block"></i>
+                                    <p class="text-muted">{{ __('menu.No reviews available for this design') }}</p>
+                                </div>
+                                @endforelse
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
             </div>
-
         </div>
-
     </div>
-
 </div>
 @endsection
 
 @section('scripts')
-
 <script src="{{asset('plugins/src/global/vendors.min.js')}}"></script>
 <script src="{{asset('plugins/src/bootstrap-touchspin/jquery.bootstrap-touchspin.min.js')}}"></script>
 <script src="{{asset('plugins/src/glightbox/glightbox.min.js')}}"></script>
@@ -245,41 +346,39 @@
 
         if (mainSliderEl && thumbnailSliderEl) {
             const mainSlider = new Splide(mainSliderEl, {
-                type: 'fade'
-                , heightRatio: 0.5
-                , pagination: false
-                , arrows: true
-                , cover: true
-            , });
+                type: 'fade',
+                heightRatio: 0.6,
+                pagination: false,
+                arrows: true,
+                cover: true,
+                lazyLoad: 'sequential',
+            });
 
             const thumbnailSlider = new Splide(thumbnailSliderEl, {
-                rewind: true
-                , fixedWidth: 100
-                , fixedHeight: 70
-                , isLoop: true
-                , gap: 10
-                , cover: true
-                , pagination: false
-                , isNavigation: true
-                , focus: 'center'
-                , breakpoints: {
-                    600: {
-                        fixedWidth: 60
-                        , fixedHeight: 44
-                    , }
-                }
+                rewind: true,
+                fixedWidth: 80,
+                fixedHeight: 60,
+                isLoop: true,
+                gap: 10,
+                pagination: false,
+                cover: true,
+                isNavigation: true,
+                focus: 'center',
+                arrows: false, 
             });
 
             mainSlider.sync(thumbnailSlider);
             mainSlider.mount();
             thumbnailSlider.mount();
         }
+
         if (typeof GLightbox !== 'undefined') {
-            GLightbox({
-                selector: '.glightbox'
-            , });
+            const lightbox = GLightbox({
+                selector: '.glightbox',
+                touchNavigation: true,
+                loop: true,
+            });
         }
     });
-
 </script>
 @endsection

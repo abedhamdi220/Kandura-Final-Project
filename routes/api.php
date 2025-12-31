@@ -4,11 +4,11 @@ use App\Http\Controllers\Api\Customer\DeviceTokenController;
 use App\Http\Controllers\Api\Auth\AuthController;
 use App\Http\Controllers\Api\Customer\AddressController;
 use App\Http\Controllers\Api\Customer\DesignController;
-use App\Http\Controllers\Api\Customer\InvoiceController; // Added Import
+use App\Http\Controllers\Api\Customer\InvoiceController; 
 use App\Http\Controllers\Api\Customer\OrderController;
 use App\Http\Controllers\Api\Customer\ProfileController;
 use App\Http\Controllers\Api\Customer\ReviewController;
-use App\Http\Controllers\Api\Customer\StripeWebhookController; // Added Import
+use App\Http\Controllers\Api\Customer\StripeWebhookController; 
 use App\Http\Controllers\Api\Customer\WalletController;
 use Illuminate\Support\Facades\Route;
 
@@ -27,8 +27,6 @@ Route::prefix('v1')->group(function () {
         Route::post('login',    [AuthController::class, 'login']);
     });
 
-    // Webhooks (Must be public so Stripe can call them)
-    // يفضل عدم وضعها داخل auth middleware
     Route::post('webhooks/stripe', [StripeWebhookController::class, 'handle']);
 });
 
@@ -61,12 +59,11 @@ Route::prefix('v1')->middleware('auth:customer')->group(function () {
                 'destroy' => 'permission:addresses.delete-own',
             ]);
             
-        // Invoices (Added Missing Route)
-        // عادة الفواتير تكون للقراءة فقط بالنسبة للعميل
+      
         Route::apiResource('invoices', InvoiceController::class)
             ->only(['index', 'show'])
             ->middleware([
-                'index' => 'permission:invoices.view-own', // تأكد من وجود هذا الإذن أو استخدم إذناً عاماً
+                'index' => 'permission:invoices.view-own', 
                 'show'  => 'permission:invoices.view-own',
             ]);
     });
@@ -106,7 +103,7 @@ Route::prefix('v1')->middleware('auth:customer')->group(function () {
     });
 
     // FCM Token (Notifications)
-    // Refactored to use DELETE verb for removal
+   
     Route::post('/fcm-token', [DeviceTokenController::class, 'store']);
     Route::delete('/fcm-token', [DeviceTokenController::class, 'destroy']); 
 });

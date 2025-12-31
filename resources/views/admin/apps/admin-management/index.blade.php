@@ -4,18 +4,11 @@
 <link rel="stylesheet" href="{{ asset('plugins/src/table/datatable/datatables.css') }}">
 @vite(['resources/scss/light/assets/apps/invoice-list.scss'])
 @vite(['resources/scss/dark/assets/apps/invoice-list.scss'])
-
-{{-- إضافة ملفات الـ Customer List لتوحيد التصميم --}}
 @vite(['resources/scss/light/assets/pages/customer-list.scss'])
 @vite(['resources/scss/dark/assets/pages/customer-list.scss'])
-
-<style>
-
-</style>
 @endsection
 
 @section('content')
-<!-- add the admins-page class here so CSS is scoped -->
 <div class="layout-px-spacing admins-page">
 
     <div class="d-flex justify-content-between align-items-center mb-3">
@@ -31,7 +24,6 @@
         <div class="col-12">
             <div class="widget-content widget-content-area br-6">
                 
-                {{-- Unified Filter Bar --}}
                 <form method="GET" id="filterForm" class="mb-3">
                   <div class="filter-bar">
                     <div class="filter-item input-with-icon">
@@ -99,7 +91,6 @@
                                 <td><span class="badge badge-light-info">{{ $admin->getRoleNames()->count() }}</span></td>
                                 <td>{{ optional($admin->created_at)->format('d M') }}</td>
 
-                                {{-- Action dropdown updated --}}
                                 <td class="text-center">
                                     <div class="dropdown">
                                         <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink{{ $admin->id }}" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
@@ -107,6 +98,13 @@
                                         </a>
 
                                         <div class="dropdown-menu" aria-labelledby="dropdownMenuLink{{ $admin->id }}">
+                                            
+                                          
+                                            <a class="dropdown-item" href="{{ route('admin.admins.edit_permissions', $admin->id) }}">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-lock me-2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                                                {{ __('menu.Permissions') }}
+                                            </a>
+
                                             <a class="dropdown-item" href="{{ route('admin.admins.edit', $admin->id) }}">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-edit me-2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
                                                 {{ __('menu.edit') }}
@@ -134,7 +132,6 @@
                     </table>
                 </div>
 
-                {{-- Unified Pagination Info --}}
                 <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2 px-3 pb-3">
                   <div class="small text-muted">
                     @if($admins->total() > 0)

@@ -4,8 +4,6 @@
 <link rel="stylesheet" href="{{asset('plugins/src/table/datatable/datatables.css')}}">
 @vite(['resources/scss/light/plugins/table/datatable/dt-global_style.scss'])
 @vite(['resources/scss/dark/plugins/table/datatable/dt-global_style.scss'])
-
-{{-- إضافة ملفات التوحيد (Styles) --}}
 @vite(['resources/scss/light/assets/pages/customer-list.scss'])
 @vite(['resources/scss/dark/assets/pages/customer-list.scss'])
 
@@ -28,12 +26,8 @@
             <div class="col-xl-12 col-lg-12 col-sm-12 layout-spacing">
 
                 <div class="widget-content widget-content-area br-8">
-
-                    {{-- شريط الفلترة الموحد (Unified Filter Bar) --}}
                     <form action="{{ route('admin.design-options.index') }}" method="GET" class="mb-0" id="filterForm">
                         <div class="filter-bar">
-
-                            {{-- البحث --}}
                             <div class="filter-item input-with-icon">
                                 <span class="search-icon">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -43,8 +37,6 @@
                                 </span>
                                 <input type="text" name="search" class="form-control filter-input" placeholder="{{ __('menu.Search') }}" value="{{ request('search') }}">
                             </div>
-
-                            {{-- فلتر النوع --}}
                             <div class="filter-item">
                                 <select name="type" class="form-select filter-select" onchange="this.form.submit()">
                                     <option value="">{{ __('menu.All Types') }}</option>
@@ -56,7 +48,6 @@
                                 </select>
                             </div>
 
-                            {{-- عدد النتائج في الصفحة --}}
                             <div class="filter-item" style="flex: 0 0 120px;">
                                 <select name="per_page" id="perPageSelect" class="form-select filter-select">
                                     @foreach([10, 25, 50, 100] as $n)
@@ -67,7 +58,6 @@
                                 </select>
                             </div>
 
-                            {{-- أزرار الفلترة وإعادة التعيين --}}
                             <div class="d-flex gap-2">
                                 <button type="submit" class="btn btn-outline-primary filter-btn">{{ __('menu.Filter') }}</button>
                                 <a href="{{ route('admin.design-options.index') }}" class="btn btn-outline-secondary filter-btn">{{ __('menu.Reset') }}</a>
@@ -106,7 +96,6 @@
                                         @endif
                                     </td>
                                     <td class="text-center">
-                                        {{-- تم تحديث زر الإجراءات --}}
                                         <div class="dropdown">
                                             <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink{{ $option->id }}" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-horizontal">
@@ -151,7 +140,6 @@
                         </table>
                     </div>
 
-                    {{-- Unified Pagination Info --}}
                     <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2 px-3 pb-3">
                         <div class="small text-muted">
                             @if($Options->total() > 0)
@@ -183,11 +171,9 @@
 
 <script type="module" src="{{ asset('plugins/src/global/vendors.min.js') }}"></script>
 <script type="module" src="{{ asset('plugins/src/table/datatable/datatables.js') }}"></script>
-{{-- تحميل مكتبات التوحيد AOS و SweetAlert2 --}}
+
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-{{-- تمرير بيانات الجلسة لكود JavaScript الخارجي --}}
 <script>
     window.laravelData = {
         success: @json(session('success'))
@@ -195,7 +181,5 @@
     };
 
 </script>
-
-{{-- استدعاء ملف الـ JS الموحد --}}
 @vite(['resources/js/pages/customer-list.js'])
 @endsection

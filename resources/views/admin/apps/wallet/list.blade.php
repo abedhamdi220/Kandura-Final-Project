@@ -3,8 +3,6 @@
 @section('styles')
     @vite(['resources/scss/light/assets/apps/invoice-list.scss'])
     @vite(['resources/scss/dark/assets/apps/invoice-list.scss'])
-
-    {{-- تم تفعيل ملف الوضع الداكن وإصلاح الاستدعاء --}}
     @vite(['resources/scss/light/assets/pages/customer-list.scss'])
     @vite(['resources/scss/dark/assets/pages/customer-list.scss'])
 
@@ -22,7 +20,6 @@
         <div class="col-12">
             <div class="widget-content widget-content-area br-6">
 
-                {{-- شريط الفلترة الموحد --}}
                 <form method="GET" id="filterForm" class="mb-3">
                     <div class="filter-bar">
                         <div class="filter-item input-with-icon">
@@ -99,15 +96,12 @@
                                             </li>
                                             <li><hr class="dropdown-divider"></li>
                                             
-                                            {{-- تم التعديل: الانتقال إلى صفحة الإيداع المنفصلة --}}
                                             <li>
                                                 <a href="{{ route('admin.wallet.deposit.view', $customer->id) }}" class="dropdown-item text-success">
                                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-plus-circle me-2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
                                                     {{ __('menu.Deposit') }}
                                                 </a>
                                             </li>
-                                            
-                                            {{-- تم التعديل: الانتقال إلى صفحة السحب المنفصلة --}}
                                             <li>
                                                 <a href="{{ route('admin.wallet.withdraw.view', $customer->id) }}" class="dropdown-item text-danger">
                                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-minus-circle me-2"><circle cx="12" cy="12" r="10"></circle><line x1="8" y1="12" x2="16" y2="12"></line></svg>
@@ -116,7 +110,7 @@
                                             </li>
                                         </ul>
                                     </div>
-                                    {{-- تم حذف الـ Modals القديمة من هنا لأننا نستخدم الصفحات المنفصلة الآن --}}
+                        
                                 </td>
                             </tr>
                             @empty

@@ -68,12 +68,6 @@
                                 <tr data-aos="fade-up">
                                     <td>{{ $loop->iteration + ($invoices->currentPage() - 1) * $invoices->perPage() }}</td>
                                     <td>
-                                        {{-- 
-                                            تعديل هام:
-                                            المسار admin.invoice.preview يتوقع معامل {invoice}.
-                                            في الكود السابق كان يتم تمرير $invoice->order_id وهذا خطأ لأن الكونترولر يطلب Invoice Model.
-                                            الآن نمرر $invoice->id الصحيح.
-                                        --}}
                                         <a href="{{ route('admin.invoice.preview', $invoice->id) }}" class="fw-bold text-primary">
                                             {{ $invoice->invoice_number }}
                                         </a>
@@ -116,12 +110,10 @@
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-horizontal"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
                                             </a>
                                             <div class="dropdown-menu" aria-labelledby="dropdownMenuLink{{ $invoice->id }}">
-                                                {{-- تصحيح الرابط هنا أيضاً --}}
                                                 <a class="dropdown-item" href="{{ route('admin.invoice.preview', $invoice->id) }}">
                                                     View Invoice
                                                 </a>
-                                                
-                                                {{-- مسار الإرسال يعتمد على Order، لذا نستخدم order_id هنا، هذا صحيح --}}
+                                            
                                                 <form action="{{ route('admin.invoice.send', $invoice->order_id) }}" method="POST" class="d-inline">
                                                     @csrf
                                                     <button type="submit" class="dropdown-item text-success">
@@ -132,7 +124,6 @@
                                                 @php
                                                     $hash = md5($invoice->order->created_at . $invoice->order_id);
                                                 @endphp
-                                                {{-- هذا المسار أصبح الآن مفعلاً في web.php --}}
                                                 <a class="dropdown-item" href="{{ route('admin.invoice.download.public', ['order' => $invoice->order_id, 'hash' => $hash]) }}" target="_blank">
                                                     Download PDF
                                                 </a>

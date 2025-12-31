@@ -7,11 +7,8 @@
 
     @vite(['resources/scss/light/assets/apps/invoice-list.scss'])
     @vite(['resources/scss/dark/assets/apps/invoice-list.scss'])
-    
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
-
-    {{-- استدعاء ملفي التنسيق (الفاتح والداكن) --}}
     @vite(['resources/scss/light/assets/pages/customer-list.scss'])
     @vite(['resources/scss/dark/assets/pages/customer-list.scss'])
 @endsection
@@ -27,19 +24,18 @@
         <div class="col-12">
             <div class="widget-content widget-content-area br-6">
 
-                {{-- تمت إزالة الـ style الداخلي واستبداله بـ classes --}}
                 <form method="GET" id="filterForm" class="mb-3">
                     <div class="filter-bar">
                         <div class="filter-item input-with-icon">
                             <span class="search-icon">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                             </span>
-                            {{-- أضفنا كلاس filter-input --}}
+                       
                             <input type="search" name="q" class="form-control filter-input" value="{{ request('q') }}" placeholder="{{ __('menu.Search') }} (ID, Name, Phone...)">
                         </div>
 
                         <div class="filter-item" style="flex:0 0 120px;">
-                            {{-- أضفنا كلاس filter-select --}}
+        
                             <select name="perPage" id="perPageSelect" class="form-select filter-select">
                                 @foreach([7, 10, 20, 50, 100] as $n)
                                     <option value="{{ $n }}" {{ (int)request('perPage', 10) === $n ? 'selected' : '' }}>
@@ -50,7 +46,7 @@
                         </div>
 
                         <div style="display:flex;gap:.5rem;">
-                            {{-- أضفنا كلاس filter-btn --}}
+                      
                             <button class="btn btn-outline-primary filter-btn" type="submit">{{ __('menu.Filter') }}</button>
                             <a href="{{ route('admin.customers.index') }}" class="btn btn-outline-secondary filter-btn" title="{{ __('menu.Reset') }}">
                                 {{ __('menu.Reset') }}
@@ -122,7 +118,7 @@
                                         <span class="text-muted">{{ optional($customer->created_at)->format('d M, Y') }}</span>
                                     </td>
                                     
-                                    {{-- تم تحديث عمود الإجراءات --}}
+                                
                                     <td class="text-center">
                                         <div class="dropdown">
                                             <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink{{ $customer->id }}" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true">

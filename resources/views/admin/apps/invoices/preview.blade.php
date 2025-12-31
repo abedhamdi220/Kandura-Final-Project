@@ -44,10 +44,7 @@
                                                 </div>
 
                                                 <div class="col-xl-8 col-lg-7 col-md-6 col-sm-4">
-                                                    {{-- محاولة جلب الاسم من البروفايل أو العميل --}}
                                                     <p class="inv-customer-name">{{ $invoice->order->customer->profile->name ?? 'Guest Customer' }}</p>
-
-                                                    {{-- عرض العنوان إذا وجد --}}
                                                     @if($invoice->order->address)
                                                     <p class="inv-street-addr">
                                                         {{ $invoice->order->address->city }}, {{ $invoice->order->address->street }}
@@ -160,7 +157,6 @@
                         <div class="invoice-action-btn">
                             <div class="row">
                                 <div class="col-xl-12 col-md-3 col-sm-6">
-                                    {{-- زر إرسال الفاتورة --}}
                                     <form action="{{ route('admin.invoice.send', $invoice->order->id) }}" method="POST">
                                         @csrf
                                         <button type="submit" class="btn btn-primary btn-send w-100">Send Invoice via Email</button>

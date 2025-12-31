@@ -12,9 +12,9 @@ return new class extends Migration
             $table->id();
             $table->foreignId('order_id')->constrained()->cascadeOnDelete();
             $table->foreignId('customer_id')->constrained()->cascadeOnDelete();
-            $table->string('invoice_number')->unique(); // رقم تسلسلي خاص بالفاتورة مثل INV-2025-0001
+            $table->string('invoice_number')->unique(); 
             $table->decimal('total_amount', 10, 2);
-            $table->string('status')->default('unpaid'); // paid, unpaid, void
+            $table->string('status')->default('unpaid'); 
             $table->timestamp('issued_at')->useCurrent();
             $table->timestamp('due_date')->nullable();
             $table->timestamps();

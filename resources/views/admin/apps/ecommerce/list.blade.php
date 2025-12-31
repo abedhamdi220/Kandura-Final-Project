@@ -4,8 +4,6 @@
 <link rel="stylesheet" href="{{ asset('plugins/src/table/datatable/datatables.css') }}">
 @vite(['resources/scss/light/assets/apps/invoice-list.scss'])
 @vite(['resources/scss/dark/assets/apps/invoice-list.scss'])
-
-{{-- إضافة ملفات الـ Customer List لتوحيد التصميم --}}
 @vite(['resources/scss/light/assets/pages/customer-list.scss'])
 @vite(['resources/scss/dark/assets/pages/customer-list.scss'])
 <style>
@@ -23,7 +21,6 @@
         <div class="col-12">
             <div class="widget-content widget-content-area br-6">
                 
-                {{-- شريط الفلترة الموحد --}}
                 <form action="{{ route('admin.orders.index') }}" method="GET" id="filterForm">
                     <div class="filter-bar">
                         <div class="filter-item input-with-icon">
@@ -74,7 +71,6 @@
                                 <td>
                                     <div class="d-flex align-items-center">
                                         <div class="d-flex flex-column">
-                                            {{-- تمت إزالة text-dark ليعمل الوضع الليلي بشكل صحيح --}}
                                             <span class="fw-bold">{{ $order->customer->profile->name ?? __('menu.Unknown') }}</span>
                                             <span class="text-muted small">{{ $order->customer->phone }}</span>
                                         </div>

@@ -10,14 +10,23 @@ enum DesignOptionType: string
     case SLEEVE = 'sleeve';
     case BUTTON = 'button';
 
+    
     public function label(): string
     {
         return match ($this) {
-            self::COLOR => 'color',
-            self::FABRIC => ' fabric',
-            self::COLLAR => 'collar ',
-            self::SLEEVE => 'sleeve',
-            self::BUTTON => 'button',
+            self::COLOR => __('menu.color'), 
+            self::FABRIC => 'Fabric',
+            self::COLLAR => 'Collar',
+            self::SLEEVE => 'Sleeve',
+            self::BUTTON => 'Button',
         };
+    }
+
+    /**
+     * Get all values as array.
+     */
+    public static function values(): array
+    {
+        return array_column(self::cases(), 'value');
     }
 }

@@ -34,10 +34,9 @@ class ProcessInvoiceSending implements ShouldQueue
     }
      protected function sendWhatsApp($order, $phone)
     {
-      $hash = md5($order->created_at . $order->id); // مثال بسيط للهاش
+      $hash = md5($order->created_at . $order->id); 
         $downloadLink = route('invoice.download.public', ['order' => $order->id, 'hash' => $hash]); 
-        
-        // 2. تجهيز نص الرسالة
+    
         $customerName = $order->customer->profile->name ?? 'عميلنا العزيز';
         $message = "مرحباً *$customerName*،\n\n";
         $message .= "شكراً لتسوقك معنا! 🛍️\n";
@@ -47,7 +46,6 @@ class ProcessInvoiceSending implements ShouldQueue
         $message .= "$downloadLink\n\n";
         $message .= "نتمنى لك يوماً سعيداً!";
 
-        // 3. الإرسال عبر UltraMsg
         $this->ultraMsgService->sendWhatsAppMessage($phone, $message);
     }
 

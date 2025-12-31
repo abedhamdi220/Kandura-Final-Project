@@ -17,7 +17,7 @@
                                 <div class="invoice-00001">
                                     <div class="content-section">
                                         
-                                        {{-- Header Section: Wallet Summary --}}
+                                     
                                         <div class="inv--head-section inv--detail-section">
                                             <div class="row">
                                                 <div class="col-sm-6 col-12 mr-auto">
@@ -77,7 +77,7 @@
                                                             <td>{{ ucfirst($transaction->method) }}</td>
                                                             <td>{{ $transaction->meta['descriptions'] ?? ($transaction->meta['description'] ?? __('menu.na')) }}</td>
                                                             <td class="text-end">
-                                                                {{-- FIX: Access ->value for comparison --}}
+                                                        
                                                                 @if($transaction->type->value === 'deposit')
                                                                     <span class="text-success">+ ${{ number_format($transaction->amount, 2) }}</span>
                                                                 @else

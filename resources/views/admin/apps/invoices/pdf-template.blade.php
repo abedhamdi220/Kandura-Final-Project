@@ -20,7 +20,6 @@
         <table class="header-table">
             <tr>
                 <td class="title">
-                    {{-- استخدم public_path للصور في الـ PDF --}}
                     Company Name
                 </td>
                 <td class="right">

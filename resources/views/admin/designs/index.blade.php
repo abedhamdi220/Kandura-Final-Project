@@ -3,12 +3,10 @@
 <link rel="stylesheet" href="{{ asset('plugins/src/table/datatable/datatables.css') }}">
 @vite(['resources/scss/light/assets/apps/invoice-list.scss'])
 @vite(['resources/scss/dark/assets/apps/invoice-list.scss'])
-
-{{-- إضافة ملفات الـ Customer List لتوحيد التصميم --}}
 @vite(['resources/scss/light/assets/pages/customer-list.scss'])
 @vite(['resources/scss/dark/assets/pages/customer-list.scss'])
 <style>
-    /* تنسيق إضافي لصور التصاميم لضمان ظهورها بشكل جيد في الوضعين */
+
     .card-img-top-placeholder {
         background-color: #f8f9fa;
     }
@@ -26,7 +24,6 @@
     </div>
 
     <div class="card mb-4">
-        {{-- تمت إزالة bg-white للسماح للثيم بالتحكم في لون الخلفية --}}
         <div class="card-header">
             <h5 class="mb-0"> {{ __('menu.Filtering and Search') }}</h5>
         </div>
@@ -97,7 +94,6 @@
                     @if($imageUrl)
                     <img src="{{ $imageUrl }}" class="card-img-top object-fit-cover" style="height: 200px;" alt="{{ $design->name }}">
                     @else
-                    {{-- تم استبدال bg-light بـ card-img-top-placeholder --}}
                     <div class="card-img-top card-img-top-placeholder d-flex align-items-center justify-content-center" style="height:200px;">
                         <span class="text-muted"><i class="bi bi-image"></i> {{ __('menu.No photo') }}</span>
                     </div>
@@ -113,8 +109,6 @@
                     <p class="card-text text-muted small mb-3">
                         {{ Str::limit($design->description ?? '', 80) }}
                     </p>
-
-                    {{-- تم استبدال bg-light بـ bg-subtle-custom --}}
                     <ul class="list-unstyled mb-3 small bg-subtle-custom p-2 rounded">
                         <li class="d-flex justify-content-between mb-1">
                             <span>: {{ __('menu.Customer') }}</span>
@@ -136,8 +130,6 @@
                         </a>
                     </div>
                 </div>
-
-                {{-- تمت إزالة bg-white --}}
                 <div class="card-footer text-muted small d-flex justify-content-between">
                     <span><i class="bi bi-clock"></i> {{ optional($design->created_at)->format('Y-m-d H:i') }}</span>
                     <span>#{{ $design->id }}</span>
