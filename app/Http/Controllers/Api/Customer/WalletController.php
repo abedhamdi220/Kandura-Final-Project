@@ -18,7 +18,7 @@ class WalletController extends Controller
     {
         $customer = Auth::guard('customer')->user();
         $wallet = $this->walletService->getWalletBalance($customer);
-        return api_success(new WalletResource($wallet), 'Wallet balance retrieved successfully');
+        return api_success(new WalletResource($wallet), __('messages.wallet_balance_retrieved'));
     }
 
     public function transactions()

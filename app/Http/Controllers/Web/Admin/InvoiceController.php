@@ -48,13 +48,13 @@ class InvoiceController extends Controller
     public function send(Order $order)
     {
         SendInvoiceEvent::dispatch($order);
-        return back()->with('success', 'Invoice sending process has started in the background.');
+        return back()->with('success', __('messages.invoice_sending_started'));
     }
 
     public function downloadPublic(Order $order, $hash)
     {
         if (!$this->invoiceService->validatePublicLink($order, $hash)) {
-            abort(403, 'Invalid or expired link');
+            abort(403, __('messages.invalid_expired_link'));
         }
         $pdf = $this->invoiceService->generatePdf($order);
 

@@ -3,7 +3,6 @@
 namespace Database\Factories;
 
 use App\Models\User;
-use App\Models\Wallet;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
 
@@ -25,12 +24,4 @@ class UserFactory extends Factory
         ];
     }
 
-    public function configure()
-    {
-        //
-    }
-    public function inactive()
-    {
-        //
-    }
 }

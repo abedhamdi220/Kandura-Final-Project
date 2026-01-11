@@ -14,6 +14,8 @@ use App\Http\Controllers\Web\Admin\InvoiceController;
 use App\Http\Controllers\Web\Admin\OrderController;
 use App\Http\Controllers\Web\Admin\WalletController;
 use App\Http\Controllers\Web\Auth\BoxedAuthController;
+// Import the Device Token Controller
+use App\Http\Controllers\Api\Admin\AdminDeviceTokenController;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Route;
 
@@ -36,7 +38,7 @@ Route::get('/language/{locale}', function ($locale) {
     return redirect()->back();
 })->name('language');
 
-Route::prefix('authentication/boxed')->middleware(['guest'])->group(function () {
+Route::prefix('authentication/boxed')->group(function () {
     Route::get('/sign-in',  [BoxedAuthController::class, 'showSignInForm'])->name('boxedSignIn');
     Route::post('/sign-in', [BoxedAuthController::class, 'signIn']);
     Route::get('/sign-up',  [BoxedAuthController::class, 'showSignUpForm'])->name('boxedSignUp');
@@ -45,25 +47,34 @@ Route::prefix('authentication/boxed')->middleware(['guest'])->group(function () 
 
 Route::middleware(['admin'])->group(function () {
 
+    // Dashboard Group
     Route::prefix('dashboard')->as('dashboard.')->group(function () {
         Route::get('/analytics', [DashboardController::class, 'analytics'])->name('analytics');
         Route::get('/sales',     [DashboardController::class, 'sales'])->name('sales');
     });
 
+    // Admin Resources Group
     Route::prefix('admin')->as('admin.')->group(function () {
+
+        // --- NEW ROUTE ADDED HERE ---
+        // الرابط أصبح: domain.com/admin/device-token
+        Route::post('/device-token', [AdminDeviceTokenController::class, 'store'])->name('deviceToken.store');
+        // ----------------------------
 
         Route::resource('designs', DesignController::class);
 
-        Route::resource('design-options', DesignOptionController::class)
-            ->parameters(['design-options' => 'designOption']);
+        Route::resource('design-options', DesignOptionController::class)->only(['index', 'create', 'store']);
 
         Route::resource('addresses', AddressController::class)
             ->only(['index']);
 
+        // Coupons moved INSIDE admin group to match sidebar route('admin.coupons.index')
+        Route::resource('/coupons', CouponController::class);
+
         Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
         Route::get('/orders/{id}', [OrderController::class, 'show'])->name('orders.show');
         Route::post('/orders/{id}/status', [OrderController::class, 'updateStatus'])->name('orders.updateStatus');
-        
+
         Route::get('/invoices/{invoice}/preview', [InvoiceController::class, 'preview'])->name('invoice.preview');
         Route::post('/orders/{order}/invoice/send', [InvoiceController::class, 'send'])->name('invoice.send');
         Route::get('invoices', [InvoiceController::class, 'index'])->name('invoices.index');
@@ -71,9 +82,7 @@ Route::middleware(['admin'])->group(function () {
 
 
         Route::middleware(['role:super_admin'])->group(function () {
-     
             Route::resource('admins', AdminManagementController::class);
-    
             Route::get('/admins/{admin}/permissions', [AdminManagementController::class, 'editPermissions'])->name('admins.edit_permissions');
             Route::put('/admins/{admin}/permissions', [AdminManagementController::class, 'updatePermissions'])->name('admins.update_permissions');
         });
@@ -85,6 +94,7 @@ Route::middleware(['admin'])->group(function () {
         });
 
         Route::prefix('wallets')->group(function () {
+            // Inherits 'admin.' prefix from parent group, so name is 'admin.wallet.index'
             Route::get('/', [WalletController::class, 'index'])->name('wallet.index');
             Route::get('/{id}/history', [WalletController::class, 'show'])->name('wallet.show');
 
@@ -101,6 +111,4 @@ Route::middleware(['admin'])->group(function () {
         Route::get('/account-setting', [AdminProfileController::class, 'accountSettings'])->name('accountSetting');
         Route::post('/profile', [AdminProfileController::class, 'updateProfile'])->name('profile.update');
     });
-
-    Route::resource('/coupons', CouponController::class);
 });

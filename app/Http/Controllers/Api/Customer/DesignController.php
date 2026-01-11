@@ -65,7 +65,7 @@ class DesignController extends Controller
         $this->authorize('delete', $design);
         try {
             $this->service->deleteDesign($design);
-            return api_success(null, 'Design deleted successfully');
+            return api_success(null, __('messages.design_deleted'));
         } catch (\Exception $e) {
             return api_error($e->getMessage(), 400);
         }

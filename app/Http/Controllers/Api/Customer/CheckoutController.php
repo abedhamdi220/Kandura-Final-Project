@@ -20,7 +20,7 @@ class CheckoutController extends Controller
         $sessionId = $request->get('session_id');
 
         if (!$sessionId) {
-            return redirect()->route('home')->with('error', 'Session ID is missing.');
+            return redirect()->route('home')->with('error', __('messages.session_id_missing'));
         }
 
         try {
@@ -28,7 +28,7 @@ class CheckoutController extends Controller
             $orderId = $session->metadata->order_id ?? null;
 
             if (!$orderId) {
-                throw new \Exception('cannot find order id');
+                throw new \Exception(__('messages.cannot_find_order_id'));
             }
 
             $order = Order::findOrFail($orderId);
@@ -44,21 +44,21 @@ class CheckoutController extends Controller
                 }
                 return view('checkout.success', [
                     'catName' => 'app',
-                    'title' => 'Order Success',
-                    "breadcrumbs" => ["Shop", "Checkout"],
+                    'title' => __('messages.order_success'),
+                    "breadcrumbs" => [__('messages.shop'), __('messages.checkout')],
                     'order' => $order->id,
                     'scrollspy' => 0,
                     'simplePage' => 0
                 ]);
             }
-            return redirect()->route('home')->with('warning', 'error in payment');
+            return redirect()->route('home')->with('warning', __('messages.payment_error'));
         } catch (\Exception $e) {
             Log::error('Stripe Payment Error: ' . $e->getMessage());
-            return redirect()->route('checkout.cancel')->with('error', 'error in payment process');
+            return redirect()->route('checkout.cancel')->with('error', __('messages.payment_process_error'));
         }
     }
     public function cancel()
     {
-        return view('checkout.cancel')->with('error', 'Payment canceled.');
+        return view('checkout.cancel')->with('error', __('messages.payment_canceled'));
     }
 }

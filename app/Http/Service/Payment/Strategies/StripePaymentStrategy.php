@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Service\Payment\Strategies;
 
 use App\Interfaces\PaymentStrategyInterface;
@@ -9,41 +10,42 @@ use Stripe\Stripe;
 
 class StripePaymentStrategy implements PaymentStrategyInterface
 {
-    public function __construct(){
+    public function __construct()
+    {
         Stripe::setApiKey(env('STRIPE_SECRET'));
     }
-public function pay(Order $order,Customer $customer):array 
-{
-   $lineItems = $this->prepareLineItems($order);
+    public function pay(Order $order, Customer $customer): array
+    {
+        $lineItems = $this->prepareLineItems($order);
 
         $session = Session::create([
             'payment_method_types' => ['card'],
             'line_items' => $lineItems,
-            'customer_email' => $customer->email ?? null, 
+            'customer_email' => $customer->email ?? null,
             'mode' => 'payment',
             'success_url' => route('checkout.success') . '?session_id={CHECKOUT_SESSION_ID}',
             'cancel_url' => route('checkout.cancel'),
-              'metadata' => [
+            'metadata' => [
                 'order_id' => $order->id,
                 'customer_id' => $customer->id,
                 'type' => 'order_payment'
             ]
         ]);
 
-       $order->update([
-        'session_id' => $session->id,
-        'payment_status' => 'unpaid' 
-    ]);
+        $order->update([
+            'session_id' => $session->id,
+            'payment_status' => 'unpaid'
+        ]);
 
         return [
-            'payment_status' => 'unpaid', 
+            'payment_status' => 'unpaid',
             'action_required' => true,
             'action_type' => 'redirect',
             'redirect_url' => $session->url,
             'message' => 'Redirecting to payment gateway...'
         ];
-}
-private function prepareLineItems(Order $order): array
+    }
+    private function prepareLineItems(Order $order): array
     {
         $lineItems = [];
         $currency = 'sar';
@@ -52,7 +54,7 @@ private function prepareLineItems(Order $order): array
             $lineItems[] = [
                 'price_data' => [
                     'currency' => $currency,
-                    'unit_amount' => (int)($item->unit_price * 100), 
+                    'unit_amount' => (int)($item->unit_price * 100),
                     'product_data' => [
                         'name' => $item->design->name ?? 'Design #' . $item->design_id,
                     ],
@@ -60,18 +62,6 @@ private function prepareLineItems(Order $order): array
                 'quantity' => $item->quantity,
             ];
         }
-
-        // if ($order->shipping_cost > 0) {
-        //     $lineItems[] = [
-        //         'price_data' => [
-        //             'currency' => $currency,
-        //             'unit_amount' => (int)($order->shipping_cost * 100),
-        //             'product_data' => ['name' => 'Shipping Cost'],
-        //         ],
-        //         'quantity' => 1,
-        //     ];
-        // }
-
         return $lineItems;
     }
 }

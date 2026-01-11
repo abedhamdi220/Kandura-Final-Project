@@ -45,7 +45,7 @@
 
                     <div class="d-flex gap-2 align-items-center">
                       <button class="btn btn-outline-primary filter-btn" type="submit">{{ __('menu.Filter') }}</button>
-                      <a href="{{ route('admin.admins.index') }}" class="btn btn-outline-secondary filter-btn" title="{{ __('Reset') }}">
+                      <a href="{{ route('admin.admins.index') }}" class="btn btn-outline-secondary filter-btn" title="{{ __('menu.Reset') }}">
                         {{ __('menu.Reset') }}
                       </a>
                     </div>
@@ -139,7 +139,7 @@
                         $from = ($admins->currentPage() - 1) * $admins->perPage() + 1;
                         $to = min($admins->currentPage() * $admins->perPage(), $admins->total());
                         @endphp
-                        {{ __('menu.Showing') }} <strong>{{ $from }}</strong> {{ __('to') }} <strong>{{ $to }}</strong> {{ __('of') }} <strong>{{ $admins->total() }}</strong>
+                        {{ __('menu.Showing') }} <strong>{{ $from }}</strong> {{ __('menu.to') }} <strong>{{ $to }}</strong> {{ __('menu.of') }} <strong>{{ $admins->total() }}</strong>
                     @endif
                   </div>
 

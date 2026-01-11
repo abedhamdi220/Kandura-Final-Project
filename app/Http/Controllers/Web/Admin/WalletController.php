@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers\Web\Admin;
 
-use \Log;
 use App\Enums\WalletTransactionType; 
 use App\Events\WalletTransactionProcessed;
 use App\Http\Controllers\Controller;
@@ -10,6 +9,7 @@ use App\Http\Requests\Payments\WalletDepositRequest;
 use App\Http\Requests\Payments\WalletWithdrawRequest;
 use App\Http\Service\WalletService;
 use App\Models\Customer;
+use Illuminate\Support\Facades\Log;
 
 class WalletController extends Controller
 {

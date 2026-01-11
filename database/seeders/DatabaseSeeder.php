@@ -12,7 +12,9 @@ class DatabaseSeeder extends Seeder
             RolesAndPermissionsSeeder::class,
             UserSeeder::class,
             CitySeeders::class,
-            SizeSeeder::class
+            SizeSeeder::class,
+            CountrySeeder::class,
+            DesignOptionSeeder::class
         ]);
     }
 }

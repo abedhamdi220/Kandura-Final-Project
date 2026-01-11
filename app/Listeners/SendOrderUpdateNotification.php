@@ -11,38 +11,39 @@ use Illuminate\Support\Facades\Log;
 class SendOrderUpdateNotification implements ShouldQueue
 {
     use InteractsWithQueue;
-    /**
-     * Create the event listener.
-     */
+
     public function __construct(protected FirebaseNotificationService $firebaseService)
     {
     }
 
-    /**
-     * Handle the event.
-     */
     public function handle(OrderStatusUpdated $event): void
     {
-        $order = $event->order;
-        $customer = $order->customer;
-        
-        if ($customer) {
-            $tokens = $customer->deviceTokens()->pluck('token')->toArray();
+        try {
+            $order = $event->order;
+            $customer = $order->customer;
             
-            if (!empty($tokens)) {
-                $title = "your order status has been updated";
-                $body = "your order status is #" . $order->order_number . "to" . $order->status;
-                $data = [
-                    'type' => 'order_update',
-                    'order_number' => (string) $order->order_number
-                ];
-                try {
+            if ($customer) {
+                $tokens = $customer->deviceTokens()->pluck('token')->toArray();
+                
+                if (!empty($tokens)) {
+                    // Use Localization
+                    $title = __('notifications.order.update_title');
+                    $body = __('notifications.order.update_body', [
+                        'order_number' => $order->order_number,
+                        'status' => $order->status
+                    ]);
+                    
+                    $data = [
+                        'type' => 'order_update',
+                        'order_number' => (string) $order->order_number
+                    ];
+                    
                     $this->firebaseService->sendToTokens($tokens, $title, $body, $data);
                     Log::info("Notification sent to Order #{$order->order_number}");
-                } catch (\Exception $e) {
-                    Log::error("Failed to send notification for Order #{$order->order_number}: " . $e->getMessage());
                 }
             }
+        } catch (\Exception $e) {
+            Log::error("Failed to send notification for Order #{$event->order->order_number}: " . $e->getMessage());
         }
     }
 }

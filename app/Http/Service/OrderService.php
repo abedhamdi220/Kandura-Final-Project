@@ -112,7 +112,8 @@ class OrderService
                 $isUnpaid = $order->payment_status === PaymentStatus::UNPAID;
 
                 if (!$isCash || !$isUnpaid) {
-                    throw new \Exception(__('Cannot update order items for non-cash or already paid orders.'));
+                    // تم إضافة دالة الترجمة هنا
+                    throw new \Exception(__('messages.Cannot update order items for non-cash or already paid orders.'));
                 }
 
                 $order->items()->delete();
@@ -131,7 +132,6 @@ class OrderService
             $order->discount_amount = $discountAmount;
             $order->grand_total     = max(0, ($designsTotal + $shippingCost) - $discountAmount);
 
-            // تحويل الحالة إذا زاد المبلغ (في حالة الكاش فقط لأننا منعنا الأونلاين فوق)
             if ($order->grand_total > $oldGrandTotal && $order->payment_status === PaymentStatus::PAID) {
                 $order->payment_status = PaymentStatus::UNPAID;
             }
@@ -200,7 +200,6 @@ class OrderService
         return Invoice::create([
             'order_id' => $order->id,
             'customer_id' => $order->customer_id,
-            'invoice_number' => Invoice::generateInvoiceNumber(),
             'total_amount' => $order->grand_total,
             'status' => $order->payment_status === PaymentStatus::PAID ? 'paid' : 'unpaid',
             'issued_at' => now(),

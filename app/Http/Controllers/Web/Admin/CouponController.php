@@ -44,7 +44,7 @@ class CouponController extends Controller
     {
         $couponData = $this->couponService->createCoupon($request->validated());
         event(new CouponCreated($couponData));
-        return redirect()->route('coupons.index')->with('success', 'Coupon created successfully');
+        return redirect()->route('admin.coupons.index')->with('success', __('messages.coupon_created'));
     }
 
     public function edit(Coupon $coupon)
@@ -64,12 +64,12 @@ class CouponController extends Controller
     {
         $coupon->update($request->validated());
 
-        return redirect()->route('coupons.index')->with('success', 'Coupon updated successfully');
+        return redirect()->route('admin.coupons.index')->with('success', __('messages.coupon_updated'));
     }
 
     public function destroy(Coupon $coupon)
     {
         $coupon->delete();
-        return redirect()->route('coupons.index')->with('success', 'Coupon deleted successfully');
+        return redirect()->route('admin.coupons.index')->with('success', __('messages.coupon_deleted'));
     }
 }

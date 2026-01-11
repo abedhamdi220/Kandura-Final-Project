@@ -12,49 +12,25 @@ class NewCouponCreated extends Notification implements ShouldQueue
 {
     use Queueable;
 
-    /**
-     * Create a new notification instance.
-     */
     public function __construct(protected Coupon $coupon)
     {
-        //
     }
 
-    /**
-     * Get the notification's delivery channels.
-     *
-     * @return array<int, string>
-     */
     public function via(object $notifiable): array
     {
         return ['database'];
     }
 
-    /**
-     * Get the mail representation of the notification.
-     */
-    public function toMail(object $notifiable): MailMessage
+    public function toDatabase(object $notifiable): array
     {
-        return (new MailMessage)
-            ->line('The introduction to the notification.')
-            ->action('Notification Action', url('/'))
-            ->line('Thank you for using our application!');
-    }
-
-    /**
-     * Get the array representation of the notification.
-     *
-     * @return array<string, mixed>
-     */
-    public function  toDatabase(object $notifiable): array
-    {
+        // استخدمنا :code و :value لتمرير القيم ديناميكياً في ملفات الترجمة
         return [
-            'Coupon_id' => $this->coupon->id,
-            'message' => 'New Coupon Available: ' . $this->coupon->code,
-            'discount' => $this->coupon->type === 'fixed'
-                ? 'Get $' . $this->coupon->value . 'off!'
-                : 'Get ' . $this->coupon->value . '% off!',
-            'url' => url('/coupons'),
+            'coupon_id' => $this->coupon->id,
+            'message'   => __('messages.New Coupon Available: :code', ['code' => $this->coupon->code]),
+            'discount'  => $this->coupon->type === 'fixed'
+                ? __('messages.Get :value off!', ['value' => $this->coupon->value])
+                : __('messages.Get :value% off!', ['value' => $this->coupon->value]),
+            'url'        => url('/coupons'),
             'created_at' => now(),
         ];
     }

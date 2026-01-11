@@ -6,34 +6,40 @@ use App\Events\WalletTransactionProcessed;
 use App\Http\Service\FirebaseNotificationService;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Support\Facades\Log;
 
 class SendWalletNotification implements ShouldQueue
 {
     use InteractsWithQueue;
 
-    /**
-     * Create the event listener.
-     */
     public function __construct(protected FirebaseNotificationService $firebaseService)
     {
     }
 
-    /**
-     * Handle the event.
-     */
     public function handle(WalletTransactionProcessed $event): void
     {
-        $customer = $event->customer;
+        try {
+            $customer = $event->customer;
 
-        if ($customer) {
+            if (!$customer) {
+                return;
+            }
+
             $tokens = $customer->deviceTokens()->pluck('token')->toArray();
 
             if (!empty($tokens)) {
                 $isDeposit = $event->type === 'deposit';
-                $title = $isDeposit ? 'إيداع رصيد' : 'سحب رصيد';
-                $action = $isDeposit ? 'إضافة' : 'خصم';
-
-                $body = "تم {$action} مبلغ {$event->amount} إلى محفظتك بنجاح.";
+                
+                // Use Localization
+                $title = $isDeposit 
+                    ? __('notifications.wallet.deposit_title') 
+                    : __('notifications.wallet.withdraw_title');
+                
+                $bodyKey = $isDeposit 
+                    ? 'notifications.wallet.deposit_body' 
+                    : 'notifications.wallet.withdraw_body';
+                    
+                $body = __($bodyKey, ['amount' => $event->amount]);
 
                 $data = [
                     'type' => 'wallet_update',
@@ -43,6 +49,8 @@ class SendWalletNotification implements ShouldQueue
 
                 $this->firebaseService->sendToTokens($tokens, $title, $body, $data);
             }
+        } catch (\Exception $e) {
+            Log::error("Error in SendWalletNotification: " . $e->getMessage());
         }
     }
 }

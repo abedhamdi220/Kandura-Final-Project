@@ -77,7 +77,7 @@ return [
   'create_admin' => 'إنشاء مشرف',
   'admin' => 'مشرف',
   'normal_user' => 'مستخدم عادي',
-
+"Edit Admin Permissions"=>"تعديل صلاحيات المسؤول",
   'general_information' => 'معلومات عامة',
   'create_design_option' => 'إنشاء خيار تصميم',
   'all_types' => 'كل الأنواع',
@@ -239,6 +239,7 @@ return [
   'Wallets' => 'المحافظ',
   'Select All' => 'اختيار الكل',
   'No permissions found for the customer guard.' => 'لم نجد صلاحيات مخصصة لهذا الحارس ',
+  'No permissions found for the admin guard.' => 'لم نجد صلاحيات مخصصة لهذا الحارس ',
   'showing_results' => 'عرض من :from إلى :to من أصل :total',
   //كوبونات
 

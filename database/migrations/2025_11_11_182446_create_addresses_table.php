@@ -16,6 +16,10 @@ return new class extends Migration
             $table->foreignId('customer_id')->constrained()->onDelete('cascade');
             $table->foreignId('city_id')->constrained('cities')->onDelete('cascade');
             $table->string('street');
+             $table->foreignId('country_id')
+                  ->nullable()
+                  ->constrained('countries')
+                  ->nullOnDelete();
             $table->text('details')->nullable();
             $table->decimal('latitude', 10, 8)->nullable();
             $table->decimal('longitude', 11, 8)->nullable();

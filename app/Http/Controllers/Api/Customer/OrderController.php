@@ -27,7 +27,7 @@ class OrderController extends Controller
 
         try {
             $orders = $this->orderService->filterOrders($filters, $perPage);
-            return api_paginate(OrderResource::collection($orders), 'Orders retrieved successfully');
+            return api_paginate(OrderResource::collection($orders), __('messages.orders_retrieved'));
         } catch (\Exception $e) {
             return api_error($e->getMessage());
         }
@@ -50,9 +50,9 @@ class OrderController extends Controller
                 return api_success([
                     'order' => new OrderResource($order),
                     'payment' => $paymentInfo
-                ], 'Order created successfully', 201);
+                ], __('messages.order_created'), 201);
             }
-            return api_success(new OrderResource($result), 'Order created successfully', 201);
+            return api_success(new OrderResource($result), __('messages.order_created'), 201);
         } catch (\Exception $e) {
             return api_error($e->getMessage());
         }
@@ -66,7 +66,7 @@ class OrderController extends Controller
         $this->authorize('view', $order);
         try {
             $order->load(['items.design', 'items.size', 'items.selectedOptions']);
-            return api_success(new OrderResource($order), 'Order retrieved successfully');
+            return api_success(new OrderResource($order), __('messages.order_retrieved'));
         } catch (\Exception $e) {
             return api_error($e->getMessage());
         }
@@ -79,7 +79,7 @@ class OrderController extends Controller
     {
         try {
             $updatedOrder = $this->orderService->updateOrder($order, $request->validated());
-            return api_success(new OrderResource($updatedOrder), 'Order updated successfully', 201);
+            return api_success(new OrderResource($updatedOrder), __('messages.order_updated'), 201);
         } catch (\Exception $e) {
             return api_error($e->getMessage());
         }
@@ -93,7 +93,7 @@ class OrderController extends Controller
         $this->authorize('delete', $order);
         try {
             $this->orderService->deleteOrder($order);
-            return api_success(null, 'Order deleted successfully');
+            return api_success(null, __('messages.order_deleted'));
         } catch (\Exception $e) {
             return api_error($e->getMessage());
         }

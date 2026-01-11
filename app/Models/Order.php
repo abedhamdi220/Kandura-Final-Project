@@ -35,9 +35,12 @@ class Order extends Model
         'status' => OrderStatus::class,
         'payment_method' => PaymentMethod::class,
         'payment_status' => PaymentStatus::class,
-       
-    ];
 
+    ];
+    public function getFormattedOrderNumberAttribute(): string
+    {
+        return '#' . ($this->order_number ?? $this->id);
+    }
     public function customer()
     {
         return $this->belongsTo(Customer::class);
@@ -56,7 +59,8 @@ class Order extends Model
         $query->when($filters['search'] ?? null, function ($q, $search) {
             $q->where(function ($subQ) use ($search) {
                 if (is_numeric($search)) {
-                    $subQ->where('id', $search);
+                   $subQ->where('order_number', 'like', "%{$search}%")
+                     ->orWhere('id', $search);
                 }
 
                 $subQ->orWhereHas('customer', function ($c) use ($search) {

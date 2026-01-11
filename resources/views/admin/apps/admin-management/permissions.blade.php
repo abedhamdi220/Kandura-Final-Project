@@ -7,40 +7,8 @@
 @vite(['resources/scss/light/assets/apps/permissions.scss'])
 @vite(['resources/scss/dark/assets/apps/permissions-dark.scss'])
 
-<style>
-
-    .form-check-input {
-        width: 2.5em;
-        height: 1.25em;
-        margin-right: 10px; 
-        cursor: pointer;
-    }
-    
-    [dir="rtl"] .form-check-input {
-        margin-right: 0;
-        margin-left: 10px;
-        float: right;
-    }
-    [dir="rtl"] .form-check {
-        padding-left: 0;
-        padding-right: 2.5em;
-    }
-
-    .search-container {
-        position: relative;
-        margin-bottom: 25px;
-    }
-    .search-icon {
-        position: absolute;
-        top: 50%;
-        left: 15px;
-        transform: translateY(-50%);
-    }
-    [dir="rtl"] .search-icon {
-        left: auto;
-        right: 15px;
-    }
-</style>
+{{-- استدعاء ملف الـ SCSS المشترك الجديد للصلاحيات --}}
+@vite(['resources/scss/assets/custom/permissions-custom.scss'])
 @endsection
 
 @section('content')
@@ -149,7 +117,6 @@
 
             <div class="fixed-bottom p-3 shadow-lg d-flex justify-content-end align-items-center permission-footer" style="z-index: 1030; left: 255px;"> 
                 <div class="container-fluid d-flex justify-content-end gap-2">
-                    <span class="text-muted align-self-center me-3 d-none d-md-block">تأكد من مراجعة الصلاحيات قبل الحفظ</span>
                     <a href="{{ route('admin.admins.index') }}" class="btn btn-outline-secondary">
                         {{ __('menu.Cancel') }}
                     </a>
@@ -171,141 +138,6 @@
 @section('scripts')
 <script src="{{asset('plugins/src/global/vendors.min.js')}}"></script>
 @vite(['resources/js/custom.js'])
-
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    
-    const groupSelectAlls = document.querySelectorAll('.select-all-group');
-    
-    groupSelectAlls.forEach(selectAll => {
-        selectAll.addEventListener('change', function() {
-            const groupName = this.dataset.targetGroup;
-            const checkboxes = document.querySelectorAll(`.permission-checkbox[data-group="${groupName}"]`);
-            
-            checkboxes.forEach(cb => {
-                if(cb.closest('.permission-item').style.display !== 'none'){
-                    cb.checked = this.checked;
-                }
-            });
-            updateGlobalState();
-        });
-    });
-
-    const permissionCheckboxes = document.querySelectorAll('.permission-checkbox');
-    
-    permissionCheckboxes.forEach(cb => {
-        cb.addEventListener('change', function() {
-            const groupName = this.dataset.group;
-            updateGroupSelectAll(groupName);
-            updateGlobalState();
-        });
-    });
-
-    function updateGroupSelectAll(groupName) {
-        const selectAll = document.getElementById(`selectAll_${groupName}`);
-        const checkboxes = Array.from(document.querySelectorAll(`.permission-checkbox[data-group="${groupName}"]`));
-        const checkedCount = checkboxes.filter(cb => cb.checked).length;
-        
-        if (selectAll) {
-            selectAll.checked = (checkedCount === checkboxes.length && checkboxes.length > 0);
-            selectAll.indeterminate = (checkedCount > 0 && checkedCount < checkboxes.length);
-        }
-    }
-
-    document.querySelectorAll('.permission-group-card').forEach(card => {
-        const selectAll = card.querySelector('.select-all-group');
-        if(selectAll){
-            const groupName = selectAll.dataset.targetGroup;
-            updateGroupSelectAll(groupName);
-        }
-    });
-
-
-    const searchInput = document.getElementById('permissionSearch');
-    
-    searchInput.addEventListener('input', function(e) {
-        const term = e.target.value.toLowerCase();
-        const groups = document.querySelectorAll('.permission-group-wrapper');
-        
-        groups.forEach(group => {
-            let hasVisiblePermissions = false;
-            const items = group.querySelectorAll('.permission-item');
-            
-            items.forEach(item => {
-                const text = item.dataset.permName;
-                if (text.includes(term)) {
-                    item.style.display = ''; 
-                    item.classList.add('d-flex');
-                    hasVisiblePermissions = true;
-                } else {
-                    item.style.display = 'none';
-                    item.classList.remove('d-flex');
-                }
-            });
-
-            if (hasVisiblePermissions) {
-                group.style.display = '';
-            } else {
-                group.style.display = 'none';
-            }
-        });
-    });
-
- 
-    const btnToggleAllGlobal = document.getElementById('btnToggleAllGlobal');
-    const globalToggleText = document.getElementById('globalToggleText');
-    let isAllGlobalSelected = false;
-
-    btnToggleAllGlobal.addEventListener('click', function() {
-        isAllGlobalSelected = !isAllGlobalSelected;
-        
-        document.querySelectorAll('.permission-checkbox').forEach(cb => {
-            if(cb.closest('.permission-group-wrapper').style.display !== 'none') {
-                cb.checked = isAllGlobalSelected;
-            }
-        });
-
-        document.querySelectorAll('.select-all-group').forEach(cb => {
-             if(cb.closest('.permission-group-wrapper').style.display !== 'none') {
-                cb.checked = isAllGlobalSelected;
-                cb.indeterminate = false;
-             }
-        });
-
-        updateGlobalButtonUI();
-    });
-
-    function updateGlobalState() {
-        const allBoxes = Array.from(document.querySelectorAll('.permission-checkbox'));
-        const checkedCount = allBoxes.filter(b => b.checked).length;
-        
-        if (checkedCount === 0) {
-            isAllGlobalSelected = false;
-        } else if (checkedCount === allBoxes.length) {
-            isAllGlobalSelected = true;
-        }
-        updateGlobalButtonUI(checkedCount, allBoxes.length);
-    }
-
-    function updateGlobalButtonUI(checked = null, total = null) {
-        if (checked === null) {
-            const all = document.querySelectorAll('.permission-checkbox');
-            checked = Array.from(all).filter(c => c.checked).length;
-            total = all.length;
-        }
-
-        if (checked === total && total > 0) {
-            globalToggleText.textContent = 'إلغاء تحديد الكل';
-            btnToggleAllGlobal.classList.remove('btn-light-primary');
-            btnToggleAllGlobal.classList.add('btn-light-danger');
-            isAllGlobalSelected = true;
-        } else {
-            globalToggleText.textContent = 'تحديد الكل';
-            btnToggleAllGlobal.classList.add('btn-light-primary');
-            btnToggleAllGlobal.classList.remove('btn-light-danger');
-            isAllGlobalSelected = false;
-        }
-    }
-});
-</script>
+{{-- استدعاء ملف الـ JS المشترك الجديد --}}
+@vite(['resources/js/apps/permissions-custom.js'])
 @endsection

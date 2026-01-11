@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>
         @isset($title)
             @if ($title !== '')
@@ -13,10 +14,12 @@
             @endif
         @endisset
     </title>
+    {{-- يمكنك أيضاً تحديث أيقونة الموقع (Favicon) هنا بنفس طريقة اللوجو --}}
     <link rel="icon" type="image/x-icon" href="{{ Vite::asset('resources/images/favicon.ico') }}"/>
-    @vite(['resources/scss/layouts/semi-dark-menu/light/loader.scss'])
-    @vite(['resources/scss/layouts/semi-dark-menu/dark/loader.scss'])
-    @vite(['resources/layouts/semi-dark-menu/loader.js'])
+    
+    @vite(['resources/scss/layouts/horizontal-light-menu/light/loader.scss'])
+    @vite(['resources/scss/layouts/horizontal-light-menu/dark/loader.scss'])
+    @vite(['resources/layouts/horizontal-light-menu/loader.js'])
 
     <!-- BEGIN GLOBAL MANDATORY STYLES -->
     <link href="https://fonts.googleapis.com/css?family=Nunito:400,600,700" rel="stylesheet">
@@ -26,11 +29,13 @@
     @vite(['resources/scss/light/plugins/perfect-scrollbar/perfect-scrollbar.scss'])
     @vite(['resources/scss/dark/plugins/perfect-scrollbar/perfect-scrollbar.scss'])
     <link rel="stylesheet" href="{{ asset('plugins/src/waves/waves.min.css') }}">
-    @vite(['resources/scss/layouts/semi-dark-menu/light/structure.scss'])
-    @vite(['resources/scss/layouts/semi-dark-menu/dark/structure.scss'])
+    
+    @vite(['resources/scss/layouts/horizontal-light-menu/light/structure.scss'])
+    @vite(['resources/scss/layouts/horizontal-light-menu/dark/structure.scss'])
+    
     <link rel="stylesheet" href="{{ asset('plugins/src/highlight/styles/monokai-sublime.css') }}">
 
-    <!-- AOS & SweetAlert (moved here to avoid per-view duplication) -->
+    <!-- AOS & SweetAlert -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
 
@@ -150,7 +155,8 @@
     <script src="{{ asset('plugins/src/mousetrap/mousetrap.min.js') }}"></script>
     <script src="{{ asset('plugins/src/waves/waves.min.js') }}"></script>
     <script src="{{ asset('plugins/src/highlight/highlight.pack.js') }}"></script>
-    @vite(['resources/layouts/semi-dark-menu/app.js'])
+    
+    @vite(['resources/layouts/horizontal-light-menu/app.js'])
 
     @isset($scrollspy)
         @if ($scrollspy)
@@ -158,7 +164,7 @@
         @endif
     @endisset
 
-    <!-- AOS & SweetAlert JS (moved here) -->
+    <!-- AOS & SweetAlert JS -->
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <!-- END GLOBAL MANDATORY SCRIPTS -->

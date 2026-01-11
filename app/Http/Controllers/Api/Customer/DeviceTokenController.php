@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Validator;
 
 class DeviceTokenController extends Controller
 {
- 
+
     public function store(Request $request)
     {
         $validator = Validator::make($request->all(), [
@@ -19,53 +19,44 @@ class DeviceTokenController extends Controller
         if ($validator->fails()) {
             return response()->json([
                 'status' => false,
-                'message' => 'Validation Error',
+                'message' => __('messages.validation_error'),
                 'errors' => $validator->errors()
             ], 422);
         }
 
         try {
-            $user = Auth::guard('customer')->user(); 
+            $user = Auth::guard('customer')->user();
 
             if (!$user) {
-                return response()->json(['status' => false, 'message' => 'Unauthorized'], 401);
+                return response()->json(['status' => false, 'message' => __('messages.unauthorized')], 401);
             }
+
             $user->addDeviceToken($request->device_token);
-
-            return response()->json([
-                'status' => true,
-                'message' => 'Device token added successfully.'
-            ]);
-
+            return api_success();
         } catch (\Exception $e) {
-            return response()->json([
-                'status' => false,
-                'message' => 'Failed to add token',
-                'error' => $e->getMessage()
-            ], 500);
+            return api_error($e->getMessage(), 400);
         }
     }
-    
+
     public function destroy(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'device_token' => 'required|string',
+            'device_token' => 'required|string|exisit:device_tokens,token',
         ]);
 
         if ($validator->fails()) {
             return response()->json([
                 'status' => false,
-                'message' => 'Device token is required to remove it.',
+                'message' => __('messages.device_token_required_remove'),
                 'errors' => $validator->errors()
             ], 422);
         }
 
         $user = Auth::guard('customer')->user();
-        
+
         if ($user) {
             $user->removeDeviceToken($request->device_token);
         }
-        return response()->json(['status' => true, 'message' => 'Token removed successfully']);
+        return response()->json(['status' => true, 'message' => __('messages.token_removed')]);
     }
-    
 }

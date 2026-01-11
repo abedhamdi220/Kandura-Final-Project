@@ -10,10 +10,11 @@
 <div class="row layout-top-spacing">
     <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
         <div class="doc-container">
-            <form action="{{ route('coupons.store') }}" method="POST">
+            <form action="{{ route('admin.coupons.store') }}" method="POST">
                 @csrf
                 <div class="row">
                     <div class="col-xl-9">
+
                         <div class="invoice-content">
                             <div class="invoice-detail-body p-4">
                                 <div class="invoice-detail-title mb-4">

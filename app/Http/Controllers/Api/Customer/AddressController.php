@@ -35,7 +35,7 @@ class AddressController extends Controller
         $data['customer_id'] = auth('customer')->id();
         $add = $this->service->createAddress($data);
 
-        return api_success(new AddressResource($add), "Address created successfully", 201);
+        return api_success(new AddressResource($add), __('messages.address_created'), 201);
     }
 
     public function update(UpdateAddressRequest $request, Address $address)
@@ -44,7 +44,7 @@ class AddressController extends Controller
         $data = $request->validated();
         $updated_data = $this->service->updateAddress($data, $address);
 
-        return api_success(new AddressResource($updated_data), "Address updated successfully");
+        return api_success(new AddressResource($updated_data), __('messages.address_updated'));
     }
 
     public function show(Address $address)
@@ -57,6 +57,6 @@ class AddressController extends Controller
     {
         $this->authorize('delete', $address);
         $this->service->deleteAddress($address);
-        return api_success(null, "Address deleted successfully");
+        return api_success(null, __('messages.address_deleted'));
     }
 }

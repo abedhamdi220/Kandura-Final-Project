@@ -1,80 +1,8 @@
 @extends('layouts.app')
 
 @section('styles')
-<style>
-    /* --- تخصيصات الوضع الليلي والنهاري لصفحة الطلب --- */
-    
-    :root {
-        --order-card-bg: #ffffff;
-        --order-text-main: #3b3f5c;
-        --order-border: #e0e6ed;
-        --order-th-bg: #f8f9fa;
-        --order-summary-bg: #f2f4f8;
-    }
-
-    body.dark, body.layout-dark {
-        --order-card-bg: #191e3a;
-        --order-text-main: #bfc9d4;
-        --order-border: #1b2e4b;
-        --order-th-bg: #1b2e4b;
-        --order-summary-bg: #0e1726;
-    }
-
-    .widget-content-area {
-        background-color: var(--order-card-bg);
-        color: var(--order-text-main);
-        border: 1px solid var(--order-border);
-    }
-
-    .table-modern th {
-        background-color: var(--order-th-bg);
-        color: var(--order-text-main);
-        border-color: var(--order-border);
-        font-weight: 600;
-        text-transform: uppercase;
-        font-size: 0.75rem;
-        letter-spacing: 0.5px;
-    }
-
-    .table-modern td {
-        border-color: var(--order-border);
-        color: var(--order-text-main);
-        vertical-align: middle;
-    }
-
-    .order-summary-box {
-        background-color: var(--order-summary-bg);
-        border-radius: 8px;
-        padding: 20px;
-    }
-
-    .info-group-title {
-        font-size: 0.9rem;
-        font-weight: 700;
-        color: #888ea8;
-        text-transform: uppercase;
-        margin-bottom: 10px;
-        letter-spacing: 1px;
-    }
-    
-    .customer-detail-row {
-        display: flex;
-        align-items: center;
-        margin-bottom: 12px;
-    }
-
-    .form-select, .form-control {
-        background-color: var(--order-card-bg);
-        border-color: var(--order-border);
-        color: var(--order-text-main);
-    }
-    
-    .form-select:focus, .form-control:focus {
-        background-color: var(--order-card-bg);
-        color: var(--order-text-main);
-        border-color: #4361ee;
-    }
-</style>
+{{-- استدعاء ملف الـ SCSS الجديد الخاص بالطلب --}}
+@vite(['resources/scss/assets/custom/order-details.scss'])
 @endsection
 
 @section('content')

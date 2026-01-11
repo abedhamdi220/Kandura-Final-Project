@@ -17,7 +17,7 @@ class CustomerManagementController extends Controller
     
     $customers = Customer::filterCustomers($q)->paginate($perPage);
 
-    return view('admin.customers.index', [
+    return view('admin.apps.customers.index', [
       'catName'     => 'customers',
       'title'       => 'Customers',
       'customers'   => $customers,
@@ -32,7 +32,7 @@ class CustomerManagementController extends Controller
     $permissions = Permission::where('guard_name', 'customer')->get();
     $customerPermissions = $customer->permissions->pluck('name')->toArray();
 
-    return view('admin.customers.permissions', [
+    return view('admin.apps.customers.permissions', [
       'catName'             => 'customers',
       'title'               => 'customer managment',
       'customer'            => $customer,
@@ -49,6 +49,6 @@ class CustomerManagementController extends Controller
     $customer->syncPermissions($request->permissions ?? []);
 
     return redirect()->route('admin.customers.index')
-      ->with('success', 'Customer permissions updated successfully.');
+      ->with('success', __('messages.customer_permissions_updated'));
   }
 }

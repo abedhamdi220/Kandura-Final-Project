@@ -77,12 +77,12 @@ return [
     'create_admin' => 'Create Admin',
     'admin' => 'Admin',
     'normal_user' => 'Normal User',
-
+"Edit Admin Permissions"=>"Edit Admin Permissions",
     'general_information' => 'General Information',
     'create_design_option' => 'Create Design Option',
     'all_types' => 'All Types',
     'is_active' => 'Is Active',
-
+ 'No permissions found for the admin guard.' => 'No permissions found for the admin guard.',
     // 
     
   

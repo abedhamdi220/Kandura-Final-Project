@@ -1,0 +1,96 @@
+// هذا الملف يحتوي على التنسيقات الخاصة بصفحة تفاصيل التصميم
+// المسار المقترح: resources/scss/assets/custom/design-details.scss
+
+:root {
+    --custom-card-bg: #ffffff;
+    --custom-text-main: #3b3f5c;
+    --custom-text-muted: #888ea8;
+    --custom-border: #e0e6ed;
+    --custom-review-bg: #f9f9f9;
+    --custom-info-box-bg: #f8f9fa;
+}
+
+body.dark, body.layout-dark {
+    --custom-card-bg: #191e3a; 
+    --custom-text-main: #bfc9d4;
+    --custom-text-muted: #888ea8;
+    --custom-border: #1b2e4b;
+    --custom-review-bg: #0e1726; 
+    --custom-info-box-bg: #0e1726;
+}
+
+.widget-content-area {
+    background-color: var(--custom-card-bg);
+    color: var(--custom-text-main);
+}
+
+.product-title {
+    color: var(--custom-text-main) !important;
+    font-weight: 700;
+}
+
+.product-price {
+    color: #00ab55; 
+    font-weight: 800;
+}
+
+.info-box-item {
+    background-color: var(--custom-info-box-bg);
+    border: 1px solid var(--custom-border);
+    border-radius: 8px;
+    padding: 1rem;
+    transition: all 0.3s ease;
+}
+
+.info-box-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.info-label {
+    color: var(--custom-text-muted);
+    font-size: 0.85rem;
+    margin-bottom: 0.25rem;
+    display: block;
+}
+
+.info-value {
+    color: var(--custom-text-main);
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.card-review {
+    background-color: var(--custom-review-bg);
+    border: 1px solid var(--custom-border);
+    border-radius: 8px;
+}
+
+.card-review .review-author {
+    color: var(--custom-text-main);
+}
+
+.card-review .review-text {
+    color: var(--custom-text-main);
+}
+
+.splide__slide img {
+    border-radius: 12px;
+    width: 100%;
+    object-fit: contain; 
+    max-height: 500px;
+}
+
+.thumbnail-img {
+    border: 2px solid transparent;
+    border-radius: 8px;
+    transition: border-color 0.2s;
+}
+
+.splide__slide.is-active .thumbnail-img {
+    border-color: #4361ee;
+}
+
+hr {
+    border-color: var(--custom-border);
+}

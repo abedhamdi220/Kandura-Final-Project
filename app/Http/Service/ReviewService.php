@@ -14,21 +14,22 @@ use Illuminate\Validation\ValidationException;
 
 class ReviewService
 {
-        use AuthorizesRequests; 
+    use AuthorizesRequests;
+
     public function createReview($customer, array $data)
     {
-   return DB::transaction(function () use ($data, $customer) {
-          $reviewable=$this->findReviewableModel($data['type'],$data['id']);
+        return DB::transaction(function () use ($data, $customer) {
+            $reviewable = $this->findReviewableModel($data['type'], $data['id']);
             $orderNumber = $data['order_number'] ?? null;
-        if(!$customer->can('review',[$reviewable, $orderNumber]))
-            {
-            throw ValidationException::withMessages(['message'=>'You are not authorized to review this item.']);
-        }
-        if($this->hasReviewed($customer,$reviewable))
-           {
-            throw ValidationException::withMessages(['message'=>'You have already reviewed this item.']);
-        }
-        $review= $reviewable->reviews()->create([
+            
+            if (!$customer->can('review', [$reviewable, $orderNumber])) {
+                throw ValidationException::withMessages(['message' => __('messages.You are not authorized to review this item.')]);
+            }
+            if ($this->hasReviewed($customer, $reviewable)) {
+                throw ValidationException::withMessages(['message' => __('messages.You have already reviewed this item.')]);
+            }
+            
+            $review = $reviewable->reviews()->create([
                 'rating' => $data['rating'],
                 'comment' => $data['comment'] ?? null,
                 'customer_id' => $customer->id,
@@ -36,42 +37,44 @@ class ReviewService
             ReviewCreated::dispatch($review);
             return $review;
         });
+    }
 
-    }
-       public function getReview($customer,$review)
+    public function getReview($customer, $review)
     {
-          if (!$customer->can('view', $review)) {
-            throw ValidationException::withMessages(['message' => 'You are not authorized to update this review.']);
+        if (!$customer->can('view', $review)) {
+            throw ValidationException::withMessages(['message' => __('messages.You are not authorized to view this review.')]);
         }
-        return $review->load(['reviewable','customer'])->findOrFail($review->id);
+        return $review->load(['reviewable', 'customer'])->findOrFail($review->id);
     }
-     public function updateReview($customer,$review,array $data)
+
+    public function updateReview($customer, $review, array $data)
     {
-  if (!$customer->can('update', $review)) {
-            throw ValidationException::withMessages(['message' => 'You are not authorized to update this review.']);
+        if (!$customer->can('update', $review)) {
+            throw ValidationException::withMessages(['message' => __('messages.You are not authorized to update this review.')]);
         }
         return $review->update($data);
     }
-     public function deleteReview($customer,$review)
-    {
-    if (!$customer->can('delete', $review)) {
-             throw ValidationException::withMessages(['message' => 'You are not authorized to delete this review.']);
-        }
-         $review->delete();
-         return true;
-    }
 
+    public function deleteReview($customer, $review)
+    {
+        if (!$customer->can('delete', $review)) {
+            throw ValidationException::withMessages(['message' => __('messages.You are not authorized to delete this review.')]);
+        }
+        $review->delete();
+        return true;
+    }
 
     protected function findReviewableModel(string $type, int $id)
     {
         $modelClass = match ($type) {
             'order' => Order::class,
             'design' => Design::class,
-             default  => throw ValidationException::withMessages(['type' => 'Invalid reviewable type.']),
+            default => throw ValidationException::withMessages(['type' => __('messages.Invalid reviewable type.')]),
         };
-         return $modelClass::findOrFail($id);
+        return $modelClass::findOrFail($id);
     }
-     protected function hasReviewed(Customer $customer, Model $reviewable)
+
+    protected function hasReviewed(Customer $customer, Model $reviewable)
     {
         return Review::where('reviewable_type', get_class($reviewable))
             ->where('reviewable_id', $reviewable->id)

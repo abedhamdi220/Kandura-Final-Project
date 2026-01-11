@@ -8,7 +8,7 @@ export default defineConfig({
 
                 /**
                  * ================================
-                 *      Config images Files
+                 * Config images Files
                  * =================================
                  */
                 'resources/js/laravel-app.js',
@@ -16,7 +16,7 @@ export default defineConfig({
 
                 /**
                  * ================================
-                 *      Project Base Javascript Files
+                 * Project Base Javascript Files
                  * =================================
                  */
                 
@@ -27,73 +27,21 @@ export default defineConfig({
                 
                 /**
                  * =======================
-                 *      Assets Files
+                 * Assets Files
                  * =======================
                  */
 
                 // Loader
-                // 'resources/scss/layouts/modern-light-menu/light/loader.scss',
-
-                // 'resources/layouts/modern-light-menu/loader.js',
-                // 'resources/layouts/modern-dark-menu/loader.js',
-                // 'resources/layouts/collapsible-menu/loader.js',
-                // 'resources/layouts/horizontal-light-menu/loader.js',
-                // 'resources/layouts/horizontal-dark-menu/loader.js',
-                'resources/layouts/semi-dark-menu/loader.js',
-                // 'resources/layouts/vertical-dark-menu/loader.js',
-                // 'resources/layouts/vertical-light-menu/loader.js',
+                'resources/layouts/horizontal-light-menu/loader.js',
                 
                 // Structure
 
-                // Modern Light Menu
-                // 'resources/scss/layouts/modern-light-menu/light/structure.scss',
-                // 'resources/scss/layouts/modern-light-menu/dark/structure.scss',
-                // 'resources/scss/layouts/modern-light-menu/light/loader.scss',
-                // 'resources/scss/layouts/modern-light-menu/dark/loader.scss',
-
-                // Modern Dark Menu
-                // 'resources/scss/layouts/modern-dark-menu/light/structure.scss',
-                // 'resources/scss/layouts/modern-dark-menu/dark/structure.scss',
-                // 'resources/scss/layouts/modern-light-menu/light/loader.scss',
-                // 'resources/scss/layouts/modern-light-menu/dark/loader.scss',
-
-                // Collapsible Menu
-                // 'resources/scss/layouts/collapsible-menu/light/structure.scss',
-                // 'resources/scss/layouts/collapsible-menu/dark/structure.scss',
-                // 'resources/scss/layouts/collapsible-menu/light/loader.scss',
-                // 'resources/scss/layouts/collapsible-menu/dark/loader.scss',
-
                 // Horizontal Light Menu
-                // 'resources/scss/layouts/horizontal-light-menu/light/structure.scss',
-                // 'resources/scss/layouts/horizontal-light-menu/dark/structure.scss',
-                // 'resources/scss/layouts/horizontal-light-menu/light/loader.scss',
-                // 'resources/scss/layouts/horizontal-light-menu/dark/loader.scss',
+                'resources/scss/layouts/horizontal-light-menu/light/structure.scss',
+                'resources/scss/layouts/horizontal-light-menu/dark/structure.scss',
+                'resources/scss/layouts/horizontal-light-menu/light/loader.scss',
+                'resources/scss/layouts/horizontal-light-menu/dark/loader.scss',
 
-                // Horizontal Dark Menu
-                // 'resources/scss/layouts/horizontal-dark-menu/light/structure.scss',
-                // 'resources/scss/layouts/horizontal-dark-menu/dark/structure.scss',
-                // 'resources/scss/layouts/horizontal-dark-menu/light/loader.scss',
-                // 'resources/scss/layouts/horizontal-dark-menu/dark/loader.scss',
-
-
-                // Semi - Dark Menu
-                'resources/scss/layouts/semi-dark-menu/light/structure.scss',
-                'resources/scss/layouts/semi-dark-menu/dark/structure.scss',
-                'resources/scss/layouts/semi-dark-menu/light/loader.scss',
-                'resources/scss/layouts/semi-dark-menu/dark/loader.scss',
-
-                // Vertical Light Menu
-                // 'resources/scss/layouts/vertical-light-menu/light/structure.scss',
-                // 'resources/scss/layouts/vertical-light-menu/dark/structure.scss',
-                // 'resources/scss/layouts/vertical-light-menu/light/loader.scss',
-                // 'resources/scss/layouts/vertical-light-menu/dark/loader.scss',
-
-                // Vertical Dark Menu
-                // 'resources/scss/layouts/vertical-dark-menu/light/structure.scss',
-                // 'resources/scss/layouts/vertical-dark-menu/dark/structure.scss',
-                // 'resources/scss/layouts/vertical-dark-menu/light/loader.scss',
-                // 'resources/scss/layouts/vertical-dark-menu/dark/loader.scss',
-                
                 
                 // Main
                 'resources/scss/light/assets/main.scss',
@@ -111,6 +59,11 @@ export default defineConfig({
                 /**
                  * Light
                  */
+                'resources/scss/assets/custom/design-details.scss',
+                'resources/js/apps/custom-design-details.js',
+                'resources/scss/assets/custom/permissions-custom.scss',
+                'resources/js/apps/permissions-custom.js',
+                'resources/scss/assets/custom/order-details.scss',
 
                 // --- Apps
                 'resources/scss/light/assets/apps/blog-create.scss',
@@ -164,7 +117,6 @@ export default defineConfig({
                 'resources/scss/light/assets/forms/switches.scss',
                 
                 // --- Pages
-
                 'resources/scss/light/assets/pages/contact_us.scss',
                 'resources/scss/light/assets/pages/faq.scss',
                 'resources/scss/light/assets/pages/knowledge_base.scss',
@@ -236,9 +188,6 @@ export default defineConfig({
                 'resources/scss/dark/assets/forms/switches.scss',
                 
                 // --- Pages
-                  'resources/scss/light/assets/pages/customer-list.scss',
-                // ملف الوضع الداكن (الجديد)
-                'resources/scss/dark/assets/pages/customer-list.scss',
                 'resources/scss/dark/assets/pages/contact_us.scss',
                 'resources/scss/dark/assets/pages/faq.scss',
                 'resources/scss/dark/assets/pages/knowledge_base.scss',
@@ -253,19 +202,14 @@ export default defineConfig({
 
                 // --- Widgets
                 'resources/scss/dark/assets/widgets/modules-widgets.scss',
-'resources/scss/_theme-bridge.scss',
-
-
-
 
                 /**
                  * =======================
-                 *      Assets JS Files
+                 * Assets JS Files
                  * =======================
                  */
                 
                 // Outer Files
-                 'resources/js/pages/customer-list.js', 
                 'resources/js/custom.js',
                 'resources/js/scrollspyNav.js',
                 
@@ -316,29 +260,13 @@ export default defineConfig({
                 
                 // Widget
                 'resources/js/widgets/modules-widgets.js',
-
-                // 'resources/js/widgets/_wSix.js',
-                // 'resources/js/widgets/_wChartThree.js',
-                // 'resources/js/widgets/_wHybridOne.js',
-                // 'resources/js/widgets/_wActivityFive.js',
-
-                // 'resources/js/widgets/_wTwo.js',
-                // 'resources/js/widgets/_wOne.js',
-                // 'resources/js/widgets/_wChartOne.js',
-                // 'resources/js/widgets/_wChartTwo.js',
-                // 'resources/js/widgets/_wActivityFour.js',
-                
-
                 
                 
                 /**
                  * =======================
-                 *      Plugins Files
+                 * Plugins Files
                  * =======================
                  */
-
-                // Importing All the Plugin Custom SCSS File ( plugins.min.scss contains all the custom SCSS/CSS. )
-                // 'resources/scss/light/plugins/plugins.min.scss',
 
                 /**
                  * Light
@@ -400,19 +328,8 @@ export default defineConfig({
 
                 'resources/js/scrollspyNav.js',
 
-                // 'resources/layouts/modern-light-menu/app.js',
-                // 'resources/layouts/modern-dark-menu/app.js',
-                // 'resources/layouts/collapsible-menu/app.js',
-                // 'resources/layouts/horizontal-light-menu/app.js',
-                // 'resources/layouts/horizontal-dark-menu/app.js',
-                'resources/layouts/semi-dark-menu/app.js',
-                // 'resources/layouts/vertical-dark-menu/app.js',
-                // 'resources/layouts/vertical-light-menu/app.js',
-                
-                
-                
-                // 'resources/css/app.css',
-                // 'resources/js/app.js'
+                // تشغيل ملف الـ JS الخاص بالقائمة الأفقية
+                'resources/layouts/horizontal-light-menu/app.js',
             
             ],
             refresh: true,

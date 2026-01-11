@@ -27,7 +27,7 @@ class ProfileController extends Controller
         }
         try {
             $updatedCustomer = $this->Service->updateProfile($attrs);
-            return api_success(new ProfileResource($updatedCustomer), 'Profile updated successfully');
+            return api_success(new ProfileResource($updatedCustomer), __('messages.profile_updated'));
         } catch (\Exception $e) {
             return api_error($e->getMessage(), 400);
         }

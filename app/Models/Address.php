@@ -13,6 +13,7 @@ class Address extends Model
 
     protected $fillable = [
         'customer_id',
+        'country_id', // الحقل الجديد
         'city_id',
         'street',
         'details',
@@ -27,7 +28,24 @@ class Address extends Model
         'is_default' => 'boolean'
     ];
 
-   public function scopeFilter(Builder $q, array $filters)
+    // العلاقات
+    public function country()
+    {
+        return $this->belongsTo(Country::class);
+    }
+
+    public function city()
+    {
+        return $this->belongsTo(City::class);
+    }
+
+    public function customer()
+    {
+        return $this->belongsTo(Customer::class);
+    }
+
+    // Scopes (تم تحديث الفلترة لتعتمد على العلاقة بدلاً من النص)
+    public function scopeFilter(Builder $q, array $filters)
     {
         if (!empty($filters['q'])) {
             $q->where(function($sub) use ($filters) {
@@ -35,9 +53,6 @@ class Address extends Model
                     ->orWhere('details', 'like', '%' . $filters['q'] . '%')
                     ->orWhereHas('customer.profile', function($u) use ($filters) {
                         $u->where('name->' . app()->getLocale(), 'like', '%' . $filters['q'] . '%');
-                    })
-                    ->orWhereHas('customer', function($u) use ($filters) {
-                        $u->where('name', 'like', '%' . $filters['q'] . '%');
                     });
             });
         }
@@ -52,21 +67,23 @@ class Address extends Model
             }
         }
 
+        // تحديث فلتر الدولة ليدعم ال ID أو البحث بالاسم عبر العلاقة
         if (!empty($filters['country'])) {
-            $q->where('country', 'like', '%' . $filters['country'] . '%');
+            if (is_numeric($filters['country'])) {
+                $q->where('country_id', $filters['country']);
+            } else {
+                $q->whereHas('country', function ($query) use ($filters) {
+                     $query->where('name->' . app()->getLocale(), 'like', '%' . $filters['country'] . '%');
+                });
+            }
         }
 
         if (!empty($filters['street'])) {
             $q->where('street', 'like', '%' . $filters['street'] . '%');
         }
 
-        if (!empty($filters['user_name'])) {
-            $q->whereHas('customer.profile', fn($u) => $u->where('name->'.app()->getLocale(), 'like', '%' . $filters['user_name'] . '%'));
-        }
-
         return $q;
     }
-
 
     public function scopeSort(Builder $q, ?string $sortBy, ?string $sortDir)
     {
@@ -74,13 +91,5 @@ class Address extends Model
             return $q->orderBy($sortBy, $sortDir ?? 'asc');
         }
         return $q->orderBy('id', 'desc');
-    }
-    public function city()
-    {
-        return $this->belongsTo(City::class);
-    }
-    public function customer()
-    {
-        return $this->belongsTo(Customer::class);
     }
 }

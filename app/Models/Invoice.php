@@ -37,22 +37,15 @@ class Invoice extends Model
         return $this->belongsTo(Customer::class);
     }
 
-    /**
-     * Generate a unique invoice number safely.
-     * Uses pessimistic locking to prevent race conditions.
-     */
-    public static function generateInvoiceNumber()
-    {
-        // استخدام معاملة قاعدة بيانات منفصلة لضمان التسلسل
-        // أو الاعتماد على أن الاستدعاء يحدث داخل Transaction موجودة بالفعل (وهو الحال في OrderService)
+  
+    // public static function generateInvoiceNumber()
+    // {
+    //     $lastInvoice = self::lockForUpdate()->latest('id')->first();
         
-        // lockForUpdate: يمنع أي عملية قراءة أخرى لهذا الصف حتى تنتهي المعاملة الحالية
-        $lastInvoice = self::lockForUpdate()->latest('id')->first();
+    //     $nextId = $lastInvoice ? $lastInvoice->id + 1 : 1;
         
-        $nextId = $lastInvoice ? $lastInvoice->id + 1 : 1;
-        
-        return 'INV-' . date('Y') . '-' . str_pad($nextId, 5, '0', STR_PAD_LEFT);
-    }
+    //     return 'INV-' . date('Y') . '-' . str_pad($nextId, 5, '0', STR_PAD_LEFT);
+    // }
 
     public function scopeFilter(Builder $query, array $filters): Builder
     {

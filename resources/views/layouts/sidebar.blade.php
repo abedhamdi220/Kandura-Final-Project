@@ -1,3 +1,5 @@
+{{-- @extends('layouts.app') --}}
+{{-- @section('sidebar') --}}
 <div class="sidebar-wrapper sidebar-theme">
 
     <nav id="sidebar">
@@ -5,7 +7,6 @@
         <div class="navbar-nav theme-brand flex-row text-center">
             <div class="nav-logo">
                 <div class="nav-item theme-logo">
-                    {{-- استخدام route بدلاً من الرابط الثابت --}}
                     <a href="{{ route('dashboard.analytics') }}">
                         <img src="{{ Vite::asset('resources/images/logo.svg') }}" class="logo-light navbar-logo-g" alt="logo">
                         <img src="{{ Vite::asset('resources/images/logo.svg') }}" class="logo-dark navbar-logo-g" alt="logo">
@@ -29,8 +30,9 @@
         <ul class="list-unstyled menu-categories" id="accordionExample">
 
             {{-- ================= DASHBOARD ================= --}}
-            <li class="menu {{ Request::routeIs('dashboard.*') ? 'active' : '' }}">
-                <a href="#dashboard" data-bs-toggle="collapse" aria-expanded="{{ Request::routeIs('dashboard.*') ? 'true' : 'false' }}" class="dropdown-toggle">
+            {{-- Matches sidebar1 structure: toggle=dropdown, ul=collapse --}}
+            <li class="menu {{ Request::routeIs('dashboard.*') || ($catName ?? '') === 'dashboard' ? 'active' : '' }}">
+                <a href="#dashboard" data-bs-toggle="dropdown" aria-expanded="{{ Request::routeIs('dashboard.*') || ($catName ?? '') === 'dashboard' ? 'true' : 'false' }}" class="dropdown-toggle">
                     <div class="">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-home">
                             <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
@@ -44,7 +46,7 @@
                         </svg>
                     </div>
                 </a>
-                <ul class="collapse submenu list-unstyled {{ Request::routeIs('dashboard.*') ? 'show' : '' }}" id="dashboard" data-bs-parent="#accordionExample">
+                <ul class="collapse submenu list-unstyled" id="dashboard" data-bs-parent="#accordionExample">
                     <li class="{{ Request::routeIs('dashboard.analytics') ? 'active' : '' }}">
                         <a href="{{ route('dashboard.analytics') }}"> {{ __('menu.analytics') }} </a>
                     </li>
@@ -54,26 +56,27 @@
                 </ul>
             </li>
 
-            {{-- ================= STORE MANAGEMENT ================= --}}
+            {{-- ================= COMMERCE SECTION ================= --}}
             <li class="menu menu-heading">
                 <div class="heading">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-minus">
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                     </svg>
-                    <span>{{ __('menu.store_management') }}</span>
+                    <span>{{ __('menu.commerce') ?? 'التجارة والمبيعات' }}</span>
                 </div>
             </li>
 
-            {{-- Orders --}}
-            <li class="menu {{ Request::routeIs('admin.orders.*') ? 'active' : '' }}">
-                <a href="#orders" data-bs-toggle="collapse" aria-expanded="{{ Request::routeIs('admin.orders.*') ? 'true' : 'false' }}" class="dropdown-toggle">
+            {{-- Sales & Orders Group --}}
+            {{-- Converted to dropdown-menu style like sidebar1 Apps --}}
+            <li class="menu {{ Request::routeIs('admin.orders.*') || Request::routeIs('admin.invoices.*') || Request::routeIs('admin.coupons.*') ? 'active' : '' }}">
+                <a href="#salesGroup" data-bs-toggle="dropdown" aria-expanded="false" class="dropdown-toggle">
                     <div class="">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shopping-cart">
-                            <circle cx="9" cy="21" r="1"></circle>
-                            <circle cx="20" cy="21" r="1"></circle>
-                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shopping-bag">
+                            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                            <line x1="3" y1="6" x2="21" y2="6"></line>
+                            <path d="M16 10a4 4 0 0 1-8 0"></path>
                         </svg>
-                        <span>{{ __('menu.orders') }}</span>
+                        <span>{{ __('menu.sales_finance') ?? 'المبيعات والمالية' }}</span>
                     </div>
                     <div>
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
@@ -81,22 +84,34 @@
                         </svg>
                     </div>
                 </a>
-                <ul class="collapse submenu list-unstyled {{ Request::routeIs('admin.orders.*') ? 'show' : '' }}" id="orders" data-bs-parent="#accordionExample">
-                    <li class="{{ Request::routeIs('admin.orders.index') ? 'active' : '' }}">
-                        <a href="{{ route('admin.orders.index') }}"> {{ __('menu.list') }} </a>
+                <ul class="dropdown-menu submenu list-unstyled" id="salesGroup" data-bs-parent="#accordionExample">
+                    {{-- Orders --}}
+                    <li class="{{ Request::routeIs('admin.orders.*') ? 'active' : '' }}">
+                        <a href="{{ route('admin.orders.index') }}"> {{ __('menu.orders') }} </a>
+                    </li>
+                    {{-- Invoices --}}
+                    <li class="{{ Request::routeIs('admin.invoices.*') ? 'active' : '' }}">
+                        <a href="{{ route('admin.invoices.index') }}"> {{ __('menu.invoices') ?? 'الفواتير' }} </a>
+                    </li>
+                    {{-- Coupons --}}
+                    <li class="{{ Request::routeIs('admin.coupons.*') ? 'active' : '' }}">
+                        <a href="{{ route('admin.coupons.index') }}"> {{ __('menu.coupons') ?? 'الكوبونات' }} </a>
                     </li>
                 </ul>
             </li>
 
-            {{-- Invoices --}}
-            <li class="menu {{ Request::routeIs('admin.invoices.*') ? 'active' : '' }}">
-                <a href="#invoice" data-bs-toggle="collapse" aria-expanded="{{ Request::routeIs('admin.invoices.*') ? 'true' : 'false' }}" class="dropdown-toggle">
+            {{-- Products & Designs Group --}}
+            {{-- Converted to dropdown-menu style like sidebar1 Apps --}}
+            <li class="menu {{ Request::routeIs('admin.designs.*') || Request::routeIs('admin.design-options.*') ? 'active' : '' }}">
+                <a href="#catalogGroup" data-bs-toggle="dropdown" aria-expanded="false" class="dropdown-toggle">
                     <div class="">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-dollar-sign">
-                            <line x1="12" y1="1" x2="12" y2="23"></line>
-                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-pen-tool">
+                            <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+                            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+                            <path d="M2 2l7.586 7.586"></path>
+                            <circle cx="11" cy="11" r="2"></circle>
                         </svg>
-                        <span>{{ __('menu.invoice') }}</span>
+                        <span>{{ __('menu.design_studio') ?? 'استوديو التصميم' }}</span>
                     </div>
                     <div>
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
@@ -104,94 +119,12 @@
                         </svg>
                     </div>
                 </a>
-                <ul class="collapse submenu list-unstyled {{ Request::routeIs('admin.invoices.*') ? 'show' : '' }}" id="invoice" data-bs-parent="#accordionExample">
-                    <li class="{{ Request::routeIs('admin.invoices.index') ? 'active' : '' }}">
-                        <a href="{{ route('admin.invoices.index') }}"> {{ __('menu.list') }}</a>
-                    </li>
-                </ul>
-            </li>
-
-            {{-- Designs --}}
-            <li class="menu {{ Request::routeIs('admin.designs.*') ? 'active' : '' }}">
-                <a href="#designs" data-bs-toggle="collapse" aria-expanded="{{ Request::routeIs('admin.designs.*') ? 'true' : 'false' }}" class="dropdown-toggle">
-                    <div class="">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-image">
-                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-                            <circle cx="8.5" cy="8.5" r="1.5"></circle>
-                            <polyline points="21 15 16 10 5 21"></polyline>
-                        </svg>
-                        <span>{{ __('menu.designs') }}</span>
-                    </div>
-                    <div>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
-                            <polyline points="9 18 15 12 9 6"></polyline>
-                        </svg>
-                    </div>
-                </a>
-                <ul class="collapse submenu list-unstyled {{ Request::routeIs('admin.designs.*') ? 'show' : '' }}" id="designs" data-bs-parent="#accordionExample">
+                <ul class="dropdown-menu submenu list-unstyled" id="catalogGroup" data-bs-parent="#accordionExample">
                     <li class="{{ Request::routeIs('admin.designs.index') ? 'active' : '' }}">
-                        <a href="{{ route('admin.designs.index') }}"> {{ __('menu.list') }} </a>
+                        <a href="{{ route('admin.designs.index') }}"> {{ __('menu.designs_list') ?? 'قائمة التصاميم' }} </a>
                     </li>
-                    {{-- إضافة مسار الإنشاء --}}
-                    <li class="{{ Request::routeIs('admin.designs.create') ? 'active' : '' }}">
-                        <a href="{{ route('admin.designs.create') }}"> {{ __('menu.create') }} </a>
-                    </li>
-                </ul>
-            </li>
-
-            {{-- Design Options --}}
-            <li class="menu {{ Request::routeIs('admin.design-options.*') ? 'active' : '' }}">
-                <a href="#designOptions" data-bs-toggle="collapse" aria-expanded="{{ Request::routeIs('admin.design-options.*') ? 'true' : 'false' }}" class="dropdown-toggle">
-                    <div class="">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-sliders">
-                            <line x1="4" y1="21" x2="4" y2="14"></line>
-                            <line x1="4" y1="10" x2="4" y2="3"></line>
-                            <line x1="12" y1="21" x2="12" y2="12"></line>
-                            <line x1="12" y1="8" x2="12" y2="3"></line>
-                            <line x1="20" y1="21" x2="20" y2="16"></line>
-                            <line x1="20" y1="12" x2="20" y2="3"></line>
-                        </svg>
-                        <span>{{ __('menu.design_options') }}</span>
-                    </div>
-                    <div>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
-                            <polyline points="9 18 15 12 9 6"></polyline>
-                        </svg>
-                    </div>
-                </a>
-                <ul class="collapse submenu list-unstyled {{ Request::routeIs('admin.design-options.*') ? 'show' : '' }}" id="designOptions" data-bs-parent="#accordionExample">
                     <li class="{{ Request::routeIs('admin.design-options.index') ? 'active' : '' }}">
-                        <a href="{{ route('admin.design-options.index') }}"> {{ __('menu.index') }} </a>
-                    </li>
-                    <li class="{{ Request::routeIs('admin.design-options.create') ? 'active' : '' }}">
-                        <a href="{{ route('admin.design-options.create') }}"> {{ __('menu.create') }} </a>
-                    </li>
-                </ul>
-            </li>
-
-            {{-- Coupons --}}
-            <li class="menu {{ Request::routeIs('coupons.*') ? 'active' : '' }}">
-                <a href="#coupons" data-bs-toggle="collapse" aria-expanded="{{ Request::routeIs('coupons.*') ? 'true' : 'false' }}" class="dropdown-toggle">
-                    <div class="">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-tag">
-                            <path d="M20.59 13.41L11 3 3 11l9.59 9.59a2 2 0 0 0 2.83 0l5.17-5.17a2 2 0 0 0 0-2.83z"></path>
-                            <circle cx="7.5" cy="7.5" r="1.5"></circle>
-                        </svg>
-                        <span>{{ __('menu.coupons') }}</span>
-                    </div>
-                    <div>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
-                            <polyline points="9 18 15 12 9 6"></polyline>
-                        </svg>
-                    </div>
-                </a>
-
-                <ul class="collapse submenu list-unstyled {{ Request::routeIs('coupons.*') ? 'show' : '' }}" id="coupons" data-bs-parent="#accordionExample">
-                    <li class="{{ Request::routeIs('coupons.index') ? 'active' : '' }}">
-                        <a href="{{ route('coupons.index') }}"> {{ __('menu.list') }} </a>
-                    </li>
-                    <li class="{{ Request::routeIs('coupons.create') ? 'active' : '' }}">
-                        <a href="{{ route('coupons.create') }}"> {{ __('menu.create') }} </a>
+                        <a href="{{ route('admin.design-options.index') }}"> {{ __('menu.options') ?? 'خيارات التصميم' }} </a>
                     </li>
                 </ul>
             </li>
@@ -202,38 +135,23 @@
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-minus">
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                     </svg>
-                    <span>{{ __('menu.user_management') }}</span>
+                    <span>{{ __('menu.crm_users') ?? 'العلاقات والعملاء' }}</span>
                 </div>
             </li>
 
-            {{-- Admins (Super Admin Only) --}}
             @role('super_admin')
             <li class="menu {{ Request::routeIs('admin.admins.*') ? 'active' : '' }}">
-                <a href="#admins" data-bs-toggle="collapse" aria-expanded="{{ Request::routeIs('admin.admins.*') ? 'true' : 'false' }}" class="dropdown-toggle">
+                <a href="{{ route('admin.admins.index') }}" aria-expanded="false" class="dropdown-toggle">
                     <div class="">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shield">
                             <path d="M12 2l7 4v6c0 5-3.8 9.7-7 10-3.2-.3-7-5-7-10V6l7-4z"></path>
                         </svg>
                         <span>{{ __('menu.admins') }}</span>
                     </div>
-                    <div>
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
-                            <polyline points="9 18 15 12 9 6"></polyline>
-                        </svg>
-                    </div>
                 </a>
-                <ul class="collapse submenu list-unstyled {{ Request::routeIs('admin.admins.*') ? 'show' : '' }}" id="admins" data-bs-parent="#accordionExample">
-                    <li class="{{ Request::routeIs('admin.admins.index') ? 'active' : '' }}">
-                        <a href="{{ route('admin.admins.index') }}"> {{ __('menu.index') }}</a>
-                    </li>
-                    <li class="{{ Request::routeIs('admin.admins.create') ? 'active' : '' }}">
-                        <a href="{{ route('admin.admins.create') }}"> {{ __('menu.create') }}</a>
-                    </li>
-                </ul>
             </li>
             @endrole
 
-            {{-- Customers --}}
             @canany(['users.manage', 'users.manage-all'])
             <li class="menu {{ Request::routeIs('admin.customers.*') ? 'active' : '' }}">
                 <a href="{{ route('admin.customers.index') }}" aria-expanded="false" class="dropdown-toggle">
@@ -250,9 +168,8 @@
             </li>
             @endcanany
 
-            {{-- Addresses --}}
             <li class="menu {{ Request::routeIs('admin.addresses.*') ? 'active' : '' }}">
-                <a href="{{ route('admin.addresses.index') }}" aria-expanded="{{ Request::routeIs('admin.addresses.*') ? 'true' : 'false' }}" class="dropdown-toggle">
+                <a href="{{ route('admin.addresses.index') }}" aria-expanded="false" class="dropdown-toggle">
                     <div class="">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-map-pin">
                             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
@@ -263,10 +180,9 @@
                 </a>
             </li>
 
-            {{-- Wallets --}}
             @can('wallet.manage')
             <li class="menu {{ Request::routeIs('admin.wallet.*') ? 'active' : '' }}">
-                <a href="{{ route('admin.wallet.index') }}" aria-expanded="{{ Request::routeIs('admin.wallet.*') ? 'true' : 'false' }}" class="dropdown-toggle">
+                <a href="{{ route('admin.wallet.index') }}" aria-expanded="false" class="dropdown-toggle">
                     <div class="">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-credit-card">
                             <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
@@ -278,25 +194,26 @@
             </li>
             @endcan
 
-            {{-- ================= MY ACCOUNT ================= --}}
+            {{-- ================= SETTINGS ================= --}}
             <li class="menu menu-heading">
                 <div class="heading">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-minus">
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                     </svg>
-                    <span>{{ __('menu.my_account') }}</span>
+                    <span>{{ __('menu.configuration') ?? 'الإعدادات' }}</span>
                 </div>
             </li>
 
-            <li class="menu {{ Request::routeIs('user.*') ? 'active' : '' }}">
-                <a href="#users" data-bs-toggle="collapse" aria-expanded="{{ Request::routeIs('user.*') ? 'true' : 'false' }}" class="dropdown-toggle">
+            {{-- Account Settings --}}
+            {{-- Converted to dropdown-menu style like sidebar1 Apps --}}
+            <li class="menu {{ ($catName ?? '') === 'user' ? 'active' : '' }}">
+                <a href="#users" data-bs-toggle="dropdown" aria-expanded="{{ ($catName ?? '') === 'user' ? 'true' : 'false' }}" class="dropdown-toggle">
                     <div class="">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-user-check">
-                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                            <circle cx="8.5" cy="7" r="4"></circle>
-                            <polyline points="17 11 19 13 23 9"></polyline>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-settings">
+                           <circle cx="12" cy="12" r="3"></circle>
+                           <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
                         </svg>
-                        <span>{{ __('menu.settings') }}</span>
+                        <span>{{ __('menu.account_settings') }}</span>
                     </div>
                     <div>
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevron-right">
@@ -305,26 +222,14 @@
                     </div>
                 </a>
 
-                <ul class="collapse submenu list-unstyled {{ Request::routeIs('user.*') ? 'show' : '' }}" id="users" data-bs-parent="#accordionExample">
+                <ul class="dropdown-menu submenu list-unstyled" id="users" data-bs-parent="#accordionExample">
                     <li class="{{ Route::currentRouteName() == 'user.profile' ? 'active' : '' }}">
                         <a href="{{ route('user.profile') }}"> {{ __('menu.profile') }}</a>
                     </li>
                     <li class="{{ Route::currentRouteName() == 'user.accountSetting' ? 'active' : '' }}">
-                        <a href="{{ route('user.accountSetting') }}"> {{ __('menu.account_settings') }} </a>
+                        <a href="{{ route('user.accountSetting') }}"> {{ __('menu.edit_account') ?? 'تعديل الحساب' }} </a>
                     </li>
                 </ul>
-            </li>
-
-            <li class="menu">
-                <a target="_blank" href="https://designreset.com/cork/documentation/laravel/index.html" aria-expanded="false" class="dropdown-toggle">
-                    <div class="">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-book">
-                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
-                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
-                        </svg>
-                        <span>{{ __('menu.documentation') }}</span>
-                    </div>
-                </a>
             </li>
 
         </ul>

@@ -7,6 +7,5 @@ use App\Models\Order;
 
 interface PaymentStrategyInterface
 {
-
    public function pay(Order $order,Customer $customer):array;
 }

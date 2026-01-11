@@ -21,13 +21,15 @@ class CouponService
         $coupon = Coupon::where('code', $code)->first();
         if (!$coupon) {
             throw ValidationException::withMessages([
-                'coupon_code' => 'Invalid coupon code',
+                'coupon_code' => __('messages.Invalid coupon code'),
             ]);
         }
         $validatedCoupon = $coupon->isValidFor($customer);
         if ($validatedCoupon !== true) {
+            // نفترض أن الدالة isValidFor تعيد نص الخطأ، يفضل أن يتم التعامل مع ترجمته داخل الموديل أو هنا
+            // إذا كانت تعيد نصاً إنجليزياً ثابتاً، يمكن تمريره للترجمة أيضاً
             throw ValidationException::withMessages([
-                'coupon_code' => $validatedCoupon,
+                'coupon_code' => is_string($validatedCoupon) ? __($validatedCoupon) : $validatedCoupon,
             ]);
         }
         return $coupon;

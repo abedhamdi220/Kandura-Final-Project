@@ -69,7 +69,7 @@ class AdminManagementController extends Controller
             $admin->assignRole($adminRole);
         }
 
-        return redirect()->route('admin.admins.index')->with('success', 'New Admin created successfully.');
+        return redirect()->route('admin.admins.index')->with('success', __('messages.admin_created'));
     }
 
     public function edit(Admin $admin)
@@ -103,17 +103,17 @@ class AdminManagementController extends Controller
             ]
         ]);
 
-        return redirect()->route('admin.admins.index')->with('success', 'Admin updated successfully.');
+        return redirect()->route('admin.admins.index')->with('success', __('messages.admin_updated'));
     }
 
     public function destroy(Admin $admin)
     {
         if ($admin->is_super_admin) {
-            return back()->with('error', 'Super Admin can not be deleted.');
+            return back()->with('error', __('messages.super_admin_delete_error'));
         }
         $admin->profile()->delete();
         $admin->delete();
-        return redirect()->route('admin.admins.index')->with('success', 'Admin deleted successfully.');
+        return redirect()->route('admin.admins.index')->with('success', __('messages.admin_deleted'));
     }
 
  
@@ -140,6 +140,6 @@ class AdminManagementController extends Controller
         $admin->syncPermissions($request->permissions ?? []);
 
         return redirect()->route('admin.admins.index')
-            ->with('success', 'Admin permissions updated successfully.');
+            ->with('success', __('messages.admin_permissions_updated'));
     }
 }

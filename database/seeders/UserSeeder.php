@@ -48,23 +48,23 @@ class UserSeeder extends Seeder
         }
 
 
-        $customer = Customer::firstOrCreate(
-            [
-                'phone' => '0999359919',
-                'password' => Hash::make('123456'),
-            ]
-        );
-        if (!$customer->profile()->exists()) {
-            $customer->profile()->create([
-                'name' => ['en' => 'Normal User', 'ar' => 'مستخدم عادي'],
-                'is_active' => true
-            ]);
-        }
-        $customerRole = Role::where('name', 'customer')->where('guard_name', 'customer')->first();
-        if ($customerRole) {
-            $customer->assignRole($customerRole);
-        } else {
-            $this->command->error("Role 'customer' not found! Did you run RolesAndPermissionsSeeder?");
-        }
+        // $customer = Customer::firstOrCreate(
+        //     [
+        //         'phone' => '0999359919',
+        //         'password' => Hash::make('123456'),
+        //     ]
+        // );
+        // if (!$customer->profile()->exists()) {
+        //     $customer->profile()->create([
+        //         'name' => ['en' => 'Normal User', 'ar' => 'مستخدم عادي'],
+        //         'is_active' => true
+        //     ]);
+        // }
+        // $customerRole = Role::where('name', 'customer')->where('guard_name', 'customer')->first();
+        // if ($customerRole) {
+        //     $customer->assignRole($customerRole);
+        // } else {
+        //     $this->command->error("Role 'customer' not found! Did you run RolesAndPermissionsSeeder?");
+        // }
     }
 }

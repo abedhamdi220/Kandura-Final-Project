@@ -25,9 +25,9 @@ class StripeWebhookController extends Controller
             );
         } catch (SignatureVerificationException $e) {
             Log::error('Stripe Webhook Signature Error: ' . $e->getMessage());
-            return response()->json(['error' => 'Invalid signature'], 400);
+            return response()->json(['error' => __('messages.invalid_signature')], 400);
         } catch (\UnexpectedValueException $e) {
-            return response()->json(['error' => 'Invalid payload'], 400);
+            return response()->json(['error' => __('messages.invalid_payload')], 400);
         }
         switch ($event->type) {
             case 'checkout.session.completed':
@@ -43,12 +43,21 @@ class StripeWebhookController extends Controller
     protected function handleCheckoutSessionCompleted($session)
     {
         $orderId = $session->metadata->order_id ?? null;
+
         if (!$orderId) {
             Log::error('Order ID not found in Stripe session metadata');
-            return;
+            return; // سيعود بـ 200 تلقائياً
         }
-        $order = Order::findOrFail($orderId);
-        if ($order && $order->payment_status !== 'paid') {
+
+        // استخدام find بدلاً من findOrFail لتجنب استثناء 404 الذي يجعل Stripe يعيد المحاولة
+        $order = Order::find($orderId);
+
+        if (!$order) {
+            Log::error("Order #{$orderId} not found during Webhook processing.");
+            return; // ننهي العملية بسلام
+        }
+
+        if ($order->payment_status !== 'paid') {
             $order->update([
                 'payment_status' => 'paid',
                 'status' => 'processing',

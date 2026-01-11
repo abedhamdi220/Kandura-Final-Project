@@ -6,6 +6,8 @@
     @vite(['resources/scss/dark/plugins/table/datatable/dt-global_style.scss'])
     @vite(['resources/scss/light/assets/apps/invoice-list.scss'])
     @vite(['resources/scss/dark/assets/apps/invoice-list.scss'])
+    @vite(['resources/scss/light/assets/pages/customer-list.scss'])
+    @vite(['resources/scss/dark/assets/pages/customer-list.scss'])
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 @endsection
 
@@ -20,15 +22,19 @@
         <div class="col-12">
             <div class="widget-content widget-content-area br-6">
 
-                {{-- Filter Form --}}
+                {{-- Unified Filter Form --}}
                 <form method="GET" id="filterForm" class="mb-3">
-                    <div class="filter-bar d-flex flex-wrap gap-2 align-items-center">
-                        <div class="filter-item input-with-icon flex-grow-1">
-                            <input type="search" name="q" class="form-control" value="{{ request('q') }}" placeholder="Search Invoice #, Name, Phone...">
+                    <div class="filter-bar">
+                        
+                        <div class="filter-item input-with-icon">
+                             <span class="search-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            </span>
+                            <input type="search" name="q" class="form-control filter-input" value="{{ request('q') }}" placeholder="Search Invoice #, Name...">
                         </div>
 
                         <div class="filter-item">
-                            <select name="status" class="form-select">
+                            <select name="status" class="form-select filter-select">
                                 <option value="">All Statuses</option>
                                 <option value="paid" {{ request('status') == 'paid' ? 'selected' : '' }}>Paid</option>
                                 <option value="unpaid" {{ request('status') == 'unpaid' ? 'selected' : '' }}>Unpaid</option>
@@ -36,16 +42,16 @@
                         </div>
 
                          <div class="filter-item">
-                            <input type="date" name="date_from" class="form-control" value="{{ request('date_from') }}" placeholder="From">
+                            <input type="text" name="date_from" class="form-control filter-input" value="{{ request('date_from') }}" placeholder="From Date" onfocus="(this.type='date')" onblur="(this.type='text')">
                         </div>
 
                          <div class="filter-item">
-                            <input type="date" name="date_to" class="form-control" value="{{ request('date_to') }}" placeholder="To">
+                            <input type="text" name="date_to" class="form-control filter-input" value="{{ request('date_to') }}" placeholder="To Date" onfocus="(this.type='date')" onblur="(this.type='text')">
                         </div>
 
                         <div class="d-flex gap-2">
-                            <button class="btn btn-outline-primary" type="submit">Filter</button>
-                            <a href="{{ route('admin.invoices.index') }}" class="btn btn-outline-secondary">Reset</a>
+                            <button class="btn btn-outline-primary filter-btn" type="submit">Filter</button>
+                            <a href="{{ route('admin.invoices.index') }}" class="btn btn-outline-secondary filter-btn">Reset</a>
                         </div>
                     </div>
                 </form>
@@ -128,7 +134,6 @@
                                                     Download PDF
                                                 </a>
                                             </div>
-                                    </div>
                                         </div>
                                     </td>
                                 </tr>
@@ -145,7 +150,7 @@
                     </table>
                 </div>
 
-                <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2">
+                <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2 px-3 pb-3">
                      <div class="small text-muted">
                         Showing {{ $invoices->firstItem() }} to {{ $invoices->lastItem() }} of {{ $invoices->total() }}
                     </div>

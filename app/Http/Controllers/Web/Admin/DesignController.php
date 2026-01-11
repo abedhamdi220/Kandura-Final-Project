@@ -24,7 +24,7 @@ class DesignController extends Controller
         $designOptions = DesignOption::where('is_active', true)->get();
 
         return view(
-            'admin.designs.index',
+            'admin.apps.designs.index',
             [
                 'catName' => 'designs',
                 'submenu' => 'designs',
@@ -45,7 +45,7 @@ class DesignController extends Controller
         $design = Design::with(['customer', 'size', 'media', 'options', 'reviews'])
             ->findOrFail($id);
 
-        return view('admin.designs.show',   [
+        return view('admin.apps.designs.show',   [
             'design' => $design,
             'currentDesignId' => $design->id,
             'catName' => 'designs',

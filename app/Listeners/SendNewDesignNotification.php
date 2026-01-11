@@ -8,6 +8,7 @@ use App\Models\Customer;
 use App\Notifications\NewDesignNotification;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Queue\InteractsWithQueue;
+use Illuminate\Support\Facades\Log;
 
 class SendNewDesignNotification implements ShouldQueue
 {
@@ -17,29 +18,36 @@ class SendNewDesignNotification implements ShouldQueue
     {
     }
 
-    /**
-     * Handle the event.
-     */
     public function handle(DesignCreated $event): void
     {
         $design = $event->design;
-        $title = "new design";
-        $body = "new design has been relised,check it now";
         
-        Customer::whereHas('deviceTokens')->with('deviceTokens')->chunk(500, function ($customers) use ($design, $title, $body) {
-            foreach ($customers as $customer) {
-                $tokens = $customer->deviceTokens->pluck('token')->toArray();
+        // Localization
+        $title = __('notifications.design.new_title');
+        $body = __('notifications.design.new_body');
+        
+        Customer::whereHas('deviceTokens')
+            ->with('deviceTokens')
+            ->chunk(500, function ($customers) use ($design, $title, $body) {
+                foreach ($customers as $customer) {
+                    try {
+                        $tokens = $customer->deviceTokens->pluck('token')->toArray();
 
-                if (!empty($tokens)) {
-                    $this->firebaseService->sendToTokens(
-                        $tokens,
-                        $title,
-                        $body,
-                        ['type' => 'new_design', 'design_id' => (string)$design->id]
-                    );
+                        if (!empty($tokens)) {
+                            $this->firebaseService->sendToTokens(
+                                $tokens,
+                                $title,
+                                $body,
+                                ['type' => 'new_design', 'design_id' => (string)$design->id]
+                            );
+                        }
+                        
+                        $customer->notify(new NewDesignNotification($design));
+                        
+                    } catch (\Exception $e) {
+                         Log::error("Failed to notify customer {$customer->id} for design: " . $e->getMessage());
+                    }
                 }
-                $customer->notify(new NewDesignNotification($design));
-            }
-        });
+            });
     }
 }

@@ -23,7 +23,7 @@ class DashboardController extends Controller
             'simplePage'  => 0,
         ]);
 
-        return view('admin.dashboard.analytics', $viewData);
+        return view('admin.apps.dashboard.analytics', $viewData);
     }
 
     public function sales(): View
@@ -38,6 +38,6 @@ class DashboardController extends Controller
             'simplePage'  => 0,
         ]);
 
-        return view('admin.dashboard.sales', $viewData);
+        return view('admin.apps.dashboard.sales', $viewData);
     }
 }

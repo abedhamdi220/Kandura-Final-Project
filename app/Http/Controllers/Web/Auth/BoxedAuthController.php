@@ -12,7 +12,7 @@ class BoxedAuthController extends Controller
 {
     public function showSignInForm()
     {
-        return view('admin.auth.boxed.sign-in', [
+        return view('admin.apps.auth.boxed.sign-in', [
             'catName'    => 'auth',
             'title'      => 'Sign In Boxed',
             'breadcrumbs' => ['Authentication', 'Sign In'],
@@ -34,7 +34,7 @@ class BoxedAuthController extends Controller
 
     public function showSignUpForm()
     {
-        return view('admin.auth.boxed.sign-up', [
+        return view('admin.apps.auth.boxed.sign-up', [
             'catName'    => 'auth',
             'title'      => 'Sign Up Boxed',
             'breadcrumbs' => ['Authentication', 'Sign Up'],
