@@ -18,8 +18,6 @@ class DashboardService
         $totalCustomers = Customer::count();
         $newCustomers = Customer::where('created_at', '>=', now()->subDays(7))->count();
         $totalUserBalance = Wallet::sum('balance');
-
-        // Fetch latest transactions, eager load wallet->customer->profile
         $transactions = WalletTransaction::with(['wallet.customer.profile'])
             ->latest()
             ->take(6)
@@ -52,7 +50,6 @@ class DashboardService
             ->take(6)
             ->get();
 
-        // Getting top selling designs based on items quantity
         $topDesigns = Item::select('design_id', DB::raw('sum(quantity) as total_sold'))
             ->with(['design' => function($q) {
                 $q->withTrashed()->with('media'); 

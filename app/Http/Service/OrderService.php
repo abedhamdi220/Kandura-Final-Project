@@ -5,15 +5,13 @@ namespace App\Http\Service;
 use App\Enums\OrderStatus;
 use App\Enums\PaymentMethod;
 use App\Enums\PaymentStatus;
-use App\Events\SendInvoiceEvent;
 use App\Http\Service\Payment\PaymentFactory;
+use App\Events\OrderCreated; // استيراد الحدث
 use App\Models\Coupon;
 use App\Models\Design;
-use App\Models\Invoice;
 use App\Models\Item;
 use App\Models\Order;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 
 class OrderService
 {
@@ -36,7 +34,6 @@ class OrderService
 
         try {
             $shippingCost = config('shop.shipping_cost', 20.00);
-
             $order = Order::create([
                 'customer_id'    => $customer->id,
                 'address_id'     => $data['address_id'],
@@ -51,7 +48,7 @@ class OrderService
             ]);
 
             $designsTotal = $this->processOrderItems($order, $data['items']);
-            $order->designs_total = $designsTotal;
+            
             $discountAmount = 0;
             if ($coupon) {
                 $discountAmount = $this->couponService->apply($coupon, $order, $customer);
@@ -70,17 +67,11 @@ class OrderService
 
             $paymentResult = $paymentStrategy->pay($order, $customer);
             
-            $this->createInvoiceForOrder($order);
-            
             DB::commit();
 
-            if ($order->payment_status === PaymentStatus::PAID || $method === PaymentMethod::CASH->value) {
-                try {
-                    SendInvoiceEvent::dispatch($order);
-                } catch (\Exception $e) {
-                    Log::error("Failed to dispatch invoice event: " . $e->getMessage());
-                }
-            }
+            // إطلاق حدث إنشاء الطلب بعد التأكد من نجاح الـ Transaction
+            event(new OrderCreated($order));
+
             return [
                 'order'   => $order->fresh()->load('items.selectedOptions', 'items.design', 'items.size', 'reviews'),
                 'payment' => $paymentResult
@@ -106,13 +97,11 @@ class OrderService
 
             $designsTotal = $order->designs_total;
 
-            // القيد الجديد: لا يمكن تعديل الأصناف إلا إذا كان الدفع كاش والحالة غير مدفوع
             if (isset($data['items'])) {
                 $isCash = $order->payment_method === PaymentMethod::CASH;
                 $isUnpaid = $order->payment_status === PaymentStatus::UNPAID;
 
                 if (!$isCash || !$isUnpaid) {
-                    // تم إضافة دالة الترجمة هنا
                     throw new \Exception(__('messages.Cannot update order items for non-cash or already paid orders.'));
                 }
 
@@ -135,19 +124,7 @@ class OrderService
             if ($order->grand_total > $oldGrandTotal && $order->payment_status === PaymentStatus::PAID) {
                 $order->payment_status = PaymentStatus::UNPAID;
             }
-
             $order->save();
-
-            if ($order->invoice) {
-                $invoiceData = ['total_amount' => $order->grand_total];
-                if ($order->payment_status === PaymentStatus::UNPAID) {
-                    $invoiceData['status'] = 'unpaid';
-                } elseif ($order->payment_status === PaymentStatus::PAID) {
-                    $invoiceData['status'] = 'paid';
-                }
-                $order->invoice->update($invoiceData);
-            }
-
             DB::commit();
 
             return $order->load('items.selectedOptions', 'items.design', 'items.size', 'reviews');
@@ -160,9 +137,6 @@ class OrderService
     public function deleteOrder(Order $order)
     {
         $this->couponService->revertUsage($order);
-        if ($order->invoice) {
-            $order->invoice->delete();
-        }
         $order->delete();
     }
 
@@ -193,16 +167,5 @@ class OrderService
             $totalPrice += $lineSubtotal;
         }
         return $totalPrice;
-    }
-
-    protected function createInvoiceForOrder(Order $order)
-    {
-        return Invoice::create([
-            'order_id' => $order->id,
-            'customer_id' => $order->customer_id,
-            'total_amount' => $order->grand_total,
-            'status' => $order->payment_status === PaymentStatus::PAID ? 'paid' : 'unpaid',
-            'issued_at' => now(),
-        ]);
     }
 }

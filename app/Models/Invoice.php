@@ -37,16 +37,6 @@ class Invoice extends Model
         return $this->belongsTo(Customer::class);
     }
 
-  
-    // public static function generateInvoiceNumber()
-    // {
-    //     $lastInvoice = self::lockForUpdate()->latest('id')->first();
-        
-    //     $nextId = $lastInvoice ? $lastInvoice->id + 1 : 1;
-        
-    //     return 'INV-' . date('Y') . '-' . str_pad($nextId, 5, '0', STR_PAD_LEFT);
-    // }
-
     public function scopeFilter(Builder $query, array $filters): Builder
     {
         $query->when($filters['q'] ?? null, function ($q, $search) {

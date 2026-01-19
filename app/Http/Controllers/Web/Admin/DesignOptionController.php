@@ -10,9 +10,7 @@ use Illuminate\Http\Request;
 
 class DesignOptionController extends Controller
 {
-    /**
-     * عرض قائمة الخيارات (Read)
-     */
+   
     public function index(Request $request)
     {
         $perPage = min(max((int)$request->input('per_page', 10), 1), 100);
@@ -34,9 +32,6 @@ class DesignOptionController extends Controller
         ]);
     }
 
-    /**
-     * عرض صفحة الإضافة (Create Form)
-     */
     public function create()
     {
         return view('admin.apps.design-options.create', [
@@ -48,15 +43,11 @@ class DesignOptionController extends Controller
         ]);
     }
 
-    /**
-     * حفظ الخيار الجديد (Store)
-     */
+   
     public function store(StoreDesignOptionRequest $request)
     {
         DesignOption::create($request->validated());
         return redirect()->route('admin.design-options.index')
             ->with('success', __('messages.design_option_created'));
     }
-
-    // تم حذف دوال edit, update, destroy لمنع التعديل والحذف
 }

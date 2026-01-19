@@ -19,7 +19,7 @@ class InvoiceController extends Controller
 
         $invoices = $this->invoiceService->list($request->all(), $perPage);
 
-        return view('admin.apps.invoices.list', [
+        return view('admin.apps.invoices.index', [
             'catName' => 'app',
             'submenu' => 'invoice',
             'invoices' => $invoices,

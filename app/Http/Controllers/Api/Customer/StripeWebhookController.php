@@ -46,15 +46,14 @@ class StripeWebhookController extends Controller
 
         if (!$orderId) {
             Log::error('Order ID not found in Stripe session metadata');
-            return; // سيعود بـ 200 تلقائياً
+            return; 
         }
-
-        // استخدام find بدلاً من findOrFail لتجنب استثناء 404 الذي يجعل Stripe يعيد المحاولة
+        
         $order = Order::find($orderId);
 
         if (!$order) {
             Log::error("Order #{$orderId} not found during Webhook processing.");
-            return; // ننهي العملية بسلام
+            return; 
         }
 
         if ($order->payment_status !== 'paid') {

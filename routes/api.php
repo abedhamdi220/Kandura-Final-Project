@@ -59,7 +59,13 @@ Route::prefix('v1')->middleware('auth:customer')->group(function () {
                 'destroy' => 'permission:addresses.delete-own',
             ]);
             
-      
+        // --- Invoices Routes ---
+        
+        // [FIX]: Added dedicated route for downloading PDF
+        // Must be placed BEFORE apiResource to avoid conflict with 'show' {id} param logic if strict
+        Route::get('invoices/{id}/download', [InvoiceController::class, 'download'])
+            ->middleware('permission:invoices.view-own'); 
+
         Route::apiResource('invoices', InvoiceController::class)
             ->only(['index', 'show'])
             ->middleware([

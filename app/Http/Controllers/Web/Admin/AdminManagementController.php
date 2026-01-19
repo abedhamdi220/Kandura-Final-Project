@@ -18,14 +18,15 @@ class AdminManagementController extends Controller
         $perPage = $request->integer('perPage', 7);
         $perPage = max(1, min($perPage, 200));
         
-        $admins = Admin::with(['profile', 'media', 'roles'])
+        // [FIX]: Added 'permissions' to eager loading
+        $admins = Admin::with(['profile', 'media', 'roles', 'permissions'])
             ->where('is_super_admin', false)
             ->search($request->get('q')) 
             ->orderBy('created_at', 'desc')
             ->paginate($perPage)
             ->withQueryString();
 
-        return view("admin.apps.admin-management.index", [
+        return view("admin.apps.admins.index", [
             'admins'      => $admins,
             'catName'     => 'app',
             'title'       => 'Admin Management',
@@ -37,7 +38,7 @@ class AdminManagementController extends Controller
 
     public function create()
     {
-        return view('admin.apps.admin-management.create', [
+        return view('admin.apps.admins.create', [
             'catName'     => 'app',
             'title'       => 'Create Admin',
             "breadcrumbs" => ["Apps", "Admins", "Create"],
@@ -74,7 +75,7 @@ class AdminManagementController extends Controller
 
     public function edit(Admin $admin)
     {
-        return view('admin.apps.admin-management.edit', [
+        return view('admin.apps.admins.edit', [
             'admin'          => $admin,
             'catName'        => 'admins',
             'title'          => 'Edit Admin',
@@ -123,7 +124,7 @@ class AdminManagementController extends Controller
         
         $adminPermissions = $admin->permissions->pluck('name')->toArray();
 
-        return view('admin.apps.admin-management.permissions', [
+        return view('admin.apps.admins.permissions', [
             'catName'          => 'admins',
             'title'            => 'Manage Permissions',
             'admin'            => $admin,

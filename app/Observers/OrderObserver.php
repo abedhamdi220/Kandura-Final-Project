@@ -2,8 +2,10 @@
 
 namespace App\Observers;
 
+use App\Enums\PaymentStatus;
+use App\Models\Invoice;
 use App\Models\Order;
-use Illuminate\Support\Facades\Log;
+
 
 class OrderObserver
 {
@@ -15,15 +17,31 @@ class OrderObserver
        $order->order_number ='KAN-'.now()->timestamp.'-'.random_int(1000,9999); 
     }
 
+    // تم إزالة دالة created من هنا لأن المنطق انتقل إلى المستمع CreateInvoice
+
     /**
      * Handle the Order "updated" event.
      */
     public function updated(Order $order): void
     {
-       if($order->status==='cancelled')
-       {
-        Log::info("Order{$order->order_number} has been cancelled.");
-       }
+        if (!$order->invoice) {
+            return;
+        }
+
+        if ($order->isDirty('grand_total') || $order->isDirty('payment_status')) {
+            
+            $invoiceData = [
+                'total_amount' => $order->grand_total
+            ];
+
+            if ($order->payment_status === PaymentStatus::PAID) {
+                $invoiceData['status'] = 'paid';
+            } elseif ($order->payment_status === PaymentStatus::UNPAID) {
+                $invoiceData['status'] = 'unpaid';
+            }
+
+            $order->invoice->update($invoiceData);
+        }
     }
 
     /**
@@ -31,7 +49,9 @@ class OrderObserver
      */
     public function deleted(Order $order): void
     {
-        Log::info("Order{$order->order_number} has been deleted. Details:".json_encode($order->toArray()));
+        if ($order->invoice) {
+            $order->invoice->delete();
+        }
     }
 
     /**
@@ -39,14 +59,8 @@ class OrderObserver
      */
     public function restored(Order $order): void
     {
-        //
-    }
-
-    /**
-     * Handle the Order "force deleted" event.
-     */
-    public function forceDeleted(Order $order): void
-    {
-        //
+        if ($order->invoice) {
+            $order->invoice->restore();
+        }
     }
 }

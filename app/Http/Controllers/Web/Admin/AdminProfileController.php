@@ -15,7 +15,7 @@ class AdminProfileController extends Controller
     {
         $admin = $this->adminProfileService->showProfile();
 
-        return view('admin.users.profile', [
+        return view('admin.apps.profile.profile', [
             'catName'     => 'user',
             'title'       => 'User Profile',
             'breadcrumbs' => ["User", "Profile"],
@@ -31,7 +31,7 @@ class AdminProfileController extends Controller
         $admin = $this->adminProfileService->showProfile();
         $countries = Country::all();
 
-        return view('admin.users.account-settings', [
+        return view('admin.apps.profile.account-settings', [
             'catName'     => 'user',
             'title'       => 'Account Settings',
             'breadcrumbs' => ["User", "Account Settings"],
@@ -44,16 +44,13 @@ class AdminProfileController extends Controller
 
     public function updateProfile(Request $request)
     {
-        // التحقق من الصلاحيات
+
         if (!auth('admin')->user()->is_super_admin) {
             abort(403, 'Unauthorized action. Only Super Admins can update profile settings.');
         }
-
-        // التحقق من البيانات (يمكنك نقل هذا إلى FormRequest منفصل لتنظيم أفضل)
         $validatedData = $this->validateRequest($request);
 
         try {
-            // تفويض عملية التحديث للسيرفس
             $this->adminProfileService->updateProfile($validatedData);
             
             return back()->with('success', __('Profile updated successfully.'));
@@ -62,20 +59,15 @@ class AdminProfileController extends Controller
         }
     }
 
-    /**
-     * دالة مساعدة للتحقق من المدخلات بناءً على نوع التحديث
-     */
+
     private function validateRequest(Request $request): array
     {
-        // 1. تحديث كلمة المرور
         if ($request->filled('current_password') || $request->filled('password')) {
             return $request->validate([
                 'current_password' => 'required|current_password:admin',
                 'password'         => 'required|min:8|confirmed',
             ]);
         }
-
-        // 2. تحديث المعلومات العامة والاجتماعية
         return $request->validate([
             'name'          => 'required|string|max:255',
             'job_title'     => 'nullable|string|max:100',
@@ -85,7 +77,7 @@ class AdminProfileController extends Controller
             'linkedin_url'  => 'nullable|url',
             'twitter_url'   => 'nullable|url',
             'github_url'    => 'nullable|url',
-            'profile_image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:5120', // السماح حتى 5MB
+            'profile_image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:5120',
         ]);
     }
 }

@@ -19,7 +19,7 @@ class WalletController extends Controller
     {
         $customers = Customer::with('wallet')->latest()->paginate(10);
 
-        return view('admin.apps.wallet.list', [
+        return view('admin.apps.wallet.index', [
             'catName'     => 'wallets',
             'submenu'     => 'invoice',
             'customers'   => $customers,
@@ -96,7 +96,6 @@ class WalletController extends Controller
             
             return redirect()->route('admin.wallet.index')->with('success', 'Successfully deposited amount: $' . $request->amount);
         } catch (\Exception $e) {
-            // FIX: Log the error for developer and show message to user
             Log::error("Wallet Deposit Error: " . $e->getMessage());
             return redirect()->back()->with('error', "Failed to deposit: " . $e->getMessage());
         }
@@ -119,7 +118,6 @@ class WalletController extends Controller
             
             return redirect()->route('admin.wallet.index')->with('success', 'Successfully withdrawn amount: $' . $request->amount);
         } catch (\Exception $e) {
-            // FIX: Show the specific error (like Insufficient balance)
             return redirect()->back()->with('error', $e->getMessage());
         }
     }

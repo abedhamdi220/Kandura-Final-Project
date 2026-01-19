@@ -13,7 +13,7 @@ class Wallet extends Model
   protected $fillable = ['customer_id', 'balance'];
 
   protected $casts = [
-      'balance' => 'double',
+    'balance' => 'double',
   ];
 
   public function customer()
@@ -38,7 +38,7 @@ class Wallet extends Model
     ];
 
     $this->transactions()->create([
-      'type' => WalletTransactionType::DEPOSIT->value, 
+      'type' => WalletTransactionType::DEPOSIT->value,
       'amount' => $amount,
       'method' => $method,
       'status' => WalletTransactionStatus::CONFIRMED->value,

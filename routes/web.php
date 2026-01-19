@@ -15,7 +15,7 @@ use App\Http\Controllers\Web\Admin\OrderController;
 use App\Http\Controllers\Web\Admin\WalletController;
 use App\Http\Controllers\Web\Auth\BoxedAuthController;
 // Import the Device Token Controller
-use App\Http\Controllers\Api\Admin\AdminDeviceTokenController;
+use App\Http\Controllers\Api\AdminDeviceTokenController;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Route;
 
@@ -38,11 +38,9 @@ Route::get('/language/{locale}', function ($locale) {
     return redirect()->back();
 })->name('language');
 
-Route::prefix('authentication/boxed')->group(function () {
+Route::prefix('authentication/boxed')->middleware(['guest'])->group(function () {
     Route::get('/sign-in',  [BoxedAuthController::class, 'showSignInForm'])->name('boxedSignIn');
     Route::post('/sign-in', [BoxedAuthController::class, 'signIn']);
-    Route::get('/sign-up',  [BoxedAuthController::class, 'showSignUpForm'])->name('boxedSignUp');
-    Route::post('/sign-up', [BoxedAuthController::class, 'signUp']);
 });
 
 Route::middleware(['admin'])->group(function () {

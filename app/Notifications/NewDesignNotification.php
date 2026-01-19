@@ -24,8 +24,8 @@ class NewDesignNotification extends Notification implements ShouldQueue
     {
         return [
             'design_id'  => $this->design->id,
-            'title'      => __('messages.New Design Available!'),
-            'message'    => __('messages.Check out our latest design: :name', ['name' => $this->design->name ?? __('New Design')]),
+            'title'      => __('notifications.New Design Available!'),
+            'message'    => __('notifications.Check out our latest design: :name', ['name' => $this->design->name ?? __('New Design')]),
             'url'        => url('/designs/' . $this->design->id),
             'created_at' => now(),
         ];

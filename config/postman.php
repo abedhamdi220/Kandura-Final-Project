@@ -1,7 +1,5 @@
 <?php
 
-
-
 return [
     /*
     |--------------------------------------------------------------------------
@@ -38,7 +36,7 @@ return [
     */
     'structure' => [
         'folders' => [
-            'strategy' => 'nested_path', // This will use the URL structure to create folders
+            'strategy' => 'nested_path',
             'max_depth' => 5,
 
             // Here we map URL segments to Clean Folder Names
@@ -49,13 +47,17 @@ return [
                 'auth'    => 'Authentication',
                 'account' => 'Account Settings',
                 'shop'    => 'Store & Orders',
-                'fcm_token'=>'Store & Delete Tokens',
+                'fcm_token'=>'Notifications', // تم تحسين الاسم ليكون أوضح
 
                 // Sub Modules
                 'wallet'    => 'Wallet Operations',
                 'addresses' => 'Address Book',
                 'designs'   => 'My Designs',
                 'orders'    => 'Order History',
+                'reviews'   => 'Product Reviews', // إضافة مفقودة
+                
+                // [NEW]: Added Mapping for Invoices
+                'invoices'  => 'Billing & Invoices', 
             ],
         ],
 
@@ -63,7 +65,7 @@ return [
         'naming_format' => '[{method}] {uri}',
 
         'requests' => [
-            'default_body_type' => 'raw', // JSON is standard
+            'default_body_type' => 'raw', 
         ]
     ],
 
@@ -73,19 +75,18 @@ return [
     |--------------------------------------------------------------------------
     */
     'auth' => [
-        'enabled' => true, // ENABLED THIS
+        'enabled' => true, 
 
         'type' => 'bearer',
         'location' => 'header',
 
         'default' => [
-            'token' => '{{access_token}}', // Postman variable suggestion
+            'token' => '{{access_token}}', 
         ],
 
-        // Updated to match your actual middleware used in routes
         'protected_middleware' => [
             'auth:api', 
-            'auth:customer' // Added this because your routes use auth:customer
+            'auth:customer' 
         ],
     ],
 

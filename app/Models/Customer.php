@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Traits\HasDeviceTokens;
+use App\Traits\HasProfileSearch; // التريت الجديد
 use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -11,54 +12,54 @@ use Spatie\Permission\Traits\HasRoles;
 
 class Customer extends Authenticatable
 {
-    use Notifiable, HasRoles, HasApiTokens, HasDeviceTokens;
+    // أضفنا HasProfileSearch
+    use Notifiable, HasRoles, HasApiTokens, HasDeviceTokens, HasProfileSearch;
 
     protected $guard_name = 'customer';
 
     protected $fillable = ['phone', 'password'];
 
-    protected $hidden = ['password','remember_token'];
+    protected $hidden = ['password', 'remember_token'];
 
     protected $casts = [
         'password' => 'hashed',
     ];
 
-    public function scopeFilterCustomers($query, ?string $q = null)
-    {
-       
-        $query->with(['profile', 'permissions', 'media']);
-
-        if ($q) {
-            $query->where(function ($qBuilder) use ($q) {
-                $qBuilder->where('id', 'like', "%{$q}%")
-                    ->orWhere('phone', 'like', "%{$q}%")
-                    ->orWhereHas('profile', function ($p) use ($q) {
-                        $p->where('name', 'like', "%{$q}%");
-                    });
-            });
-        }
-        $query->latest();
-
-        return $query;
-    }
     public function profile(): MorphOne
     {
-        return $this->morphOne(User::class, 'userable');
+        return $this->morphOne(Profile::class, 'profileable');
     }
-    public function addresses()
-    {
-        return $this->hasMany(Address::class);
-    }
+
     public function media()
     {
         return $this->morphOne(Media::class, "mediable");
     }
+
+    public function addresses()
+    {
+        return $this->hasMany(Address::class);
+    }
+    
     public function wallet()
     {
         return $this->hasOne(Wallet::class);
     }
-     public function reviews()
+
+    public function reviews()
     {
        return $this->hasMany(Review::class); 
+    }
+
+    public function scopeFilterCustomers($query, ?string $q = null)
+    {
+        $query->with(['profile', 'permissions', 'media']);
+
+        if ($q) {
+            $query->search($q); // استخدام التريت المشترك
+        }
+        
+        $query->latest();
+
+        return $query;
     }
 }

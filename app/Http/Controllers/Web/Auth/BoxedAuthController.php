@@ -12,7 +12,7 @@ class BoxedAuthController extends Controller
 {
     public function showSignInForm()
     {
-        return view('admin.apps.auth.boxed.sign-in', [
+        return view('admin.apps.auth.sign-in', [
             'catName'    => 'auth',
             'title'      => 'Sign In Boxed',
             'breadcrumbs' => ['Authentication', 'Sign In'],
@@ -32,16 +32,6 @@ class BoxedAuthController extends Controller
         ])->onlyInput('email');
     }
 
-    public function showSignUpForm()
-    {
-        return view('admin.apps.auth.boxed.sign-up', [
-            'catName'    => 'auth',
-            'title'      => 'Sign Up Boxed',
-            'breadcrumbs' => ['Authentication', 'Sign Up'],
-            'scrollspy'  => 0,
-            'simplePage' => 1,
-        ]);
-    }
     public function logout(Request $request)
 {
     Auth::guard('admin')->logout();

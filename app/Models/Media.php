@@ -3,61 +3,73 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Casts\Attribute; // إضافة مهمة
 use Illuminate\Support\Facades\Storage;
 
 class Media extends Model
 {
     protected $fillable = ['file_name', 'file_path', 'mime_type', 'file_type', 'file_size'];
 
+    // نستخدم appends بحذر للأداء
     protected $appends = ['file_url'];
+
     public function mediable()
     {
         return $this->morphTo();
     }
 
-    public function getFileUrlAttribute()
+    /**
+     * Clean Code: استخدام Attributes الجديدة (Laravel 9+)
+     * تجعل الكود مقروءاً أكثر وتفصل المنطق
+     */
+    protected function fileUrl(): Attribute
     {
-        if ($this->file_path) {
-            return Storage::url($this->file_path);
-        }
-        return null;
+        return Attribute::make(
+            get: fn () => $this->file_path ? Storage::url($this->file_path) : null
+        );
     }
+
+    /**
+     * تم تحسين دالة getUrl لتقليل التعقيد
+     */
     public function getUrl($conversion = '')
     {
-        $url = $this->file_url;
-
-
-        if (! $url) {
+        // إذا لم يكن هناك مسار، لا فائدة من الاستمرار
+        if (!$this->file_path) {
             return null;
         }
 
-
-        if ($conversion === 'thumb') {
-            if (! $this->file_path) {
-                return $url;
-            }
-
-
-            $parts = pathinfo($this->file_path);
-            $ext = isset($parts['extension']) ? $parts['extension'] : null;
-            $filename = $parts['filename'] ?? null;
-            $dirname = $parts['dirname'] ?? '';
-
-
-            if (! $filename) {
-                return $url;
-            }
-
-
-            $thumbPath = trim($dirname . '/' . $filename . '_thumb' . ($ext ? '.' . $ext : ''), '/');
-
-            if (Storage::exists($thumbPath)) {
-                return Storage::url($thumbPath);
-            }
-
-            return $url;
+        // إرجاع الرابط الأصلي إذا لم يطلب thumb
+        if ($conversion !== 'thumb') {
+            return $this->file_url;
         }
 
-        return $url;
+        // منطق الـ Thumbnail
+        $pathInfo = pathinfo($this->file_path);
+        $filename = $pathInfo['filename'] ?? null;
+        $extension = $pathInfo['extension'] ?? '';
+        $dirname = $pathInfo['dirname'] ?? '';
+
+        if (!$filename) {
+            return $this->file_url;
+        }
+
+        // بناء مسار الصورة المصغرة
+        $thumbPath = sprintf(
+            '%s/%s_thumb%s', 
+            $dirname, 
+            $filename, 
+            $extension ? '.' . $extension : ''
+        );
+        
+        // تنظيف المسار
+        $thumbPath = trim($thumbPath, '/');
+
+        // التحقق من الوجود (يفضل تقليل هذا الفحص في القوائم الطويلة لأسباب الأداء)
+        if (Storage::exists($thumbPath)) {
+            return Storage::url($thumbPath);
+        }
+
+        return $this->file_url;
     }
 }

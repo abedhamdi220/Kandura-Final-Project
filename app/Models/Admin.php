@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Traits\HasDeviceTokens;
+use App\Traits\HasProfileSearch; // التريت الجديد
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
@@ -11,11 +12,12 @@ use Spatie\Permission\Traits\HasRoles;
 
 class Admin extends Authenticatable
 {
-    use Notifiable,HasRoles,HasApiTokens, HasDeviceTokens;
+    // أضفنا HasProfileSearch لتقليل الكود
+    use Notifiable, HasRoles, HasApiTokens, HasDeviceTokens, HasProfileSearch;
 
     protected $guard = 'admin';
 
-    protected $fillable = ['email', 'password','is_super_admin'];
+    protected $fillable = ['email', 'password', 'is_super_admin'];
 
     protected $hidden = ['password'];
 
@@ -24,43 +26,31 @@ class Admin extends Authenticatable
         'is_super_admin' => 'boolean',
     ];
 
-    public function scopeFilterAdmins($query, ?string $q = null)
-    {
-      
-        $query->where('is_super_admin', false)->with('profile');
-
-        if ($q) {
-            $query->where(function ($qBuilder) use ($q) {
-                $qBuilder->where('email', 'like', "%{$q}%")
-                    ->orWhereHas('profile', function ($p) use ($q) {
-                        $p->where('name->en', 'like', "%{$q}%")
-                            ->orWhere('name->ar', 'like', "%{$q}%");
-                    });
-            });
-        }
-
-        return $query;
-    }
+    /**
+     * علاقة البروفايل الجديد
+     */
     public function profile(): MorphOne
     {
-        return $this->morphOne(User::class, 'userable');
+        // لاحظ استخدام 'profileable' كاسم للعلاقة
+        return $this->morphOne(Profile::class, 'profileable');
     }
+
     public function media()
     {
         return $this->morphOne(Media::class, "mediable");
     }
-     public function scopeSearch($query, $term)
+
+    /**
+     * تم تبسيط الفلتر لأنه يستخدم الآن scopeSearch من التريت
+     */
+    public function scopeFilterAdmins($query, ?string $q = null)
     {
-        if (empty($term)) {
-            return $query;
+        $query->where('is_super_admin', false)->with('profile');
+
+        if ($q) {
+            $query->search($q); // استخدام التريت
         }
 
-        return $query->where(function ($sub) use ($term) {
-            $sub->where('email', 'like', "%{$term}%")
-                ->orWhereHas('profile', function ($p) use ($term) {
-                    $p->where('name->en', 'like', "%{$term}%")
-                        ->orWhere('name->ar', 'like', "%{$term}%");
-                });
-        });
+        return $query;
     }
 }

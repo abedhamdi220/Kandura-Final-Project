@@ -17,7 +17,7 @@ class CouponController extends Controller
     {
         $coupons = Coupon::latest()->paginate(10);
 
-        return view('admin.apps.coupons.list', [
+        return view('admin.apps.coupons.index', [
             'catName'     => 'app',
             'submenu'     => 'cupon',
             'title'       => 'Coupon List',

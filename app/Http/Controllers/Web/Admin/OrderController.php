@@ -6,12 +6,14 @@ use App\Enums\OrderStatus;
 use App\Events\OrderStatusUpdated;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\UpdateOrderStatusRequest;
+use App\Http\Service\OrderService;
 use App\Models\Order;
 use Illuminate\Http\Request;
 
 
 class OrderController extends Controller
 {
+    public function __construct(protected OrderService $orderService) {}
     public function index(Request $request)
     {
         $query = Order::with(['customer.profile'])->withCount('items');
@@ -21,7 +23,7 @@ class OrderController extends Controller
 
         $statuses = OrderStatus::values();
 
-        return view('admin.apps.ecommerce.list', [
+        return view('admin.apps.orders.index', [
             'catName'    => 'orders',
             'orders'     => $orders,
             'statuses'   => $statuses,
@@ -45,7 +47,7 @@ class OrderController extends Controller
 
         $statuses = OrderStatus::values();
 
-        return view('admin.apps.ecommerce.product', [
+        return view('admin.apps.orders.show', [
             'catName'    => 'orders',
             'order'      => $order,
             'statuses'   => $statuses,
@@ -73,10 +75,10 @@ class OrderController extends Controller
     }
 
     public function destroy($id)
-    {
-        $order = Order::findOrFail($id);
-        $order->delete();
-
-        return redirect()->route('admin.orders.index')->with('success', 'Order deleted successfully');
-    }
+{
+    $order = Order::findOrFail($id);
+    $this->orderService->deleteOrder($order);
+    
+    return redirect()->route('admin.orders.index')->with('success', 'Order deleted successfully');
+}
 }

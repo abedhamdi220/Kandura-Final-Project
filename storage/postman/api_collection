@@ -138,6 +138,46 @@
                     ]
                 },
                 {
+                    "name": "webhooks",
+                    "item": [
+                        {
+                            "name": "stripe",
+                            "item": [
+                                {
+                                    "name": "[POST] api/v1/webhooks/stripe",
+                                    "request": {
+                                        "method": "POST",
+                                        "header": [
+                                            {
+                                                "key": "Accept",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            },
+                                            {
+                                                "key": "Content-Type",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            }
+                                        ],
+                                        "url": {
+                                            "raw": "{{base_url}}/api/v1/webhooks/stripe",
+                                            "host": [
+                                                "{{base_url}}"
+                                            ],
+                                            "path": [
+                                                "api",
+                                                "v1",
+                                                "webhooks",
+                                                "stripe"
+                                            ]
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
                     "name": "account",
                     "item": [
                         {
@@ -400,7 +440,7 @@
                                         },
                                         "body": {
                                             "mode": "raw",
-                                            "raw": "{\n    \"city_id\": \"city_id sample value\",\n    \"street\": \"street sample value\",\n    \"house_number\": \"house_number sample value\",\n    \"latitude\": 63,\n    \"longitude\": 34\n}",
+                                            "raw": "{\n    \"city_id\": \"city_id sample value\",\n    \"street\": \"street sample value\",\n    \"house_number\": \"house_number sample value\",\n    \"latitude\": 18,\n    \"longitude\": 4\n}",
                                             "options": []
                                         },
                                         "auth": {
@@ -485,7 +525,7 @@
                                         },
                                         "body": {
                                             "mode": "raw",
-                                            "raw": "{\n    \"country\": [],\n    \"city\": [],\n    \"street\": [],\n    \"house_number\": \"house_number sample value\",\n    \"latitude\": 59,\n    \"longitude\": 87,\n    \"country.en\": \"country.en sample value\",\n    \"city.en\": \"city.en sample value\",\n    \"street.en\": \"street.en sample value\",\n    \"country.ar\": \"country.ar sample value\",\n    \"city.ar\": \"city.ar sample value\",\n    \"street.ar\": \"street.ar sample value\"\n}",
+                                            "raw": "{\n    \"country\": [],\n    \"city\": [],\n    \"street\": [],\n    \"house_number\": \"house_number sample value\",\n    \"latitude\": 32,\n    \"longitude\": 82,\n    \"country.en\": \"country.en sample value\",\n    \"city.en\": \"city.en sample value\",\n    \"street.en\": \"street.en sample value\",\n    \"country.ar\": \"country.ar sample value\",\n    \"city.ar\": \"city.ar sample value\",\n    \"street.ar\": \"street.ar sample value\"\n}",
                                             "options": []
                                         },
                                         "auth": {
@@ -540,6 +580,141 @@
                                     }
                                 }
                             ]
+                        },
+                        {
+                            "name": "invoices",
+                            "item": [
+                                {
+                                    "name": "",
+                                    "item": [
+                                        {
+                                            "name": "download",
+                                            "item": [
+                                                {
+                                                    "name": "[GET] api/v1/account/invoices/{id}/download",
+                                                    "request": {
+                                                        "method": "GET",
+                                                        "header": [
+                                                            {
+                                                                "key": "Accept",
+                                                                "value": "application/json",
+                                                                "type": "text"
+                                                            },
+                                                            {
+                                                                "key": "Content-Type",
+                                                                "value": "application/json",
+                                                                "type": "text"
+                                                            }
+                                                        ],
+                                                        "url": {
+                                                            "raw": "{{base_url}}/api/v1/account/invoices/{id}/download",
+                                                            "host": [
+                                                                "{{base_url}}"
+                                                            ],
+                                                            "path": [
+                                                                "api",
+                                                                "v1",
+                                                                "account",
+                                                                "invoices",
+                                                                "{id}",
+                                                                "download"
+                                                            ]
+                                                        },
+                                                        "auth": {
+                                                            "type": "bearer",
+                                                            "bearer": [
+                                                                {
+                                                                    "key": "token",
+                                                                    "value": "{{auth_token}}"
+                                                                }
+                                                            ]
+                                                        }
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "[GET] api/v1/account/invoices",
+                                    "request": {
+                                        "method": "GET",
+                                        "header": [
+                                            {
+                                                "key": "Accept",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            },
+                                            {
+                                                "key": "Content-Type",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            }
+                                        ],
+                                        "url": {
+                                            "raw": "{{base_url}}/api/v1/account/invoices",
+                                            "host": [
+                                                "{{base_url}}"
+                                            ],
+                                            "path": [
+                                                "api",
+                                                "v1",
+                                                "account",
+                                                "invoices"
+                                            ]
+                                        },
+                                        "auth": {
+                                            "type": "bearer",
+                                            "bearer": [
+                                                {
+                                                    "key": "token",
+                                                    "value": "{{auth_token}}"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "[GET] api/v1/account/invoices/{invoice}",
+                                    "request": {
+                                        "method": "GET",
+                                        "header": [
+                                            {
+                                                "key": "Accept",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            },
+                                            {
+                                                "key": "Content-Type",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            }
+                                        ],
+                                        "url": {
+                                            "raw": "{{base_url}}/api/v1/account/invoices/{invoice}",
+                                            "host": [
+                                                "{{base_url}}"
+                                            ],
+                                            "path": [
+                                                "api",
+                                                "v1",
+                                                "account",
+                                                "invoices",
+                                                "{invoice}"
+                                            ]
+                                        },
+                                        "auth": {
+                                            "type": "bearer",
+                                            "bearer": [
+                                                {
+                                                    "key": "token",
+                                                    "value": "{{auth_token}}"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            ]
                         }
                     ]
                 },
@@ -579,7 +754,7 @@
                                         },
                                         "body": {
                                             "mode": "raw",
-                                            "raw": "{\n    \"page\": \"page sample value\",\n    \"per_page\": \"per_page sample value\",\n    \"mine\": false,\n    \"others\": false,\n    \"search\": \"search sample value\",\n    \"min_price\": 32,\n    \"max_price\": 25,\n    \"size_id\": \"size_id sample value\",\n    \"option_id\": \"option_id sample value\"\n}",
+                                            "raw": "{\n    \"page\": \"page sample value\",\n    \"per_page\": \"per_page sample value\",\n    \"mine\": true,\n    \"others\": true,\n    \"search\": \"search sample value\",\n    \"min_price\": 44,\n    \"max_price\": 93,\n    \"size_id\": \"size_id sample value\",\n    \"option_id\": \"option_id sample value\"\n}",
                                             "options": []
                                         },
                                         "auth": {
@@ -623,7 +798,7 @@
                                         },
                                         "body": {
                                             "mode": "raw",
-                                            "raw": "{\n    \"name\": [],\n    \"description\": [],\n    \"size_id\": \"size_id sample value\",\n    \"total_price\": 91,\n    \"options\": [],\n    \"options.id\": [],\n    \"images\": [],\n    \"name.en\": \"name.en sample value\",\n    \"description.en\": \"description.en sample value\",\n    \"name.ar\": \"name.ar sample value\",\n    \"description.ar\": \"description.ar sample value\"\n}",
+                                            "raw": "{\n    \"name\": [],\n    \"description\": [],\n    \"size_id\": \"size_id sample value\",\n    \"total_price\": 99,\n    \"options\": [],\n    \"options.id\": [],\n    \"images\": [],\n    \"name.en\": \"name.en sample value\",\n    \"description.en\": \"description.en sample value\",\n    \"name.ar\": \"name.ar sample value\",\n    \"description.ar\": \"description.ar sample value\"\n}",
                                             "options": []
                                         },
                                         "auth": {
@@ -708,7 +883,7 @@
                                         },
                                         "body": {
                                             "mode": "raw",
-                                            "raw": "{\n    \"name\": [],\n    \"description\": [],\n    \"size_id\": \"size_id sample value\",\n    \"total_price\": 64,\n    \"options\": [],\n    \"options.id\": [],\n    \"images\": [],\n    \"name.en\": \"name.en sample value\",\n    \"description.en\": \"description.en sample value\",\n    \"name.ar\": \"name.ar sample value\",\n    \"description.ar\": \"description.ar sample value\"\n}",
+                                            "raw": "{\n    \"name\": [],\n    \"description\": [],\n    \"size_id\": \"size_id sample value\",\n    \"total_price\": 17,\n    \"options\": [],\n    \"options.id\": [],\n    \"images\": [],\n    \"name.en\": \"name.en sample value\",\n    \"description.en\": \"description.en sample value\",\n    \"name.ar\": \"name.ar sample value\",\n    \"description.ar\": \"description.ar sample value\"\n}",
                                             "options": []
                                         },
                                         "auth": {
@@ -797,7 +972,7 @@
                                         },
                                         "body": {
                                             "mode": "raw",
-                                            "raw": "{\n    \"search\": \"search sample value\",\n    \"status\": \"status sample value\",\n    \"date_from\": \"date_from sample value\",\n    \"date_to\": \"date_to sample value\",\n    \"min_total\": 23,\n    \"max_total\": 24,\n    \"design_id\": \"design_id sample value\"\n}",
+                                            "raw": "{\n    \"search\": \"search sample value\",\n    \"status\": \"status sample value\",\n    \"date_from\": \"date_from sample value\",\n    \"date_to\": \"date_to sample value\",\n    \"min_total\": 91,\n    \"max_total\": 58,\n    \"design_id\": \"design_id sample value\"\n}",
                                             "options": []
                                         },
                                         "auth": {
@@ -1200,48 +1375,42 @@
                             }
                         },
                         {
-                            "name": "remove",
-                            "item": [
-                                {
-                                    "name": "[POST] api/v1/fcm-token/remove",
-                                    "request": {
-                                        "method": "POST",
-                                        "header": [
-                                            {
-                                                "key": "Accept",
-                                                "value": "application/json",
-                                                "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
-                                                "value": "application/json",
-                                                "type": "text"
-                                            }
-                                        ],
-                                        "url": {
-                                            "raw": "{{base_url}}/api/v1/fcm-token/remove",
-                                            "host": [
-                                                "{{base_url}}"
-                                            ],
-                                            "path": [
-                                                "api",
-                                                "v1",
-                                                "fcm-token",
-                                                "remove"
-                                            ]
-                                        },
-                                        "auth": {
-                                            "type": "bearer",
-                                            "bearer": [
-                                                {
-                                                    "key": "token",
-                                                    "value": "{{auth_token}}"
-                                                }
-                                            ]
-                                        }
+                            "name": "[DELETE] api/v1/fcm-token",
+                            "request": {
+                                "method": "DELETE",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "key": "Content-Type",
+                                        "value": "application/json",
+                                        "type": "text"
                                     }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/v1/fcm-token",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "v1",
+                                        "fcm-token"
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{auth_token}}"
+                                        }
+                                    ]
                                 }
-                            ]
+                            }
                         }
                     ]
                 }

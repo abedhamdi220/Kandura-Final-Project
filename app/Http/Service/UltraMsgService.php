@@ -17,7 +17,6 @@ class UltraMsgService
         $this->token = config('services.ultramsg.token', '');
     }
 
-    // إرسال رسالة نصية عادية
     public function sendWhatsAppMessage(string $to, string $body): bool
     {
         return $this->sendRequest('messages/chat', [
@@ -26,18 +25,16 @@ class UltraMsgService
         ]);
     }
 
-    // إرسال ملف (مثل فاتورة PDF)
     public function sendDocument(string $to, string $fileUrl, string $filename, string $caption = ''): bool
     {
         return $this->sendRequest('messages/document', [
             'to' => $this->formatPhoneNumber($to),
-            'document' => $fileUrl, // يجب أن يكون رابطاً عاماً ومباشراً للملف
+            'document' => $fileUrl,
             'filename' => $filename,
             'caption' => $caption
         ]);
     }
 
-    // دالة موحدة للإرسال لمعالجة الأخطاء بشكل مركزي
     protected function sendRequest(string $endpoint, array $data): bool
     {
         if (empty($this->instanceId) || empty($this->token)) {
@@ -66,17 +63,8 @@ class UltraMsgService
 
     protected function formatPhoneNumber(string $phone): string
     {
-        // تنظيف الرقم من الرموز
-        $cleanPhone = preg_replace('/[^0-9]/', '', $phone);
-
-        // مثال: إذا كان الرقم يبدأ بـ 05 (السعودية) ولا يحتوي على كود الدولة، أضف 966
-        // يمكنك تفعيل هذا الجزء حسب دولتك
-        /*
-        if (str_starts_with($cleanPhone, '05')) {
-            $cleanPhone = '966' . substr($cleanPhone, 1);
-        }
-        */
         
+        $cleanPhone = preg_replace('/[^0-9]/', '', $phone);
         return $cleanPhone;
     }
 }

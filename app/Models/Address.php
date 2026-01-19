@@ -13,7 +13,7 @@ class Address extends Model
 
     protected $fillable = [
         'customer_id',
-        'country_id', // الحقل الجديد
+        'country_id', 
         'city_id',
         'street',
         'details',
@@ -28,7 +28,6 @@ class Address extends Model
         'is_default' => 'boolean'
     ];
 
-    // العلاقات
     public function country()
     {
         return $this->belongsTo(Country::class);
@@ -44,7 +43,6 @@ class Address extends Model
         return $this->belongsTo(Customer::class);
     }
 
-    // Scopes (تم تحديث الفلترة لتعتمد على العلاقة بدلاً من النص)
     public function scopeFilter(Builder $q, array $filters)
     {
         if (!empty($filters['q'])) {
@@ -67,7 +65,6 @@ class Address extends Model
             }
         }
 
-        // تحديث فلتر الدولة ليدعم ال ID أو البحث بالاسم عبر العلاقة
         if (!empty($filters['country'])) {
             if (is_numeric($filters['country'])) {
                 $q->where('country_id', $filters['country']);

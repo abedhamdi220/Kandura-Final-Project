@@ -10,7 +10,7 @@ class DesignOptionSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. الألوان (Colors) - تم التركيز على الألوان الرسمية (الشتوية والصيفية)
+
         $colors = [
             ['en' => 'White', 'ar' => 'أبيض'],
             ['en' => 'Off-White (Cream)', 'ar' => 'سكري (كريمي)'],
@@ -34,7 +34,6 @@ class DesignOptionSeeder extends Seeder
             ]);
         }
 
-        // 2. الأقمشة (Fabrics) - خيارات واقعية للكندورة (ياباني، مخلوط، صوف)
         $fabrics = [
             ['en' => 'Japanese Spun (Premium)', 'ar' => 'سبن ياباني (فاخر)'],
             ['en' => 'Mixed Cotton', 'ar' => 'قطن مخلوط'],
@@ -49,12 +48,11 @@ class DesignOptionSeeder extends Seeder
                 'name->en' => $fabric['en'],
             ], [
                 'name' => $fabric,
-                'price_adjustment' => 0, // يمكن تعديل السعر لاحقاً
+                'price_adjustment' => 0,
                 'is_active' => true,
             ]);
         }
 
-        // 3. الياقة (Collars) - أنواع التفصيل الخليجي
         $collars = [
             ['en' => 'Round (Emirati Style)', 'ar' => 'دائري (إماراتي)'],
             ['en' => 'High Neck (Saudi Style)', 'ar' => 'مرتفع (سعودي)'],
@@ -71,8 +69,6 @@ class DesignOptionSeeder extends Seeder
                 'is_active' => true,
             ]);
         }
-
-        // 4. الأكمام (Sleeves) - سادة وكبك
         $sleeves = [
             ['en' => 'Standard Loose', 'ar' => 'سادة (وسيع)'],
             ['en' => 'Cuff (Kabuk)', 'ar' => 'كبك'],
@@ -89,7 +85,6 @@ class DesignOptionSeeder extends Seeder
             ]);
         }
         
-        // 5. الأزرار (Buttons)
         $buttons = [
             ['en' => 'Hidden', 'ar' => 'مخفي'],
             ['en' => 'Visible (Plastic)', 'ar' => 'ظاهر (بلاستيك)'],
