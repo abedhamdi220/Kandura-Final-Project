@@ -14,7 +14,6 @@ use App\Http\Controllers\Web\Admin\InvoiceController;
 use App\Http\Controllers\Web\Admin\OrderController;
 use App\Http\Controllers\Web\Admin\WalletController;
 use App\Http\Controllers\Web\Auth\BoxedAuthController;
-// Import the Device Token Controller
 use App\Http\Controllers\Api\AdminDeviceTokenController;
 use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\Route;
@@ -54,10 +53,7 @@ Route::middleware(['admin'])->group(function () {
     // Admin Resources Group
     Route::prefix('admin')->as('admin.')->group(function () {
 
-        // --- NEW ROUTE ADDED HERE ---
-        // الرابط أصبح: domain.com/admin/device-token
         Route::post('/device-token', [AdminDeviceTokenController::class, 'store'])->name('deviceToken.store');
-        // ----------------------------
 
         Route::resource('designs', DesignController::class);
 
@@ -66,7 +62,6 @@ Route::middleware(['admin'])->group(function () {
         Route::resource('addresses', AddressController::class)
             ->only(['index']);
 
-        // Coupons moved INSIDE admin group to match sidebar route('admin.coupons.index')
         Route::resource('/coupons', CouponController::class);
 
         Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
@@ -92,7 +87,7 @@ Route::middleware(['admin'])->group(function () {
         });
 
         Route::prefix('wallets')->group(function () {
-            // Inherits 'admin.' prefix from parent group, so name is 'admin.wallet.index'
+    
             Route::get('/', [WalletController::class, 'index'])->name('wallet.index');
             Route::get('/{id}/history', [WalletController::class, 'show'])->name('wallet.show');
 

@@ -15,7 +15,6 @@ class CreateInvoice
     {
         $order = $event->order;
 
-        // منطق إنشاء الفاتورة الذي تم نقله من المراقب
         Invoice::create([
             'order_id'     => $order->id,
             'customer_id'  => $order->customer_id,

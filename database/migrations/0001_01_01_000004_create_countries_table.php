@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('countries', function (Blueprint $table) {
             $table->id();
-             $table->json('name'); // اسم الدولة (يدعم الترجمة)
-            $table->string('code', 10)->nullable(); // كود الدولة (مثال: AE)
+             $table->json('name'); 
+            $table->string('code', 10)->nullable();
             $table->boolean('is_default')->default(false);
             $table->timestamps();
         });

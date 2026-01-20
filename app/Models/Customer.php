@@ -12,7 +12,6 @@ use Spatie\Permission\Traits\HasRoles;
 
 class Customer extends Authenticatable
 {
-    // أضفنا HasProfileSearch
     use Notifiable, HasRoles, HasApiTokens, HasDeviceTokens, HasProfileSearch;
 
     protected $guard_name = 'customer';
@@ -55,7 +54,7 @@ class Customer extends Authenticatable
         $query->with(['profile', 'permissions', 'media']);
 
         if ($q) {
-            $query->search($q); // استخدام التريت المشترك
+            $query->search($q); 
         }
         
         $query->latest();

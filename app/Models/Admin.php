@@ -3,16 +3,14 @@
 namespace App\Models;
 
 use App\Traits\HasDeviceTokens;
-use App\Traits\HasProfileSearch; // التريت الجديد
+use App\Traits\HasProfileSearch; 
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Laravel\Passport\HasApiTokens;
 use Spatie\Permission\Traits\HasRoles;
 
 class Admin extends Authenticatable
 {
-    // أضفنا HasProfileSearch لتقليل الكود
     use Notifiable, HasRoles, HasApiTokens, HasDeviceTokens, HasProfileSearch;
 
     protected $guard = 'admin';
@@ -26,12 +24,9 @@ class Admin extends Authenticatable
         'is_super_admin' => 'boolean',
     ];
 
-    /**
-     * علاقة البروفايل الجديد
-     */
-    public function profile(): MorphOne
+    public function profile()
     {
-        // لاحظ استخدام 'profileable' كاسم للعلاقة
+      
         return $this->morphOne(Profile::class, 'profileable');
     }
 
@@ -40,15 +35,13 @@ class Admin extends Authenticatable
         return $this->morphOne(Media::class, "mediable");
     }
 
-    /**
-     * تم تبسيط الفلتر لأنه يستخدم الآن scopeSearch من التريت
-     */
+    
     public function scopeFilterAdmins($query, ?string $q = null)
     {
         $query->where('is_super_admin', false)->with('profile');
 
         if ($q) {
-            $query->search($q); // استخدام التريت
+            $query->search($q); 
         }
 
         return $query;

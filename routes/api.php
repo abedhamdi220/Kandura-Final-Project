@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-// 1. Public Routes (No Auth Required)
+
 Route::prefix('v1')->group(function () {
     
     // Auth
@@ -30,7 +30,7 @@ Route::prefix('v1')->group(function () {
     Route::post('webhooks/stripe', [StripeWebhookController::class, 'handle']);
 });
 
-// 2. Protected Routes (Auth Required)
+// 2. Protected Routes 
 Route::prefix('v1')->middleware('auth:customer')->group(function () {
 
     Route::prefix('auth')->group(function () {
@@ -39,7 +39,7 @@ Route::prefix('v1')->middleware('auth:customer')->group(function () {
 
     // --- Account Group ---
     Route::prefix('account')->group(function () {
-        // Profile (Singleton Resource)
+        // Profile 
         Route::get('profile',  [ProfileController::class, 'show'])->middleware('permission:profile.view');
         Route::put('profile',  [ProfileController::class, 'update'])->middleware('permission:profile.update');
         
@@ -60,9 +60,7 @@ Route::prefix('v1')->middleware('auth:customer')->group(function () {
             ]);
             
         // --- Invoices Routes ---
-        
-        // [FIX]: Added dedicated route for downloading PDF
-        // Must be placed BEFORE apiResource to avoid conflict with 'show' {id} param logic if strict
+
         Route::get('invoices/{id}/download', [InvoiceController::class, 'download'])
             ->middleware('permission:invoices.view-own'); 
 

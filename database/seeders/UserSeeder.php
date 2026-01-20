@@ -32,7 +32,7 @@ class UserSeeder extends Seeder
 
         $admin = Admin::firstOrCreate([
             'email' => 'admin@kandura.com',
-            'password' => Hash::make('12345678'),
+            'password' => Hash::make(value: '12345678'),
             'is_super_admin' => false
         ]);
         if (!$admin->profile()->exists()) {

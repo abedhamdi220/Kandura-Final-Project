@@ -6,7 +6,7 @@ use App\Enums\OrderStatus;
 use App\Enums\PaymentMethod;
 use App\Enums\PaymentStatus;
 use App\Http\Service\Payment\PaymentFactory;
-use App\Events\OrderCreated; // استيراد الحدث
+use App\Events\OrderCreated; 
 use App\Models\Coupon;
 use App\Models\Design;
 use App\Models\Item;
@@ -69,7 +69,6 @@ class OrderService
             
             DB::commit();
 
-            // إطلاق حدث إنشاء الطلب بعد التأكد من نجاح الـ Transaction
             event(new OrderCreated($order));
 
             return [

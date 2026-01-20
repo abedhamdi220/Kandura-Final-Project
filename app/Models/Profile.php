@@ -13,7 +13,6 @@ class Profile extends Model
 {
     use HasFactory, SoftDeletes, HasTranslations;
     
-    // تم تحديد الجدول يدوياً للتأكد (اختياري إذا اتبعت التسمية القياسية)
     protected $table = 'profiles';
 
     public array $translatable = ['name'];
@@ -22,7 +21,6 @@ class Profile extends Model
         'name',
         'profile_image',
         'is_active',
-        // 'userable_id', 'userable_type' تم استبدالها بـ profileable
         'profileable_id',
         'profileable_type',
         'job_title',
@@ -38,9 +36,7 @@ class Profile extends Model
         'is_active' => 'boolean',
     ];
 
-    /**
-     * العلاقة العكسية للمالك (Admin أو Customer)
-     */
+   
     public function profileable(): MorphTo
     {
         return $this->morphTo();
@@ -56,9 +52,6 @@ class Profile extends Model
         return $this->morphOne(Media::class, 'mediable');
     }
 
-    /**
-     * Accessor للصورة الرمزية
-     */
     public function getAvatarUrlAttribute()
     {
         if ($this->relationLoaded('media') && $this->media) {
@@ -69,7 +62,6 @@ class Profile extends Model
             return asset('storage/' . $this->profile_image);
         }
 
-        // Clean Code: Fallback image logic
         $name = $this->getTranslation('name', app()->getLocale()) ?? 'User';
         return "https://ui-avatars.com/api/?name=" . urlencode($name) . "&background=random";
     }
