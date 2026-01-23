@@ -3,9 +3,11 @@
 namespace App\Http\Controllers\Api\Customer;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Auth\UpdateProfileRequest;
+
+use App\Http\Requests\Profile\UpdateCustomerProfileRequest;
 use App\Http\Resources\Global\ProfileResource;
-use App\Http\Service\ProfileService;
+use App\Services\ProfileService;
+
 
 
 
@@ -19,7 +21,7 @@ class ProfileController extends Controller
         return api_success(new ProfileResource($customer));
     }
 
-    public function update(UpdateProfileRequest $request)
+    public function update(UpdateCustomerProfileRequest $request)
     {
         $attrs = $request->validated();
         if ($request->hasFile('profile_image')) {

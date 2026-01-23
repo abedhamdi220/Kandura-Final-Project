@@ -2,9 +2,9 @@
 
 namespace App\Http\Requests\Order;
 
-use App\Enums\PaymentMethod; // استيراد الـ Enum
+use App\Enums\PaymentMethod; 
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rules\Enum; // استيراد قاعدة الـ Enum
+use Illuminate\Validation\Rules\Enum; 
 
 class StoreOrderRequest extends FormRequest
 {
@@ -24,10 +24,7 @@ class StoreOrderRequest extends FormRequest
             'items.*.size_id'   => ['nullable', 'exists:sizes,id'],
             'items.*.options'   => ['nullable', 'array'],
             'items.*.options.*' => ['exists:design_options,id'],
-            
-            // التعديل هنا: استخدام الـ Enum للتحقق من طريقة الدفع
             'payment_method'    => ['required', new Enum(PaymentMethod::class)],
-            
             'coupon_code'       => ['nullable', 'string', 'exists:coupons,code'],
         ];
     }

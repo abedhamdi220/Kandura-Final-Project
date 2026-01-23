@@ -7,7 +7,7 @@ use App\Http\Requests\Order\FilterOrderRequest;
 use App\Http\Requests\Order\StoreOrderRequest;
 use App\Http\Requests\Order\UpdateOrderRequest;
 use App\Http\Resources\OrderResource;
-use App\Http\Service\OrderService;
+use App\Services\OrderService;
 use App\Models\Order;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Facades\Auth;
@@ -17,9 +17,7 @@ class OrderController extends Controller
 {
      use AuthorizesRequests;
     public function __construct(protected OrderService $orderService) {}
-    /**
-     * Display a listing of the resource.
-     */
+ 
     public function index(FilterOrderRequest $request)
     {
         $filters = $request->validated();
@@ -33,9 +31,6 @@ class OrderController extends Controller
         }
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(StoreOrderRequest $request)
     {
         $customer = Auth::guard('customer')->user();
@@ -58,9 +53,6 @@ class OrderController extends Controller
         }
     }
 
-    /**
-     * Display the specified resource.
-     */
     public function show(Order $order)
     {
         $this->authorize('view', $order);
@@ -72,9 +64,7 @@ class OrderController extends Controller
         }
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
+
     public function update(UpdateOrderRequest $request, Order $order)
     {
         try {
@@ -85,9 +75,6 @@ class OrderController extends Controller
         }
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Order $order)
     {
         $this->authorize('delete', $order);

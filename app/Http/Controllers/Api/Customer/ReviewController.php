@@ -7,7 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Review\StoreReviewRequest;
 use App\Http\Requests\Review\UpdateReviewRequest;
 use App\Http\Resources\ReviewResource;
-use App\Http\Service\ReviewService;
+use App\Services\ReviewService;
 use App\Models\Review;
 use Illuminate\Support\Facades\Auth;
 

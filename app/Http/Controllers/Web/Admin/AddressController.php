@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Web\Admin;
 
 use App\Models\City;
 use App\Http\Controllers\Controller;
-use App\Http\Service\AddressService;
+use App\Services\AddressService;
 use App\Http\Requests\Address\FilterAddressRequest;
 
 class AddressController extends Controller

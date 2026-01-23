@@ -7,7 +7,7 @@ use App\Http\Requests\Address\FilterAddressRequest;
 use App\Http\Requests\Address\StoreAddressRequest;
 use App\Http\Requests\Address\UpdateAddressRequest;
 use App\Http\Resources\AddressResource;
-use App\Http\Service\AddressService;
+use App\Services\AddressService;
 use App\Models\Address;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
@@ -21,7 +21,7 @@ class AddressController extends Controller
     {
         $filters = $request->validated();
         $filters['customer_id'] = auth('customer')->id();
-       $perPage = $filters['per_page'] ?? 10;
+        $perPage = $filters['per_page'] ?? 10;
 
         $list = $this->service->list($filters, $perPage);
 
@@ -30,17 +30,14 @@ class AddressController extends Controller
 
     public function store(StoreAddressRequest $request)
     {
-        
         $data = $request->validated();
         $data['customer_id'] = auth('customer')->id();
         $add = $this->service->createAddress($data);
-
-        return api_success(new AddressResource($add), __('messages.address_created'), 201);
+        return api_success(new AddressResource($add->load(['country', 'city'])), __('messages.address_created'), 201);
     }
 
     public function update(UpdateAddressRequest $request, Address $address)
     {
-
         $data = $request->validated();
         $updated_data = $this->service->updateAddress($data, $address);
 
@@ -50,7 +47,7 @@ class AddressController extends Controller
     public function show(Address $address)
     {
         $this->authorize('view', $address);
-        return api_success(new AddressResource($address->load('customer')));
+        return api_success(new AddressResource($address->load(['customer', 'country', 'city'])));
     }
 
     public function destroy(Address $address)

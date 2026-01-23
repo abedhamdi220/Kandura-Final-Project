@@ -5,10 +5,10 @@ namespace App\Http\Controllers\Web\Admin;
 use App\Enums\WalletTransactionType; 
 use App\Events\WalletTransactionProcessed;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Payments\WalletDepositRequest;
-use App\Http\Requests\Payments\WalletWithdrawRequest;
-use App\Http\Service\WalletService;
+use App\Http\Requests\Wallet\DepositRequest;
+use App\Http\Requests\Wallet\WithdrawRequest;
 use App\Models\Customer;
+use App\Services\WalletService;
 use Illuminate\Support\Facades\Log;
 
 class WalletController extends Controller
@@ -79,7 +79,7 @@ class WalletController extends Controller
         ]);
     }
 
-    public function deposit(WalletDepositRequest $request)
+    public function deposit(DepositRequest $request)
     {
         try {
             $customer = Customer::findOrFail($request->customer_id);
@@ -101,7 +101,7 @@ class WalletController extends Controller
         }
     }
 
-    public function withdraw(WalletWithdrawRequest $request)
+    public function withdraw(WithdrawRequest $request)
     {
         try {
             $customer = Customer::findOrFail($request->customer_id);

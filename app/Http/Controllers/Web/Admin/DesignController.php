@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Web\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Designs\FilterDesignRequest;
-use App\Http\Service\DesignService;
+use App\Http\Requests\Design\FilterDesignRequest;
+use App\Services\DesignService;
 use App\Models\Design;
 use App\Models\DesignOption;
 use App\Models\Size;

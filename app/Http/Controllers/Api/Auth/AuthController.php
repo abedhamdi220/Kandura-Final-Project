@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\Api\Auth;
 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Auth\Api\LoginRequest;
-use App\Http\Requests\Auth\Api\RegisterRequest;
-use App\Http\Service\AuthService;
+use App\Http\Requests\Access\Api\LoginRequest;
+use App\Http\Requests\Access\Api\RegisterRequest;
+use App\Services\AuthService;
 use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller

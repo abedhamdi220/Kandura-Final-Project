@@ -4,33 +4,30 @@ namespace App\Http\Controllers\Api\Customer;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\InvoiceResource;
-use App\Http\Service\InvoiceService;
 use App\Models\Invoice;
+use App\Services\InvoiceService;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests; 
 use Illuminate\Http\Request;
-use Illuminate\Foundation\Auth\Access\AuthorizesRequests; // تأكد من وجود هذا التريت
+use Illuminate\Support\Facades\Auth;
 
 class InvoiceController extends Controller
 {
-    use AuthorizesRequests; // مهم جداً لتفعيل دوال authorize
+    use AuthorizesRequests; 
 
     public function __construct(protected InvoiceService $invoiceService) 
     {
-        // يمكن تفعيل الـ authorizeResource هنا إذا أردت التحقق التلقائي
-        // ولكن للتحكم الدقيق سنستخدم authorize داخل الدوال
     }
 
     public function index(Request $request)
     {
         $this->authorize('viewAny', Invoice::class);
 
-        $user = $request->user();
+         $customer = Auth::guard('customer')->user();
         $perPage = $request->input('per_page', 10);
-
-        // الخدمة تقوم بالتصفية بناء على الـ ID، وهذا ممتاز للأداء
         $invoices = $this->invoiceService->list(
             $request->all(), 
             $perPage, 
-            $user->id
+            $customer->id
         );
 
         return api_paginate(InvoiceResource::collection($invoices));
@@ -38,11 +35,9 @@ class InvoiceController extends Controller
 
     public function show($id)
     {
-        // 1. نجلب الفاتورة (الخدمة حالياً تتحقق من الملكية أيضاً، وهذا أمان مضاعف)
-        $user = request()->user();
-        $invoice = $this->invoiceService->findInvoice($id, $user->id);
+         $customer = Auth::guard('customer')->user();
+        $invoice = $this->invoiceService->findInvoice($id, $customer->id);
 
-        // 2. نطبق السياسة للتأكد والتوثيق (Policy Check)
         $this->authorize('view', $invoice);
 
         return api_success(new InvoiceResource($invoice));
@@ -50,16 +45,12 @@ class InvoiceController extends Controller
 
     public function download($id)
     {
-        $user = request()->user();
-        
-        // جلب الفاتورة
-        $invoice = $this->invoiceService->findInvoice($id, $user->id);
+        $customer = Auth::guard('customer')->user();
 
-        // التحقق من الصلاحية قبل التنزيل
+        $invoice = $this->invoiceService->findInvoice($id, $customer->id);
         $this->authorize('view', $invoice);
 
         $pdf = $this->invoiceService->generatePdf($invoice->order);
-
         $filename = 'invoice-' . $invoice->invoice_number . '.pdf';
         return $pdf->download($filename);
     }

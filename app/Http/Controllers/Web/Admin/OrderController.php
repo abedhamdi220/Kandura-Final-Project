@@ -5,9 +5,9 @@ namespace App\Http\Controllers\Web\Admin;
 use App\Enums\OrderStatus;
 use App\Events\OrderStatusUpdated;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Admin\UpdateOrderStatusRequest;
-use App\Http\Service\OrderService;
+use App\Http\Requests\Order\UpdateOrderStatusRequest;
 use App\Models\Order;
+use App\Services\OrderService;
 use Illuminate\Http\Request;
 
 

@@ -2,29 +2,23 @@
 
 namespace App\Http\Controllers\Web\Admin;
 
-use App\Models\Admin;
-use Illuminate\Http\Request;
-use Spatie\Permission\Models\Role;
-use Spatie\Permission\Models\Permission; 
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Auth\Web\RegisterRequest;
-use App\Http\Requests\Admin\UpdateAdminRequest;
-use Illuminate\Support\Facades\Hash;
+use App\Http\Requests\Access\Web\RegisterRequest;
+use App\Http\Requests\Administration\UpdateAdminRequest;
+use App\Models\Admin;
+use App\Services\AdminService;
+
+use Illuminate\Http\Request;
+use Spatie\Permission\Models\Permission;
 
 class AdminManagementController extends Controller
 {
+
+    public function __construct(protected AdminService $adminService) {}
+
     public function index(Request $request)
     {
-        $perPage = $request->integer('perPage', 7);
-        $perPage = max(1, min($perPage, 200));
-        
-        // [FIX]: Added 'permissions' to eager loading
-        $admins = Admin::with(['profile', 'media', 'roles', 'permissions'])
-            ->where('is_super_admin', false)
-            ->search($request->get('q')) 
-            ->orderBy('created_at', 'desc')
-            ->paginate($perPage)
-            ->withQueryString();
+        $admins = $this->adminService->getAllAdmins($request->all());
 
         return view("admin.apps.admins.index", [
             'admins'      => $admins,
@@ -49,28 +43,10 @@ class AdminManagementController extends Controller
 
     public function store(RegisterRequest $request)
     {
-        $cred = $request->validated();
+        $this->adminService->createAdmin($request->validated());
 
-        $admin = Admin::create([
-            'email'          => $cred['email'],
-            'password'       => Hash::make($cred['password']),
-            'is_super_admin' => false,
-        ]);
-
-        $admin->profile()->create([
-            'name' => [
-                'en' => $cred['name'],
-                'ar' => $cred['name'],
-            ],
-            'is_active' => true,
-        ]);
-
-        $adminRole = Role::where('name', 'admin')->where('guard_name', 'admin')->first();
-        if ($adminRole) {
-            $admin->assignRole($adminRole);
-        }
-
-        return redirect()->route('admin.admins.index')->with('success', __('messages.admin_created'));
+        return redirect()->route('admin.admins.index')
+            ->with('success', __('messages.admin_created'));
     }
 
     public function edit(Admin $admin)
@@ -88,40 +64,27 @@ class AdminManagementController extends Controller
 
     public function update(UpdateAdminRequest $request, Admin $admin)
     {
-        $data = $request->validated();
+        $this->adminService->updateAdmin($admin, $request->validated());
 
-        $admin->email = $data['email'];
-        
-        if (!empty($data['password'])) {
-            $admin->password = Hash::make($data['password']);
-        }
-        $admin->save();
-
-        $admin->profile()->update([
-            'name' => [
-                'en' => $data['name'],
-                'ar' => $data['name'],
-            ]
-        ]);
-
-        return redirect()->route('admin.admins.index')->with('success', __('messages.admin_updated'));
+        return redirect()->route('admin.admins.index')
+            ->with('success', __('messages.admin_updated'));
     }
 
     public function destroy(Admin $admin)
     {
-        if ($admin->is_super_admin) {
+        $deleted = $this->adminService->deleteAdmin($admin);
+
+        if (!$deleted) {
             return back()->with('error', __('messages.super_admin_delete_error'));
         }
-        $admin->profile()->delete();
-        $admin->delete();
-        return redirect()->route('admin.admins.index')->with('success', __('messages.admin_deleted'));
+
+        return redirect()->route('admin.admins.index')
+            ->with('success', __('messages.admin_deleted'));
     }
 
- 
     public function editPermissions(Admin $admin)
     {
         $permissions = Permission::where('guard_name', 'admin')->get();
-        
         $adminPermissions = $admin->permissions->pluck('name')->toArray();
 
         return view('admin.apps.admins.permissions', [
@@ -138,7 +101,7 @@ class AdminManagementController extends Controller
 
     public function updatePermissions(Request $request, Admin $admin)
     {
-        $admin->syncPermissions($request->permissions ?? []);
+        $this->adminService->syncPermissions($admin, $request->permissions ?? []);
 
         return redirect()->route('admin.admins.index')
             ->with('success', __('messages.admin_permissions_updated'));

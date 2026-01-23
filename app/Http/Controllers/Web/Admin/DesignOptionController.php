@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Web\Admin;
 
 use App\Enums\DesignOptionType;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Designs\StoreDesignOptionRequest;
+use App\Http\Requests\Design\StoreDesignOptionRequest;
 use App\Models\DesignOption;
 use Illuminate\Http\Request;
 

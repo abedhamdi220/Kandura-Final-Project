@@ -2,17 +2,17 @@
 
 namespace App\Http\Controllers\Web\Admin;
 
-use \App\Events\CouponCreated;
+use App\Events\CouponCreated;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Coupon\StoreCouponRequest;
 use App\Http\Requests\Coupon\UpdateCouponRequest;
-use App\Http\Service\CouponService;
+use App\Services\CouponService;
 use App\Models\Coupon;
-
 
 class CouponController extends Controller
 {
     public function __construct(protected CouponService $couponService) {}
+
     public function index()
     {
         $coupons = Coupon::latest()->paginate(10);
@@ -43,8 +43,11 @@ class CouponController extends Controller
     public function store(StoreCouponRequest $request)
     {
         $couponData = $this->couponService->createCoupon($request->validated());
+        
         event(new CouponCreated($couponData));
-        return redirect()->route('admin.coupons.index')->with('success', __('messages.coupon_created'));
+        
+        return redirect()->route('admin.coupons.index')
+            ->with('success', __('messages.coupon_created'));
     }
 
     public function edit(Coupon $coupon)
@@ -62,14 +65,17 @@ class CouponController extends Controller
 
     public function update(UpdateCouponRequest $request, Coupon $coupon)
     {
-        $coupon->update($request->validated());
+        $this->couponService->updateCoupon($coupon, $request->validated());
 
-        return redirect()->route('admin.coupons.index')->with('success', __('messages.coupon_updated'));
+        return redirect()->route('admin.coupons.index')
+            ->with('success', __('messages.coupon_updated'));
     }
 
     public function destroy(Coupon $coupon)
     {
-        $coupon->delete();
-        return redirect()->route('admin.coupons.index')->with('success', __('messages.coupon_deleted'));
+        $this->couponService->deleteCoupon($coupon);
+        
+        return redirect()->route('admin.coupons.index')
+            ->with('success', __('messages.coupon_deleted'));
     }
 }

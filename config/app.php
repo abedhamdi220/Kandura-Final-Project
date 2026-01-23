@@ -2,6 +2,8 @@
 
 return [
 
+ 
+
     /*
     |--------------------------------------------------------------------------
     | Application Name
@@ -12,6 +14,12 @@ return [
     | other UI elements where an application name needs to be displayed.
     |
     */
+    /*
+    |--------------------------------------------------------------------------
+    | Autoloaded Service Providers
+    |--------------------------------------------------------------------------
+    */
+  
 
     'name' => env('APP_NAME', 'Laravel'),
 

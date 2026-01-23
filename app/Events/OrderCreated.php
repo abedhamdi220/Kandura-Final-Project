@@ -11,9 +11,7 @@ class OrderCreated
 {
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
-    /**
-     * Create a new event instance.
-     */
+  
     public function __construct(public Order $order)
     {}
 }

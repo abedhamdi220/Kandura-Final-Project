@@ -4,11 +4,11 @@ namespace App\Http\Controllers\Api\Customer;
 
 use App\Events\DesignCreated;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Designs\FilterDesignRequest;
-use App\Http\Requests\Designs\StoreDesignRequest;
-use App\Http\Requests\Designs\UpdateDesignRequest;
+use App\Http\Requests\Design\FilterDesignRequest;
+use App\Http\Requests\Design\StoreDesignRequest;
+use App\Http\Requests\Design\UpdateDesignRequest;
 use App\Http\Resources\DesignResource;
-use App\Http\Service\DesignService;
+use App\Services\DesignService;
 use App\Models\Design;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Facades\Auth;

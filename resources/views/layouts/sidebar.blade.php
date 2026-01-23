@@ -8,8 +8,10 @@
             <div class="nav-logo">
                 <div class="nav-item theme-logo">
                     <a href="{{ route('dashboard.analytics') }}">
-                        <img src="{{ Vite::asset('resources/images/logo.svg') }}" class="logo-light navbar-logo-g" alt="logo">
-                        <img src="{{ Vite::asset('resources/images/logo.svg') }}" class="logo-dark navbar-logo-g" alt="logo">
+                        {{-- تم تحديث مسار الشعار الجديد --}}
+                        {{-- بما أن الشعار الجديد له خلفية ملونة خاصة به، يمكن استخدامه للوضع الداكن والفاتح معاً --}}
+                        <img src="{{ Vite::asset('resources/images/Gemini_Generated_Image_rfuyndrfuyndrfuy.ico') }}" class="logo-light navbar-logo-g" alt="logo">
+                        <img src="{{ Vite::asset('resources/images/Gemini_Generated_Image_rfuyndrfuyndrfuy.ico') }}" class="logo-dark navbar-logo-g" alt="logo">
                     </a>
                 </div>
                 <div class="nav-item theme-text">
@@ -30,7 +32,8 @@
         <ul class="list-unstyled menu-categories" id="accordionExample">
 
             {{-- ================= DASHBOARD ================= --}}
-            {{-- Matches sidebar1 structure: toggle=dropdown, ul=collapse --}}
+            {{-- Check if user can view ANY dashboard page --}}
+            @canany(['dashboard.view_analytics', 'dashboard.view_sales'])
             <li class="menu {{ Request::routeIs('dashboard.*') || ($catName ?? '') === 'dashboard' ? 'active' : '' }}">
                 <a href="#dashboard" data-bs-toggle="dropdown" aria-expanded="{{ Request::routeIs('dashboard.*') || ($catName ?? '') === 'dashboard' ? 'true' : 'false' }}" class="dropdown-toggle">
                     <div class="">
@@ -47,16 +50,22 @@
                     </div>
                 </a>
                 <ul class="collapse submenu list-unstyled" id="dashboard" data-bs-parent="#accordionExample">
+                    @can('dashboard.view_analytics')
                     <li class="{{ Request::routeIs('dashboard.analytics') ? 'active' : '' }}">
                         <a href="{{ route('dashboard.analytics') }}"> {{ __('menu.analytics') }} </a>
                     </li>
+                    @endcan
+                    @can('dashboard.view_sales')
                     <li class="{{ Request::routeIs('dashboard.sales') ? 'active' : '' }}">
                         <a href="{{ route('dashboard.sales') }}"> {{ __('menu.sales') }}</a>
                     </li>
+                    @endcan
                 </ul>
             </li>
+            @endcanany
 
             {{-- ================= COMMERCE SECTION ================= --}}
+            @canany(['orders.view', 'invoices.view', 'coupons.view', 'designs.view', 'design-options.view'])
             <li class="menu menu-heading">
                 <div class="heading">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-minus">
@@ -65,9 +74,10 @@
                     <span>{{ __('menu.commerce') ?? 'التجارة والمبيعات' }}</span>
                 </div>
             </li>
+            @endcanany
 
             {{-- Sales & Orders Group --}}
-            {{-- Converted to dropdown-menu style like sidebar1 Apps --}}
+            @canany(['orders.view', 'invoices.view', 'coupons.view'])
             <li class="menu {{ Request::routeIs('admin.orders.*') || Request::routeIs('admin.invoices.*') || Request::routeIs('admin.coupons.*') ? 'active' : '' }}">
                 <a href="#salesGroup" data-bs-toggle="dropdown" aria-expanded="false" class="dropdown-toggle">
                     <div class="">
@@ -86,22 +96,31 @@
                 </a>
                 <ul class="dropdown-menu submenu list-unstyled" id="salesGroup" data-bs-parent="#accordionExample">
                     {{-- Orders --}}
+                    @can('orders.view')
                     <li class="{{ Request::routeIs('admin.orders.*') ? 'active' : '' }}">
                         <a href="{{ route('admin.orders.index') }}"> {{ __('menu.orders') }} </a>
                     </li>
+                    @endcan
+                    
                     {{-- Invoices --}}
+                    @can('invoices.view')
                     <li class="{{ Request::routeIs('admin.invoices.*') ? 'active' : '' }}">
                         <a href="{{ route('admin.invoices.index') }}"> {{ __('menu.invoices') ?? 'الفواتير' }} </a>
                     </li>
+                    @endcan
+
                     {{-- Coupons --}}
+                    @can('coupons.view')
                     <li class="{{ Request::routeIs('admin.coupons.*') ? 'active' : '' }}">
                         <a href="{{ route('admin.coupons.index') }}"> {{ __('menu.coupons') ?? 'الكوبونات' }} </a>
                     </li>
+                    @endcan
                 </ul>
             </li>
+            @endcanany
 
             {{-- Products & Designs Group --}}
-            {{-- Converted to dropdown-menu style like sidebar1 Apps --}}
+            @canany(['designs.view', 'design-options.view'])
             <li class="menu {{ Request::routeIs('admin.designs.*') || Request::routeIs('admin.design-options.*') ? 'active' : '' }}">
                 <a href="#catalogGroup" data-bs-toggle="dropdown" aria-expanded="false" class="dropdown-toggle">
                     <div class="">
@@ -120,16 +139,22 @@
                     </div>
                 </a>
                 <ul class="dropdown-menu submenu list-unstyled" id="catalogGroup" data-bs-parent="#accordionExample">
+                    @can('designs.view')
                     <li class="{{ Request::routeIs('admin.designs.index') ? 'active' : '' }}">
                         <a href="{{ route('admin.designs.index') }}"> {{ __('menu.designs_list') ?? 'قائمة التصاميم' }} </a>
                     </li>
+                    @endcan
+                    @can('design-options.view')
                     <li class="{{ Request::routeIs('admin.design-options.index') ? 'active' : '' }}">
                         <a href="{{ route('admin.design-options.index') }}"> {{ __('menu.options') ?? 'خيارات التصميم' }} </a>
                     </li>
+                    @endcan
                 </ul>
             </li>
+            @endcanany
 
             {{-- ================= USER MANAGEMENT ================= --}}
+            @canany(['customers.view', 'admins.view', 'addresses.view', 'wallets.view'])
             <li class="menu menu-heading">
                 <div class="heading">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-minus">
@@ -138,8 +163,10 @@
                     <span>{{ __('menu.crm_users') ?? 'العلاقات والعملاء' }}</span>
                 </div>
             </li>
+            @endcanany
 
-            @role('super_admin')
+            {{-- Admins - Usually restricted to Super Admin or high privilege --}}
+            @can('admins.view')
             <li class="menu {{ Request::routeIs('admin.admins.*') ? 'active' : '' }}">
                 <a href="{{ route('admin.admins.index') }}" aria-expanded="false" class="dropdown-toggle">
                     <div class="">
@@ -150,9 +177,9 @@
                     </div>
                 </a>
             </li>
-            @endrole
+            @endcan
 
-            @canany(['users.manage', 'users.manage-all'])
+            @can('customers.view')
             <li class="menu {{ Request::routeIs('admin.customers.*') ? 'active' : '' }}">
                 <a href="{{ route('admin.customers.index') }}" aria-expanded="false" class="dropdown-toggle">
                     <div class="">
@@ -166,8 +193,9 @@
                     </div>
                 </a>
             </li>
-            @endcanany
+            @endcan
 
+            @can('addresses.view')
             <li class="menu {{ Request::routeIs('admin.addresses.*') ? 'active' : '' }}">
                 <a href="{{ route('admin.addresses.index') }}" aria-expanded="false" class="dropdown-toggle">
                     <div class="">
@@ -179,8 +207,9 @@
                     </div>
                 </a>
             </li>
+            @endcan
 
-            @can('wallet.manage')
+            @can('wallets.view')
             <li class="menu {{ Request::routeIs('admin.wallet.*') ? 'active' : '' }}">
                 <a href="{{ route('admin.wallet.index') }}" aria-expanded="false" class="dropdown-toggle">
                     <div class="">
@@ -204,8 +233,7 @@
                 </div>
             </li>
 
-            {{-- Account Settings --}}
-            {{-- Converted to dropdown-menu style like sidebar1 Apps --}}
+            {{-- Account Settings (Common for everyone) --}}
             <li class="menu {{ ($catName ?? '') === 'user' ? 'active' : '' }}">
                 <a href="#users" data-bs-toggle="dropdown" aria-expanded="{{ ($catName ?? '') === 'user' ? 'true' : 'false' }}" class="dropdown-toggle">
                     <div class="">

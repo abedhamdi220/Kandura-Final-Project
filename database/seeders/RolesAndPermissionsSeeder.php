@@ -11,38 +11,82 @@ class RolesAndPermissionsSeeder extends Seeder
 {
     public function run(): void
     {
-
+        // Reset cached roles and permissions
         app()[PermissionRegistrar::class]->forgetCachedPermissions();
 
-
+        // ==========================================================
+        // 1. Define Granular Admin Permissions
+        // ==========================================================
         $adminPermissionsList = [
-             'addresses.manage-all',
-            'users.view', 'users.manage',
-            'orders.manage-all',
-            'designs.manage-all',
-            'coupons.manage',
-            'design-options.manage',
-            'reviews.manage',
-            'wallet.manage',
+            // Dashboard
+            'dashboard.view_analytics',
+            'dashboard.view_sales',
+
+            // Designs (Detailed)
+            'designs.view',
+            'designs.create',
+            'designs.update',
+            'designs.delete',
+
+            // Design Options
+            'design-options.view',
+            'design-options.create',
+            'design-options.delete', // If needed later
+
+            // Coupons
+            'coupons.view',
+            'coupons.create',
+            'coupons.update',
+            'coupons.delete',
+
+            // Orders
+            'orders.view',
+            'orders.update_status', // For changing status
+            'orders.manage_invoice', // For sending/previewing invoices
+
+            // Invoices
+            'invoices.view',
+            
+            // Customers
+            'customers.view',
+            'customers.manage_permissions', // Specific for updating customer permissions
+
+            // Addresses
+            'addresses.view',
+            
+            // Wallets (Admin Side)
+            'wallets.view',
+            'wallets.deposit',
+            'wallets.withdraw',
+
+            // Device Tokens
             'notifications.send',
-            'admins.manage',
-            'settings.manage',
-            'reports.view',
-            'roles.manage',
+
+            // Admin Profile
+            'profile.update', // Admin updating their own profile
         ];
 
-
+        // ==========================================================
+        // 2. Super Admin Exclusive Permissions
+        // ==========================================================
         $superAdminUniquePermissions = [
-            'permissions.manage',
-            'users.manage-all',
-            'roles.manage-all',
-            'settings.manage-all',
+            'admins.view',
+            'admins.create',
+            'admins.update',
+            'admins.delete',
+            'admins.manage_permissions', // Editing other admins' permissions
+            
+            'settings.view',
+            'settings.update',
+            
+            'reports.view', // Advanced reports
         ];
 
-
+        // ==========================================================
+        // 3. Customer Permissions (Kept as is or refined)
+        // ==========================================================
         $customerPermissionsList = [
-
-             'profile.view',
+            'profile.view',
             'profile.update',
 
             // Addresses
@@ -51,11 +95,10 @@ class RolesAndPermissionsSeeder extends Seeder
             'addresses.update-own',
             'addresses.delete-own',
 
-
             // Designs
-            'designs.view',
-            'designs.view-own',
-            'designs.create',
+            'designs.view',       // Public view
+            'designs.view-own',   // View bought designs
+            'designs.create',     // Request custom design?
             'designs.update-own',
             'designs.delete-own',
             'designs.purchase',
@@ -75,8 +118,8 @@ class RolesAndPermissionsSeeder extends Seeder
 
             // Wallet
             'wallet.view',
-            'wallet.deposit',
-            'wallet.withdraw',
+            'wallet.deposit',     // If customers can deposit themselves
+            'wallet.withdraw',    // Request withdraw
             'wallet.transactions-own',
 
             // Notifications
@@ -84,29 +127,38 @@ class RolesAndPermissionsSeeder extends Seeder
             'notifications.manage-own',
         ];
 
+        // ==========================================================
+        // 4. Create Permissions in Database
+        // ==========================================================
 
+        // Create Admin Permissions
         foreach (array_merge($adminPermissionsList, $superAdminUniquePermissions) as $permission) {
             Permission::firstOrCreate(['name' => $permission, 'guard_name' => 'admin']);
         }
 
-
+        // Create Customer Permissions
         foreach ($customerPermissionsList as $permission) {
             Permission::firstOrCreate(['name' => $permission, 'guard_name' => 'customer']);
         }
 
+        // ==========================================================
+        // 5. Create Roles and Assign Permissions
+        // ==========================================================
 
+        // --- Role: Admin ---
         $adminRole = Role::firstOrCreate(['name' => 'admin', 'guard_name' => 'admin']);
         $adminRole->syncPermissions($adminPermissionsList);
 
-
+        // --- Role: Super Admin ---
         $superAdminRole = Role::firstOrCreate(['name' => 'super_admin', 'guard_name' => 'admin']);
-
+        // Super Admin gets EVERYTHING (Admin list + Unique list)
         $allAdminPermissions = array_merge($adminPermissionsList, $superAdminUniquePermissions);
         $superAdminRole->syncPermissions($allAdminPermissions);
 
-
+        // --- Role: Customer ---
         $customerRole = Role::firstOrCreate(['name' => 'customer', 'guard_name' => 'customer']);
-        $customerRole->syncPermissions( [  
+        // Assign default permissions for a new customer
+        $customerRole->syncPermissions([
             'profile.view',
             'profile.update',
             'addresses.view-own',
@@ -117,6 +169,7 @@ class RolesAndPermissionsSeeder extends Seeder
             'orders.view-own',
             'wallet.view',
             'wallet.transactions-own',
-            'reviews.create-own']);
+            'reviews.create-own'
+        ]);
     }
 }

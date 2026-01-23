@@ -2,8 +2,9 @@
 
 namespace App\Channels;
 
+use App\Services\FirebaseNotificationService;
+
 use Illuminate\Notifications\Notification;
-use App\Http\Service\FirebaseNotificationService;
 use Illuminate\Support\Facades\Log;
 
 class FcmChannel

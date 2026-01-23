@@ -3,8 +3,8 @@
 namespace App\Http\Controllers\Web\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Service\AdminProfileService;
-use Illuminate\Http\Request;
+use App\Services\AdminProfileService;
+use App\Http\Requests\Profile\UpdateAdminProfileRequest; 
 use App\Models\Country;
 
 class AdminProfileController extends Controller
@@ -42,13 +42,10 @@ class AdminProfileController extends Controller
         ]);
     }
 
-    public function updateProfile(Request $request)
+  
+    public function updateProfile(UpdateAdminProfileRequest $request)
     {
-
-        if (!auth('admin')->user()->is_super_admin) {
-            abort(403, 'Unauthorized action. Only Super Admins can update profile settings.');
-        }
-        $validatedData = $this->validateRequest($request);
+        $validatedData = $request->validated();
 
         try {
             $this->adminProfileService->updateProfile($validatedData);
@@ -57,27 +54,5 @@ class AdminProfileController extends Controller
         } catch (\Exception $e) {
             return back()->with('error', __('Something went wrong: ') . $e->getMessage());
         }
-    }
-
-
-    private function validateRequest(Request $request): array
-    {
-        if ($request->filled('current_password') || $request->filled('password')) {
-            return $request->validate([
-                'current_password' => 'required|current_password:admin',
-                'password'         => 'required|min:8|confirmed',
-            ]);
-        }
-        return $request->validate([
-            'name'          => 'required|string|max:255',
-            'job_title'     => 'nullable|string|max:100',
-            'country_id'    => 'nullable|exists:countries,id',
-            'address'       => 'nullable|string|max:255',
-            'bio'           => 'nullable|string|max:1000',
-            'linkedin_url'  => 'nullable|url',
-            'twitter_url'   => 'nullable|url',
-            'github_url'    => 'nullable|url',
-            'profile_image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:5120',
-        ]);
     }
 }

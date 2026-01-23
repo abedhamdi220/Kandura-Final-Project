@@ -2,8 +2,9 @@
 
 namespace App\Channels;
 
+use App\Services\UltraMsgService;
+
 use Illuminate\Notifications\Notification;
-use App\Http\Service\UltraMsgService;
 use Illuminate\Support\Facades\Log;
 
 class WhatsAppChannel

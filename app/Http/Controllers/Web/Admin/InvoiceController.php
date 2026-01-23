@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Web\Admin;
 
 use App\Events\SendInvoiceEvent;
 use App\Http\Controllers\Controller;
-use App\Http\Service\InvoiceService;
+use App\Services\InvoiceService;
 use App\Models\Invoice;
 use App\Models\Order;
 use Illuminate\Http\Request;

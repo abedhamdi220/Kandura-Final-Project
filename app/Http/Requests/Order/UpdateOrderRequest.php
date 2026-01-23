@@ -25,8 +25,6 @@ class UpdateOrderRequest extends FormRequest
             'items.*.size_id'   => ['nullable', 'exists:sizes,id'],
             'items.*.options'   => ['nullable', 'array'],
             'items.*.options.*' => ['exists:design_options,id'],
-            
-            // التعديل هنا: استخدام الـ Enum للتحقق
             'payment_method'    => ['nullable', new Enum(PaymentMethod::class)],
         ];
     }

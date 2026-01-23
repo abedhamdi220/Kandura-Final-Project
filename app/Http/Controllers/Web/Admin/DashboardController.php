@@ -3,7 +3,7 @@
 namespace App\Http\Controllers\Web\Admin;
 
 use App\Http\Controllers\Controller;
-use App\Http\Service\DashboardService;
+use App\Services\DashboardService;
 use Illuminate\View\View;
 
 class DashboardController extends Controller

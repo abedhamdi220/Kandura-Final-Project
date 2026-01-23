@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Http\Requests\Access\Api;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+
+class RegisterRequest extends FormRequest
+{
+
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    public function rules()
+    {
+        $supported_locales = config("app.supported_locales");
+      $rules = [
+            'name' => ['required','array'],
+            'phone' =>['required','string','max:25','unique:customers'] ,
+            'password' => ['required','string','min:8','confirmed'],
+            'profile_image' => ['nullable','image','mimes:jpeg,png,jpg,gif,svg','max:2048'],
+
+        ];
+        foreach ($supported_locales as $locale) {
+            $rules['name.' . $locale] = ['nullable', 'string', 'max:255'];
+        }
+        return $rules;
+    }
+}

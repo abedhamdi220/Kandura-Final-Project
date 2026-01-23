@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers\Web\Admin;
 
+use App\Http\Controllers\Controller;
+
+use App\Http\Requests\Administration\UpdatePermissionsRequest;
 use App\Models\Customer;
 use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
 use Spatie\Permission\Models\Permission;
-use App\Http\Requests\Customers\UpdateCustomerPermissionsRequest; 
+
 
 class CustomerManagementController extends Controller
 {
@@ -44,7 +46,7 @@ class CustomerManagementController extends Controller
     ]);
   }
 
-  public function updatePermissions(UpdateCustomerPermissionsRequest $request, Customer $customer)
+  public function updatePermissions(UpdatePermissionsRequest $request, Customer $customer)
   {
     $customer->syncPermissions($request->permissions ?? []);
 
