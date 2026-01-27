@@ -2,9 +2,9 @@
 
 namespace App\Models;
 
-use App\Models\Customer;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Spatie\Translatable\HasTranslations;
 
 class Country extends Model
@@ -23,13 +23,18 @@ class Country extends Model
         'is_default' => 'boolean',
     ];
 
-    public function profiles()
+    public function profiles(): HasMany
     {
         return $this->hasMany(Profile::class);
     }
-    
-    public function addresses()
+
+    public function addresses(): HasMany
     {
         return $this->hasMany(Address::class);
+    }
+
+    public function cities(): HasMany
+    {
+        return $this->hasMany(City::class);
     }
 }

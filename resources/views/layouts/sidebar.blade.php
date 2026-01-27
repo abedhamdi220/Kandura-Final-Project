@@ -8,10 +8,8 @@
             <div class="nav-logo">
                 <div class="nav-item theme-logo">
                     <a href="{{ route('dashboard.analytics') }}">
-                        {{-- تم تحديث مسار الشعار الجديد --}}
-                        {{-- بما أن الشعار الجديد له خلفية ملونة خاصة به، يمكن استخدامه للوضع الداكن والفاتح معاً --}}
-                        <img src="{{ Vite::asset('resources/images/Gemini_Generated_Image_rfuyndrfuyndrfuy.ico') }}" class="logo-light navbar-logo-g" alt="logo">
-                        <img src="{{ Vite::asset('resources/images/Gemini_Generated_Image_rfuyndrfuyndrfuy.ico') }}" class="logo-dark navbar-logo-g" alt="logo">
+                        <img src="{{Vite::asset('resources/images/logo.svg')}}" class="logo-light navbar-logo-g" alt="logo">
+                        <img src="{{Vite::asset('resources/images/logo.svg')}}" class="logo-dark navbar-logo-g" alt="logo">
                     </a>
                 </div>
                 <div class="nav-item theme-text">
@@ -32,10 +30,9 @@
         <ul class="list-unstyled menu-categories" id="accordionExample">
 
             {{-- ================= DASHBOARD ================= --}}
-            {{-- Check if user can view ANY dashboard page --}}
             @canany(['dashboard.view_analytics', 'dashboard.view_sales'])
-            <li class="menu {{ Request::routeIs('dashboard.*') || ($catName ?? '') === 'dashboard' ? 'active' : '' }}">
-                <a href="#dashboard" data-bs-toggle="dropdown" aria-expanded="{{ Request::routeIs('dashboard.*') || ($catName ?? '') === 'dashboard' ? 'true' : 'false' }}" class="dropdown-toggle">
+            <li class="menu {{ Request::routeIs('dashboard.*') ? 'active' : '' }}">
+                <a href="#dashboard" data-bs-toggle="dropdown" aria-expanded="{{ Request::routeIs('dashboard.*') ? 'true' : 'false' }}" class="dropdown-toggle">
                     <div class="">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-home">
                             <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
@@ -65,7 +62,8 @@
             @endcanany
 
             {{-- ================= COMMERCE SECTION ================= --}}
-            @canany(['orders.view', 'invoices.view', 'coupons.view', 'designs.view', 'design-options.view'])
+            {{-- تم تعديل design-options.view إلى design_options.view لتطابق Seeder --}}
+            @canany(['orders.view', 'invoices.view', 'coupons.view', 'designs.view', 'design_options.view'])
             <li class="menu menu-heading">
                 <div class="heading">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-minus">
@@ -101,7 +99,7 @@
                         <a href="{{ route('admin.orders.index') }}"> {{ __('menu.orders') }} </a>
                     </li>
                     @endcan
-                    
+
                     {{-- Invoices --}}
                     @can('invoices.view')
                     <li class="{{ Request::routeIs('admin.invoices.*') ? 'active' : '' }}">
@@ -120,7 +118,7 @@
             @endcanany
 
             {{-- Products & Designs Group --}}
-            @canany(['designs.view', 'design-options.view'])
+            @canany(['designs.view', 'design_options.view'])
             <li class="menu {{ Request::routeIs('admin.designs.*') || Request::routeIs('admin.design-options.*') ? 'active' : '' }}">
                 <a href="#catalogGroup" data-bs-toggle="dropdown" aria-expanded="false" class="dropdown-toggle">
                     <div class="">
@@ -144,7 +142,8 @@
                         <a href="{{ route('admin.designs.index') }}"> {{ __('menu.designs_list') ?? 'قائمة التصاميم' }} </a>
                     </li>
                     @endcan
-                    @can('design-options.view')
+                    {{-- تم تصحيح الصلاحية إلى design_options.view --}}
+                    @can('design_options.view')
                     <li class="{{ Request::routeIs('admin.design-options.index') ? 'active' : '' }}">
                         <a href="{{ route('admin.design-options.index') }}"> {{ __('menu.options') ?? 'خيارات التصميم' }} </a>
                     </li>
@@ -165,7 +164,7 @@
             </li>
             @endcanany
 
-            {{-- Admins - Usually restricted to Super Admin or high privilege --}}
+            {{-- Admins --}}
             @can('admins.view')
             <li class="menu {{ Request::routeIs('admin.admins.*') ? 'active' : '' }}">
                 <a href="{{ route('admin.admins.index') }}" aria-expanded="false" class="dropdown-toggle">
@@ -233,9 +232,8 @@
                 </div>
             </li>
 
-            {{-- Account Settings (Common for everyone) --}}
-            <li class="menu {{ ($catName ?? '') === 'user' ? 'active' : '' }}">
-                <a href="#users" data-bs-toggle="dropdown" aria-expanded="{{ ($catName ?? '') === 'user' ? 'true' : 'false' }}" class="dropdown-toggle">
+            <li class="menu {{ Request::routeIs('user.*') ? 'active' : '' }}">
+                <a href="#users" data-bs-toggle="dropdown" aria-expanded="{{ Request::routeIs('user.*') ? 'true' : 'false' }}" class="dropdown-toggle">
                     <div class="">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-settings">
                            <circle cx="12" cy="12" r="3"></circle>

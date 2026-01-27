@@ -13,6 +13,10 @@
             background-color: #1b2e4b;
             color: #bfc9d4;
         }
+        /* تحسين مظهر النجوم */
+        .rating-stars i {
+            font-size: 0.8rem;
+        }
     </style>
 @endsection
 @section('content')
@@ -81,15 +85,17 @@
                 <div class="row row-cols-1 row-cols-md-3 g-4 mt-2">
                     @foreach($designs as $design)
                     <div class="col">
-                        <div class="card h-100 shadow-sm">
+                        <div class="card h-100 shadow-sm border-0 transition-zoom">
                             @php
                             $media = optional($design->media->first());
                             $imageUrl = $media ? $media->getUrl() : null;
+                            $avgRating = $design->reviews->avg('rating');
+                            $reviewCount = $design->reviews->count();
                             @endphp
 
-                            <div class="position-relative">
+                            <div class="position-relative overflow-hidden rounded-top">
                                 @if($imageUrl)
-                                <img src="{{ $imageUrl }}" class="card-img-top object-fit-cover" style="height: 200px;" alt="{{ $design->name }}">
+                                <img src="{{ $imageUrl }}" class="card-img-top object-fit-cover transition-scale" style="height: 200px;" alt="{{ $design->name }}">
                                 @else
                                 <div class="card-img-top card-img-top-placeholder d-flex align-items-center justify-content-center" style="height:200px;">
                                     <span class="text-muted"><i class="bi bi-image"></i> {{ __('menu.No photo') }}</span>
@@ -101,25 +107,40 @@
                                 </span>
                             </div>
 
-                            <div class="card-body d-flex flex-column">
-                                <h5 class="card-title text-truncate">{{ $design->name }}</h5>
-                                <p class="card-text text-muted small mb-3">
+                            <div class="card-body d-flex flex-column p-3">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h5 class="card-title text-truncate fw-bold mb-0" style="max-width: 70%;">{{ $design->name }}</h5>
+                                    <strong class="text-primary">{{ number_format($design->total_price ?? 0, 2) }} <small>{{ __('menu.SAR') }}</small></strong>
+                                </div>
+                                
+                                {{-- Rating Section Added Here --}}
+                                <div class="mb-2 d-flex align-items-center rating-stars">
+                                    <div class="text-warning me-1">
+                                        @for($i=1; $i<=5; $i++)
+                                            @if($i <= round($avgRating))
+                                                <i class="bi bi-star-fill"></i>
+                                            @else
+                                                <i class="bi bi-star"></i>
+                                            @endif
+                                        @endfor
+                                    </div>
+                                    <span class="text-muted small" style="font-size: 0.75rem;">({{ $reviewCount }})</span>
+                                </div>
+
+                                <p class="card-text text-muted small mb-3 flex-grow-1">
                                     {{ Str::limit($design->description ?? '', 80) }}
                                 </p>
-                                <ul class="list-unstyled mb-3 small bg-subtle-custom p-2 rounded">
-                                    <li class="d-flex justify-content-between mb-1">
-                                        <span>: {{ __('menu.Customer') }}</span>
-                                        <strong>{{ optional($design->customer)->name ??  __('menu.Unknown')  }}</strong>
-                                    </li>
-                                    <li class="d-flex justify-content-between mb-1">
-                                        <span>:{{ __('menu.Size') }}</span>
-                                        <strong>{{ optional($design->size)->name ?? '-' }}</strong>
-                                    </li>
-                                    <li class="d-flex justify-content-between">
-                                        <span>:{{ __('menu.price') }}</span>
-                                        <strong class="text-primary">{{ number_format($design->total_price ?? 0, 2) }} {{ __('menu.SAR') }}</strong>
-                                    </li>
-                                </ul>
+                                
+                                <div class="bg-light rounded p-2 mb-3 small">
+                                    <div class="d-flex justify-content-between mb-1">
+                                        <span class="text-muted"><i class="bi bi-person me-1"></i> {{ __('menu.Customer') }}</span>
+                                        <span class="fw-semibold">{{ optional($design->customer)->name ??  __('menu.Unknown')  }}</span>
+                                    </div>
+                                    <div class="d-flex justify-content-between">
+                                        <span class="text-muted"><i class="bi bi-aspect-ratio me-1"></i> {{ __('menu.Size') }}</span>
+                                        <span class="fw-semibold">{{ optional($design->size)->name ?? '-' }}</span>
+                                    </div>
+                                </div>
 
                                 <div class="mt-auto d-grid">
                                     <a href="{{ route('admin.designs.show', $design->id) }}" class="btn btn-outline-primary btn-sm">
@@ -127,8 +148,8 @@
                                     </a>
                                 </div>
                             </div>
-                            <div class="card-footer text-muted small d-flex justify-content-between">
-                                <span><i class="bi bi-clock"></i> {{ optional($design->created_at)->format('Y-m-d H:i') }}</span>
+                            <div class="card-footer bg-transparent border-top text-muted small d-flex justify-content-between py-2">
+                                <span><i class="bi bi-clock"></i> {{ optional($design->created_at)->format('Y-m-d') }}</span>
                                 <span>#{{ $design->id }}</span>
                             </div>
                         </div>

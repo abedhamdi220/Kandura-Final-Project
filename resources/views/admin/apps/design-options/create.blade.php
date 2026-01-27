@@ -5,13 +5,27 @@
     @vite(['resources/scss/dark/assets/forms/switches.scss'])
     @vite(['resources/scss/light/assets/apps/ecommerce-create.scss'])
     @vite(['resources/scss/dark/assets/apps/ecommerce-create.scss'])
+    
+    {{-- إضافة ستايل لرفع الملفات إذا رغبت --}}
+    <style>
+        .image-preview {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-top: 10px;
+            display: none;
+            border: 2px solid #e0e6ed;
+        }
+    </style>
 @endsection
 
 @section('content')
 <div class="row mb-4 layout-spacing layout-top-spacing">
 
     <div class="col-xxl-9 col-xl-12 col-lg-12 col-md-12 col-sm-12">
-        <form action="{{ route('admin.design-options.store') }}" method="POST">
+        {{-- إضافة enctype="multipart/form-data" ضروري جداً لرفع الملفات --}}
+        <form action="{{ route('admin.design-options.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
 
             <div class="widget-content widget-content-area ecommerce-create-section">
@@ -37,7 +51,7 @@
                 </div>
 
                 <div class="row mb-4">
-                    <div class="col-md-12 mb-4">
+                    <div class="col-md-6 mb-4">
                         <label for="type">{{ __('menu.Type') }}</label>
                         <select class="form-select @error('type') is-invalid @enderror" id="type" name="type">
                             <option value="">{{ __('menu.Choose Type...') }}</option>
@@ -51,7 +65,16 @@
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
-                    {{-- تم إزالة حقل السعر (Price Adjustment) --}}
+
+                    {{-- حقل رفع الصورة --}}
+                    <div class="col-md-6 mb-4">
+                        <label for="image">{{ __('menu.Image') }}</label>
+                        <input type="file" class="form-control @error('image') is-invalid @enderror" id="image" name="image" accept="image/*" onchange="previewImage(event)">
+                        @error('image')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                        <img id="preview-img" src="#" alt="Preview" class="image-preview">
+                    </div>
                 </div>
 
             </div>
@@ -76,4 +99,16 @@
         </form>
     </div>
 </div>
+
+<script>
+    function previewImage(event) {
+        var reader = new FileReader();
+        reader.onload = function(){
+            var output = document.getElementById('preview-img');
+            output.src = reader.result;
+            output.style.display = 'block';
+        };
+        reader.readAsDataURL(event.target.files[0]);
+    }
+</script>
 @endsection

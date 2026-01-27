@@ -6,28 +6,27 @@ meta {
 
 get {
   url: {{base_url}}/api/v1/shop/designs
-  body: json
+  body: text
   auth: bearer
 }
 
 headers {
   Accept: application/json
-  Content-Type: application/json
 }
 
 auth:bearer {
   token: {{auth_token}}
 }
 
-body:json {
+body:text {
   {
       "page": "page sample value",
       "per_page": "per_page sample value",
       "mine": false,
-      "others": false,
+      "others": true,
       "search": "search sample value",
-      "min_price": 32,
-      "max_price": 25,
+      "min_price": 3,
+      "max_price": 55,
       "size_id": "size_id sample value",
       "option_id": "option_id sample value"
   }

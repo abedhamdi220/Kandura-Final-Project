@@ -5,14 +5,17 @@ meta {
 }
 
 post {
-  url: {{base_url}}/api/v1/fcm-token
+  url: {{base_url}}/api/v1/fcm-token?device_token=d0PQFcrrCg0DkBMqwhYHDg:APA91bF0P5pI_gRSAPC7y_D91Ju8FMxeSTchBGUnBnU6jglYHtSfIzB6OJ5nrLv5Xf1sqPKMrLcZLyfUE_2JAv11ceu0wwt6cIS85vp53-ZZ3aBoFL2F1vE
   body: none
   auth: bearer
 }
 
+params:query {
+  device_token: d0PQFcrrCg0DkBMqwhYHDg:APA91bF0P5pI_gRSAPC7y_D91Ju8FMxeSTchBGUnBnU6jglYHtSfIzB6OJ5nrLv5Xf1sqPKMrLcZLyfUE_2JAv11ceu0wwt6cIS85vp53-ZZ3aBoFL2F1vE
+}
+
 headers {
   Accept: application/json
-  Content-Type: application/json
 }
 
 auth:bearer {
@@ -21,4 +24,5 @@ auth:bearer {
 
 settings {
   encodeUrl: true
+  timeout: 0
 }

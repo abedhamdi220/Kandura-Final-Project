@@ -16,7 +16,6 @@ return new class extends Migration
             $table->id();
             $table->enum('type', DesignOptionType::values())->index(); 
             $table->json('name');
-            $table->string('image_path')->nullable();
             $table->decimal('price_adjustment', 8, 2)->default(0);
             $table->boolean('is_active')->default(true);
             $table->timestamps();

@@ -1,0 +1,24 @@
+meta {
+  name: [PATCH] api/v1/account/notifications/{id}/read
+  type: http
+  seq: 1
+}
+
+patch {
+  url: {{base_url}}/api/v1/account/notifications/bd2a031f-dbe5-471c-82ed-173fcdea9911/read
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{auth_token}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

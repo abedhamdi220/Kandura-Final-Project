@@ -13,12 +13,11 @@ use App\Models\Design;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Facades\Auth;
 
-
-
 class DesignController extends Controller
 {
     use AuthorizesRequests;
     public function __construct(protected DesignService $service) {}
+
     public function index(FilterDesignRequest $request)
     {
         $filters = $request->validated();
@@ -30,9 +29,14 @@ class DesignController extends Controller
             return api_error($e->getMessage(), 400);
         }
     }
+
     public function store(StoreDesignRequest $request)
     {
         $val = $request->validated();
+        if ($request->hasFile('images')) {
+            $val['images'] = $request->file('images');
+        }
+
         $customerId = Auth::guard('customer')->id();
         try {
             $design = $this->service->createDesign($val, $customerId);
@@ -44,15 +48,28 @@ class DesignController extends Controller
             return api_error($e->getMessage(), 400);
         }
     }
+
     public function show(Design $design)
     {
         $design->load(['size', 'options', 'customer', 'media']);
         return api_success(new DesignResource($design));
     }
+
     public function update(UpdateDesignRequest $request, Design $design)
     {
         $this->authorize('update', $design);
         $val = $request->validated();
+
+        if ($request->hasFile('images')) {
+            $val['images'] = $request->file('images');
+        } elseif (isset($val['images']) && is_null($val['images'])) {
+            $val['images'] = null;
+        } else {
+            if (!array_key_exists('images', $val)) {
+                unset($val['images']);
+            }
+        }
+
         try {
             $updateDesign = $this->service->updateDesign($val, $design);
             return api_success(new DesignResource($updateDesign));
@@ -60,6 +77,7 @@ class DesignController extends Controller
             return api_error($e->getMessage(), 400);
         }
     }
+
     public function destroy(Design $design)
     {
         $this->authorize('delete', $design);

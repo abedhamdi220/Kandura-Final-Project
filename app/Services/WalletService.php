@@ -2,66 +2,70 @@
 
 namespace App\Services;
 
-use App\Models\Customer;
 use App\Models\Wallet;
+use App\Models\Customer;
+use App\Enums\PaymentMethod;
 use Illuminate\Support\Facades\DB;
-
+use App\Enums\WalletTransactionType;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 class WalletService
 {
-    
-    public function getWalletBalance(Customer $customer)
+    public function getWalletBalance(Customer $customer): Wallet
     {
-        return $customer->wallet ?? $this->createWalletFallback($customer);
+        return $customer->wallet()->firstOrCreate([
+            'customer_id' => $customer->id
+        ], [
+            'balance' => 0
+        ]);
     }
 
-    public function getTransactions(string $customerId, $limit = 20)
+    public function getTransactions(Customer $customer, array $filters = []): LengthAwarePaginator
     {
-       
-        return Wallet::where('customer_id', $customerId)
-            ->firstOrFail() 
-            ->transactions()
-            ->latest()
-            ->paginate($limit);
+        $wallet = $this->getWalletBalance($customer);
+
+        // استخدام السكوب الجديد يجعل الكود هنا سطراً واحداً وواضحاً جداً
+        return $wallet->transactions()
+            ->filter($filters)
+            ->orderBy($filters['sort_by'] ?? 'created_at', $filters['sort_dir'] ?? 'desc')
+            ->paginate($filters['per_page'] ?? 15);
     }
 
-    public function deposit($customer, float $amount, string $description = null, $referenceType = null, $referenceId = null, $method = 'system')
+    public function deposit(Customer $customer, float $amount, string $description = null, $referenceType = null, $referenceId = null, $method = 'system')
     {
         return DB::transaction(function () use ($customer, $amount, $description, $referenceType, $referenceId, $method) {
+            $wallet = $this->getWalletBalance($customer);
+            // القفل للقراءة لضمان أن العملية لا تتداخل مع عمليات سحب أخرى
+            $wallet->lockForUpdate()->get();
 
-            $wallet = Wallet::where('customer_id', $customer->id)
-                ->lockForUpdate()
-                ->firstOrFail();
-
-            return $wallet->addBalance($amount, $description, $referenceType, $referenceId, $method);
+            $meta = ['description' => $description, 'reference_type' => $referenceType];
+            return $wallet->deposit($amount, $meta, $referenceId, $method);
         });
     }
 
-    public function withdraw($customer, float $amount, string $description = null, $referenceType = null, $referenceId = null, $method = 'system')
+    public function withdraw(Customer $customer, float $amount, string $description = null, $referenceType = null, $referenceId = null, $method = 'system')
     {
         return DB::transaction(function () use ($customer, $amount, $description, $referenceType, $referenceId, $method) {
-            
-            $wallet = Wallet::where('customer_id', $customer->id)
-                ->lockForUpdate()
-                ->firstOrFail();
+            $wallet = $this->getWalletBalance($customer);
+            $wallet->lockForUpdate()->get();
 
-            return $wallet->deductBalance($amount, $description, $referenceType, $referenceId, $method);
+            $meta = ['description' => $description, 'reference_type' => $referenceType];
+            return $wallet->withdraw($amount, WalletTransactionType::WITHDRAW, $meta, $referenceId, $method);
         });
     }
+    public function payOrder(Customer $customer, float $amount, int $orderId)
+    {
+        return DB::transaction(function () use ($customer, $amount, $orderId) {
+            $wallet = $this->getWalletBalance($customer);
+            $wallet->lockForUpdate()->get();
 
-    public function payOrder($customer, float $amount, int $orderId)
-    {
-        return DB::transaction(function() use ($customer, $amount, $orderId) {
-            
-            $wallet = Wallet::where('customer_id', $customer->id)
-                ->lockForUpdate()
-                ->firstOrFail();
-        
-            return $wallet->payOrder($customer, $amount, $orderId);
+            return $wallet->withdraw(
+                $amount,
+                WalletTransactionType::PAYMENT,
+                ['description' => "Payment for Order #{$orderId}"],
+                $orderId,
+                PaymentMethod::WALLET->value
+            );
         });
-    }
-    private function createWalletFallback(Customer $customer)
-    {
-        return $customer->wallet()->create(['balance' => 0]);
     }
 }

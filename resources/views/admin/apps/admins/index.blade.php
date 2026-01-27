@@ -23,7 +23,7 @@
     <div class="row layout-top-spacing">
         <div class="col-12">
             <div class="widget-content widget-content-area br-6">
-                
+
                 <form method="GET" id="filterForm" class="mb-3">
                   <div class="filter-bar">
                     <div class="filter-item input-with-icon">
@@ -35,7 +35,7 @@
 
                     <div class="filter-item" style="flex: 0 0 120px;">
                       <select name="perPage" id="perPageSelect" class="form-select filter-select">
-                        @foreach([7, 20, 50, 100] as $n) 
+                        @foreach([7, 20, 50, 100] as $n)
                           <option value="{{ $n }}" {{ (int)request('perPage', 7) === $n ? 'selected' : '' }}>
                             {{ $n }} {{ __('menu.results') }}
                           </option>
@@ -98,9 +98,9 @@
                                         </a>
 
                                         <div class="dropdown-menu" aria-labelledby="dropdownMenuLink{{ $admin->id }}">
-                                            
-                                          
-                                            <a class="dropdown-item" href="{{ route('admin.admins.edit_permissions', $admin->id) }}">
+
+
+                                            <a class="dropdown-item" href="{{ route('admin.admins.permissions.edit', $admin->id) }}">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-lock me-2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
                                                 {{ __('menu.Permissions') }}
                                             </a>

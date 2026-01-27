@@ -6,20 +6,19 @@ meta {
 
 get {
   url: {{base_url}}/api/v1/account/addresses
-  body: json
+  body: text
   auth: bearer
 }
 
 headers {
   Accept: application/json
-  Content-Type: application/json
 }
 
 auth:bearer {
   token: {{auth_token}}
 }
 
-body:json {
+body:text {
   {
       "q": "q sample value",
       "city": "city sample value",

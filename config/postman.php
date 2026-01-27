@@ -39,33 +39,38 @@ return [
             'strategy' => 'nested_path',
             'max_depth' => 5,
 
-            // Here we map URL segments to Clean Folder Names
+            // Mapping URL segments to Clean Folder Names in Postman
             'mapping' => [
-                'v1' => 'v1', 
-                
-                // Main Modules
-                'auth'    => 'Authentication',
-                'account' => 'Account Settings',
-                'shop'    => 'Store & Orders',
-                'fcm_token'=>'Notifications', // تم تحسين الاسم ليكون أوضح
+                'v1' => 'v1',
 
-                // Sub Modules
-                'wallet'    => 'Wallet Operations',
-                'addresses' => 'Address Book',
-                'designs'   => 'My Designs',
-                'orders'    => 'Order History',
-                'reviews'   => 'Product Reviews', // إضافة مفقودة
-                
-                // [NEW]: Added Mapping for Invoices
-                'invoices'  => 'Billing & Invoices', 
+                // 1. Auth & System
+                'auth' => 'Authentication',
+                'fcm-token' => 'Device Tokens', // تعيين الاسم لمسار الـ Token
+
+                // 2. Account Group
+                'account'       => 'My Account',
+                'profile'       => 'Profile Settings',
+                'wallet'        => 'Wallet Operations',
+                'addresses'     => 'Address Book',
+                'invoices'      => 'Billing & Invoices',
+                'notifications' => 'Notification Center',
+
+                // 3. Shop Group
+                'shop'    => 'Store & Commerce',
+                'designs' => 'Design Studio',
+                'orders'  => 'My Orders',
+                'reviews' => 'Product Reviews',
+
+                // Webhooks
+                'webhooks' => 'System Webhooks',
             ],
         ],
 
-        // Improved naming format for clarity
+        // Naming format for the request items inside folders
         'naming_format' => '[{method}] {uri}',
 
         'requests' => [
-            'default_body_type' => 'raw', 
+            'default_body_type' => 'raw',
         ]
     ],
 
@@ -75,18 +80,16 @@ return [
     |--------------------------------------------------------------------------
     */
     'auth' => [
-        'enabled' => true, 
-
+        'enabled' => true,
         'type' => 'bearer',
         'location' => 'header',
-
         'default' => [
-            'token' => '{{access_token}}', 
+            'token' => '{{access_token}}',
         ],
-
+        // Guards to consider as "Protected" in documentation
         'protected_middleware' => [
-            'auth:api', 
-            'auth:customer' 
+            'auth:api',
+            'auth:customer'
         ],
     ],
 
@@ -97,7 +100,7 @@ return [
     */
     'headers' => [
         'Accept' => 'application/json',
-        'Content-Type' => 'application/json',
+        // 'Content-Type' => 'application/json',
     ],
 
     /*

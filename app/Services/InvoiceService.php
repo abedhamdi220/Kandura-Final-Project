@@ -15,7 +15,7 @@ class InvoiceService
             ->when($customerId, function ($q) use ($customerId) {
                 $q->where('customer_id', $customerId);
             })
-            ->filter($filters) 
+            ->filter($filters)
             ->latest('issued_at')
             ->paginate($perPage);
     }

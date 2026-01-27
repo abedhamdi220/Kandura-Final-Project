@@ -6,20 +6,24 @@ meta {
 
 post {
   url: {{base_url}}/api/v1/auth/login
-  body: json
+  body: multipartForm
   auth: inherit
 }
 
 headers {
   Accept: application/json
-  Content-Type: application/json
 }
 
-body:json {
+body:text {
   {
-     "phone": "099359919",
-      "password": "099359919"
+      "phone": "phone sample value",
+      "password": "password sample value"
   }
+}
+
+body:multipart-form {
+  phone: 0957614084
+  password: 11111111
 }
 
 settings {

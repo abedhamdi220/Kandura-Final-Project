@@ -52,9 +52,9 @@ class ApiHandlerException extends Exception
             if ($e instanceof ValidationException) {
                 return api_validation_error($e->errors(), "failed validation", 422);
             }
-            
 
-        return api_error('Server error', 500);
+
+            return api_error('Server error', 500);
         }
         return null;
     }

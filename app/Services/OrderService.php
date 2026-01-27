@@ -5,8 +5,8 @@ namespace App\Services;
 use App\Enums\OrderStatus;
 use App\Enums\PaymentMethod;
 use App\Enums\PaymentStatus;
-use App\Service\Payment\PaymentFactory;
-use App\Events\OrderCreated; 
+use App\Services\Payment\PaymentFactory;
+use App\Events\OrderCreated;
 use App\Models\Coupon;
 use App\Models\Design;
 use App\Models\Item;
@@ -48,7 +48,7 @@ class OrderService
             ]);
 
             $designsTotal = $this->processOrderItems($order, $data['items']);
-            
+
             $discountAmount = 0;
             if ($coupon) {
                 $discountAmount = $this->couponService->apply($coupon, $order, $customer);
@@ -66,7 +66,7 @@ class OrderService
             $paymentStrategy = $this->paymentFactory->make($method);
 
             $paymentResult = $paymentStrategy->pay($order, $customer);
-            
+
             DB::commit();
 
             event(new OrderCreated($order));

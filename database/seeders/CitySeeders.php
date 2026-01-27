@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\City;
+use App\Models\Country;
 use Illuminate\Database\Seeder;
 
 class CitySeeders extends Seeder
@@ -12,7 +13,13 @@ class CitySeeders extends Seeder
      */
     public function run(): void
     {
-        // قائمة بمدن وإمارات دولة الإمارات العربية المتحدة
+        $uae = Country::where('code', 'AE')->first();
+
+        if (!$uae) {
+            $this->command->error("Country UAE (AE) not found. Please run CountrySeeder first.");
+            return;
+        }
+
         $cities = [
             ['en' => 'Abu Dhabi', 'ar' => 'أبو ظبي'],
             ['en' => 'Dubai', 'ar' => 'دبي'],
@@ -27,9 +34,11 @@ class CitySeeders extends Seeder
 
         foreach ($cities as $cityData) {
             City::firstOrCreate([
-                'name->en' => $cityData['en']
+                'name->en' => $cityData['en'],
+                'country_id' => $uae->id
             ], [
-                'name' => $cityData
+                'name' => $cityData,
+                'country_id' => $uae->id
             ]);
         }
     }

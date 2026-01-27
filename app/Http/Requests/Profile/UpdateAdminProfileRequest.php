@@ -14,7 +14,7 @@ class UpdateAdminProfileRequest extends FormRequest
         return true;
     }
 
-   
+
     public function rules(): array
     {
         $type = $this->input('update_type', 'general');
@@ -26,40 +26,37 @@ class UpdateAdminProfileRequest extends FormRequest
         };
     }
 
-    
+
     protected function generalRules(): array
     {
         return [
-            'name'          => ['required', 'string', 'max:255'],
-            'job_title'     => ['nullable', 'string', 'max:100'],
-            'country_id'    => ['nullable', 'exists:countries,id'],
-            'address'       => ['nullable', 'string', 'max:255'],
-            'bio'           => ['nullable', 'string', 'max:1000'],
-            
-           
+            'name'          => ["sometimes", 'nullable', 'string', 'max:255'],
+            'job_title'     => ["sometimes", 'nullable', 'string', 'max:100'],
+            'country_id'    => ["sometimes", 'nullable', 'exists:countries,id'],
+            'address'       => ["sometimes", 'nullable', 'string', 'max:255'],
+            'bio'           => ["sometimes", 'nullable', 'string', 'max:1000'],
+
+
             'profile_image' => [
-                'nullable', 
-                'image', 
-                'mimes:jpeg,png,jpg,gif,webp', 
-                'max:2048' 
+                "sometimes",
+                'nullable',
+                'image',
+                'mimes:jpeg,png,jpg,gif,svg,webp',
+                'max:2048'
             ],
         ];
     }
 
-    /**
-     * قواعد التحقق الخاصة بكلمة المرور
-     */
+
     protected function passwordRules(): array
     {
         return [
-            'current_password' => ['required', 'current_password:admin'], 
+            'current_password' => ['required', 'current_password:admin'],
             'password'         => ['required', 'confirmed', Password::defaults()],
         ];
     }
 
-    /**
-     * قواعد التحقق لروابط التواصل الاجتماعي
-     */
+
     protected function socialRules(): array
     {
         return [
@@ -69,9 +66,6 @@ class UpdateAdminProfileRequest extends FormRequest
         ];
     }
 
-    /**
-     * رسائل الخطأ المخصصة باللغة العربية/الإنجليزية
-     */
     public function messages(): array
     {
         return [

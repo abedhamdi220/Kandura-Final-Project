@@ -17,10 +17,12 @@ class OrderController extends Controller
 {
      use AuthorizesRequests;
     public function __construct(protected OrderService $orderService) {}
- 
+
     public function index(FilterOrderRequest $request)
     {
         $filters = $request->validated();
+        $filters['customer_id'] = Auth::guard('customer')->id();
+
         $perPage = $filters['per_page'] ?? 10;
 
         try {

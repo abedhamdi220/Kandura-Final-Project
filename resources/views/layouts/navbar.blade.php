@@ -1,25 +1,26 @@
 {{-- @extends('layouts.app')
 
 @section('navbar') --}}
-{{-- 
-    تم إزالة كود PHP من هنا. 
-    المتغيرات $unreadCount و $navbarNotifications تأتي الآن تلقائياً من NotificationComposer 
+{{--
+    تحديث روابط الإشعارات لتتوافق مع مجموعة مسارات الأدمن الجديدة.
 --}}
 
 <div class="header-container container-xxl">
     <header class="header navbar navbar-expand-sm expand-header">
 
         <a href="javascript:void(0);" class="sidebarCollapse" data-placement="bottom"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></a>
-        
+
         <ul class="navbar-item theme-brand flex-row  text-center">
             <li class="nav-item theme-logo">
-                <a href="{{ route('dashboard.analytics') }}">
-                    <img src="{{Vite::asset('resources/images/Gemini_Generated_Image_rfuyndrfuyndrfuy.ico')}}" class="logo-light navbar-logo-g" alt="logo">
-                    <img src="{{Vite::asset('resources/images/Gemini_Generated_Image_rfuyndrfuyndrfuy.ico')}}" class="logo-dark navbar-logo-g" alt="logo">
-                </a>
+                <div class="nav-item theme-logo">
+                    <a href="{{ route('dashboard.analytics') }}">
+                        <img src="{{Vite::asset('resources/images/logo3.svg')}}" class="logo-light navbar-logo-g" alt="logo">
+                        <img src="{{Vite::asset('resources/images/logo3.svg')}}" class="logo-dark navbar-logo-g" alt="logo">
+                    </a>
+                </div>
             </li>
             <li class="nav-item theme-text">
-                <a href="{{ route('dashboard.analytics') }}" class="nav-link">KANDURA</a>
+                <a href="{{ route('dashboard.analytics') }}" class="nav-link">{{ __('menu.kndura') }}</a>
             </li>
         </ul>
 
@@ -65,7 +66,7 @@
                     <div class="drodpown-title message">
                         <h6 class="d-flex justify-content-between"><span class="align-self-center">Notifications</span> <span class="badge badge-primary">{{ $unreadCount ?? 0 }} Unread</span></h6>
                     </div>
-                    
+
                     <div class="notification-scroll">
                         @forelse($navbarNotifications as $notification)
                         <div class="dropdown-item">
@@ -95,9 +96,10 @@
                             </div>
                         </div>
                         @endforelse
-                        
+
                         <div class="dropdown-item">
-                            <a href="{{ route('notifications.index') }}" class="btn btn-secondary btn-block">View All</a>
+                            {{-- تم تحديث الرابط هنا --}}
+                            <a href="{{ route('admin.notifications.index') }}" class="btn btn-secondary btn-block">View All</a>
                         </div>
                     </div>
                 </div>
@@ -129,14 +131,14 @@
                         </a>
                     </div>
                     <div class="dropdown-item">
-                        <a href="{{ route('notifications.index') }}">
+                        {{-- تم تحديث الرابط هنا --}}
+                        <a href="{{ route('admin.notifications.index') }}">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-inbox"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg> <span>Inbox</span>
                         </a>
                     </div>
-                    
-                    {{-- FIXED LOGOUT --}}
+
                     <div class="dropdown-item">
-                        <a href="{{ route('logout') }}" 
+                        <a href="{{ route('logout') }}"
                            onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
                             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-log-out"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> <span>Log Out</span>
                         </a>

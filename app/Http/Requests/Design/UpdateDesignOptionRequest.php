@@ -2,35 +2,35 @@
 
 namespace App\Http\Requests\Design;
 
-use App\Enums\DesignOptionType;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
+use App\Enums\DesignOptionType;
+use Illuminate\Validation\Rules\Enum;
 
 class UpdateDesignOptionRequest extends FormRequest
 {
- 
     public function authorize(): bool
     {
         return true;
     }
 
-          public function rules(): array
+    public function rules(): array
     {
-        $supported_locales = config("app.supported_locales");
-        $rules = [
-            'type' => ['sometimes', Rule::enum(DesignOptionType::class)],
-            'name' => ['sometimes', 'array'],
-            'is_active' => ['sometimes','boolean'],
+        return [
+            'name.ar' => ['required', 'string', 'max:255'],
+            'name.en' => ['required', 'string', 'max:255'],
+            'type'    => ['required', new Enum(DesignOptionType::class)],
+            'image'   => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
+            'is_active' => ['nullable'], 
         ];
-          foreach ($supported_locales as $locale) {
-            $rules['name.' . $locale] = ['required', 'string', 'max:255','min:6'];
-        }
-
-        return $rules;
     }
-    public function messages()
+
+    public function attributes(): array
     {
-       //
+        return [
+            'name.ar' => __('menu.Name (Arabic)'),
+            'name.en' => __('menu.Name (English)'),
+            'type'    => __('menu.Type'),
+            'image'   => __('menu.Image'),
+        ];
     }
-
 }

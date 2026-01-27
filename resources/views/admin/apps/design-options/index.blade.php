@@ -9,6 +9,16 @@
 
 <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+<style>
+    .option-img {
+        width: 40px;
+        height: 40px;
+        border-radius: 6px;
+        object-fit: cover;
+        border: 1px solid #e0e6ed;
+    }
+
+</style>
 @endsection
 
 @section('content')
@@ -70,23 +80,32 @@
                             <thead>
                                 <tr>
                                     <th>#</th>
+                                    <th>{{ __('menu.Image') }}</th> <!-- عمود الصورة -->
                                     <th>{{ __('menu.Name (Arabic)') }}</th>
                                     <th>{{ __('menu.Name (English)') }}</th>
                                     <th>{{ __('menu.Type') }}</th>
-                                    {{-- تم حذف عمود السعر --}}
                                     <th>{{ __('menu.Status') }}</th>
+                                    <th class="text-center">{{ __('menu.Actions') }}</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @forelse($Options as $option)
                                 <tr data-aos="fade-up" class="fade-in">
                                     <td>{{ $loop->iteration }}</td>
+                                    <td>
+                                        {{-- نتحقق من وجود الميديا المرتبطة أولاً --}}
+                                        @if($option->media)
+                                        <img src="{{ $option->image_url }}" alt="img" class="option-img">
+                                        @else
+                                        {{-- عرض صورة افتراضية بدلاً من الشحطة '-' لتحسين المظهر --}}
+                                        <img src="{{ asset('assets/img/no-image.png') }}" alt="no-img" class="option-img">
+                                        @endif
+                                    </td>
                                     <td><span class="fw-bold text-dark">{{ $option->getTranslation('name', 'ar') }}</span></td>
                                     <td>{{ $option->getTranslation('name', 'en') }}</td>
                                     <td>
                                         <span class="badge badge-light-info">{{ $option->type->label() }}</span>
                                     </td>
-                                    {{-- تم حذف قيمة السعر من العرض --}}
                                     <td>
                                         @if($option->is_active)
                                         <span class="badge badge-light-success">{{ __('menu.active') }}</span>
@@ -94,10 +113,20 @@
                                         <span class="badge badge-light-danger">{{ __('menu.inactive') }}</span>
                                         @endif
                                     </td>
+                                    <td class="text-center">
+                                        <div class="action-btns">
+                                            <a href="{{ route('admin.design-options.edit', $option->id) }}" class="action-btn btn-edit bs-tooltip me-2" data-toggle="tooltip" data-placement="top" title="Edit">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-edit-2">
+                                                    <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path>
+                                                </svg>
+                                            </a>
+                                            {{-- Add delete button/form here if needed --}}
+                                        </div>
+                                    </td>
                                 </tr>
                                 @empty
                                 <tr>
-                                    <td colspan="5" class="text-center py-4">
+                                    <td colspan="7" class="text-center py-4">
                                         <span class="text-muted">{{ __('menu.No Design Options Found') }}</span>
                                     </td>
                                 </tr>

@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Address extends Model
@@ -13,7 +14,7 @@ class Address extends Model
 
     protected $fillable = [
         'customer_id',
-        'country_id', 
+        'country_id',
         'city_id',
         'street',
         'details',
@@ -28,29 +29,31 @@ class Address extends Model
         'is_default' => 'boolean'
     ];
 
-    public function country()
+    public function country(): BelongsTo
     {
         return $this->belongsTo(Country::class);
     }
 
-    public function city()
+    public function city(): BelongsTo
     {
         return $this->belongsTo(City::class);
     }
 
-    public function customer()
+    public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
     }
 
-    public function scopeFilter(Builder $q, array $filters)
+    public function scopeFilter(Builder $q, array $filters): Builder
     {
+        $locale = app()->getLocale();
+
         if (!empty($filters['q'])) {
-            $q->where(function($sub) use ($filters) {
+            $q->where(function ($sub) use ($filters, $locale) {
                 $sub->where('street', 'like', '%' . $filters['q'] . '%')
                     ->orWhere('details', 'like', '%' . $filters['q'] . '%')
-                    ->orWhereHas('customer.profile', function($u) use ($filters) {
-                        $u->where('name->' . app()->getLocale(), 'like', '%' . $filters['q'] . '%');
+                    ->orWhereHas('customer.profile', function ($u) use ($filters, $locale) {
+                        $u->where("name->{$locale}", 'like', '%' . $filters['q'] . '%');
                     });
             });
         }
@@ -59,8 +62,8 @@ class Address extends Model
             if (is_numeric($filters['city'])) {
                 $q->where('city_id', $filters['city']);
             } else {
-                $q->whereHas('city', function ($query) use ($filters) {
-                    $query->where('name->' . app()->getLocale(), 'like', '%' . $filters['city'] . '%');
+                $q->whereHas('city', function ($query) use ($filters, $locale) {
+                    $query->where("name->{$locale}", 'like', '%' . $filters['city'] . '%');
                 });
             }
         }
@@ -69,8 +72,8 @@ class Address extends Model
             if (is_numeric($filters['country'])) {
                 $q->where('country_id', $filters['country']);
             } else {
-                $q->whereHas('country', function ($query) use ($filters) {
-                     $query->where('name->' . app()->getLocale(), 'like', '%' . $filters['country'] . '%');
+                $q->whereHas('country', function ($query) use ($filters, $locale) {
+                    $query->where("name->{$locale}", 'like', '%' . $filters['country'] . '%');
                 });
             }
         }
@@ -82,11 +85,11 @@ class Address extends Model
         return $q;
     }
 
-    public function scopeSort(Builder $q, ?string $sortBy, ?string $sortDir)
+    public function scopeSort(Builder $q, ?string $sortBy, ?string $sortDir): Builder
     {
         if ($sortBy) {
             return $q->orderBy($sortBy, $sortDir ?? 'asc');
         }
-        return $q->orderBy('id', 'desc');
+        return $q->latest();
     }
 }

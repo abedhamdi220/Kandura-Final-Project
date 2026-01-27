@@ -3,7 +3,10 @@
 namespace App\Models;
 
 use App\Traits\HasDeviceTokens;
-use App\Traits\HasProfileSearch; // التريت الجديد
+use App\Traits\HasProfileSearch;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
@@ -29,36 +32,37 @@ class Customer extends Authenticatable
         return $this->morphOne(Profile::class, 'profileable');
     }
 
-    public function media()
-    {
-        return $this->morphOne(Media::class, "mediable");
-    }
-
-    public function addresses()
+    public function addresses(): HasMany
     {
         return $this->hasMany(Address::class);
     }
-    
-    public function wallet()
+
+    public function wallet(): HasOne
     {
         return $this->hasOne(Wallet::class);
     }
 
-    public function reviews()
+    public function reviews(): HasMany
     {
-       return $this->hasMany(Review::class); 
+        return $this->hasMany(Review::class);
     }
 
-    public function scopeFilterCustomers($query, ?string $q = null)
+    public function scopeFilterCustomers(Builder $query, ?string $q = null): Builder
     {
-        $query->with(['profile', 'permissions', 'media']);
+        $query->with(['profile.media', 'permissions']);
 
         if ($q) {
-            $query->search($q); 
+            $query->search($q);
         }
-        
-        $query->latest();
 
-        return $query;
+        return $query->latest();
+    }
+       public function scopeFilterNotifications($query, $filter)
+    {
+        return $query->when($filter === 'unread', function ($q) {
+            return $q->whereNull('read_at');
+        })->when($filter === 'read', function ($q) {
+            return $q->whereNotNull('read_at');
+        });
     }
 }

@@ -9,47 +9,41 @@ use Illuminate\Support\Facades\Hash;
 
 class ProfileService
 {
-
     public function showProfile()
     {
-        // تم إضافة profile.country لجلب بيانات الدولة مع البروفايل
-        return Auth::guard('customer')->user()->load(['profile.country', 'media']);
+        return Auth::guard('customer')->user()->load([
+            'profile',
+            'profile.country',
+            'profile.city',
+            'profile.media'
+        ]);
     }
 
-    public function updateProfile(array $attrs)
+     public function updateProfile(array $attrs)
     {
         $customer = Auth::guard('customer')->user();
+
         return DB::transaction(function () use ($customer, $attrs) {
-            // تحديث بيانات العميل الأساسية (الهاتف وكلمة المرور)
             if (!empty($attrs['password'])) {
                 $attrs['password'] = Hash::make($attrs['password']);
             }
             $customer->update(Arr::only($attrs, ['phone', 'password']));
+            $profileData = Arr::only($attrs, ['name', 'country_id', 'city_id']);
+            $profile = $customer->profile()->updateOrCreate([], $profileData);
 
-            // تجهيز البيانات الخاصة بالبروفايل (الاسم + الدولة)
-            $profileData = [];
-            if (isset($attrs['name'])) {
-                $profileData['name'] = $attrs['name'];
+            if (array_key_exists('profile_image', $attrs)) {
+                if ($attrs['profile_image']) {
+                    update_media($profile, $attrs['profile_image'], 'profile-images', true);
+                } elseif ($attrs['profile_image'] === null) {
+                    delete_media($profile);
+                }
             }
-            // بالإضافة للبلد: التحقق من وجود country_id وإضافته للتحديث
-            if (isset($attrs['country_id'])) {
-                $profileData['country_id'] = $attrs['country_id'];
-            }
-            
-            // تنفيذ التحديث إذا وجدت بيانات للبروفايل
-            if (!empty($profileData)) {
-                $customer->profile()->updateOrCreate(
-                    [], // الشرط فارغ لأن العلاقة One-to-One
-                    $profileData
-                );
-            }
-
-            if (isset($attrs['profile_image'])) {
-                update_media($customer, $attrs['profile_image'], 'profile_image', true);
-            }
-            
-            // إرجاع البيانات محدثة مع الدولة
-           return $customer->fresh(['profile.country', 'media']);
+           return $customer->fresh([
+               'profile',
+               'profile.country',
+               'profile.city', 
+               'profile.media'
+           ]);
         });
     }
 }

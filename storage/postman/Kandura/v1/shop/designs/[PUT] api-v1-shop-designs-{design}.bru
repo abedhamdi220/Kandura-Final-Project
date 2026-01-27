@@ -6,25 +6,24 @@ meta {
 
 put {
   url: {{base_url}}/api/v1/shop/designs/{design}
-  body: json
+  body: text
   auth: bearer
 }
 
 headers {
   Accept: application/json
-  Content-Type: application/json
 }
 
 auth:bearer {
   token: {{auth_token}}
 }
 
-body:json {
+body:text {
   {
       "name": [],
       "description": [],
       "size_id": "size_id sample value",
-      "total_price": 64,
+      "total_price": 63,
       "options": [],
       "options.id": [],
       "images": [],

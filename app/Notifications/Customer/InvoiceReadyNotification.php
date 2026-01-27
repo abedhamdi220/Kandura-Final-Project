@@ -24,14 +24,15 @@ class InvoiceReadyNotification extends Notification implements ShouldQueue
 
     public function toWhatsapp(object $notifiable): array
     {
-        $downloadLink = URL::signedRoute('admin.invoice.download.public', ['order' => $this->order->id]);
-        
+        // تعديل: توحيد اسم المسار مع api.php
+        $downloadLink = URL::signedRoute('v1.invoice.download.public', ['order' => $this->order->id]);
+
         $customerName = $notifiable->profile->name ?? 'User';
         $caption = __('notifications.invoice.whatsapp_message', [
             'name' => $customerName,
             'order_number' => $this->order->order_number,
             'total' => $this->order->grand_total,
-            'link' => '' 
+            'link' => $downloadLink
         ]);
 
         return [
@@ -45,7 +46,8 @@ class InvoiceReadyNotification extends Notification implements ShouldQueue
 
     public function toDatabase(object $notifiable): array
     {
-        $downloadUrl = route('invoice.download.public', ['order' => $this->order->id]); 
+        // تعديل: توحيد اسم المسار مع api.php
+        $downloadUrl = URL::signedRoute('invoice.download.public', ['order' => $this->order->id]);
 
         return [
             'order_id' => $this->order->id,

@@ -12,7 +12,6 @@ post {
 
 headers {
   Accept: application/json
-  Content-Type: application/json
 }
 
 auth:bearer {
@@ -20,6 +19,16 @@ auth:bearer {
 }
 
 body:json {
+  {
+      "rating": 5,
+      "comment": "comment sample value",
+      "type": "design",
+      "id": 1
+  //     "order_number": "order_number sample value"
+  }
+}
+
+body:text {
   {
       "rating": "rating sample value",
       "comment": "comment sample value",
@@ -31,4 +40,5 @@ body:json {
 
 settings {
   encodeUrl: true
+  timeout: 0
 }

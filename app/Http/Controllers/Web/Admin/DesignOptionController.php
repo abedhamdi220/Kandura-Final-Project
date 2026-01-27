@@ -5,11 +5,17 @@ namespace App\Http\Controllers\Web\Admin;
 use App\Enums\DesignOptionType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Design\StoreDesignOptionRequest;
+use App\Http\Requests\Design\UpdateDesignOptionRequest;
 use App\Models\DesignOption;
+use App\Services\DesignOptionService;
 use Illuminate\Http\Request;
 
 class DesignOptionController extends Controller
 {
+
+    public function __construct(protected  DesignOptionService $designOptionService)
+    {
+    }
    
     public function index(Request $request)
     {
@@ -18,10 +24,12 @@ class DesignOptionController extends Controller
         $search = $request->input('search');
 
         $options = DesignOption::filterDesignOptions($type, $search)
+            ->with('media')
             ->latest()
             ->paginate($perPage);
 
         $types = DesignOptionType::cases();
+        
         return view('admin.apps.design-options.index', [
             'catName' => 'design-options',
             'Options' => $options,
@@ -43,11 +51,51 @@ class DesignOptionController extends Controller
         ]);
     }
 
-   
     public function store(StoreDesignOptionRequest $request)
     {
-        DesignOption::create($request->validated());
+        $data = $request->validated();
+        $data['is_active'] = $request->has('is_active');
+
+        $this->designOptionService->createDesignOption(
+            $data, 
+            $request->file('image')
+        );
+
         return redirect()->route('admin.design-options.index')
             ->with('success', __('messages.design_option_created'));
+    }
+
+    public function edit(DesignOption $designOption)
+    {
+        return view('admin.apps.design-options.edit', [
+            'catName' => 'design-options',
+            'designOption' => $designOption,
+            'types' => DesignOptionType::cases(),
+            'title' => 'Edit Design Option',
+            'scrollspy' => 0,
+            'simplePage' => 0,
+        ]);
+    }
+
+    public function update(UpdateDesignOptionRequest $request, DesignOption $designOption)
+    {
+        $data = $request->validated();
+        $data['is_active'] = $request->has('is_active');
+        $this->designOptionService->updateDesignOption(
+            $designOption, 
+            $data, 
+            $request->file('image')
+        );
+
+        return redirect()->route('admin.design-options.index')
+            ->with('success', __('messages.design_option_updated'));
+    }
+
+    public function destroy(DesignOption $designOption)
+    {
+        $this->designOptionService->deleteDesignOption($designOption);
+
+        return redirect()->route('admin.design-options.index')
+            ->with('success', __('messages.design_option_deleted'));
     }
 }

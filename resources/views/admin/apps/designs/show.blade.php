@@ -16,6 +16,28 @@
 {{-- استدعاء ملف الـ SCSS الجديد الذي أنشأناه --}}
 @vite(['resources/scss/assets/custom/design-details.scss'])
 
+<style>
+    .review-summary-card {
+        background-color: var(--bs-gray-100);
+        border-radius: 8px;
+    }
+    body.dark .review-summary-card {
+        background-color: #191e3a;
+    }
+    .card-review {
+        border: 1px solid #e0e6ed;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+    body.dark .card-review {
+        border-color: #3b3f5c;
+        background: #1b2e4b;
+    }
+    .card-review:hover {
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+</style>
+
 @endsection
 
 @section('content')
@@ -24,7 +46,7 @@
     <div class="row layout-top-spacing">
         
         <div class="col-12 mb-4">
-            <div class="d-flex justify-content-between align-items-center">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
                 <div>
                     <h3 class="fw-bold mb-0 text-truncate" style="max-width: 80vw;">{{ $design->name }}</h3>
                     <nav class="breadcrumb-style-one" aria-label="breadcrumb">
@@ -44,6 +66,7 @@
             <div class="widget-content widget-content-area br-8 p-4">
 
                 <div class="row">
+                    {{-- Media Gallery --}}
                     <div class="col-lg-6 col-md-12 mb-4 mb-lg-0">
                         <div id="design-media-slider" class="splide main-slider mb-2">
                             <div class="splide__track">
@@ -70,14 +93,14 @@
                                         <img src="{{ $mediaItem->getUrl('thumb') }}" class="thumbnail-img cursor-pointer" alt="Thumbnail">
                                     </li>
                                     @empty
- 
+                                    {{-- No thumbnails if empty --}}
                                     @endforelse
                                 </ul>
                             </div>
                         </div>
                     </div>
 
-                 
+                    {{-- Details --}}
                     <div class="col-lg-6 col-md-12">
                         <div class="product-details-content ms-lg-4">
                             
@@ -93,47 +116,45 @@
                                 </div>
                             </div>
 
-             
-                            @if($design->reviews->count() > 0)
-                            <div class="d-flex align-items-center mb-4">
+                            {{-- Summary Rating --}}
+                            <div class="d-flex align-items-center mb-4 cursor-pointer" onclick="document.getElementById('reviews-tab').click()">
                                 <div class="text-warning me-2 fs-5">
+                                    @php $avg = $design->reviews->avg('rating'); @endphp
                                     @for($i=1; $i<=5; $i++)
-                                        @if($i <= round($design->reviews->avg('rating')))
+                                        @if($i <= round($avg))
                                             <i class="bi bi-star-fill"></i>
                                         @else
                                             <i class="bi bi-star"></i>
                                         @endif
                                     @endfor
                                 </div>
-                                <span class="text-muted">({{ $design->reviews->count() }} {{ __('menu.Reviews') }})</span>
+                                <span class="text-muted text-decoration-underline">({{ $design->reviews->count() }} {{ __('menu.Reviews') }})</span>
                             </div>
-                            @endif
 
                             <p class="product-text mb-4 text-muted" style="line-height: 1.6;">
                                 {{ $design->description }}
                             </p>
 
-                          
                             <div class="row g-3 mb-4">
                                 <div class="col-6 col-md-6">
-                                    <div class="info-box-item">
+                                    <div class="info-box-item p-3 border rounded h-100">
                                         <i class="bi bi-person text-primary mb-2 fs-4 d-block"></i>
-                                        <span class="info-label">{{ __('menu.Customer Name') }}</span>
-                                        <span class="info-value">{{ $design->customer->name ?? __('menu.Unknown') }}</span>
+                                        <span class="info-label text-muted d-block small">{{ __('menu.Customer Name') }}</span>
+                                        <span class="info-value fw-bold">{{ $design->customer->profile->name ?? __('menu.Unknown') }}</span>
                                     </div>
                                 </div>
                                 <div class="col-6 col-md-6">
-                                    <div class="info-box-item">
+                                    <div class="info-box-item p-3 border rounded h-100">
                                         <i class="bi bi-aspect-ratio text-info mb-2 fs-4 d-block"></i>
-                                        <span class="info-label">{{ __('menu.Size') }}</span>
-                                        <span class="info-value">{{ $design->size->name ?? '-' }}</span>
+                                        <span class="info-label text-muted d-block small">{{ __('menu.Size') }}</span>
+                                        <span class="info-value fw-bold">{{ $design->size->name ?? '-' }}</span>
                                     </div>
                                 </div>
                                 <div class="col-12">
-                                    <div class="info-box-item">
+                                    <div class="info-box-item p-3 border rounded h-100">
                                         <i class="bi bi-layers text-warning mb-2 fs-4 d-block"></i>
-                                        <span class="info-label">{{ __('menu.Design Options') }}</span>
-                                        <span class="info-value">
+                                        <span class="info-label text-muted d-block small">{{ __('menu.Design Options') }}</span>
+                                        <div class="info-value mt-1">
                                             @if($design->options->count() > 0)
                                                 @foreach($design->options as $option)
                                                     <span class="badge badge-light-secondary me-1 mb-1">{{ $option->name }}</span>
@@ -141,7 +162,7 @@
                                             @else
                                                 -
                                             @endif
-                                        </span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -175,58 +196,88 @@
                             </button>
                         </li>
                     </ul>
-                    <div class="tab-content p-3 border rounded" id="designTabsContent" style="border-color: var(--custom-border) !important;">
+                    <div class="tab-content p-4 border rounded shadow-sm" id="designTabsContent" style="border-color: var(--custom-border) !important;">
                         
-
+                        {{-- Notes Tab --}}
                         <div class="tab-pane fade show active" id="notes" role="tabpanel" aria-labelledby="notes-tab">
                             <h5 class="mb-3">{{ __('menu.Design Notes') }}</h5>
-                            <p class="text-muted">{{ $design->notes ?? __('menu.Thers Is No Aadditional Note For This Design') }}</p>
+                            <div class="p-3 rounded bg-light-subtle">
+                                <p class="text-muted mb-0">{{ $design->notes ?? __('menu.Thers Is No Aadditional Note For This Design') }}</p>
+                            </div>
                         </div>
 
+                        {{-- Customer Tab --}}
                         <div class="tab-pane fade" id="customer" role="tabpanel" aria-labelledby="customer-tab">
                             <div class="row">
                                 <div class="col-md-6">
                                     <ul class="list-group list-group-flush bg-transparent">
-                                        <li class="list-group-item bg-transparent px-0 d-flex justify-content-between">
-                                            <span class="fw-bold">{{ __('menu.Name') }}:</span>
-                                            <span>{{ $design->customer->name ?? '-' }}</span>
+                                        <li class="list-group-item bg-transparent px-0 d-flex justify-content-between align-items-center border-bottom">
+                                            <span class="fw-bold text-muted"><i class="bi bi-person me-2"></i>{{ __('menu.Name') }}:</span>
+                                            <span class="fs-6">{{ $design->customer->profile->name ?? '-' }}</span>
                                         </li>
-                                        <li class="list-group-item bg-transparent px-0 d-flex justify-content-between">
-                                            <span class="fw-bold">{{ __('menu.email') }}:</span>
-                                            <span>{{ $design->customer->email ?? '-' }}</span>
-                                        </li>
-                                        <li class="list-group-item bg-transparent px-0 d-flex justify-content-between">
-                                            <span class="fw-bold">{{ __('menu.phone') }}:</span>
-                                            <span>{{ $design->customer->phone ?? '-' }}</span>
+                                        
+                                        <li class="list-group-item bg-transparent px-0 d-flex justify-content-between align-items-center">
+                                            <span class="fw-bold text-muted"><i class="bi bi-telephone me-2"></i>{{ __('menu.phone') }}:</span>
+                                            <span class="fs-6">{{ $design->customer->phone ?? '-' }}</span>
                                         </li>
                                     </ul>
                                 </div>
                             </div>
                         </div>
 
+                        {{-- Reviews Tab --}}
                         <div class="tab-pane fade" id="reviews" role="tabpanel" aria-labelledby="reviews-tab">
-                            <div class="row">
+                            
+                            @if($design->reviews->count() > 0)
+                                <div class="review-summary-card p-4 mb-4 text-center d-flex flex-column align-items-center justify-content-center">
+                                     <h2 class="display-4 fw-bold mb-0 text-primary">{{ number_format($design->reviews->avg('rating'), 1) }}</h2>
+                                     <div class="text-warning fs-4 mb-1">
+                                        @for($i=1; $i<=5; $i++)
+                                            <i class="bi bi-star{{ $i <= round($design->reviews->avg('rating')) ? '-fill' : '' }}"></i>
+                                        @endfor
+                                     </div>
+                                     <span class="text-muted">{{ __('menu.Based on') }} {{ $design->reviews->count() }} {{ __('menu.Reviews') }}</span>
+                                </div>
+                            @endif
+
+                            <div class="row g-4">
                                 @forelse($design->reviews as $review)
-                                <div class="col-md-6 mb-3">
-                                    <div class="card-review p-3 h-100">
-                                        <div class="d-flex justify-content-between mb-2">
-                                            <h6 class="review-author fw-bold mb-0">
-                                                {{ $review->customer->name ?? $review->customer->profile->name ?? __('menu.Unknown') }}
-                                            </h6>
+                                <div class="col-md-6">
+                                    <div class="card-review p-4 h-100 d-flex flex-column">
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <div class="d-flex align-items-center">
+                                                <div class="avatar avatar-sm me-3 bg-primary-subtle rounded-circle d-flex align-items-center justify-content-center text-primary fw-bold" style="width: 40px; height: 40px;">
+                                                    {{ strtoupper(substr($review->customer->name ?? 'U', 0, 1)) }}
+                                                </div>
+                                                <div>
+                                                    <h6 class="review-author fw-bold mb-0">
+                                                        {{ $review->customer->name ?? $review->customer->profile->name ?? __('menu.Unknown') }}
+                                                    </h6>
+                                                    <small class="text-muted">{{ $review->created_at->diffForHumans() }}</small>
+                                                </div>
+                                            </div>
                                             <div class="text-warning small">
                                                 @for($i=1; $i<=5; $i++)
                                                     <i class="bi bi-star{{ $i <= $review->rating ? '-fill' : '' }}"></i>
                                                 @endfor
                                             </div>
                                         </div>
-                                        <p class="review-text text-muted mb-2">{{ $review->comment }}</p>
-                                        <small class="text-muted opacity-50">{{ $review->created_at->format('Y-m-d') }}</small>
+                                        <div class="review-content bg-light-subtle p-3 rounded flex-grow-1">
+                                            @if($review->comment)
+                                                <p class="review-text text-secondary mb-0 fst-italic">"{{ $review->comment }}"</p>
+                                            @else
+                                                <p class="text-muted small mb-0 fst-italic">{{ __('menu.No comment provided') }}</p>
+                                            @endif
+                                        </div>
                                     </div>
                                 </div>
                                 @empty
-                                <div class="col-12 text-center py-4">
-                                    <i class="bi bi-chat-left-dots text-muted display-4 mb-3 d-block"></i>
-                                    <p class="text-muted">{{ __('menu.No reviews available for this design') }}</p>
+                                <div class="col-12 text-center py-5">
+                                    <div class="mb-3">
+                                        <i class="bi bi-stars text-warning display-1 opacity-25"></i>
+                                    </div>
+                                    <h5 class="text-muted">{{ __('menu.No reviews available for this design') }}</h5>
+                                    <p class="text-muted small">{{ __('menu.Be the first to review this design after purchasing!') }}</p>
                                 </div>
                                 @endforelse
                             </div>

@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('styles')
-<link rel="stylesheet" href="{{asset('plugins/src/apex/apexcharts.css')}}">
+<link rel="stylesheet" href="{{ asset('plugins/src/apex/apexcharts.css') }}">
 @vite(['resources/scss/light/assets/dashboard/dash_1.scss'])
 @vite(['resources/scss/dark/assets/dashboard/dash_1.scss'])
 @endsection
@@ -9,7 +9,7 @@
 @section('content')
 <div class="row layout-top-spacing">
 
-    {{-- Statistics Widget --}}
+    {{-- Statistics Widget: Customers --}}
     <div class="col-xl-4 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing">
         <div class="widget widget-six">
             <div class="widget-heading">
@@ -17,7 +17,11 @@
                 <div class="task-action">
                     <div class="dropdown">
                         <a class="dropdown-toggle" href="#" role="button" id="statistics" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-horizontal"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-more-horizontal">
+                                <circle cx="12" cy="12" r="1"></circle>
+                                <circle cx="19" cy="12" r="1"></circle>
+                                <circle cx="5" cy="12" r="1"></circle>
+                            </svg>
                         </a>
                         <div class="dropdown-menu left" aria-labelledby="statistics" style="will-change: transform;">
                             <a class="dropdown-item" href="javascript:void(0);">{{ __('menu.view') }}</a>
@@ -40,6 +44,16 @@
                     <div class="w-detail">
                         <p class="w-title">{{ __('menu.new_customers_7d') }}</p>
                         <p class="w-stats">{{ number_format($newCustomers) }}</p>
+                        {{-- Growth Indicator --}}
+                        @if(isset($customerGrowth))
+                        <p class="w-stats text-{{ $customerGrowth >= 0 ? 'success' : 'danger' }} " style="font-size: 12px">
+                            {{ $customerGrowth }}%
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-{{ $customerGrowth >= 0 ? 'trending-up' : 'trending-down' }}">
+                                <polyline points="{{ $customerGrowth >= 0 ? '23 6 13.5 15.5 8.5 10.5 1 18' : '23 18 13.5 8.5 8.5 13.5 1 6' }}"></polyline>
+                                <polyline points="{{ $customerGrowth >= 0 ? '17 6 23 6 23 12' : '17 18 23 18 23 12' }}"></polyline>
+                            </svg>
+                        </p>
+                        @endif
                     </div>
                     <div class="w-chart-render-one">
                         <div id="paid-visits"></div>
@@ -48,7 +62,7 @@
             </div>
         </div>
     </div>
-    
+
     {{-- Active Designs Widget --}}
     <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-12 layout-spacing">
         <div class="widget widget-card-four">
@@ -65,20 +79,20 @@
                     </div>
                 </div>
 
-                <div class="w-progress-stats">                              
+                <div class="w-progress-stats">
                     <div class="progress">
-                        <div class="progress-bar bg-gradient-secondary" role="progressbar" style="width: 80%" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+                        <div class="progress-bar bg-gradient-secondary" role="progressbar" style="width: {{ $activeDesignPercentage }}%" aria-valuenow="{{ $activeDesignPercentage }}" aria-valuemin="0" aria-valuemax="100"></div>
                     </div>
                     <div class="">
                         <div class="w-icon">
-                            <p>{{ __('menu.active') }}</p>
+                            <p>{{ __('menu.active') }} ({{ $activeDesignPercentage }}%)</p>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    
+
     {{-- Total User Balance Widget --}}
     <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-12 layout-spacing">
         <div class="widget widget-card-five">
@@ -87,7 +101,7 @@
                     <div class="info-box">
                         <div class="icon">
                             <span>
-                                <img src="{{Vite::asset('resources/images/money-bag.png')}}" alt="money-bag">
+                                <img src="{{ Vite::asset('resources/images/money-bag.png') }}" alt="money-bag">
                             </span>
                         </div>
                         <div class="balance-info">
@@ -105,12 +119,12 @@
         </div>
     </div>
 
-    {{-- Unique Visitors Chart --}}
+    {{-- Dynamic Unique Visitors Chart (Reused for Daily Signups) --}}
     <div class="col-xl-9 col-lg-12 col-md-12 col-sm-12 col-12 layout-spacing">
         <div class="widget widget-chart-three">
             <div class="widget-heading">
                 <div class="">
-                    <h5 class="">{{ __('menu.unique_visitors') }}</h5>
+                    <h5 class="">{{ __('menu.new_customers_overview') }}</h5>
                 </div>
             </div>
             <div class="widget-content">
@@ -133,17 +147,19 @@
                         @forelse($transactions as $txn)
                         <div class="item-timeline timeline-new">
                             <div class="t-dot">
-                                {{-- FIX: Use ->value for comparison --}}
                                 <div class="t-{{ $txn->type->value == 'deposit' ? 'success' : ($txn->type->value == 'withdraw' ? 'danger' : 'secondary') }}">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-check">
+                                        <polyline points="20 6 9 17 4 12"></polyline>
+                                    </svg>
                                 </div>
                             </div>
                             <div class="t-content">
                                 <div class="t-uppercontent">
-                                    {{-- FIX: Use ->value for translation key concatenation --}}
-                                    <h5>{{ __('menu.' . $txn->type->value) }} : <span>{{ __('menu.AED') }} {{ number_format($txn->amount, 2) }}</span></h5>
+                                    <h5>{{ __('menu.' . $txn->type->value) }} : <span>{{ __('menu.AED') }}
+                                            {{ number_format($txn->amount, 2) }}</span></h5>
                                 </div>
-                                <p>{{ $txn->created_at->format('d M, H:i') }} - {{ $txn->wallet->customer->profile->name ?? __('menu.user') }}</p>
+                                <p>{{ $txn->created_at->format('d M, H:i') }} -
+                                    {{ $txn->wallet->customer->profile->name ?? __('menu.user') }}</p>
                             </div>
                         </div>
                         @empty
@@ -151,46 +167,161 @@
                             <p class="p-3">{{ __('menu.no_recent_transactions') }}</p>
                         </div>
                         @endforelse
-                    </div>                                      
+                    </div>
                 </div>
                 <div class="w-shadow-bottom"></div>
             </div>
         </div>
     </div>
 
-    {{-- Visitors by Browser --}}
-    <div class="col-xl-4 col-lg-6 col-md-6 col-sm-12 col-12 layout-spacing">
-        <div class="widget-four">
-            <div class="widget-heading">
-                <h5 class="">{{ __('menu.visitors_by_browser') }}</h5>
-            </div>
-            <div class="widget-content">
-                <div class="vistorsBrowser">
-                    <div class="browser-list">
-                        <div class="w-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-chrome"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="4"></circle><line x1="21.17" y1="8" x2="12" y2="8"></line><line x1="3.95" y1="6.06" x2="8.54" y2="14"></line><line x1="10.88" y1="21.94" x2="15.46" y2="14"></line></svg>
-                        </div>
-                        <div class="w-browser-details">
-                            <div class="w-browser-info">
-                                <h6>Chrome</h6>
-                                <p class="browser-count">65%</p>
-                            </div>
-                            <div class="w-browser-stats">
-                                <div class="progress">
-                                    <div class="progress-bar bg-gradient-primary" role="progressbar" style="width: 65%" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 </div>
 @endsection
 
 @section('scripts')
-<script src="{{asset('plugins/src/apex/apexcharts.min.js')}}"></script>
-@vite(['resources/js/dashboard/dash_1.js'])
+{{-- هذه الطريقة إذا كان الملف في المجلد العام public --}}
 <script type="module" src="{{ asset('assets/js/firebase-handler.js') }}"></script>
+<script src="{{ asset('plugins/src/apex/apexcharts.min.js') }}"></script>
+
+{{-- Dynamic Chart Script --}}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Theme Colors
+        var isDark = false; // You can toggle this based on your theme logic
+        var Theme = 'dark'; // 'light' or 'dark'
+
+        // --- 1. Total Users Sparkline ---
+        var totalUsersOption = {
+            series: [{
+                data: @json($chartSeries) // Data from Controller
+            }]
+            , chart: {
+                type: 'area'
+                , height: 80
+                , sparkline: {
+                    enabled: true
+                }
+            , }
+            , stroke: {
+                curve: 'smooth'
+                , width: 2
+            }
+            , fill: {
+                opacity: 0.3
+            }
+            , colors: ['#4361ee']
+            , tooltip: {
+                fixed: {
+                    enabled: false
+                }
+                , x: {
+                    show: false
+                }
+                , y: {
+                    title: {
+                        formatter: function(seriesName) {
+                            return 'Users: ';
+                        }
+                    }
+                }
+                , marker: {
+                    show: false
+                }
+            }
+        };
+        new ApexCharts(document.querySelector("#total-users"), totalUsersOption).render();
+
+        // --- 2. Paid Visits / New Customers Sparkline ---
+        // Just reusing the same data for demo, or you can pass specific data
+        var paidVisitsOption = {
+            series: [{
+                data: @json(array_reverse($chartSeries)) // Just modifying data for visual difference
+            }]
+            , chart: {
+                type: 'area'
+                , height: 80
+                , sparkline: {
+                    enabled: true
+                }
+            , }
+            , stroke: {
+                curve: 'smooth'
+                , width: 2
+            }
+            , colors: ['#e7515a']
+            , fill: {
+                opacity: 0.3
+            }
+            , tooltip: {
+                fixed: {
+                    enabled: false
+                }
+                , x: {
+                    show: false
+                }
+                , y: {
+                    title: {
+                        formatter: function(seriesName) {
+                            return 'New: ';
+                        }
+                    }
+                }
+                , marker: {
+                    show: false
+                }
+            }
+        };
+        new ApexCharts(document.querySelector("#paid-visits"), paidVisitsOption).render();
+
+        // --- 3. Main Unique Visits Chart ---
+        var uniqueVisitsOption = {
+            series: [{
+                name: '{{ __("menu.new_customers") }}'
+                , data: @json($chartSeries)
+            }]
+            , chart: {
+                height: 350
+                , type: 'bar'
+                , toolbar: {
+                    show: false
+                }
+            }
+            , colors: ['#5c1ac3', '#ffbb44']
+            , plotOptions: {
+                bar: {
+                    horizontal: false
+                    , columnWidth: '55%'
+                    , endingShape: 'rounded'
+                }
+            , }
+            , dataLabels: {
+                enabled: false
+            }
+            , stroke: {
+                show: true
+                , width: 2
+                , colors: ['transparent']
+            }
+            , xaxis: {
+                categories: @json($chartLabels)
+            , }
+            , yaxis: {
+                title: {
+                    text: '{{ __("menu.count") }}'
+                }
+            }
+            , fill: {
+                opacity: 1
+            }
+            , tooltip: {
+                y: {
+                    formatter: function(val) {
+                        return val + " " + "{{ __('menu.user') }}"
+                    }
+                }
+            }
+        };
+        new ApexCharts(document.querySelector("#uniqueVisits"), uniqueVisitsOption).render();
+    });
+
+</script>
 @endsection

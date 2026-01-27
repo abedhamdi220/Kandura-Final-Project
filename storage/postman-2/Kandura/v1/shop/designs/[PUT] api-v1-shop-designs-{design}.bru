@@ -1,0 +1,40 @@
+meta {
+  name: [PUT] api/v1/shop/designs/{design}
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{base_url}}/api/v1/shop/designs/{design}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{auth_token}}
+}
+
+body:json {
+  {
+      "name": [],
+      "description": [],
+      "size_id": "size_id sample value",
+      "total_price": 64,
+      "options": [],
+      "options.id": [],
+      "images": [],
+      "name.en": "name.en sample value",
+      "description.en": "description.en sample value",
+      "name.ar": "name.ar sample value",
+      "description.ar": "description.ar sample value"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

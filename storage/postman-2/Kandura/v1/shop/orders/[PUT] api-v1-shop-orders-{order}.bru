@@ -1,0 +1,37 @@
+meta {
+  name: [PUT] api/v1/shop/orders/{order}
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{base_url}}/api/v1/shop/orders/{order}
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{auth_token}}
+}
+
+body:json {
+  {
+      "address_id": "address_id sample value",
+      "note": "note sample value",
+      "items": [],
+      "items.design_id": [],
+      "items.quantity": [],
+      "items.size_id": [],
+      "items.options": [],
+      "payment_method": "payment_method sample value"
+  }
+}
+
+settings {
+  encodeUrl: true
+}

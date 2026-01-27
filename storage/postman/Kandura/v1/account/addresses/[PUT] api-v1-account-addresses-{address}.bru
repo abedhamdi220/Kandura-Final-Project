@@ -6,27 +6,26 @@ meta {
 
 put {
   url: {{base_url}}/api/v1/account/addresses/{address}
-  body: json
+  body: text
   auth: bearer
 }
 
 headers {
   Accept: application/json
-  Content-Type: application/json
 }
 
 auth:bearer {
   token: {{auth_token}}
 }
 
-body:json {
+body:text {
   {
       "country": [],
       "city": [],
       "street": [],
       "house_number": "house_number sample value",
-      "latitude": 59,
-      "longitude": 87,
+      "latitude": 70,
+      "longitude": 99,
       "country.en": "country.en sample value",
       "city.en": "city.en sample value",
       "street.en": "street.en sample value",

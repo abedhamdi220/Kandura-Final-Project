@@ -1,0 +1,23 @@
+meta {
+  name: [GET] api/v1/account/invoices
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base_url}}/api/v1/account/invoices
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{auth_token}}
+}
+
+settings {
+  encodeUrl: true
+}

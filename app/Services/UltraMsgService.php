@@ -63,7 +63,7 @@ class UltraMsgService
 
     protected function formatPhoneNumber(string $phone): string
     {
-        
+
         $cleanPhone = preg_replace('/[^0-9]/', '', $phone);
         return $cleanPhone;
     }

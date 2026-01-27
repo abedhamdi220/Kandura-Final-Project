@@ -78,7 +78,7 @@
                                             <div class="col-xl-2 col-lg-12 col-md-4">
                                                 <div class="profile-image mt-4 pe-md-4">
                                                     <div class="img-uploader-content">
-                                                        <input type="file" class="filepond" name="profile_image" accept="image/png, image/jpeg, image/gif" @if(!$admin->is_super_admin) disabled @endif/>
+                                                        <input type="file" class="filepond" name="profile_image" accept="image/png, image/jpeg, image/gif" />
                                                     </div>
                                                 </div>
                                             </div>
@@ -127,8 +127,6 @@
                                                             </div>
                                                         </div>
 
-                                                        {{-- تمت إزالة حقل الهاتف من هنا بناءً على طلبك --}}
-
                                                         <div class="col-md-6">
                                                             <div class="form-group">
                                                                 <label for="email">{{ __('Email') }}</label>
@@ -164,7 +162,7 @@
                 </div>
             </div>
 
-            {{-- تبويب الأمان --}}
+            {{-- تبويب الأمان (باقي الكود كما هو) --}}
             <div class="tab-pane fade" id="animated-underline-security" role="tabpanel" aria-labelledby="animated-underline-security-tab">
                 <div class="row">
                     <div class="col-xl-12 col-lg-12 col-md-12 layout-spacing">
@@ -212,7 +210,7 @@
                 </div>
             </div>
 
-            {{-- تبويب التواصل الاجتماعي --}}
+            {{-- تبويب التواصل الاجتماعي (باقي الكود كما هو) --}}
             <div class="tab-pane fade" id="animated-underline-preferences" role="tabpanel" aria-labelledby="animated-underline-preferences-tab">
                 <div class="row">
                     <div class="col-xl-12 col-lg-12 col-md-12 layout-spacing">
@@ -285,9 +283,13 @@
 @vite(['resources/js/users/account-settings.js'])
 
 <script type="module">
-    // تحديد الصورة الحالية إذا وجدت
-    @if($admin->profile->profile_image)
-    userProfile.addFiles("{{ asset('storage/' . $admin->profile->profile_image) }}");
+    // التعديل هنا: تحديد الصورة الحالية سواء كانت من الميديا أو العمود القديم
+    @php
+        $existingImage = $admin->profile->media ? $admin->profile->media->file_url : ($admin->profile->profile_image ? asset('storage/' . $admin->profile->profile_image) : null);
+    @endphp
+
+    @if($existingImage)
+        userProfile.addFiles("{{ $existingImage }}");
     @endif
 </script>
 @endsection

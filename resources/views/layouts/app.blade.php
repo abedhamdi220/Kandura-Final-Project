@@ -17,7 +17,7 @@
     
     {{-- تحديث مسار الأيقونة إلى الصورة الجديدة --}}
     {{-- تأكد من وجود ملف باسم kandura-favicon.png في مجلد resources/images --}}
-    <link rel="icon" type="image/png" href="{{ Vite::asset('resources/images/PixVerse_Image_Effect_prompt_Modern abstract l.jpg') }}"/>
+     <link rel="icon" type="image/x-icon" href="{{Vite::asset('resources/images/favicon.ico')}}"/>
     
     @vite(['resources/scss/layouts/horizontal-light-menu/light/loader.scss'])
     @vite(['resources/scss/layouts/horizontal-light-menu/dark/loader.scss'])

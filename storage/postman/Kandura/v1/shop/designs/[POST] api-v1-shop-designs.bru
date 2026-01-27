@@ -6,25 +6,24 @@ meta {
 
 post {
   url: {{base_url}}/api/v1/shop/designs
-  body: json
+  body: multipartForm
   auth: bearer
 }
 
 headers {
   Accept: application/json
-  Content-Type: application/json
 }
 
 auth:bearer {
   token: {{auth_token}}
 }
 
-body:json {
+body:text {
   {
       "name": [],
       "description": [],
       "size_id": "size_id sample value",
-      "total_price": 91,
+      "total_price": 21,
       "options": [],
       "options.id": [],
       "images": [],
@@ -35,6 +34,20 @@ body:json {
   }
 }
 
+body:multipart-form {
+  name[ar]: تصميم صيفي
+  name[en]: Summer Design
+  description[en]: همه
+  description[ar]: hhhh
+  size_id: 1
+  total_price: 11
+  options[0][id]: 1
+  options[1][id]: 2
+  images[0]: @file(D:\session\PixVerse_Image_Effect_prompt_Luxurious Gold & .jpg)
+  images[1]: @file(D:\session\PixVerse_Image_Effect_prompt_Luxurious Gold &  (1).jpg)
+}
+
 settings {
   encodeUrl: true
+  timeout: 0
 }

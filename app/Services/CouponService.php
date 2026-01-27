@@ -60,22 +60,16 @@ class CouponService
     {
         return $coupon->calculateDiscount($amount);
     }
-     public function updateCoupon(Coupon $coupon, array $data): bool
+    public function updateCoupon(Coupon $coupon, array $data): bool
     {
         return $coupon->update($data);
     }
 
-    /**
-     * حذف الكوبون
-     */
     public function deleteCoupon(Coupon $coupon): ?bool
     {
         return $coupon->delete();
     }
-    
-    /**
-     * جلب قائمة الكوبونات مع التصفح
-     */
+
     public function listCoupons(int $perPage = 10)
     {
         return Coupon::latest()->paginate($perPage);

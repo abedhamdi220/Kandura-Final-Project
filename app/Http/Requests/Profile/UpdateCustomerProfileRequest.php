@@ -9,21 +9,29 @@ use Illuminate\Validation\Rules\Password;
 
 class UpdateCustomerProfileRequest extends FormRequest
 {
-  
+
+    protected function prepareForValidation()
+    {
+        if ($this->input('profile_image') === 'null' || $this->input('profile_image') === 'undefined') {
+            $this->merge(['profile_image' => null]);
+        }
+    }
+
+
     public function authorize(): bool
     {
         return true;
     }
 
-      public function rules(): array
+    public function rules(): array
     {
-        $supported_locales = config("app.supported_locales");
         $customerId = Auth::guard('customer')->id();
 
-        $rules = [
-            'name' => ['sometimes', 'array'], 
+        return [
+            'name' => ['sometimes', 'array'],
             'password' => [
                 'sometimes',
+                'nullable',
                 Password::defaults()
             ],
             'phone' => [
@@ -33,13 +41,9 @@ class UpdateCustomerProfileRequest extends FormRequest
                 'min:8',
                 Rule::unique('customers', 'phone')->ignore($customerId),
             ],
-            
-            'profile_image' => ['nullable', 'sometimes', 'image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
-            'country_id' => [ 'required','nullable','exists:countries,id'],
+            'profile_image' => ['sometimes', 'image', 'mimes:jpeg,png,jpg,gif,svg,webp', 'max:2048'],
+            'country_id' => ['sometimes', 'nullable', 'exists:countries,id'],
+            'name.*' => ['sometimes', 'string', 'max:255'],
         ];
-        foreach ($supported_locales as $locale) {
-            $rules['name.' . $locale] = ['sometimes', 'string', 'max:255'];
-        }
-        return $rules;
     }
 }

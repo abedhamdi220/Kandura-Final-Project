@@ -23,7 +23,7 @@ const messaging = firebase.messaging();
 // 3. معالجة الرسائل في الخلفية (Background Messages)
 messaging.onBackgroundMessage(function(payload) {
     console.log('[firebase-messaging-sw.js] Received background message ', payload);
-    
+
     // تخصيص الإشعار الذي يظهر للمستخدم
     const notificationTitle = payload.notification.title;
     const notificationOptions = {

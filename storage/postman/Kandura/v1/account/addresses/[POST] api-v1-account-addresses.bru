@@ -12,7 +12,6 @@ post {
 
 headers {
   Accept: application/json
-  Content-Type: application/json
 }
 
 auth:bearer {
@@ -21,14 +20,17 @@ auth:bearer {
 
 body:json {
   {
-      "city_id": "city_id sample value",
+      "city_id":1,
+      "country_id":1,
       "street": "street sample value",
       "house_number": "house_number sample value",
-      "latitude": 63,
-      "longitude": 34
+      "latitude": 32,
+      "longitude": 77,
+      "is_default": false
   }
 }
 
 settings {
   encodeUrl: true
+  timeout: 0
 }

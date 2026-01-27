@@ -11,165 +11,152 @@ class RolesAndPermissionsSeeder extends Seeder
 {
     public function run(): void
     {
-        // Reset cached roles and permissions
         app()[PermissionRegistrar::class]->forgetCachedPermissions();
 
-        // ==========================================================
-        // 1. Define Granular Admin Permissions
-        // ==========================================================
-        $adminPermissionsList = [
-            // Dashboard
+
+        $adminPermissions = [
+
             'dashboard.view_analytics',
             'dashboard.view_sales',
 
-            // Designs (Detailed)
+
             'designs.view',
             'designs.create',
             'designs.update',
             'designs.delete',
 
-            // Design Options
-            'design-options.view',
-            'design-options.create',
-            'design-options.delete', // If needed later
 
-            // Coupons
+            'design_options.view',
+            'design_options.create',
+            'design_options.update',
+            'design_options.delete',
+
+
             'coupons.view',
             'coupons.create',
             'coupons.update',
             'coupons.delete',
 
-            // Orders
+
             'orders.view',
-            'orders.update_status', // For changing status
-            'orders.manage_invoice', // For sending/previewing invoices
+            'orders.update_status',
+            'orders.send_invoice',
 
-            // Invoices
+
             'invoices.view',
-            
-            // Customers
-            'customers.view',
-            'customers.manage_permissions', // Specific for updating customer permissions
+            'invoices.download',
 
-            // Addresses
+
+            'customers.view',
+            'customers.manage_permissions',
+
+
             'addresses.view',
-            
-            // Wallets (Admin Side)
+
+
             'wallets.view',
             'wallets.deposit',
             'wallets.withdraw',
 
-            // Device Tokens
-            'notifications.send',
+            'notifications.view',
+            'notifications.mark_read',
+            'notifications.delete',
+            'notifications.send_device_token',
 
-            // Admin Profile
-            'profile.update', // Admin updating their own profile
+            'profile.update',
         ];
 
-        // ==========================================================
-        // 2. Super Admin Exclusive Permissions
-        // ==========================================================
         $superAdminUniquePermissions = [
             'admins.view',
             'admins.create',
             'admins.update',
             'admins.delete',
-            'admins.manage_permissions', // Editing other admins' permissions
-            
+            'admins.manage_permissions',
+
             'settings.view',
             'settings.update',
-            
-            'reports.view', // Advanced reports
+            'reports.view',
         ];
 
-        // ==========================================================
-        // 3. Customer Permissions (Kept as is or refined)
-        // ==========================================================
-        $customerPermissionsList = [
+
+        $customerPermissions = [
+
             'profile.view',
             'profile.update',
 
-            // Addresses
-            'addresses.view-own',
+            'addresses.view_own',
             'addresses.create',
-            'addresses.update-own',
-            'addresses.delete-own',
+            'addresses.update_own',
+            'addresses.delete_own',
 
-            // Designs
-            'designs.view',       // Public view
-            'designs.view-own',   // View bought designs
-            'designs.create',     // Request custom design?
-            'designs.update-own',
-            'designs.delete-own',
+
+            'designs.view',
+            'designs.view_own',
+            'designs.create',
+            'designs.update_own',
+            'designs.delete_own',
             'designs.purchase',
 
-            // Orders
             'orders.create',
-            'orders.view-own',
-            'orders.cancel-own',
-            'orders.track-own',
-            'orders.reorder-own',
+            'orders.view_own',
+            'orders.track_own',
+            'orders.cancel_own',
+            'orders.reorder_own',
 
-            // Reviews
-            'reviews.create-own',
-            'reviews.view-own',
-            'reviews.delete-own',
-            'reviews.update-own',
+            'invoices.view_own',
+            'invoices.download_own',
 
-            // Wallet
-            'wallet.view',
-            'wallet.deposit',     // If customers can deposit themselves
-            'wallet.withdraw',    // Request withdraw
-            'wallet.transactions-own',
 
-            // Notifications
-            'notifications.view-own',
-            'notifications.manage-own',
+            'reviews.view_own',
+            'reviews.create_own',
+            'reviews.update_own',
+            'reviews.delete_own',
+
+            'wallet.view_balance',
+            'wallet.view_transactions',
+
+
+            'notifications.view_own',
+            'notifications.manage_own',
+            'notifications.manage_device_token',
         ];
 
-        // ==========================================================
-        // 4. Create Permissions in Database
-        // ==========================================================
 
-        // Create Admin Permissions
-        foreach (array_merge($adminPermissionsList, $superAdminUniquePermissions) as $permission) {
+
+        foreach (array_merge($adminPermissions, $superAdminUniquePermissions) as $permission) {
             Permission::firstOrCreate(['name' => $permission, 'guard_name' => 'admin']);
         }
 
-        // Create Customer Permissions
-        foreach ($customerPermissionsList as $permission) {
+
+        foreach ($customerPermissions as $permission) {
             Permission::firstOrCreate(['name' => $permission, 'guard_name' => 'customer']);
         }
 
-        // ==========================================================
-        // 5. Create Roles and Assign Permissions
-        // ==========================================================
 
-        // --- Role: Admin ---
         $adminRole = Role::firstOrCreate(['name' => 'admin', 'guard_name' => 'admin']);
-        $adminRole->syncPermissions($adminPermissionsList);
+        $adminRole->syncPermissions($adminPermissions);
 
-        // --- Role: Super Admin ---
+
         $superAdminRole = Role::firstOrCreate(['name' => 'super_admin', 'guard_name' => 'admin']);
-        // Super Admin gets EVERYTHING (Admin list + Unique list)
-        $allAdminPermissions = array_merge($adminPermissionsList, $superAdminUniquePermissions);
-        $superAdminRole->syncPermissions($allAdminPermissions);
 
-        // --- Role: Customer ---
+        $superAdminRole->syncPermissions(array_merge($adminPermissions, $superAdminUniquePermissions));
+
+
         $customerRole = Role::firstOrCreate(['name' => 'customer', 'guard_name' => 'customer']);
-        // Assign default permissions for a new customer
+
         $customerRole->syncPermissions([
             'profile.view',
             'profile.update',
-            'addresses.view-own',
+            'addresses.view_own',
             'addresses.create',
             'designs.view',
             'designs.purchase',
             'orders.create',
-            'orders.view-own',
-            'wallet.view',
-            'wallet.transactions-own',
-            'reviews.create-own'
+            'orders.view_own',
+            'wallet.view_balance',
+            'wallet.view_transactions',
+            'reviews.create_own',
+            'notifications.manage_device_token'
         ]);
     }
 }

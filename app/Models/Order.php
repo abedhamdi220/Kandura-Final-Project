@@ -51,7 +51,7 @@ class Order extends Model
     }
     public function reviews()
     {
-        return $this->morphMany(Review::class, 'reviewable');
+        return $this->morphOne(Review::class, 'reviewable');
     }
 
     public function scopeFilter(Builder $query, array $filters): Builder

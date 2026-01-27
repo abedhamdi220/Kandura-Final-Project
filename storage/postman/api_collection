@@ -23,11 +23,6 @@
                                                 "key": "Accept",
                                                 "value": "application/json",
                                                 "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
-                                                "value": "application/json",
-                                                "type": "text"
                                             }
                                         ],
                                         "url": {
@@ -63,11 +58,6 @@
                                                 "key": "Accept",
                                                 "value": "application/json",
                                                 "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
-                                                "value": "application/json",
-                                                "type": "text"
                                             }
                                         ],
                                         "url": {
@@ -101,11 +91,6 @@
                                         "header": [
                                             {
                                                 "key": "Accept",
-                                                "value": "application/json",
-                                                "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
                                                 "value": "application/json",
                                                 "type": "text"
                                             }
@@ -152,11 +137,6 @@
                                                 "key": "Accept",
                                                 "value": "application/json",
                                                 "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
-                                                "value": "application/json",
-                                                "type": "text"
                                             }
                                         ],
                                         "url": {
@@ -190,11 +170,6 @@
                                         "header": [
                                             {
                                                 "key": "Accept",
-                                                "value": "application/json",
-                                                "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
                                                 "value": "application/json",
                                                 "type": "text"
                                             }
@@ -231,11 +206,6 @@
                                                 "key": "Accept",
                                                 "value": "application/json",
                                                 "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
-                                                "value": "application/json",
-                                                "type": "text"
                                             }
                                         ],
                                         "url": {
@@ -252,7 +222,7 @@
                                         },
                                         "body": {
                                             "mode": "raw",
-                                            "raw": "{\n    \"name\": [],\n    \"password\": \"password sample value\",\n    \"phone\": \"phone sample value\",\n    \"profile_image\": \"profile_image sample value\",\n    \"name.en\": \"name.en sample value\",\n    \"name.ar\": \"name.ar sample value\"\n}",
+                                            "raw": "{\n    \"name\": [],\n    \"password\": \"password sample value\",\n    \"phone\": \"phone sample value\",\n    \"profile_image\": \"profile_image sample value\",\n    \"country_id\": \"country_id sample value\"\n}",
                                             "options": []
                                         },
                                         "auth": {
@@ -281,11 +251,6 @@
                                                 "header": [
                                                     {
                                                         "key": "Accept",
-                                                        "value": "application/json",
-                                                        "type": "text"
-                                                    },
-                                                    {
-                                                        "key": "Content-Type",
                                                         "value": "application/json",
                                                         "type": "text"
                                                     }
@@ -326,11 +291,6 @@
                                                 "header": [
                                                     {
                                                         "key": "Accept",
-                                                        "value": "application/json",
-                                                        "type": "text"
-                                                    },
-                                                    {
-                                                        "key": "Content-Type",
                                                         "value": "application/json",
                                                         "type": "text"
                                                     }
@@ -375,11 +335,6 @@
                                                 "key": "Accept",
                                                 "value": "application/json",
                                                 "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
-                                                "value": "application/json",
-                                                "type": "text"
                                             }
                                         ],
                                         "url": {
@@ -419,11 +374,6 @@
                                                 "key": "Accept",
                                                 "value": "application/json",
                                                 "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
-                                                "value": "application/json",
-                                                "type": "text"
                                             }
                                         ],
                                         "url": {
@@ -440,7 +390,7 @@
                                         },
                                         "body": {
                                             "mode": "raw",
-                                            "raw": "{\n    \"city_id\": \"city_id sample value\",\n    \"street\": \"street sample value\",\n    \"house_number\": \"house_number sample value\",\n    \"latitude\": 18,\n    \"longitude\": 4\n}",
+                                            "raw": "{\n    \"city_id\": \"city_id sample value\",\n    \"country_id\": \"country_id sample value\",\n    \"street\": \"street sample value\",\n    \"house_number\": \"house_number sample value\",\n    \"latitude\": 32,\n    \"longitude\": 77,\n    \"is_default\": false\n}",
                                             "options": []
                                         },
                                         "auth": {
@@ -461,11 +411,6 @@
                                         "header": [
                                             {
                                                 "key": "Accept",
-                                                "value": "application/json",
-                                                "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
                                                 "value": "application/json",
                                                 "type": "text"
                                             }
@@ -503,11 +448,6 @@
                                                 "key": "Accept",
                                                 "value": "application/json",
                                                 "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
-                                                "value": "application/json",
-                                                "type": "text"
                                             }
                                         ],
                                         "url": {
@@ -525,7 +465,7 @@
                                         },
                                         "body": {
                                             "mode": "raw",
-                                            "raw": "{\n    \"country\": [],\n    \"city\": [],\n    \"street\": [],\n    \"house_number\": \"house_number sample value\",\n    \"latitude\": 32,\n    \"longitude\": 82,\n    \"country.en\": \"country.en sample value\",\n    \"city.en\": \"city.en sample value\",\n    \"street.en\": \"street.en sample value\",\n    \"country.ar\": \"country.ar sample value\",\n    \"city.ar\": \"city.ar sample value\",\n    \"street.ar\": \"street.ar sample value\"\n}",
+                                            "raw": "{\n    \"country\": [],\n    \"city\": [],\n    \"street\": [],\n    \"house_number\": \"house_number sample value\",\n    \"latitude\": 70,\n    \"longitude\": 99,\n    \"country.en\": \"country.en sample value\",\n    \"city.en\": \"city.en sample value\",\n    \"street.en\": \"street.en sample value\",\n    \"country.ar\": \"country.ar sample value\",\n    \"city.ar\": \"city.ar sample value\",\n    \"street.ar\": \"street.ar sample value\"\n}",
                                             "options": []
                                         },
                                         "auth": {
@@ -546,11 +486,6 @@
                                         "header": [
                                             {
                                                 "key": "Accept",
-                                                "value": "application/json",
-                                                "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
                                                 "value": "application/json",
                                                 "type": "text"
                                             }
@@ -599,11 +534,6 @@
                                                                 "key": "Accept",
                                                                 "value": "application/json",
                                                                 "type": "text"
-                                                            },
-                                                            {
-                                                                "key": "Content-Type",
-                                                                "value": "application/json",
-                                                                "type": "text"
                                                             }
                                                         ],
                                                         "url": {
@@ -644,11 +574,6 @@
                                                 "key": "Accept",
                                                 "value": "application/json",
                                                 "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
-                                                "value": "application/json",
-                                                "type": "text"
                                             }
                                         ],
                                         "url": {
@@ -683,11 +608,6 @@
                                                 "key": "Accept",
                                                 "value": "application/json",
                                                 "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
-                                                "value": "application/json",
-                                                "type": "text"
                                             }
                                         ],
                                         "url": {
@@ -701,6 +621,171 @@
                                                 "account",
                                                 "invoices",
                                                 "{invoice}"
+                                            ]
+                                        },
+                                        "auth": {
+                                            "type": "bearer",
+                                            "bearer": [
+                                                {
+                                                    "key": "token",
+                                                    "value": "{{auth_token}}"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "name": "notifications",
+                            "item": [
+                                {
+                                    "name": "[GET] api/v1/account/notifications",
+                                    "request": {
+                                        "method": "GET",
+                                        "header": [
+                                            {
+                                                "key": "Accept",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            }
+                                        ],
+                                        "url": {
+                                            "raw": "{{base_url}}/api/v1/account/notifications",
+                                            "host": [
+                                                "{{base_url}}"
+                                            ],
+                                            "path": [
+                                                "api",
+                                                "v1",
+                                                "account",
+                                                "notifications"
+                                            ]
+                                        },
+                                        "body": {
+                                            "mode": "raw",
+                                            "raw": "{\n    \"filter\": \"filter sample value\",\n    \"per_page\": \"per_page sample value\"\n}",
+                                            "options": []
+                                        },
+                                        "auth": {
+                                            "type": "bearer",
+                                            "bearer": [
+                                                {
+                                                    "key": "token",
+                                                    "value": "{{auth_token}}"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "read-all",
+                                    "item": [
+                                        {
+                                            "name": "[PATCH] api/v1/account/notifications/read-all",
+                                            "request": {
+                                                "method": "PATCH",
+                                                "header": [
+                                                    {
+                                                        "key": "Accept",
+                                                        "value": "application/json",
+                                                        "type": "text"
+                                                    }
+                                                ],
+                                                "url": {
+                                                    "raw": "{{base_url}}/api/v1/account/notifications/read-all",
+                                                    "host": [
+                                                        "{{base_url}}"
+                                                    ],
+                                                    "path": [
+                                                        "api",
+                                                        "v1",
+                                                        "account",
+                                                        "notifications",
+                                                        "read-all"
+                                                    ]
+                                                },
+                                                "auth": {
+                                                    "type": "bearer",
+                                                    "bearer": [
+                                                        {
+                                                            "key": "token",
+                                                            "value": "{{auth_token}}"
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "",
+                                    "item": [
+                                        {
+                                            "name": "read",
+                                            "item": [
+                                                {
+                                                    "name": "[PATCH] api/v1/account/notifications/{id}/read",
+                                                    "request": {
+                                                        "method": "PATCH",
+                                                        "header": [
+                                                            {
+                                                                "key": "Accept",
+                                                                "value": "application/json",
+                                                                "type": "text"
+                                                            }
+                                                        ],
+                                                        "url": {
+                                                            "raw": "{{base_url}}/api/v1/account/notifications/{id}/read",
+                                                            "host": [
+                                                                "{{base_url}}"
+                                                            ],
+                                                            "path": [
+                                                                "api",
+                                                                "v1",
+                                                                "account",
+                                                                "notifications",
+                                                                "{id}",
+                                                                "read"
+                                                            ]
+                                                        },
+                                                        "auth": {
+                                                            "type": "bearer",
+                                                            "bearer": [
+                                                                {
+                                                                    "key": "token",
+                                                                    "value": "{{auth_token}}"
+                                                                }
+                                                            ]
+                                                        }
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "[DELETE] api/v1/account/notifications/{id}",
+                                    "request": {
+                                        "method": "DELETE",
+                                        "header": [
+                                            {
+                                                "key": "Accept",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            }
+                                        ],
+                                        "url": {
+                                            "raw": "{{base_url}}/api/v1/account/notifications/{id}",
+                                            "host": [
+                                                "{{base_url}}"
+                                            ],
+                                            "path": [
+                                                "api",
+                                                "v1",
+                                                "account",
+                                                "notifications",
+                                                "{id}"
                                             ]
                                         },
                                         "auth": {
@@ -733,11 +818,6 @@
                                                 "key": "Accept",
                                                 "value": "application/json",
                                                 "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
-                                                "value": "application/json",
-                                                "type": "text"
                                             }
                                         ],
                                         "url": {
@@ -754,7 +834,7 @@
                                         },
                                         "body": {
                                             "mode": "raw",
-                                            "raw": "{\n    \"page\": \"page sample value\",\n    \"per_page\": \"per_page sample value\",\n    \"mine\": true,\n    \"others\": true,\n    \"search\": \"search sample value\",\n    \"min_price\": 44,\n    \"max_price\": 93,\n    \"size_id\": \"size_id sample value\",\n    \"option_id\": \"option_id sample value\"\n}",
+                                            "raw": "{\n    \"page\": \"page sample value\",\n    \"per_page\": \"per_page sample value\",\n    \"mine\": false,\n    \"others\": true,\n    \"search\": \"search sample value\",\n    \"min_price\": 3,\n    \"max_price\": 55,\n    \"size_id\": \"size_id sample value\",\n    \"option_id\": \"option_id sample value\"\n}",
                                             "options": []
                                         },
                                         "auth": {
@@ -777,11 +857,6 @@
                                                 "key": "Accept",
                                                 "value": "application/json",
                                                 "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
-                                                "value": "application/json",
-                                                "type": "text"
                                             }
                                         ],
                                         "url": {
@@ -798,7 +873,7 @@
                                         },
                                         "body": {
                                             "mode": "raw",
-                                            "raw": "{\n    \"name\": [],\n    \"description\": [],\n    \"size_id\": \"size_id sample value\",\n    \"total_price\": 99,\n    \"options\": [],\n    \"options.id\": [],\n    \"images\": [],\n    \"name.en\": \"name.en sample value\",\n    \"description.en\": \"description.en sample value\",\n    \"name.ar\": \"name.ar sample value\",\n    \"description.ar\": \"description.ar sample value\"\n}",
+                                            "raw": "{\n    \"name\": [],\n    \"description\": [],\n    \"size_id\": \"size_id sample value\",\n    \"total_price\": 21,\n    \"options\": [],\n    \"options.id\": [],\n    \"images\": [],\n    \"name.en\": \"name.en sample value\",\n    \"description.en\": \"description.en sample value\",\n    \"name.ar\": \"name.ar sample value\",\n    \"description.ar\": \"description.ar sample value\"\n}",
                                             "options": []
                                         },
                                         "auth": {
@@ -819,11 +894,6 @@
                                         "header": [
                                             {
                                                 "key": "Accept",
-                                                "value": "application/json",
-                                                "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
                                                 "value": "application/json",
                                                 "type": "text"
                                             }
@@ -861,11 +931,6 @@
                                                 "key": "Accept",
                                                 "value": "application/json",
                                                 "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
-                                                "value": "application/json",
-                                                "type": "text"
                                             }
                                         ],
                                         "url": {
@@ -883,7 +948,7 @@
                                         },
                                         "body": {
                                             "mode": "raw",
-                                            "raw": "{\n    \"name\": [],\n    \"description\": [],\n    \"size_id\": \"size_id sample value\",\n    \"total_price\": 17,\n    \"options\": [],\n    \"options.id\": [],\n    \"images\": [],\n    \"name.en\": \"name.en sample value\",\n    \"description.en\": \"description.en sample value\",\n    \"name.ar\": \"name.ar sample value\",\n    \"description.ar\": \"description.ar sample value\"\n}",
+                                            "raw": "{\n    \"name\": [],\n    \"description\": [],\n    \"size_id\": \"size_id sample value\",\n    \"total_price\": 63,\n    \"options\": [],\n    \"options.id\": [],\n    \"images\": [],\n    \"name.en\": \"name.en sample value\",\n    \"description.en\": \"description.en sample value\",\n    \"name.ar\": \"name.ar sample value\",\n    \"description.ar\": \"description.ar sample value\"\n}",
                                             "options": []
                                         },
                                         "auth": {
@@ -904,11 +969,6 @@
                                         "header": [
                                             {
                                                 "key": "Accept",
-                                                "value": "application/json",
-                                                "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
                                                 "value": "application/json",
                                                 "type": "text"
                                             }
@@ -951,11 +1011,6 @@
                                                 "key": "Accept",
                                                 "value": "application/json",
                                                 "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
-                                                "value": "application/json",
-                                                "type": "text"
                                             }
                                         ],
                                         "url": {
@@ -972,7 +1027,7 @@
                                         },
                                         "body": {
                                             "mode": "raw",
-                                            "raw": "{\n    \"search\": \"search sample value\",\n    \"status\": \"status sample value\",\n    \"date_from\": \"date_from sample value\",\n    \"date_to\": \"date_to sample value\",\n    \"min_total\": 91,\n    \"max_total\": 58,\n    \"design_id\": \"design_id sample value\"\n}",
+                                            "raw": "{\n    \"search\": \"search sample value\",\n    \"status\": \"status sample value\",\n    \"date_from\": \"date_from sample value\",\n    \"date_to\": \"date_to sample value\",\n    \"min_total\": 64,\n    \"max_total\": 24,\n    \"design_id\": \"design_id sample value\"\n}",
                                             "options": []
                                         },
                                         "auth": {
@@ -993,11 +1048,6 @@
                                         "header": [
                                             {
                                                 "key": "Accept",
-                                                "value": "application/json",
-                                                "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
                                                 "value": "application/json",
                                                 "type": "text"
                                             }
@@ -1039,11 +1089,6 @@
                                                 "key": "Accept",
                                                 "value": "application/json",
                                                 "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
-                                                "value": "application/json",
-                                                "type": "text"
                                             }
                                         ],
                                         "url": {
@@ -1077,11 +1122,6 @@
                                         "header": [
                                             {
                                                 "key": "Accept",
-                                                "value": "application/json",
-                                                "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
                                                 "value": "application/json",
                                                 "type": "text"
                                             }
@@ -1124,11 +1164,6 @@
                                                 "key": "Accept",
                                                 "value": "application/json",
                                                 "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
-                                                "value": "application/json",
-                                                "type": "text"
                                             }
                                         ],
                                         "url": {
@@ -1167,11 +1202,6 @@
                                         "header": [
                                             {
                                                 "key": "Accept",
-                                                "value": "application/json",
-                                                "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
                                                 "value": "application/json",
                                                 "type": "text"
                                             }
@@ -1213,11 +1243,6 @@
                                                 "key": "Accept",
                                                 "value": "application/json",
                                                 "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
-                                                "value": "application/json",
-                                                "type": "text"
                                             }
                                         ],
                                         "url": {
@@ -1251,11 +1276,6 @@
                                         "header": [
                                             {
                                                 "key": "Accept",
-                                                "value": "application/json",
-                                                "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
                                                 "value": "application/json",
                                                 "type": "text"
                                             }
@@ -1296,11 +1316,6 @@
                                         "header": [
                                             {
                                                 "key": "Accept",
-                                                "value": "application/json",
-                                                "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
                                                 "value": "application/json",
                                                 "type": "text"
                                             }
@@ -1345,11 +1360,6 @@
                                         "key": "Accept",
                                         "value": "application/json",
                                         "type": "text"
-                                    },
-                                    {
-                                        "key": "Content-Type",
-                                        "value": "application/json",
-                                        "type": "text"
                                     }
                                 ],
                                 "url": {
@@ -1381,11 +1391,6 @@
                                 "header": [
                                     {
                                         "key": "Accept",
-                                        "value": "application/json",
-                                        "type": "text"
-                                    },
-                                    {
-                                        "key": "Content-Type",
                                         "value": "application/json",
                                         "type": "text"
                                     }

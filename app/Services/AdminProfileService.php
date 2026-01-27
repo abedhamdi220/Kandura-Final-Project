@@ -10,7 +10,7 @@ use Illuminate\Http\UploadedFile;
 
 class AdminProfileService
 {
-   
+
     public function showProfile()
     {
         return Auth::guard('admin')->user()->load(['profile.country', 'profile.media']);
@@ -21,29 +21,18 @@ class AdminProfileService
         $admin = Auth::guard('admin')->user();
 
         return DB::transaction(function () use ($admin, $validatedData) {
-            
             if (isset($validatedData['password'])) {
-                $admin->update([
-                    'password' => Hash::make($validatedData['password'])
-                ]);
+                $admin->update(['password' => Hash::make($validatedData['password'])]);
             }
             $profileData = Arr::only($validatedData, [
-                'name', 'job_title', 'country_id', 'address', 
-                'bio', 'linkedin_url', 'twitter_url', 'github_url'
+                'name', 'job_title', 'country_id', 'address', 'bio', 'linkedin_url', 'twitter_url', 'github_url'
             ]);
-            $profile = $admin->profile;
-
-            if ($profile) {
-                $profile->update($profileData);
-            } else {
-                $profile = $admin->profile()->create($profileData);
-            }
-
+            $profile = $admin->profile()->updateOrCreate([], $profileData);
             if (isset($validatedData['profile_image']) && $validatedData['profile_image'] instanceof UploadedFile) {
+                update_media($profile, $validatedData['profile_image'], 'profile-images', true);
                 
-                $media = update_media($profile, $validatedData['profile_image'], 'profile-images');
-                if ($media) {
-                    $profile->update(['profile_image' => null]); 
+                if ($profile->profile_image) {
+                    $profile->update(['profile_image' => null]);
                 }
             }
 

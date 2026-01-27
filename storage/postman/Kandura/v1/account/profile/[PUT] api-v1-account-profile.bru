@@ -6,27 +6,25 @@ meta {
 
 put {
   url: {{base_url}}/api/v1/account/profile
-  body: json
+  body: text
   auth: bearer
 }
 
 headers {
   Accept: application/json
-  Content-Type: application/json
 }
 
 auth:bearer {
   token: {{auth_token}}
 }
 
-body:json {
+body:text {
   {
       "name": [],
       "password": "password sample value",
       "phone": "phone sample value",
       "profile_image": "profile_image sample value",
-      "name.en": "name.en sample value",
-      "name.ar": "name.ar sample value"
+      "country_id": "country_id sample value"
   }
 }
 

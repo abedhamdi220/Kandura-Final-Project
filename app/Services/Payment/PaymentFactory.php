@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Service\Payment;
+namespace App\Services\Payment;
 
 use App\Enums\PaymentMethod;
 use App\Services\Payment\Strategies\CashPaymentStrategy;
@@ -15,8 +15,8 @@ class PaymentFactory
     {
         return match ($paymentMethod) {
             PaymentMethod::WALLET->value => app(WalletPaymentStrategy::class),
-            PaymentMethod::CARD->value, 'stripe' => app(StripePaymentStrategy::class),
-            PaymentMethod::CASH->value, 'cod' => app(CashPaymentStrategy::class),
+            PaymentMethod::CARD->value   => app(StripePaymentStrategy::class),
+            PaymentMethod::CASH->value   => app(CashPaymentStrategy::class),
             default => throw new InvalidArgumentException("Payment method not supported: {$paymentMethod}"),
         };
     }

@@ -18,22 +18,28 @@
                 <div class="d-flex justify-content-between">
                     <h3 class="">{{ __('Profile') }}</h3>
                     {{-- زر التعديل فقط لل Super Admin --}}
-                    @if($admin->is_super_admin)
+                    
                     <a href="{{ route('user.accountSetting') }}" class="mt-2 edit-profile">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-edit-3">
                             <path d="M12 20h9"></path>
                             <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
                         </svg>
                     </a>
-                    @endif
+                    
                 </div>
                 <div class="text-center user-info">
-                    @if($profile->profile_image)
-                        <img src="{{ asset('storage/' . $profile->profile_image) }}" alt="avatar" style="width: 90px; height: 90px; object-fit: cover; border-radius: 50%;">
+                    {{-- التعديل هنا: الاعتماد على العلاقة media أو العمود القديم كخيار بديل --}}
+                    @php
+                        $avatarUrl = $profile->media ? $profile->media->file_url : ($profile->profile_image ? asset('storage/' . $profile->profile_image) : null);
+                    @endphp
+
+                    @if($avatarUrl)
+                        <img src="{{ $avatarUrl }}" alt="avatar" style="width: 90px; height: 90px; object-fit: cover; border-radius: 50%;">
                     @else
                         {{-- صورة افتراضية --}}
                         <img src="https://ui-avatars.com/api/?name={{ urlencode($profile->name) }}&background=random" alt="avatar" style="width: 90px; height: 90px; border-radius: 50%;">
                     @endif
+
                     <p class="">{{ $profile->name }}</p>
                     @if($profile->job_title)
                         <span class="badge badge-primary">{{ $profile->job_title }}</span>
@@ -86,7 +92,6 @@
                                 </a>
                             </li>
 
-                            {{-- تمت إزالة الهاتف كما طلبت --}}
                         </ul>
 
                         <ul class="list-inline mt-4">

@@ -1,113 +1,140 @@
 <?php
 
-use App\Http\Controllers\Api\Customer\DeviceTokenController;
-use App\Http\Controllers\Api\Auth\AuthController;
-use App\Http\Controllers\Api\Customer\AddressController;
-use App\Http\Controllers\Api\Customer\DesignController;
-use App\Http\Controllers\Api\Customer\InvoiceController; 
-use App\Http\Controllers\Api\Customer\OrderController;
-use App\Http\Controllers\Api\Customer\ProfileController;
-use App\Http\Controllers\Api\Customer\ReviewController;
-use App\Http\Controllers\Api\Customer\StripeWebhookController; 
-use App\Http\Controllers\Api\Customer\WalletController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\Auth\AuthController;
+use App\Http\Controllers\Api\Customer\OrderController;
+use App\Http\Controllers\Api\Customer\DesignController;
+use App\Http\Controllers\Api\Customer\ReviewController;
+use App\Http\Controllers\Api\Customer\WalletController;
+use App\Http\Controllers\Api\Customer\AddressController;
+use App\Http\Controllers\Api\Customer\InvoiceController;
+use App\Http\Controllers\Api\Customer\ProfileController;
 
-/*
-|--------------------------------------------------------------------------
-| API Routes
-|--------------------------------------------------------------------------
-*/
+use App\Http\Controllers\Api\Customer\DeviceTokenController;
+use App\Http\Controllers\Api\Customer\NotificationController;
+use App\Http\Controllers\Api\Customer\StripeWebhookController;
 
 
 Route::prefix('v1')->group(function () {
-    
+
     // Auth
     Route::prefix('auth')->group(function () {
         Route::post('register', [AuthController::class, 'register']);
         Route::post('login',    [AuthController::class, 'login']);
     });
 
+    // Webhooks
     Route::post('webhooks/stripe', [StripeWebhookController::class, 'handle']);
+    
+     Route::get('public/invoices/{order}/download', [InvoiceController::class, 'download'])
+        ->name('invoice.download.public')
+        ->middleware('signed');
 });
 
-// 2. Protected Routes 
+// Customer Route
+
 Route::prefix('v1')->middleware('auth:customer')->group(function () {
 
     Route::prefix('auth')->group(function () {
         Route::post('logout', [AuthController::class, 'logout']);
     });
 
-    // --- Account Group ---
+    // Account
     Route::prefix('account')->group(function () {
-        // Profile 
+
+        // Profile
         Route::get('profile',  [ProfileController::class, 'show'])->middleware('permission:profile.view');
         Route::put('profile',  [ProfileController::class, 'update'])->middleware('permission:profile.update');
-        
+
         // Wallet
         Route::prefix('wallet')->group(function () {
-            Route::get('balance',      [WalletController::class, 'balance'])->middleware('permission:wallet.view');
-            Route::get('transactions', [WalletController::class, 'transactions'])->middleware('permission:wallet.transactions-own');
+            Route::get('balance',      [WalletController::class, 'balance'])->middleware('permission:wallet.view_balance');
+            Route::get('transactions', [WalletController::class, 'transactions'])->middleware('permission:wallet.view_transactions');
         });
 
         // Addresses
         Route::apiResource('addresses', AddressController::class)
             ->middleware([
-                'index'   => 'permission:addresses.view-own',
-                'show'    => 'permission:addresses.view-own',
+                'index'   => 'permission:addresses.view_own',
+                'show'    => 'permission:addresses.view_own',
                 'store'   => 'permission:addresses.create',
-                'update'  => 'permission:addresses.update-own',
-                'destroy' => 'permission:addresses.delete-own',
+                'update'  => 'permission:addresses.update_own',
+                'destroy' => 'permission:addresses.delete_own',
             ]);
-            
-        // --- Invoices Routes ---
 
-        Route::get('invoices/{id}/download', [InvoiceController::class, 'download'])
-            ->middleware('permission:invoices.view-own'); 
+        // Invoices
+        // Route::get('invoices/{id}/download', [InvoiceController::class, 'download'])
+        //     ->middleware('permission:invoices.download_own');
 
         Route::apiResource('invoices', InvoiceController::class)
             ->only(['index', 'show'])
             ->middleware([
-                'index' => 'permission:invoices.view-own', 
-                'show'  => 'permission:invoices.view-own',
+                'index' => 'permission:invoices.view_own',
+                'show'  => 'permission:invoices.view_own',
             ]);
+
+        // Notifications
+        Route::prefix('notifications')->controller(NotificationController::class)->group(function () {
+
+            Route::get('/', 'index')
+                ->name('notifications.index')
+                ->middleware('permission:notifications.view_own');
+
+            Route::patch('/read-all', 'readAll')
+                ->name('notifications.read-all')
+                ->middleware('permission:notifications.manage_own');
+
+            Route::prefix('{id}')->group(function () {
+                Route::patch('/read', 'read')
+                    ->name('notifications.read')
+                    ->middleware('permission:notifications.manage_own');
+
+                Route::delete('/', 'destroy')
+                    ->name('notifications.destroy')
+                    ->middleware('permission:notifications.manage_own');
+            });
+        });
     });
 
-    // --- Shop Group ---
+    // Shop
     Route::prefix('shop')->group(function () {
+
         // Designs
         Route::apiResource('designs', DesignController::class)
             ->middleware([
                 'index'   => 'permission:designs.view',
                 'show'    => 'permission:designs.view',
                 'store'   => 'permission:designs.create',
-                'update'  => 'permission:designs.update-own',
-                'destroy' => 'permission:designs.delete-own',
+                'update'  => 'permission:designs.update_own',
+                'destroy' => 'permission:designs.delete_own',
             ]);
 
         // Orders
         Route::apiResource('orders', OrderController::class)
             ->only(['index', 'show', 'store', 'update', 'destroy'])
             ->middleware([
-                'index'   => 'permission:orders.view-own',
-                'show'    => 'permission:orders.track-own',
+                'index'   => 'permission:orders.view_own',
+                'show'    => 'permission:orders.track_own',
                 'store'   => 'permission:orders.create',
-                'update'  => 'permission:orders.reorder-own',
-                'destroy' => 'permission:orders.cancel-own',
+                'update'  => 'permission:orders.reorder_own',
+                'destroy' => 'permission:orders.cancel_own',
             ]);
 
         // Reviews
         Route::apiResource('reviews', ReviewController::class)
             ->only(['show', 'store', 'update', 'destroy'])
             ->middleware([
-                'show'    => 'permission:reviews.view-own',
-                'store'   => 'permission:reviews.create-own',
-                'update'  => 'permission:reviews.update-own',
-                'destroy' => 'permission:reviews.delete-own',
+                'show'    => 'permission:reviews.view_own',
+                'store'   => 'permission:reviews.create_own',
+                'update'  => 'permission:reviews.update_own',
+                'destroy' => 'permission:reviews.delete_own',
             ]);
     });
 
-    // FCM Token (Notifications)
-   
-    Route::post('/fcm-token', [DeviceTokenController::class, 'store']);
-    Route::delete('/fcm-token', [DeviceTokenController::class, 'destroy']); 
+    // FCM Token
+    Route::post('/fcm-token', [DeviceTokenController::class, 'store'])
+        ->middleware('permission:notifications.manage_device_token');
+
+    Route::delete('/fcm-token', [DeviceTokenController::class, 'destroy'])
+        ->middleware('permission:notifications.manage_device_token');
 });

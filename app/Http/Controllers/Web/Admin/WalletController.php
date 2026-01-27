@@ -30,11 +30,10 @@ class WalletController extends Controller
         ]);
     }
 
-    public function show($id)
+    public function show(Customer $customer)
     {
-        $customer = Customer::findOrFail($id);
         $wallet = $this->walletService->getWalletBalance($customer);
-        $transactions = $this->walletService->getTransactions($id);
+        $transactions = $this->walletService->getTransactions($customer->id);
 
         return view('admin.apps.wallet.preview', [
             'catName'      => 'wallets',
@@ -49,9 +48,9 @@ class WalletController extends Controller
         ]);
     }
 
-    public function depositView($id)
+    public function depositView(Customer $customer)
     {
-        $customer = Customer::with('wallet')->findOrFail($id);
+        $customer->load('wallet');
 
         return view('admin.apps.wallet.deposit', [
             'catName'     => 'wallets',
@@ -64,9 +63,9 @@ class WalletController extends Controller
         ]);
     }
 
-    public function withdrawView($id)
+    public function withdrawView(Customer $customer)
     {
-        $customer = Customer::with('wallet')->findOrFail($id);
+        $customer->load('wallet');
 
         return view('admin.apps.wallet.withdraw', [
             'catName'     => 'wallets',

@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-use App\Events\UserRegistered; // Import the event
+use App\Events\UserRegistered;
 use App\Models\Customer;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
@@ -19,22 +19,22 @@ class AuthService
         return DB::transaction(function () use ($attrs) {
             $customerData = Arr::only($attrs, ['phone', 'password']);
             $customer = Customer::create($customerData);
-            $customer->profile()->create([
+            $profile = $customer->profile()->create([
                 'name' => $attrs['name'] ?? [],
                 'is_active' => true,
             ]);
+
             $userRole = Role::where('name', 'customer')->where('guard_name', 'customer')->first();
             if ($userRole) {
                 $customer->assignRole($userRole);
             }
             if (!empty($attrs['profile_image'])) {
-                store_media($customer, $attrs['profile_image'], 'profile_images', 'public');
+                store_media($profile, $attrs['profile_image'], 'profile-images', 'public');
             }
-            $customer->load('profile');
+            $customer->load(['profile', 'profile.media']);
 
             $customer->access_token = $customer->createToken('API_Token')->accessToken;
 
-            // Dispatch the UserRegistered event
             event(new UserRegistered($customer));
 
             return $customer;
@@ -49,7 +49,8 @@ class AuthService
                 'phone' => ['These credentials do not match our records.'],
             ]);
         }
-        $customer->load('profile','media');
+        $customer->load('profile', 'profile.media');
+
         $customer->access_token = $customer->createToken('API_Token')->accessToken;
         return $customer;
     }

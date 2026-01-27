@@ -21,14 +21,14 @@ class ReviewService
         return DB::transaction(function () use ($data, $customer) {
             $reviewable = $this->findReviewableModel($data['type'], $data['id']);
             $orderNumber = $data['order_number'] ?? null;
-            
+
             if (!$customer->can('review', [$reviewable, $orderNumber])) {
                 throw ValidationException::withMessages(['message' => __('messages.You are not authorized to review this item.')]);
             }
             if ($this->hasReviewed($customer, $reviewable)) {
                 throw ValidationException::withMessages(['message' => __('messages.You have already reviewed this item.')]);
             }
-            
+
             $review = $reviewable->reviews()->create([
                 'rating' => $data['rating'],
                 'comment' => $data['comment'] ?? null,
@@ -46,6 +46,7 @@ class ReviewService
         }
         return $review->load(['reviewable', 'customer'])->findOrFail($review->id);
     }
+
 
     public function updateReview($customer, $review, array $data)
     {

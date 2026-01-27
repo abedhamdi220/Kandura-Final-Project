@@ -1,0 +1,24 @@
+meta {
+  name: [DELETE] api/v1/shop/reviews/{review}
+  type: http
+  seq: 4
+}
+
+delete {
+  url: {{base_url}}/api/v1/shop/reviews/{review}
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{auth_token}}
+}
+
+settings {
+  encodeUrl: true
+}

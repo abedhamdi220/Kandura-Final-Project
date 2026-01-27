@@ -1,0 +1,35 @@
+meta {
+  name: [POST] api/v1/account/addresses
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/api/v1/account/addresses
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{auth_token}}
+}
+
+body:json {
+  {
+      "city_id": 1,
+      "street": "street sample value",
+      "house_number": "house_number sample value",
+      "latitude": 63,
+      "longitude": 34
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

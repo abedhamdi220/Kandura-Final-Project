@@ -3,7 +3,9 @@
 namespace App\Models;
 
 use App\Traits\HasDeviceTokens;
-use App\Traits\HasProfileSearch; 
+use App\Traits\HasProfileSearch;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Passport\HasApiTokens;
@@ -24,24 +26,17 @@ class Admin extends Authenticatable
         'is_super_admin' => 'boolean',
     ];
 
-    public function profile()
+    public function profile(): MorphOne
     {
-      
         return $this->morphOne(Profile::class, 'profileable');
     }
 
-    public function media()
+    public function scopeFilterAdmins(Builder $query, ?string $q = null): Builder
     {
-        return $this->morphOne(Media::class, "mediable");
-    }
-
-    
-    public function scopeFilterAdmins($query, ?string $q = null)
-    {
-        $query->where('is_super_admin', false)->with('profile');
+        $query->where('is_super_admin', false)->with('profile.media');
 
         if ($q) {
-            $query->search($q); 
+            $query->search($q);
         }
 
         return $query;

@@ -79,7 +79,9 @@
                                         <div class="d-flex align-items-center">
                                             <div class="usr-img-frame me-2 rounded-circle">
                                                 @php
-                                                    $avatarUrl = $customer->media?->getUrl() ?? Vite::asset('resources/images/profile-12.jpeg');
+                                                    // تصحيح: استخدام علاقة البروفايل للوصول للصورة
+                                                    // إذا كانت avatar_url تعيد صورة، نستخدمها، وإلا نستخدم الصورة الافتراضية من Vite
+                                                    $avatarUrl = $customer->profile?->avatar_url ?? Vite::asset('resources/images/profile-12.jpeg');
                                                 @endphp
                                                 <img alt="avatar" class="img-fluid rounded-circle" src="{{ $avatarUrl }}">
                                             </div>

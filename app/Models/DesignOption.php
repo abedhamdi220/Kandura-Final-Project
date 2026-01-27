@@ -5,7 +5,8 @@ namespace App\Models;
 use App\Enums\DesignOptionType;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Spatie\Translatable\HasTranslations; 
+use Illuminate\Database\Eloquent\Relations\MorphOne;
+use Spatie\Translatable\HasTranslations;
 
 class DesignOption extends Model
 {
@@ -14,7 +15,6 @@ class DesignOption extends Model
     protected $fillable = [
         'type',
         'name',
-        'image_path',
         'price_adjustment',
         'is_active',
     ];
@@ -27,6 +27,19 @@ class DesignOption extends Model
         'price_adjustment' => 'decimal:2',
     ];
 
+
+    public function media(): MorphOne
+    {
+        return $this->morphOne(Media::class, 'mediable');
+    }
+
+    public function getImageUrlAttribute()
+    {
+        if ($this->media) {
+            return $this->media->file_url;
+        }
+        return asset('assets/img/no-image.png');
+    }
 
     public function scopeFilterDesignOptions($query, $type, $search)
     {

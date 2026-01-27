@@ -6,20 +6,19 @@ meta {
 
 put {
   url: {{base_url}}/api/v1/shop/reviews/{review}
-  body: json
+  body: text
   auth: bearer
 }
 
 headers {
   Accept: application/json
-  Content-Type: application/json
 }
 
 auth:bearer {
   token: {{auth_token}}
 }
 
-body:json {
+body:text {
   {
       "rating": "rating sample value",
       "comment": "comment sample value"
