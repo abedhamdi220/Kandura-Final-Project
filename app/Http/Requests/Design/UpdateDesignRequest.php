@@ -37,8 +37,8 @@ class UpdateDesignRequest extends FormRequest
             'images.*' => ['image', 'mimes:jpeg,png,jpg,gif', 'max:5000'],
         ];
 
-        if(is_array($supported_locales)){
-             foreach ($supported_locales as $locale) {
+        if (is_array($supported_locales)) {
+            foreach ($supported_locales as $locale) {
                 $rules['name.' . $locale]        = ['sometimes', 'string', 'max:255'];
                 $rules['description.' . $locale] = ['sometimes', 'nullable', 'string', 'max:1000'];
             }

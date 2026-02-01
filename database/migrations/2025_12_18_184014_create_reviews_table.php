@@ -14,13 +14,11 @@ return new class extends Migration
         Schema::create('reviews', function (Blueprint $table) {
             $table->id();
             $table->foreignId('customer_id')->constrained('customers')->cascadeOnDelete();
-            $table->string('reviewable_type');
-            $table->unsignedBigInteger('reviewable_id');
+            $table->morphs('reviewable');
             $table->integer('rating');
-            $table->text('comment')->nullable();
+            $table->json('comment')->nullable();
             $table->softDeletes();
             $table->timestamps();
-            $table->index(['reviewable_type', 'reviewable_id']);
         });
     }
 

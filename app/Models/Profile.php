@@ -5,7 +5,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -22,14 +21,6 @@ class Profile extends Model
         'is_active',
         'profileable_id',
         'profileable_type',
-        'job_title',
-        'address',
-        'country_id',
-        'city_id',
-        'bio',
-        'linkedin_url',
-        'github_url',
-        'twitter_url'
     ];
 
     protected $casts = [
@@ -43,16 +34,6 @@ class Profile extends Model
         return $this->morphTo();
     }
 
-    public function country(): BelongsTo
-    {
-        return $this->belongsTo(Country::class);
-    }
-
-    public function city(): BelongsTo
-    {
-        return $this->belongsTo(City::class);
-    }
-
     public function media(): MorphOne
     {
         return $this->morphOne(Media::class, 'mediable');
@@ -64,11 +45,15 @@ class Profile extends Model
             get: function () {
                 if ($this->relationLoaded('media') && $this->media) {
                     return $this->media->file_url;
-                } elseif (!$this->relationLoaded('media') && $this->media()->exists()) {
-                     return $this->media->file_url;
                 }
-
-                return asset('assets/img/profile-placeholder.png');
+                elseif ($this->media()->exists()) {
+                    return $this->media->file_url;
+                }
+                $name = $this->attributes['name'] ?? 'User';
+                if (is_string($name) && is_array(json_decode($name, true))) {
+                     $name = json_decode($name, true)['en'] ?? 'User';
+                }
+                return "https://ui-avatars.com/api/?name=" . urlencode($name) . "&background=random";
             }
         );
     }

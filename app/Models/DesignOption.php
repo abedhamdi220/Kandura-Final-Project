@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Models;
-
+use Illuminate\Database\Eloquent\Builder;
 use App\Enums\DesignOptionType;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -41,12 +41,12 @@ class DesignOption extends Model
         return asset('assets/img/no-image.png');
     }
 
-    public function scopeFilterDesignOptions($query, $type, $search)
+  public function scopeFilter(Builder $query, array $filters)
     {
-        return $query->when($type, function ($q) use ($type) {
+        return $query->when($filters['type'] ?? null, function ($q, $type) {
             $q->where('type', $type);
         })
-        ->when($search, function ($q) use ($search) {
+        ->when($filters['search'] ?? null, function ($q, $search) {
             $q->where(function ($subQ) use ($search) {
                 $subQ->where('name->ar', 'like', "%{$search}%")
                      ->orWhere('name->en', 'like', "%{$search}%");

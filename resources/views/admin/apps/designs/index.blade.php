@@ -28,7 +28,7 @@
     <div class="row layout-top-spacing">
         <div class="col-12">
             <div class="widget-content widget-content-area br-6">
-                
+
                 {{-- Unified Filter Bar --}}
                 <form action="{{ route('admin.designs.index') }}" method="GET" class="mb-3" id="filterForm">
                     <div class="filter-bar">
@@ -66,10 +66,10 @@
 
                         {{-- Price Range (Simplified for Bar layout) --}}
                         <div class="filter-item" style="min-width: 140px;">
-                             <input type="number" name="min_price" class="form-control filter-input" placeholder="{{ __('menu.Min Price') }}" value="{{ request('min_price') }}">
+                             <input type="number" name="min_price" class="form-control filter-input" placeholder="{{ __('menu.min_price') }}" value="{{ request('min_price') }}">
                         </div>
                          <div class="filter-item" style="min-width: 140px;">
-                             <input type="number" name="max_price" class="form-control filter-input" placeholder="{{ __('menu.Max Price') }}" value="{{ request('max_price') }}">
+                             <input type="number" name="max_price" class="form-control filter-input" placeholder="{{ __('menu.max_price') }}" value="{{ request('max_price') }}">
                         </div>
 
 
@@ -110,9 +110,9 @@
                             <div class="card-body d-flex flex-column p-3">
                                 <div class="d-flex justify-content-between align-items-start mb-2">
                                     <h5 class="card-title text-truncate fw-bold mb-0" style="max-width: 70%;">{{ $design->name }}</h5>
-                                    <strong class="text-primary">{{ number_format($design->total_price ?? 0, 2) }} <small>{{ __('menu.SAR') }}</small></strong>
+                                    <strong class="text-primary">{{ number_format($design->total_price ?? 0, 2) }} <small>{{ __('menu.AED') }}</small></strong>
                                 </div>
-                                
+
                                 {{-- Rating Section Added Here --}}
                                 <div class="mb-2 d-flex align-items-center rating-stars">
                                     <div class="text-warning me-1">
@@ -130,11 +130,11 @@
                                 <p class="card-text text-muted small mb-3 flex-grow-1">
                                     {{ Str::limit($design->description ?? '', 80) }}
                                 </p>
-                                
+
                                 <div class="bg-light rounded p-2 mb-3 small">
                                     <div class="d-flex justify-content-between mb-1">
                                         <span class="text-muted"><i class="bi bi-person me-1"></i> {{ __('menu.Customer') }}</span>
-                                        <span class="fw-semibold">{{ optional($design->customer)->name ??  __('menu.Unknown')  }}</span>
+                                        <span class="fw-semibold">{{ optional($design->customer->profile)->name ??  __('menu.Unknown')  }}</span>
                                     </div>
                                     <div class="d-flex justify-content-between">
                                         <span class="text-muted"><i class="bi bi-aspect-ratio me-1"></i> {{ __('menu.Size') }}</span>

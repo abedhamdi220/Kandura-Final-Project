@@ -3,38 +3,68 @@
 return [
     /*
     |--------------------------------------------------------------------------
-    | سطور ترجمة الإشعارات
+    | Notification Language Lines (Arabic)
     |--------------------------------------------------------------------------
     */
 
+    // --- إشعارات العملاء (Customer) ---
     'order' => [
         'update_title' => 'تحديث حالة الطلب',
-        'update_body' => 'تم تغيير حالة طلبك رقم :order_number إلى :status.',
+        'update_body' => 'تم تحديث حالة طلبك رقم #:order_number إلى :status.',
     ],
 
     'wallet' => [
-        'deposit_title' => 'عملية إيداع ناجحة',
+        'deposit_title' => 'إيداع ناجح',
         'deposit_body' => 'تم إيداع مبلغ :amount في محفظتك بنجاح.',
-        'withdraw_title' => 'عملية سحب ناجحة',
+        'withdraw_title' => 'سحب ناجح',
         'withdraw_body' => 'تم سحب مبلغ :amount من محفظتك بنجاح.',
     ],
 
     'invoice' => [
-        'whatsapp_message' => "مرحباً :name،\nتم إصدار فاتورة طلبك رقم :order_number بإجمالي :total.\nيمكنك تحميلها من خلال الرابط التالي: :link",
+        'whatsapp_message' => "مرحباً :name،\nفاتورتك للطلب رقم #:order_number بإجمالي :total جاهزة.\nيمكنك تحميلها من هنا: :link",
     ],
 
-    // مفاتيح مستخدمة مباشرة داخل ملف notifications حسب الكود
-    'invoice_ready_title' => 'الفاتورة جاهزة للطلب رقم :order',
-    'invoice_ready_body' => 'تم إصدار الفاتورة الخاصة بطلبك وهي متاحة الآن للتحميل.',
+    'invoice_ready_title' => 'الفاتورة جاهزة للطلب #:order',
+    'invoice_ready_body' => 'تم إنشاء فاتورتك وهي جاهزة للتحميل الآن.',
 
     'review' => [
-        'new_title' => 'تم استلام تقييم جديد',
-        'new_body' => 'قام أحد المستخدمين بإضافة تقييم جديد: ":comment"',
+        'customer_title' => 'شكراً لتقييمك!',
+        'customer_body' => 'شكراً لك على تقييم المنتج بـ :rating نجوم.',
     ],
 
     'coupon' => [
-        'new_title' => 'تنبيه كوبون جديد!',
-        'body_fixed' => 'خبر سار! استخدم الكود :code للحصول على خصم بقيمة :amount.',
-        'body_percent' => 'خبر سار! استخدم الكود :code للحصول على خصم بنسبة :amount%.',
+        'new_title' => 'تنبيه: كوبون جديد!',
+        'body_fixed' => 'أخبار سارة! استخدم الكود :code للحصول على خصم بقيمة :amount.',
+        'body_percentage' => 'أخبار سارة! استخدم الكود :code للحصول على خصم بنسبة :amount%.',
+        'database_message' => 'كوبون جديد متاح: :code',
+    ],
+
+    'design' => [
+        'new_title' => 'تصميم جديد متاح!',
+        'new_body' => 'تفقد أحدث تصميماتنا: :name',
+    ],
+
+
+    // --- إشعارات المسؤول (Admin) ---
+    'admin' => [
+        // NewDesignAdminNotification
+        'New Design Created' => 'تم إنشاء تصميم جديد',
+        'Design :name created by :user' => 'تم رفع التصميم ":name" بواسطة :user',
+
+        // NewOrderAdminNotification
+        'New Order Received' => 'تم استلام طلب جديد',
+        'New Order #:id received.' => 'تم استلام طلب جديد رقم #:id.',
+        'With Coupon Used.' => 'مع استخدام كوبون خصم.',
+        'Order #:id - Total: :total' => 'الطلب #:id - الإجمالي: :total',
+
+        // NewUserRegisteredNotification
+        'New User Registered' => 'تسجيل مستخدم جديد',
+        'User :name has joined.' => 'المستخدم :name انضم إلى المنصة.',
+
+        // NewReviewNotification (Admin)
+        'New Review Submitted' => 'تم تقديم تقييم جديد',
+        'New Review Alert' => 'تنبيه تقييم جديد',
+        'A new :rating-star review was placed on :type #:id' => 'تم وضع تقييم :rating نجوم جديد على :type #:id',
+        'New :rating stars review on ID #:id. Check Dashboard.' => 'تقييم جديد :rating نجوم للمعرف #:id. تحقق من لوحة التحكم.',
     ],
 ];

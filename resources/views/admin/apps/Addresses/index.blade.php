@@ -20,21 +20,15 @@
         <div class="col-12">
             <div class="widget-content widget-content-area br-6">
 
-                {{-- Unified Filter Bar (Moved inside Widget) --}}
+                {{-- شريط الفلترة الموحد --}}
                 <form method="GET" action="{{ request()->url() }}" class="mb-3">
-                    <div class="filter-bar">
-                        <div class="filter-item input-with-icon">
-                            <span class="search-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <circle cx="11" cy="11" r="8"></circle>
-                                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                                </svg>
-                            </span>
-                            <input type="text" name="q" class="form-control filter-input" placeholder="{{ __('menu.Search Customers or Address...') }}" value="{{ request('q') }}">
+                    <div class="filter-bar d-flex gap-2 flex-wrap">
+                        <div class="flex-grow-1">
+                            <input type="text" name="q" class="form-control" placeholder="{{ __('menu.Search Customers or Address...') }}" value="{{ request('q') }}">
                         </div>
 
-                        <div class="filter-item">
-                            <select name="city" class="form-select filter-select" onchange="this.form.submit()">
+                        <div>
+                            <select name="city" class="form-select" onchange="this.form.submit()">
                                 <option value="">{{ __('menu.All Cities') }}</option>
                                 @foreach($cities as $city)
                                 <option value="{{ $city->id }}" {{ ($filters['city'] ?? '') == $city->id ? 'selected' : '' }}>
@@ -44,10 +38,8 @@
                             </select>
                         </div>
 
-                        <div class="d-flex gap-2">
-                            <button type="submit" class="btn btn-outline-primary filter-btn">{{ __('menu.Filter') }}</button>
-                            <a href="{{ request()->url() }}" class="btn btn-outline-secondary filter-btn">{{ __('menu.Reset') }}</a>
-                        </div>
+                        <button type="submit" class="btn btn-primary">{{ __('menu.Filter') }}</button>
+                        <a href="{{ request()->url() }}" class="btn btn-secondary">{{ __('menu.Reset') }}</a>
                     </div>
                 </form>
 
@@ -65,64 +57,47 @@
                         <tbody>
                             @forelse($addresses as $address)
                             @php
-                            $customer = $address->customer;
-                            $profile = $customer ? $customer->profile : null;
-                            $name = $profile->name ?? ($customer->name ?? 'Unknown');
-                            $imgSrc = ($profile && $profile->profile_image) ? asset('storage/' . $profile->profile_image) : Vite::asset('resources/images/profile-7.jpeg');
+                                $customer = $address->customer;
+                                $profile = $customer?->profile;
+                                // استخدام avatar_url المعرف في الموديل
+                                $imgSrc = $profile ? $profile->avatar_url : "[https://ui-avatars.com/api/?name=User](https://ui-avatars.com/api/?name=User)";
                             @endphp
-                            <tr data-aos="fade-up" class="fade-in">
+                            <tr>
                                 <td>
                                     <div class="d-flex align-items-center">
                                         <div class="usr-img-frame me-2">
-                                            <img src="{{ $imgSrc }}" alt="avatar" class="img-fluid rounded-circle" onerror="this.src='{{ Vite::asset('resources/images/profile-7.jpeg') }}'">
+                                            <img src="{{ $imgSrc }}" width="40" class="rounded-circle" alt="avatar">
                                         </div>
                                         <div class="d-flex flex-column">
-                                            <span class="fw-bold text-dark">{{ $name }}</span>
-                                            <span class="text-muted small">ID: #{{ $customer->id ?? '0' }}</span>
-                                            <span class="text-muted small">{{ $address->details ?? 'Customer' }}</span>
+                                            <span class="fw-bold">{{ $profile->name ?? 'N/A' }}</span>
+                                            <small class="text-muted">ID: #{{ $customer->id ?? '0' }}</small>
                                         </div>
                                     </div>
                                 </td>
+                                <td><span class="badge badge-light-info">{{ $address->city->name ?? 'N/A' }}</span></td>
                                 <td>
-                                    <span class="badge badge-light-info">{{ $address->city->name ?? 'N/A' }}</span>
-                                </td>
-                                <td>
-                                    <div style="max-width: 250px;" class="text-truncate text-dark" title="{{ $address->street }}">
-                                        {{ $address->street ?? 'No Street Info' }}
+                                    <div class="text-truncate" style="max-width: 200px;" title="{{ $address->street }}">
+                                        {{ $address->street }}
                                     </div>
-                                    <small class="text-muted d-block">{{ $address->details }}</small>
+                                    <small class="text-muted">{{ $address->details }}</small>
                                 </td>
-                                <td><span class="text-muted">{{ $customer->phone ?? 'N/A' }}</span></td>
+                                <td>{{ $customer->phone ?? 'N/A' }}</td>
                                 <td>
-                                    @if($address->is_default)
-                                    <span class="badge badge-light-success">
-                                        <i class="ph ph-check-circle me-1"></i> {{ __('menu.Default') }}
+                                    <span class="badge {{ $address->is_default ? 'badge-light-success' : 'badge-light-secondary' }}">
+                                        {{ $address->is_default ? __('menu.Default') : __('menu.secondary') }}
                                     </span>
-                                    @else
-                                    <span class="badge badge-light-secondary text-muted">
-                                        {{ __('menu.secondary') }}
-                                    </span>
-                                    @endif
                                 </td>
                             </tr>
                             @empty
-                            <tr>
-                                <td colspan="5" class="text-center py-4">
-                                    <span class="text-muted">{{ __('menu.No addresses found.') }}</span>
-                                </td>
-                            </tr>
+                            <tr><td colspan="5" class="text-center">{{ __('menu.No addresses found.') }}</td></tr>
                             @endforelse
                         </tbody>
                     </table>
                 </div>
 
-                <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2 px-3 pb-3">
-                    <div class="small text-muted">
-                        {{ __('menu.showing details') }}
-                    </div>
-                    <div>
-                        {{ $addresses->appends(request()->query())->links('pagination::bootstrap-5') }}
-                    </div>
+                {{-- الترقيم --}}
+                <div class="p-3">
+                    {{ $addresses->appends(request()->query())->links() }}
                 </div>
             </div>
         </div>

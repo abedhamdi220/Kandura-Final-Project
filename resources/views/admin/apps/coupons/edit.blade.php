@@ -13,7 +13,7 @@
             <form action="{{ route('admin.coupons.update', $coupon->id) }}" method="POST">
                 @csrf
                 @method('PUT')
-                
+
                 <div class="row">
                     <div class="col-xl-9">
                         <div class="invoice-content">
@@ -73,7 +73,7 @@
                             <div class="invoice-action-currency mb-4">
                                 <div class="form-group mb-0">
                                     <label class="form-label">{{ __('menu.expiry_date') }}</label>
-                                    <input id="expires_at" name="expires_at" class="form-control flatpickr flatpickr-input active" type="text" value="{{ old({{ __('menu.expiry_date') }}, $coupon->expires_at) }}">
+                                    <input id="expires_at" name="expires_at" class="form-control flatpickr flatpickr-input active" type="text" value="{{ old(__('menu.expiry_date'), $coupon->expires_at) }}">
                                     @error('expires_at') <div class="text-danger mt-1">{{ $message }}</div> @enderror
                                 </div>
                             </div>

@@ -3,12 +3,11 @@
 namespace App\Http\Controllers\Web\Admin;
 
 use App\Http\Controllers\Controller;
-
 use App\Http\Requests\Administration\UpdatePermissionsRequest;
 use App\Models\Customer;
 use Illuminate\Http\Request;
 use Spatie\Permission\Models\Permission;
-
+use Spatie\Permission\Models\Role;
 
 class CustomerManagementController extends Controller
 {
@@ -16,7 +15,7 @@ class CustomerManagementController extends Controller
   {
     $perPage = $request->integer('perPage', 10);
     $q = $request->get('q');
-    
+
     $customers = Customer::filterCustomers($q)->paginate($perPage);
 
     return view('admin.apps.customers.index', [
@@ -29,28 +28,45 @@ class CustomerManagementController extends Controller
     ]);
   }
 
-  public function editPermissions(Customer $customer)
-  {
-    $permissions = Permission::where('guard_name', 'customer')->get();
-    $customerPermissions = $customer->permissions->pluck('name')->toArray();
+  /**
+   * واجهة تعديل صلاحيات العميل وأدواره
+   */
+   public function editPermissions(Customer $customer)
+    {
+        // 1. جلب صلاحيات العميل فقط
+        $permissions = Permission::where('guard_name', 'customer')->orderBy('name')->get();
 
-    return view('admin.apps.customers.permissions', [
-      'catName'             => 'customers',
-      'title'               => 'customer managment',
-      'customer'            => $customer,
-      'permissions'         => $permissions,
-      'customerPermissions' => $customerPermissions,
-      "breadcrumbs"         => ["User", "Profile"],
-      'scrollspy'           => 0,
-      'simplePage'          => 0
-    ]);
-  }
+        // 2. جلب أدوار العميل فقط
+        $roles = Role::where('guard_name', 'customer')->with('permissions')->get();
 
-  public function updatePermissions(UpdatePermissionsRequest $request, Customer $customer)
-  {
-    $customer->syncPermissions($request->permissions ?? []);
+        // 3. عرض View العملاء
+        return view('admin.apps.customers.permissions', [
+            'customer'            => $customer,
+            'permissions'         => $permissions,
+            'roles'               => $roles,
 
-    return redirect()->route('admin.customers.index')
-      ->with('success', __('messages.customer_permissions_updated'));
-  }
+            // بيانات الصلاحيات الحالية
+            'currentPermissions'  => $customer->permissions->pluck('name')->toArray(),
+            'currentRoles'        => $customer->roles->pluck('name')->toArray(),
+
+            'catName'             => 'customers',
+            'title'               => 'Customer Permissions',
+            'breadcrumbs'         => ["Customers", "Permissions"],
+            'scrollspy'           => 0,
+            'simplePage'          => 0
+        ]);
+    }
+
+    /**
+     * حفظ صلاحيات العميل
+     */
+    public function updatePermissions(UpdatePermissionsRequest $request, Customer $customer)
+    {
+        // تحديث الأدوار والصلاحيات الخاصة بالعميل
+        $customer->syncRoles($request->roles ?? []);
+        $customer->syncPermissions($request->permissions ?? []);
+
+        return redirect()->route('admin.customers.index')
+            ->with('success', __('messages.customer_permissions_updated'));
+    }
 }

@@ -24,11 +24,11 @@ class NewCouponNotification extends Notification implements ShouldQueue
     public function toFcm(object $notifiable): array
     {
         $title = __('notifications.coupon.new_title');
-        
+
         if ($this->coupon->type === 'fixed') {
             $body = __('notifications.coupon.body_fixed', ['code' => $this->coupon->code, 'amount' => $this->coupon->value]);
         } else {
-            $body = __('notifications.coupon.body_percent', ['code' => $this->coupon->code, 'amount' => $this->coupon->value]);
+            $body = __('notifications.coupon.body_percentage', ['code' => $this->coupon->code, 'amount' => $this->coupon->value]);
         }
 
         return [
@@ -40,9 +40,10 @@ class NewCouponNotification extends Notification implements ShouldQueue
 
     public function toDatabase(object $notifiable): array
     {
+        // تم تعديل المفتاح هنا ليطابق ملف الترجمة الجديد
         return [
             'coupon_id' => $this->coupon->id,
-            'message'   => __('messages.New Coupon Available: :code', ['code' => $this->coupon->code]),
+            'message'   => __('notifications.coupon.database_message', ['code' => $this->coupon->code]),
             'url'       => url('/coupons'),
             'created_at' => now(),
         ];

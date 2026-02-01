@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Order extends Model
 {
     use HasFactory, SoftDeletes;
-
+    public $translatable = ['note'];
     protected $fillable = [
         'customer_id',
         'address_id',
@@ -53,14 +53,21 @@ class Order extends Model
     {
         return $this->morphOne(Review::class, 'reviewable');
     }
-
+    public function invoice()
+    {
+        return $this->hasOne(Invoice::class);
+    }
+    public function address()
+    {
+        return $this->belongsTo(Address::class);
+    }
     public function scopeFilter(Builder $query, array $filters): Builder
     {
         $query->when($filters['search'] ?? null, function ($q, $search) {
             $q->where(function ($subQ) use ($search) {
                 if (is_numeric($search)) {
-                   $subQ->where('order_number', 'like', "%{$search}%")
-                     ->orWhere('id', $search);
+                    $subQ->where('order_number', 'like', "%{$search}%")
+                        ->orWhere('id', $search);
                 }
 
                 $subQ->orWhereHas('customer', function ($c) use ($search) {

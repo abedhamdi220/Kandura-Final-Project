@@ -31,8 +31,8 @@ class DesignController extends Controller
                 'designs' => $designs,
                 'sizes' => $sizes,
                 'designOptions' => $designOptions,
-                'title' => 'Ecommerce Shop',
-                "breadcrumbs" => ["Apps", "Ecommerce", "Shop"],
+                'title' => 'Design List',
+                "breadcrumbs" => ["Apps", "Design", "List"],
                 'scrollspy' => 0,
                 'simplePage' => 0
             ]
@@ -50,8 +50,8 @@ class DesignController extends Controller
             'currentDesignId' => $design->id,
             'catName' => 'designs',
             'submenu' => 'designs',
-            'title' => 'Ecommerce Product Details',
-            "breadcrumbs" => ["Apps", "Ecommerce", "Product"],
+            'title' => 'Design  Details',
+            "breadcrumbs" => ["Apps", "Design", "Show"],
             'scrollspy' => 0,
             'simplePage' => 0
         ]);

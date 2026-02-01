@@ -11,9 +11,6 @@ class InvoiceResource extends JsonResource
     public function toArray(Request $request): array
     {
         $order = $this->order;
-
-        // تعديل: استخدام الرابط الموقع (Signed URL) بدلاً من الـ MD5 اليدوي
-        // لضمان الأمان وتوحيد المنطق مع الإشعارات
         $downloadUrl = URL::signedRoute('invoice.download.public', [
             'order' => $order->id
         ]);
@@ -23,7 +20,7 @@ class InvoiceResource extends JsonResource
             'invoice_number' => $this->invoice_number,
             'status' => $this->status,
             'total_amount' => (float) $this->total_amount,
-            'currency' => 'SAR',
+            'currency' => 'AED',
             'issued_date' => $this->issued_at->format('Y-m-d h:i A'),
 
             'order_ref' => $order->order_number,

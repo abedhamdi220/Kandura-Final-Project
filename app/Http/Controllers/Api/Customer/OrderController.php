@@ -12,21 +12,18 @@ use App\Models\Order;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Facades\Auth;
 
-
 class OrderController extends Controller
 {
-     use AuthorizesRequests;
+    use AuthorizesRequests;
+
     public function __construct(protected OrderService $orderService) {}
 
     public function index(FilterOrderRequest $request)
     {
         $filters = $request->validated();
         $filters['customer_id'] = Auth::guard('customer')->id();
-
-        $perPage = $filters['per_page'] ?? 10;
-
         try {
-            $orders = $this->orderService->filterOrders($filters, $perPage);
+            $orders = $this->orderService->list($filters);
             return api_paginate(OrderResource::collection($orders), __('messages.orders_retrieved'));
         } catch (\Exception $e) {
             return api_error($e->getMessage());
@@ -39,17 +36,16 @@ class OrderController extends Controller
         try {
             $result = $this->orderService->handleOrderCreation($request->validated(), $customer);
 
-            if (is_array($result) && isset($result['order'])) {
-                $order = $result['order'];
-                $paymentInfo = $result;
-                unset($paymentInfo['order']);
+            $order = $result['order'];
+            $paymentInfo = $result['payment'] ?? [];
 
-                return api_success([
-                    'order' => new OrderResource($order),
-                    'payment' => $paymentInfo
-                ], __('messages.order_created'), 201);
-            }
-            return api_success(new OrderResource($result), __('messages.order_created'), 201);
+            $response = [
+                'order' => new OrderResource($order),
+                'payment_meta' => $paymentInfo
+            ];
+
+            return api_success($response, __('messages.order_created'), 201);
+
         } catch (\Exception $e) {
             return api_error($e->getMessage());
         }
@@ -69,6 +65,8 @@ class OrderController extends Controller
 
     public function update(UpdateOrderRequest $request, Order $order)
     {
+        $this->authorize('update', $order);
+
         try {
             $updatedOrder = $this->orderService->updateOrder($order, $request->validated());
             return api_success(new OrderResource($updatedOrder), __('messages.order_updated'), 201);

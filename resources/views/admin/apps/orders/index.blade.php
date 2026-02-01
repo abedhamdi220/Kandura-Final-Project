@@ -36,7 +36,7 @@
 
                         <div class="filter-item">
                             <select name="status" class="form-select filter-select" onchange="this.form.submit()">
-                                <option value="">{{ __('menu.All Statuses') }}</option>
+                                <option value="">{{ __('menu.All Status') }}</option>
                                 @foreach($statuses as $status)
                                 <option value="{{ $status }}" {{ request('status') == $status ? 'selected' : '' }}>
                                     {{ $status }}
@@ -130,7 +130,7 @@
 
                 <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2 px-3 pb-3">
                     <div class="small text-muted">
-                        {{ __('menu.Showing results') }}
+                        {{ __('menu.showing_results') }}
                     </div>
                     <div>
                         {{ $orders->appends(request()->query())->links('pagination::bootstrap-5') }}

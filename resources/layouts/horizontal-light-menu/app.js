@@ -96,7 +96,7 @@ var App = function() {
                                     if (submenuExpandedToggleEle) {
                                         submenuExpandedToggleEle.setAttribute('aria-expanded', 'false');
                                     }
-                                    
+
                                 });
                             }
                         }
@@ -110,7 +110,7 @@ var App = function() {
                                     document.querySelector('li.menu.active').querySelector('.collapse.submenu.recent-submenu').classList.add('show');
                                     document.querySelector('.collapse.submenu.recent-submenu').parentNode.querySelector('.dropdown-toggle').setAttribute('aria-expanded', 'true');
                                 }
-                                
+
                             } else if (e === 'mouseleave') {
                                 let getMenuList = document.querySelectorAll('li.menu');
                                 getMenuList.forEach(element => {
@@ -127,12 +127,12 @@ var App = function() {
                                     if (submenuExpandedToggleEle) {
                                         submenuExpandedToggleEle.setAttribute('aria-expanded', 'false');
                                     }
-                                    
+
                                 });
                             }
                         }
                     }
-                    
+
                 });
             });
         },
@@ -147,24 +147,24 @@ var App = function() {
                 // hide overlay
                 Dom.class.overlay.classList.remove('show');
                 Dom.main.classList.remove('sidebar-noneoverflow');
-            });            
+            });
         },
         search: function() {
 
             if (Dom.class.search) {
-                
+
                 Dom.class.search.addEventListener('click', function(event) {
                     this.classList.add('show-search');
                     Dom.class.searchOverlay.classList.add('show');
                     document.querySelector('body').classList.add('search-active');
                 });
-                
+
                 Dom.class.searchOverlay.addEventListener('click', function(event) {
                     this.classList.remove('show');
                     Dom.class.search.classList.remove('show-search');
                     document.querySelector('body').classList.remove('search-active');
                 });
-                
+
                 document.querySelector('.search-close').addEventListener('click', function(event) {
                     event.stopPropagation();
                     Dom.class.searchOverlay.classList.remove('show');
@@ -179,9 +179,9 @@ var App = function() {
 
             var togglethemeEl = document.querySelector('.theme-toggle');
             var getBodyEl = document.body;
-            
+
             togglethemeEl.addEventListener('click', function() {
-                
+
                 var getLocalStorage = sessionStorage.getItem("theme");
                 var parseObj = JSON.parse(getLocalStorage);
 
@@ -194,7 +194,7 @@ var App = function() {
                     var newObject = { ...parseObj, settings: { layout: newParseObject }}
 
                     sessionStorage.setItem("theme", JSON.stringify(newObject))
-                    
+
                     var getUpdatedLocalObject = sessionStorage.getItem("theme");
                     var getUpdatedParseObject = JSON.parse(getUpdatedLocalObject);
 
@@ -207,7 +207,7 @@ var App = function() {
                             document.querySelector('.navbar-logo').setAttribute('src', getUpdatedParseObject.settings.layout.logo.lightLogo)
                         }
                     }
-                    
+
                 } else {
 
                     var getObjectSettings = parseObj.settings.layout;
@@ -217,7 +217,7 @@ var App = function() {
                     var newObject = { ...parseObj, settings: { layout: newParseObject }}
 
                     sessionStorage.setItem("theme", JSON.stringify(newObject))
-                    
+
                     var getUpdatedLocalObject = sessionStorage.getItem("theme");
                     var getUpdatedParseObject = JSON.parse(getUpdatedLocalObject);
 
@@ -231,14 +231,14 @@ var App = function() {
                         } else {
                             document.querySelector('.navbar-logo').setAttribute('src', getUpdatedParseObject.settings.layout.logo.darkLogo)
                         }
-                        
+
                     }
-                    
+
                 }
-                
+
                 // sessionStorage.clear()
             })
-            
+
         }
     }
 
@@ -246,7 +246,7 @@ var App = function() {
         mainCatActivateScroll: function() {
 
             if (document.querySelector('.menu-categories')) {
-            
+
                 const ps = new PerfectScrollbar('.menu-categories', {
                     wheelSpeed:.5,
                     swipeEasing:!0,
@@ -266,7 +266,7 @@ var App = function() {
                     maxScrollbarLength:300
                 });
             }
-            
+
         },
         preventScrollBody: function() {
             var nonScrollableElement = document.querySelectorAll('#sidebar, .user-profile-dropdown .dropdown-menu, .notification-dropdown .dropdown-menu,  .language-dropdown .dropdown-menu')
@@ -275,16 +275,16 @@ var App = function() {
                 e = e || window.event;
                 if (e.preventDefault)
                     e.preventDefault();
-                e.returnValue = false;  
+                e.returnValue = false;
 
-                nonScrollableElement.scrollTop -= e. wheelDeltaY; 
+                nonScrollableElement.scrollTop -= e. wheelDeltaY;
             }
 
             nonScrollableElement.forEach(preventScroll => {
 
                 preventScroll.addEventListener('mousewheel', preventScrolling);
                 preventScroll.addEventListener('DOMMouseScroll', preventScrolling);
-                
+
             });
         },
         searchKeyBind: function() {
@@ -296,9 +296,9 @@ var App = function() {
                     Dom.class.searchOverlay.classList.add('show');
                     Dom.class.searchForm.focus();
                     return false;
-                });                
+                });
             }
-            
+
         },
         bsTooltip: function() {
             var bsTooltip = document.querySelectorAll('.bs-tooltip')
@@ -319,15 +319,15 @@ var App = function() {
         },
         MaterialRippleEffect: function() {
             let getAllBtn = document.querySelectorAll('button.btn, a.btn');
-            
+
             getAllBtn.forEach(btn => {
-    
+
                 if (!btn.classList.contains('_no--effects')) {
                     btn.classList.add('_effect--ripple');
                 }
-                
+
             });
-    
+
             if (document.querySelector('._effect--ripple')) {
                 Waves.attach('._effect--ripple', 'waves-light');
                 Waves.init();
@@ -347,7 +347,7 @@ var App = function() {
         EnableMenuDropdownOnHover: function() {
 
             // Main Menu
-            
+
             let GET_SIDEBAR_MENU_ITEMS = document.querySelectorAll('.menu');
 
             GET_SIDEBAR_MENU_ITEMS.forEach(menuItems => {
@@ -362,7 +362,7 @@ var App = function() {
                         let myDropdown = new bootstrap.Dropdown(GET_CURRENT_SIDEBAR_ANCHORS)
                         myDropdown.show();
                     }
-                    
+
 
                 })
 
@@ -376,7 +376,7 @@ var App = function() {
                     if (GET_CURRENT_SIDEBAR_ANCHORS != null) {
 
                         // let getNextEl = GET_CURRENT_SIDEBAR_ANCHORS.nextElementSibling;
-                        
+
                         // GET_CURRENT_SIDEBAR_ANCHORS.forEach(sidebarAnchors => {
                             let myDropdown = new bootstrap.Dropdown(GET_CURRENT_SIDEBAR_ANCHORS)
                             // console.log(sidebarAnchors)
@@ -384,14 +384,14 @@ var App = function() {
                             // if (_core_Menu_ === 'horizontal') {
                                 myDropdown.hide();
                             // }
-                            
+
                         // });
 
                     }
-                    
+
 
                 })
-                
+
 
             });
 
@@ -410,12 +410,12 @@ var App = function() {
                     let GET_CURRENT_SIDEBAR_SUBMENU_ANCHORS = this.querySelector('[data-bs-toggle="dropdown"]');
 
                     // console.log(GET_CURRENT_SIDEBAR_SUBMENU_ANCHORS)
-                    
+
                     // console.log(GET_CURRENT_SIDEBAR_SUBMENU_ANCHORS)
                     if (GET_CURRENT_SIDEBAR_SUBMENU_ANCHORS != null) {
 
                         // let getNextEl = GET_CURRENT_SIDEBAR_SUBMENU_ANCHORS.nextElementSibling;
-                        
+
                         // GET_CURRENT_SIDEBAR_SUBMENU_ANCHORS.forEach(sidebarAnchors => {
                             let myDropdown = new bootstrap.Dropdown(GET_CURRENT_SIDEBAR_SUBMENU_ANCHORS)
                             // console.log(sidebarAnchors)
@@ -423,11 +423,11 @@ var App = function() {
                             // if (_core_Menu_ === 'horizontal') {
                                 myDropdown.show();
                             // }
-                            
+
                         // });
 
                     }
-                    
+
 
                 })
 
@@ -441,7 +441,7 @@ var App = function() {
                     if (GET_CURRENT_SIDEBAR_SUBMENU_ANCHORS != null) {
 
                         // let getNextEl = GET_CURRENT_SIDEBAR_SUBMENU_ANCHORS.nextElementSibling;
-                        
+
                         // GET_CURRENT_SIDEBAR_SUBMENU_ANCHORS.forEach(sidebarAnchors => {
                             let myDropdown = new bootstrap.Dropdown(GET_CURRENT_SIDEBAR_SUBMENU_ANCHORS)
                             // console.log(sidebarAnchors)
@@ -449,20 +449,20 @@ var App = function() {
                             // if (_core_Menu_ === 'horizontal') {
                                 myDropdown.hide();
                             // }
-                            
+
                         // });
 
                     }
 
 
                 })
-                
+
 
             });
-            
+
         },
         ChangeToCollapsible: function() {
-            
+
             // Main Menu
 
             let GET_SIDEBAR_MENU_ITEMS = document.querySelectorAll('.menu');
@@ -477,18 +477,18 @@ var App = function() {
                     // console.log(GET_CURRENT_SIDEBAR_ANCHORS)
                     if (GET_CURRENT_SIDEBAR_ANCHORS != null) {
 
-                        
+
                         // GET_CURRENT_SIDEBAR_ANCHORS.
                         // console.log('k989899')
                         // console.log(GET_CURRENT_SIDEBAR_ANCHORS)
-                        
+
                         if (GET_CURRENT_SIDEBAR_ANCHORS.hasAttribute('data-bs-toggle')) {
                             let GET_NEXT_EL = GET_CURRENT_SIDEBAR_ANCHORS.nextElementSibling;
                             // GET_CURRENT_SIDEBAR_ANCHORS.
                             // var myDropdown = new bootstrap.dispose(GET_CURRENT_SIDEBAR_ANCHORS);
                             // myDropdown.dispose();
                             GET_CURRENT_SIDEBAR_ANCHORS.setAttribute('data-bs-toggle', 'collapse');
-                            
+
                             // console.log('5299*')
                             // console.log(GET_NEXT_EL)
 
@@ -499,7 +499,7 @@ var App = function() {
                         }
 
                     }
-                    
+
 
             });
 
@@ -518,18 +518,18 @@ var App = function() {
                     // console.log(GET_CURRENT_SIDEBAR_ANCHORS)
                     if (GET_CURRENT_SIDEBAR_ANCHORS != null) {
 
-                        
+
                         // GET_CURRENT_SIDEBAR_ANCHORS.
                         // console.log('k989899')
                         // console.log(GET_CURRENT_SIDEBAR_ANCHORS)
-                        
+
                         if (GET_CURRENT_SIDEBAR_ANCHORS.hasAttribute('data-bs-toggle')) {
                             let GET_NEXT_EL = GET_CURRENT_SIDEBAR_ANCHORS.nextElementSibling;
                             // GET_CURRENT_SIDEBAR_ANCHORS.
                             // var myDropdown = new bootstrap.dispose(GET_CURRENT_SIDEBAR_ANCHORS);
                             // myDropdown.dispose();
                             GET_CURRENT_SIDEBAR_ANCHORS.setAttribute('data-bs-toggle', 'collapse');
-                            
+
                             // console.log('5299*')
                             // console.log(GET_NEXT_EL)
 
@@ -540,17 +540,17 @@ var App = function() {
                         }
 
                     }
-                    
+
 
                 // })
-                
+
 
             });
         },
         ChangeToDropdown: function() {
 
             // Main Menu
-            
+
             let GET_SIDEBAR_MENU_ITEMS = document.querySelectorAll('.menu');
 
             GET_SIDEBAR_MENU_ITEMS.forEach(menuItems => {
@@ -563,15 +563,15 @@ var App = function() {
                     // console.log(GET_CURRENT_SIDEBAR_ANCHORS)
                     if (GET_CURRENT_SIDEBAR_ANCHORS != null) {
 
-                        
+
                         // GET_CURRENT_SIDEBAR_ANCHORS.
                         // console.log('k989899')
                         // console.log(GET_CURRENT_SIDEBAR_ANCHORS)
-                        
+
                         if (GET_CURRENT_SIDEBAR_ANCHORS.hasAttribute('data-bs-toggle')) {
                             let GET_NEXT_EL = GET_CURRENT_SIDEBAR_ANCHORS.nextElementSibling;
                             GET_CURRENT_SIDEBAR_ANCHORS.setAttribute('data-bs-toggle', 'dropdown');
-                            
+
                             // console.log('5299*')
                             // console.log(GET_NEXT_EL)
 
@@ -580,7 +580,7 @@ var App = function() {
                         }
 
                     }
-                    
+
 
                 // })
 
@@ -601,15 +601,15 @@ var App = function() {
                     // console.log(GET_CURRENT_SIDEBAR_ANCHORS)
                     if (GET_CURRENT_SIDEBAR_ANCHORS != null) {
 
-                        
+
                         // GET_CURRENT_SIDEBAR_ANCHORS.
                         // console.log('k989899')
                         // console.log(GET_CURRENT_SIDEBAR_ANCHORS)
-                        
+
                         if (GET_CURRENT_SIDEBAR_ANCHORS.hasAttribute('data-bs-toggle')) {
                             let GET_NEXT_EL = GET_CURRENT_SIDEBAR_ANCHORS.nextElementSibling;
                             GET_CURRENT_SIDEBAR_ANCHORS.setAttribute('data-bs-toggle', 'dropdown');
-                            
+
                             // console.log('5299*')
                             // console.log(GET_NEXT_EL)
 
@@ -618,7 +618,7 @@ var App = function() {
                         }
 
                     }
-                    
+
 
                 // })
 
@@ -636,7 +636,7 @@ var App = function() {
                     var dropMenu = menu.querySelector('.dropdown-menu');
 
                     var subSubmenu = menu.querySelectorAll('.dropdown-menu.sub-submenu')
-                    
+
                     dropMenu.classList.add('scale-up-top-left')
 
                     subSubmenu.forEach(subMenu => {
@@ -646,7 +646,7 @@ var App = function() {
             });
 
 
-            
+
         }
     }
 
@@ -682,7 +682,7 @@ var App = function() {
                 inBuiltfunctionality.ChangeToDropdown();
             }
         },
-        
+
         onResize: function() {
             window.addEventListener('resize', function(event) {
                 event.preventDefault();
@@ -693,7 +693,7 @@ var App = function() {
                 }
             });
         }
-        
+
     }
 
     function sidebarFunctionality() {
@@ -758,7 +758,7 @@ var App = function() {
             toggleFunction.overlay();
             toggleFunction.search();
             toggleFunction.themeToggle(Layout);
-            
+
             /*
                 Desktop Resoltion fn
             */
@@ -788,7 +788,7 @@ var App = function() {
             inBuiltfunctionality.EnableNavBarPopper();
             inBuiltfunctionality.EnableMenuDropdownOnHover();
             inBuiltfunctionality.AddAnimationClass();
-            
+
         }
     }
 

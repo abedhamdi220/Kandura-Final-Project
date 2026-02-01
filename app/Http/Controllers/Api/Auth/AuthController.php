@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Access\Api\LoginRequest;
 use App\Http\Requests\Access\Api\RegisterRequest;
+use App\Http\Resources\ProfileResource;
 use App\Services\AuthService;
 use Illuminate\Validation\ValidationException;
 
@@ -20,7 +21,7 @@ class AuthController extends Controller
         }
         try {
             $customer = $this->Service->register($attr);
-            return api_success($customer, 'User registered successfully', 201);
+            return api_success(new ProfileResource($customer), 'User registered successfully', 201);
         } catch (\Exception $e) {
             return api_error($e->getMessage(), 400);
         }
@@ -30,7 +31,7 @@ class AuthController extends Controller
         $attr = $request->validated();
         try {
             $customer = $this->Service->login($attr);
-            return api_success($customer, 'User logged in successfully');
+            return api_success(new ProfileResource($customer), 'User logged in successfully');
         } catch (ValidationException $ve) {
             return api_validation_error($ve->errors(), 'Invalid credentials');
         } catch (\Exception $e) {

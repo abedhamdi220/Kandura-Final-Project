@@ -30,12 +30,12 @@
                             <span class="search-icon">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                             </span>
-                       
+
                             <input type="search" name="q" class="form-control filter-input" value="{{ request('q') }}" placeholder="{{ __('menu.Search') }} (ID, Name, Phone...)">
                         </div>
 
                         <div class="filter-item" style="flex:0 0 120px;">
-        
+
                             <select name="perPage" id="perPageSelect" class="form-select filter-select">
                                 @foreach([7, 10, 20, 50, 100] as $n)
                                     <option value="{{ $n }}" {{ (int)request('perPage', 10) === $n ? 'selected' : '' }}>
@@ -46,7 +46,7 @@
                         </div>
 
                         <div style="display:flex;gap:.5rem;">
-                      
+
                             <button class="btn btn-outline-primary filter-btn" type="submit">{{ __('menu.Filter') }}</button>
                             <a href="{{ route('admin.customers.index') }}" class="btn btn-outline-secondary filter-btn" title="{{ __('menu.Reset') }}">
                                 {{ __('menu.Reset') }}
@@ -79,9 +79,7 @@
                                         <div class="d-flex align-items-center">
                                             <div class="usr-img-frame me-2 rounded-circle">
                                                 @php
-                                                    // تصحيح: استخدام علاقة البروفايل للوصول للصورة
-                                                    // إذا كانت avatar_url تعيد صورة، نستخدمها، وإلا نستخدم الصورة الافتراضية من Vite
-                                                    $avatarUrl = $customer->profile?->avatar_url ?? Vite::asset('resources/images/profile-12.jpeg');
+                                                    $avatarUrl = $customer->media?->getUrl() ?? Vite::asset('resources/images/profile-12.jpeg');
                                                 @endphp
                                                 <img alt="avatar" class="img-fluid rounded-circle" src="{{ $avatarUrl }}">
                                             </div>
@@ -119,8 +117,8 @@
                                     <td>
                                         <span class="text-muted">{{ optional($customer->created_at)->format('d M, Y') }}</span>
                                     </td>
-                                    
-                                
+
+
                                     <td class="text-center">
                                         <div class="dropdown">
                                             <a class="dropdown-toggle" href="#" role="button" id="dropdownMenuLink{{ $customer->id }}" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="true">

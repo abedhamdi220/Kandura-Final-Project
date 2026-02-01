@@ -159,7 +159,7 @@
                                             {{ number_format($txn->amount, 2) }}</span></h5>
                                 </div>
                                 <p>{{ $txn->created_at->format('d M, H:i') }} -
-                                    {{ $txn->wallet->customer->profile->name ?? __('menu.user') }}</p>
+                                    {{ $txn->wallet->customer->profile->name ?? __('menu.customer') }}</p>
                             </div>
                         </div>
                         @empty
@@ -315,7 +315,7 @@
             , tooltip: {
                 y: {
                     formatter: function(val) {
-                        return val + " " + "{{ __('menu.user') }}"
+                        return val + " " + "{{ __('menu.customer') }}"
                     }
                 }
             }

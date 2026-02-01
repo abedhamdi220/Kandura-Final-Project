@@ -22,10 +22,11 @@ class NewDesignNotification extends Notification implements ShouldQueue
 
     public function toDatabase(object $notifiable): array
     {
+        // تم التحديث لاستخدام مفاتيح الترجمة من ملف notifications.php
         return [
             'design_id'  => $this->design->id,
-            'title'      => __('notifications.New Design Available!'),
-            'message'    => __('notifications.Check out our latest design: :name', ['name' => $this->design->name ?? __('New Design')]),
+            'title'      => __('notifications.design.new_title'),
+            'message'    => __('notifications.design.new_body', ['name' => $this->design->name ?? __('تصميم جديد')]),
             'url'        => url('/designs/' . $this->design->id),
             'created_at' => now(),
         ];

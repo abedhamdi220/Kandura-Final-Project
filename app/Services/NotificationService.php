@@ -6,16 +6,28 @@ use Illuminate\Support\Facades\Auth;
 
 class NotificationService
 {
-    public function getAdminNotifications($perPage = 10)
+    protected function getUser()
     {
-        return Auth::guard('admin')->user()
-            ->notifications()
-            ->paginate($perPage);
+        return Auth::guard('admin')->user();
+    }
+
+    public function getAdminNotifications($perPage = 15, $search = null)
+    {
+        $query = $this->getUser()->notifications();
+        if ($search) {
+            $query->where(function($q) use ($search) {
+                $q->where('data->title', 'LIKE', "%{$search}%")
+                  ->orWhere('data->message', 'LIKE', "%{$search}%");
+            });
+        }
+
+        // استخدام withQueryString للحفاظ على فلاتر البحث عند التنقل بين الصفحات
+        return $query->paginate($perPage)->withQueryString();
     }
 
     public function getUnreadNotifications($limit = 10)
     {
-        return Auth::guard('admin')->user()
+        return $this->getUser()
             ->unreadNotifications()
             ->latest()
             ->take($limit)
@@ -24,40 +36,33 @@ class NotificationService
 
     public function getUnreadCount()
     {
-        return Auth::guard('admin')->user()->unreadNotifications()->count();
+        // استعلام Count مباشر لتوفير الذاكرة
+        return $this->getUser()->unreadNotifications()->count();
     }
 
     public function markAsRead($notificationId)
     {
-        $notification = Auth::guard('admin')->user()
+        // تحديث مباشر في قاعدة البيانات (أسرع من جلب النموذج ثم حفظه)
+        $updated = $this->getUser()
             ->notifications()
             ->where('id', $notificationId)
-            ->first();
+            ->whereNull('read_at')
+            ->update(['read_at' => now()]);
 
-        if ($notification) {
-            $notification->markAsRead();
-            return true;
-        }
-
-        return false;
+        return $updated > 0;
     }
 
     public function markAllAsRead()
     {
-        Auth::guard('admin')->user()->unreadNotifications->markAsRead();
+        // تحديث جماعي (Mass Update) بضربة واحدة لقاعدة البيانات
+        $this->getUser()->unreadNotifications()->update(['read_at' => now()]);
     }
 
     public function deleteNotification($notificationId)
     {
-        $notification = Auth::guard('admin')->user()
+        return $this->getUser()
             ->notifications()
             ->where('id', $notificationId)
-            ->first();
-
-        if ($notification) {
-            $notification->delete();
-            return true;
-        }
-        return false;
+            ->delete();
     }
 }

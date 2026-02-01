@@ -22,24 +22,28 @@ class WalletUpdateNotification extends Notification implements ShouldQueue
     public function toDatabase(object $notifiable): array
     {
         $isDeposit = $this->type === 'deposit';
-        $titleKey = $isDeposit ? 'notifications.wallet.deposit_title' : 'notifications.wallet.withdraw_title';
-        $bodyKey = $isDeposit ? 'notifications.wallet.deposit_body' : 'notifications.wallet.withdraw_body';
+        $titleKey = $isDeposit
+            ? 'notifications.wallet.deposit_title'
+            : 'notifications.wallet.withdraw_title';
+        $bodyKey = $isDeposit
+            ? 'notifications.wallet.deposit_body'
+            : 'notifications.wallet.withdraw_body';
 
         return [
             'type'   => 'wallet_update',
             'amount' => $this->amount,
             'transaction_type' => $this->type,
             'title'  => __($titleKey),
-            'message'=> __($bodyKey, ['amount' => $this->amount]),
-            'icon'   => $isDeposit ? 'fas fa-arrow-down' : 'fas fa-arrow-up', 
-            'url'    => url('/wallet'), 
+            'message' => __($bodyKey, ['amount' => $this->amount]),
+            'icon'   => $isDeposit ? 'fas fa-arrow-down' : 'fas fa-arrow-up',
+            'url'    => url('/wallet'),
             'created_at' => now(),
         ];
     }
 
     public function toFcm(object $notifiable): array
     {
-        
+
         $isDeposit = $this->type === 'deposit';
 
         $title = $isDeposit

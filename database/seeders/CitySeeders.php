@@ -15,11 +15,6 @@ class CitySeeders extends Seeder
     {
         $uae = Country::where('code', 'AE')->first();
 
-        if (!$uae) {
-            $this->command->error("Country UAE (AE) not found. Please run CountrySeeder first.");
-            return;
-        }
-
         $cities = [
             ['en' => 'Abu Dhabi', 'ar' => 'أبو ظبي'],
             ['en' => 'Dubai', 'ar' => 'دبي'],

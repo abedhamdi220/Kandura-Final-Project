@@ -42,10 +42,10 @@ class Invoice extends Model
         $query->when($filters['q'] ?? null, function ($q, $search) {
             $q->where(function ($subQ) use ($search) {
                 $subQ->where('invoice_number', 'like', "%{$search}%")
-                     ->orWhereHas('customer', function ($c) use ($search) {
-                         $c->where('phone', 'like', "%{$search}%")
-                           ->orWhereHas('profile', fn($p) => $p->where('name', 'like', "%{$search}%"));
-                     });
+                    ->orWhereHas('customer', function ($c) use ($search) {
+                        $c->where('phone', 'like', "%{$search}%")
+                            ->orWhereHas('profile', fn($p) => $p->where('name', 'like', "%{$search}%"));
+                    });
             });
         });
 

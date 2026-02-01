@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests\Coupon;
 
+use App\Enums\CouponType;
+use Illuminate\Validation\Rules\Enum;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreCouponRequest extends FormRequest
@@ -15,10 +17,10 @@ class StoreCouponRequest extends FormRequest
     {
          return [
             'code' => ['required', 'string', 'max:64', 'unique:coupons,code'],
-            'type' => ['required', 'in:fixed,percentage'],
+            'type' => ['required', new Enum(CouponType::class)],
             'value' => [
-                'required', 
-                'numeric', 
+                'required',
+                'numeric',
                 'min:0',
                 function ($attribute, $value, $fail) {
                     if ($this->type === 'percentage' && $value > 100) {
@@ -26,10 +28,10 @@ class StoreCouponRequest extends FormRequest
                     }
                 },
             ],
-            'limit' => ['nullable', 'integer', 'min:1'], 
-            'max_usage_per_user' => ['nullable', 'integer', 'min:1'], 
+            'limit' => ['nullable', 'integer', 'min:1'],
+            'max_usage_per_user' => ['nullable', 'integer', 'min:1'],
             'expires_at' => ['nullable', 'date', 'after:today'],
-            'is_enabled' => ['boolean'], 
+            'is_enabled' => ['boolean'],
         ];
     }
 

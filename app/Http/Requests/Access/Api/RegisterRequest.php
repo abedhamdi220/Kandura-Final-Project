@@ -28,7 +28,7 @@ class RegisterRequest extends FormRequest
         ];
 
         foreach ($supported_locales as $locale) {
-            $rules['name.' . $locale] = ['nullable', 'string', 'max:255'];
+            $rules['name.' . $locale] = ['required', 'string', 'max:255'];
         }
 
         return $rules;

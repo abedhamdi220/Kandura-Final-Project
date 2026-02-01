@@ -9,10 +9,9 @@ use App\Http\Controllers\Api\Customer\WalletController;
 use App\Http\Controllers\Api\Customer\AddressController;
 use App\Http\Controllers\Api\Customer\InvoiceController;
 use App\Http\Controllers\Api\Customer\ProfileController;
-
 use App\Http\Controllers\Api\Customer\DeviceTokenController;
 use App\Http\Controllers\Api\Customer\NotificationController;
-use App\Http\Controllers\Api\Customer\StripeWebhookController;
+
 
 
 Route::prefix('v1')->group(function () {
@@ -23,10 +22,7 @@ Route::prefix('v1')->group(function () {
         Route::post('login',    [AuthController::class, 'login']);
     });
 
-    // Webhooks
-    Route::post('webhooks/stripe', [StripeWebhookController::class, 'handle']);
-    
-     Route::get('public/invoices/{order}/download', [InvoiceController::class, 'download'])
+    Route::get('public/invoices/{order}/download', [InvoiceController::class, 'download'])
         ->name('invoice.download.public')
         ->middleware('signed');
 });
@@ -63,8 +59,8 @@ Route::prefix('v1')->middleware('auth:customer')->group(function () {
             ]);
 
         // Invoices
-        // Route::get('invoices/{id}/download', [InvoiceController::class, 'download'])
-        //     ->middleware('permission:invoices.download_own');
+        Route::get('invoices/{id}/download', [InvoiceController::class, 'download'])
+            ->middleware('permission:invoices.download_own');
 
         Route::apiResource('invoices', InvoiceController::class)
             ->only(['index', 'show'])
@@ -86,7 +82,7 @@ Route::prefix('v1')->middleware('auth:customer')->group(function () {
 
             Route::prefix('{id}')->group(function () {
                 Route::patch('/read', 'read')
-                    ->name('notifications.read')
+                    // ->name('notifications.read')
                     ->middleware('permission:notifications.manage_own');
 
                 Route::delete('/', 'destroy')

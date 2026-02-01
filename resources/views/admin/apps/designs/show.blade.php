@@ -42,9 +42,9 @@
 
 @section('content')
 <div class="layout-px-spacing">
-    
+
     <div class="row layout-top-spacing">
-        
+
         <div class="col-12 mb-4">
             <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
                 <div>
@@ -57,7 +57,7 @@
                     </nav>
                 </div>
                 <a href="{{ route('admin.designs.index') }}" class="btn btn-outline-secondary">
-                    <i class="bi bi-arrow-left"></i> {{ __('menu.Back') }}
+                    <i class="bi bi-arrow-left"></i> {{ __('menu.back_to_list') }}
                 </a>
             </div>
         </div>
@@ -103,7 +103,7 @@
                     {{-- Details --}}
                     <div class="col-lg-6 col-md-12">
                         <div class="product-details-content ms-lg-4">
-                            
+
                             <div class="d-flex justify-content-between align-items-start mb-3">
                                 <div>
                                     <span class="badge {{ $design->is_active ? 'badge-light-success' : 'badge-light-danger' }} mb-2">
@@ -112,7 +112,7 @@
                                     <h2 class="product-title display-6">{{ $design->name }}</h2>
                                 </div>
                                 <div class="text-end">
-                                    <div class="product-price h3">{{ number_format($design->total_price, 2) }} <small class="fs-6 text-muted">{{ __('menu.SAR') }}</small></div>
+                                    <div class="product-price h3">{{ number_format($design->total_price, 2) }} <small class="fs-6 text-muted">{{ __('menu.AED') }}</small></div>
                                 </div>
                             </div>
 
@@ -191,13 +191,13 @@
                         </li>
                         <li class="nav-item" role="presentation">
                             <button class="nav-link" id="reviews-tab" data-bs-toggle="tab" data-bs-target="#reviews" type="button" role="tab" aria-controls="reviews" aria-selected="false">
-                                <i class="bi bi-star me-2"></i>{{ __('menu.Reviews') }} 
+                                <i class="bi bi-star me-2"></i>{{ __('menu.Reviews') }}
                                 @if($design->reviews->count() > 0) <span class="badge bg-primary ms-1 rounded-pill">{{ $design->reviews->count() }}</span> @endif
                             </button>
                         </li>
                     </ul>
                     <div class="tab-content p-4 border rounded shadow-sm" id="designTabsContent" style="border-color: var(--custom-border) !important;">
-                        
+
                         {{-- Notes Tab --}}
                         <div class="tab-pane fade show active" id="notes" role="tabpanel" aria-labelledby="notes-tab">
                             <h5 class="mb-3">{{ __('menu.Design Notes') }}</h5>
@@ -215,7 +215,7 @@
                                             <span class="fw-bold text-muted"><i class="bi bi-person me-2"></i>{{ __('menu.Name') }}:</span>
                                             <span class="fs-6">{{ $design->customer->profile->name ?? '-' }}</span>
                                         </li>
-                                        
+
                                         <li class="list-group-item bg-transparent px-0 d-flex justify-content-between align-items-center">
                                             <span class="fw-bold text-muted"><i class="bi bi-telephone me-2"></i>{{ __('menu.phone') }}:</span>
                                             <span class="fs-6">{{ $design->customer->phone ?? '-' }}</span>
@@ -227,7 +227,7 @@
 
                         {{-- Reviews Tab --}}
                         <div class="tab-pane fade" id="reviews" role="tabpanel" aria-labelledby="reviews-tab">
-                            
+
                             @if($design->reviews->count() > 0)
                                 <div class="review-summary-card p-4 mb-4 text-center d-flex flex-column align-items-center justify-content-center">
                                      <h2 class="display-4 fw-bold mb-0 text-primary">{{ number_format($design->reviews->avg('rating'), 1) }}</h2>

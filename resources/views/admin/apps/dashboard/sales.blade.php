@@ -173,9 +173,6 @@
                             <span class="w-numeric-title">{{ __('menu.total_orders') }}</span>
                         </div>
                     </div>
-                    <div class="w-chart">
-                        {{-- Placeholder for a sparkline if needed --}}
-                    </div>
                 </div>
             </div>
         </div>
@@ -210,13 +207,16 @@
                                     <tr>
                                         <td>
                                             <div class="td-content customer-name">
-                                                <img src="{{ Vite::asset('resources/images/profile-1.jpeg') }}"
+                                                {{-- التصحيح: استخدام avatar_url من البروفايل بدلاً من الصورة الثابتة --}}
+                                                {{-- التصحيح: استدعاء الاسم من البروفايل وليس من الكستمر مباشرة --}}
+                                                <img src="{{ $order->customer->profile->avatar_url ?? Vite::asset('resources/images/profile-1.jpeg') }}"
                                                     alt="avatar">
-                                                <span>{{ $order->customer->name ?? __('menu.guest') }}</span>
+                                                <span>{{ $order->customer->profile->name ?? ($order->customer->name ?? __('menu.guest')) }}</span>
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="td-content product-invoice">#{{ $order->id }}</div>
+                                            {{-- استخدام التنسيق المعرف في الموديل إن وجد أو الـ ID --}}
+                                            <div class="td-content product-invoice">{{ $order->formatted_order_number ?? '#' . $order->id }}</div>
                                         </td>
                                         <td>
                                             <div class="td-content pricing"><span class="">{{ __('menu.AED') }}
@@ -225,8 +225,8 @@
                                         <td>
                                             <div class="td-content">
                                                 <span
-                                                    class="badge badge-{{ $order->status == 'completed' || $order->status == 'paid' ? 'success' : ($order->status == 'pending' ? 'warning' : 'primary') }}">
-                                                    {{ __('menu.' . $order->status) }}
+                                                    class="badge badge-{{ $order->status->value == 'completed' || $order->status->value == 'paid' ? 'success' : ($order->status->value == 'pending' ? 'warning' : 'primary') }}">
+                                                    {{ __('menu.' . $order->status->value) }}
                                                 </span>
                                             </div>
                                         </td>
@@ -273,16 +273,18 @@
                                     <tr>
                                         <td>
                                             <div class="td-content product-name">
-                                                <img src="{{ $item->design->media->first()?->url ?? Vite::asset('resources/images/product-camera.jpg') }}"
+                                                {{-- التصحيح: استخدام file_url والتحقق من وجود التصميم لتجنب الأخطاء --}}
+                                                <img src="{{ $item->design?->media->first()?->file_url ?? Vite::asset('resources/images/product-camera.jpg') }}"
                                                     alt="product">
                                                 <div class="align-self-center">
-                                                    <p class="prd-name">{{ $item->design->name ?? 'Unknown' }}</p>
+                                                    {{-- استخدام المشغل الآمن (?->) --}}
+                                                    <p class="prd-name">{{ $item->design?->name ?? 'Deleted Design' }}</p>
                                                 </div>
                                             </div>
                                         </td>
                                         <td>
                                             <div class="td-content"><span class="pricing">{{ __('menu.AED') }}
-                                                    {{ number_format($item->design->total_price ?? 0, 2) }}</span></div>
+                                                    {{ number_format($item->design?->total_price ?? 0, 2) }}</span></div>
                                         </td>
                                         <td>
                                             <div class="td-content">{{ $item->total_sold }}</div>
@@ -314,7 +316,7 @@
     {{-- Dynamic Sales Charts --}}
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            
+
             // 1. Monthly Revenue Chart (Bar)
             var revenueOption = {
                 series: [{

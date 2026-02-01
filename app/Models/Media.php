@@ -21,7 +21,7 @@ class Media extends Model
     protected function fileUrl(): Attribute
     {
         return Attribute::make(
-            get: fn () => $this->file_path ? Storage::url($this->file_path) : null
+            get: fn() => $this->file_path ? Storage::url($this->file_path) : null
         );
     }
 
@@ -44,7 +44,7 @@ class Media extends Model
 
         $thumbPath = ($dirname !== '.' ? $dirname . '/' : '') . $filename . '_thumb' . ($extension ? '.' . $extension : '');
         if (Storage::disk('public')->exists($thumbPath)) {
-             return Storage::url($thumbPath);
+            return Storage::url($thumbPath);
         }
         return $this->file_url;
     }

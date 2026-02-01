@@ -9,6 +9,14 @@ use Illuminate\Support\Facades\DB;
 
 class DesignOptionService
 {
+      public function list(array $filters = [])
+    {
+        return DesignOption::filter($filters)
+            ->with('media')
+            ->latest()
+            ->paginate($filters['per_page'] ?? 10);
+    }
+
     public function createDesignOption(array $data, ?UploadedFile $image = null): DesignOption
     {
         return DB::transaction(function () use ($data, $image) {

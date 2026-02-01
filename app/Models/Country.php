@@ -23,10 +23,6 @@ class Country extends Model
         'is_default' => 'boolean',
     ];
 
-    public function profiles(): HasMany
-    {
-        return $this->hasMany(Profile::class);
-    }
 
     public function addresses(): HasMany
     {

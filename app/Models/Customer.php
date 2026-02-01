@@ -57,12 +57,33 @@ class Customer extends Authenticatable
 
         return $query->latest();
     }
-       public function scopeFilterNotifications($query, $filter)
+    public function scopeFilterNotifications($query, $filter)
     {
         return $query->when($filter === 'unread', function ($q) {
             return $q->whereNull('read_at');
         })->when($filter === 'read', function ($q) {
             return $q->whereNotNull('read_at');
         });
+    }
+    public function scopeFilter(Builder $query, array $filters)
+    {
+
+        $query->when($filters['search'] ?? null, function ($q, $search) {
+            $q->where(function ($sub) use ($search) {
+                $sub->where('phone', 'like', "%{$search}%")
+                    ->orWhereHas('profile', function ($q) use ($search) {
+                        $q->where('name', 'like', "%{$search}%");
+                    });
+            });
+        })
+            ->when(
+                isset($filters['min_balance']) || isset($filters['max_balance']),
+                function ($q) use ($filters) {
+                    $q->whereHas('wallet', function ($w) use ($filters) {
+                        $w->filter($filters);
+                    });
+                }
+            );
+            return $query;
     }
 }

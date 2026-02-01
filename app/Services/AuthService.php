@@ -24,10 +24,10 @@ class AuthService
                 'is_active' => true,
             ]);
 
-            $userRole = Role::where('name', 'customer')->where('guard_name', 'customer')->first();
-            if ($userRole) {
-                $customer->assignRole($userRole);
-            }
+            // $userRole = Role::where('name', 'customer')->where('guard_name', 'customer')->first();
+            // if ($userRole) {
+            //     $customer->assignRole($userRole);
+            // }
             if (!empty($attrs['profile_image'])) {
                 store_media($profile, $attrs['profile_image'], 'profile-images', 'public');
             }
@@ -52,7 +52,7 @@ class AuthService
         $customer->load('profile', 'profile.media');
 
         $customer->access_token = $customer->createToken('API_Token')->accessToken;
-        return $customer;
+        return $customer->load(['profile','profile.media']);
     }
 
     public function logout($user): bool

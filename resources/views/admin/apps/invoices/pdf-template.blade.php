@@ -1,18 +1,23 @@
 <!DOCTYPE html>
-<html>
+<html lang="{{ app()->getLocale() }}" dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
 <head>
     <meta charset="utf-8">
-    <title>Invoice #{{ $order->order_number }}</title>
+    <title>{{ __('invoice.invoice') }} #{{ $order->order_number }}</title>
     <style>
-        body { font-family: DejaVu Sans, sans-serif; font-size: 14px; color: #333; }
-        .invoice-box { max-width: 800px; margin: auto; padding: 30px; border: 1px solid #eee; box-shadow: 0 0 10px rgba(0, 0, 0, .15); }
-        .header-table, .items-table { width: 100%; line-height: inherit; text-align: left; border-collapse: collapse; }
+        body {
+            font-family: 'DejaVu Sans', sans-serif;
+            font-size: 14px;
+            color: #333;
+            direction: {{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }};
+            text-align: {{ app()->getLocale() == 'ar' ? 'right' : 'left' }};
+        }
+        .invoice-box { max-width: 800px; margin: auto; padding: 30px; border: 1px solid #eee; }
+        .header-table, .items-table { width: 100%; line-height: inherit; border-collapse: collapse; }
         .header-table td { padding: 5px; vertical-align: top; }
-        .right { text-align: right; }
-        .title { font-size: 30px; line-height: 45px; color: #333; }
+        .right { text-align: {{ app()->getLocale() == 'ar' ? 'left' : 'right' }}; }
+        .title { font-size: 26px; font-weight: bold; color: #333; }
         .items-table th { background: #eee; border-bottom: 1px solid #ddd; font-weight: bold; padding: 10px; }
         .items-table td { border-bottom: 1px solid #eee; padding: 10px; }
-        .total-row td { border-top: 2px solid #333; font-weight: bold; }
     </style>
 </head>
 <body>
@@ -20,22 +25,22 @@
         <table class="header-table">
             <tr>
                 <td class="title">
-                    Company Name
+                    {{ __('invoice.company_name') }}
                 </td>
                 <td class="right">
-                    Invoice #: {{ $order->order_number ?? $order->id }}<br>
-                    Created: {{ $order->created_at->format('M d, Y') }}<br>
-                    Status: {{ $order->payment_status }}
+                    {{ __('invoice.invoice') }} #: {{ $order->order_number ?? $order->id }}<br>
+                    {{ __('invoice.date') }}: {{ $order->created_at->format('M d, Y') }}<br>
+                    {{ __('invoice.status') }}: {{ $order->payment_status }}
                 </td>
             </tr>
             <tr>
                 <td>
-                    <strong>Bill To:</strong><br>
-                    {{ $order->customer->profile->name ?? 'Customer' }}<br>
+                    <strong>{{ __('invoice.bill_to') }}:</strong><br>
+                    {{ $order->customer->profile->name ?? __('invoice.guest_customer') }}<br>
                     {{ $order->customer->phone }}
                 </td>
                 <td class="right">
-                    <strong>Total Due:</strong><br>
+                    <strong>{{ __('invoice.total_due') }}:</strong><br>
                     ${{ number_format($order->grand_total, 2) }}
                 </td>
             </tr>
@@ -46,16 +51,16 @@
         <table class="items-table">
             <thead>
                 <tr>
-                    <th>Item</th>
-                    <th class="right">Price</th>
-                    <th class="right">Qty</th>
-                    <th class="right">Total</th>
+                    <th style="text-align: {{ app()->getLocale() == 'ar' ? 'right' : 'left' }}">{{ __('invoice.item') }}</th>
+                    <th class="right">{{ __('invoice.unit_price') }}</th>
+                    <th class="right">{{ __('invoice.qty') }}</th>
+                    <th class="right">{{ __('invoice.total') }}</th>
                 </tr>
             </thead>
             <tbody>
                 @foreach($order->items as $item)
                 <tr>
-                    <td>{{ $item->design->title ?? 'Product' }}</td>
+                    <td>{{ $item->design->title ?? __('invoice.item') }}</td>
                     <td class="right">${{ number_format($item->unit_price, 2) }}</td>
                     <td class="right">{{ $item->quantity }}</td>
                     <td class="right">${{ number_format($item->subtotal, 2) }}</td>
@@ -69,13 +74,13 @@
         <table class="header-table">
             <tr>
                 <td></td>
-                <td class="right" style="width: 40%">
-                    Subtotal: ${{ number_format($order->designs_total, 2) }}<br>
-                    Shipping: ${{ number_format($order->shipping_cost, 2) }}<br>
+                <td class="right" style="width: 50%">
+                    {{ __('invoice.subtotal') }}: ${{ number_format($order->designs_total, 2) }}<br>
+                    {{ __('invoice.shipping') }}: ${{ number_format($order->shipping_cost, 2) }}<br>
                     @if($order->discount_amount > 0)
-                        Discount: -${{ number_format($order->discount_amount, 2) }}<br>
+                        {{ __('invoice.discount') }}: -${{ number_format($order->discount_amount, 2) }}<br>
                     @endif
-                    <h3 style="margin: 5px 0;">Grand Total: ${{ number_format($order->grand_total, 2) }}</h3>
+                    <h3 style="margin: 5px 0;">{{ __('invoice.grand_total') }}: ${{ number_format($order->grand_total, 2) }}</h3>
                 </td>
             </tr>
         </table>

@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Web\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Services\AdminProfileService;
-use App\Http\Requests\Profile\UpdateAdminProfileRequest; 
+use App\Http\Requests\Profile\UpdateAdminProfileRequest;
 use App\Models\Country;
 
 class AdminProfileController extends Controller
@@ -42,17 +42,17 @@ class AdminProfileController extends Controller
         ]);
     }
 
-  
+
     public function updateProfile(UpdateAdminProfileRequest $request)
     {
         $validatedData = $request->validated();
 
         try {
             $this->adminProfileService->updateProfile($validatedData);
-            
-            return back()->with('success', __('Profile updated successfully.'));
+
+            return back()->with('success', __('menu.Profile updated successfully.'));
         } catch (\Exception $e) {
-            return back()->with('error', __('Something went wrong: ') . $e->getMessage());
+            return back()->with('error', __('menu.Something went wrong:') . $e->getMessage());
         }
     }
 }

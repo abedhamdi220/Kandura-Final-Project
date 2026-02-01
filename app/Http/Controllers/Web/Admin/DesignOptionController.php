@@ -2,13 +2,13 @@
 
 namespace App\Http\Controllers\Web\Admin;
 
+use App\Models\DesignOption;
 use App\Enums\DesignOptionType;
 use App\Http\Controllers\Controller;
-use App\Http\Requests\Design\StoreDesignOptionRequest;
-use App\Http\Requests\Design\UpdateDesignOptionRequest;
-use App\Models\DesignOption;
 use App\Services\DesignOptionService;
-use Illuminate\Http\Request;
+use App\Http\Requests\Design\StoreDesignOptionRequest;
+use App\Http\Requests\Design\FilterDesignOptionRequest;
+use App\Http\Requests\Design\UpdateDesignOptionRequest;
 
 class DesignOptionController extends Controller
 {
@@ -16,20 +16,17 @@ class DesignOptionController extends Controller
     public function __construct(protected  DesignOptionService $designOptionService)
     {
     }
-   
-    public function index(Request $request)
-    {
-        $perPage = min(max((int)$request->input('per_page', 10), 1), 100);
-        $type = $request->input('type');
-        $search = $request->input('search');
 
-        $options = DesignOption::filterDesignOptions($type, $search)
-            ->with('media')
-            ->latest()
-            ->paginate($perPage);
+     public function index(FilterDesignOptionRequest $request)
+    {
+        // 1. استلام البيانات المفلترة
+        $filters = $request->validated();
+
+        // 2. طلب البيانات من السيرفس
+        $options = $this->designOptionService->list($filters);
 
         $types = DesignOptionType::cases();
-        
+
         return view('admin.apps.design-options.index', [
             'catName' => 'design-options',
             'Options' => $options,
@@ -39,7 +36,6 @@ class DesignOptionController extends Controller
             'title' => 'Design Options'
         ]);
     }
-
     public function create()
     {
         return view('admin.apps.design-options.create', [
@@ -57,7 +53,7 @@ class DesignOptionController extends Controller
         $data['is_active'] = $request->has('is_active');
 
         $this->designOptionService->createDesignOption(
-            $data, 
+            $data,
             $request->file('image')
         );
 
@@ -82,8 +78,8 @@ class DesignOptionController extends Controller
         $data = $request->validated();
         $data['is_active'] = $request->has('is_active');
         $this->designOptionService->updateDesignOption(
-            $designOption, 
-            $data, 
+            $designOption,
+            $data,
             $request->file('image')
         );
 

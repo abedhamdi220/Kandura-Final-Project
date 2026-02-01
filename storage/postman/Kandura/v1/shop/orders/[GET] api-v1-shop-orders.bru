@@ -6,7 +6,7 @@ meta {
 
 get {
   url: {{base_url}}/api/v1/shop/orders
-  body: text
+  body: json
   auth: bearer
 }
 
@@ -18,18 +18,13 @@ auth:bearer {
   token: {{auth_token}}
 }
 
-body:text {
+body:json {
   {
-      "search": "search sample value",
-      "status": "status sample value",
-      "date_from": "date_from sample value",
-      "date_to": "date_to sample value",
-      "min_total": 64,
-      "max_total": 24,
-      "design_id": "design_id sample value"
+   
   }
 }
 
 settings {
   encodeUrl: true
+  timeout: 0
 }

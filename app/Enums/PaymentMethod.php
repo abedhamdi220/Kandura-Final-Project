@@ -7,6 +7,8 @@ enum PaymentMethod: string
     case CASH = 'cash';
     case WALLET = 'wallet';
     case CARD = 'card';
+      case ADMIN = 'admin'; 
+
 
     public function label(): string
     {
@@ -14,6 +16,7 @@ enum PaymentMethod: string
             self::CASH => __('messages.Cash on Delivery'),
             self::WALLET => __('messages.Wallet Balance'),
             self::CARD => __('messages.Credit Card'),
+            self::ADMIN => __('messages.Admin Adjustment'),
         };
     }
 

@@ -15,9 +15,9 @@ class StoreAddressRequest extends FormRequest
     {
         return [
             'city_id'      => ['required', 'exists:cities,id'],
-            'country_id'   => ['nullable', 'exists:countries,id'], 
-            'street'       => ['nullable', 'string', 'max:255'],
-            'house_number' => ['nullable', 'string', 'max:50'],
+            'country_id'   => ['nullable', 'exists:countries,id'],
+            'street'       => ['required', 'string', 'max:255'],
+            'house_number' => ['required', 'string', 'max:50'],
             'latitude'     => ['nullable', 'numeric'],
             'longitude'    => ['nullable', 'numeric'],
             'is_default'   => ['nullable', 'boolean'],

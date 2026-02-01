@@ -17,7 +17,7 @@ class SendInvoiceOnOrderCompletion implements ShouldQueue
 {
     $order = $event->order;
 
-    if ($order->status === OrderStatus::COMPLETED) {
+    if ($order->status === OrderStatus::COMPLETED->value) {
         Log::info("Order #{$order->id} is completed. Dispatching invoice event.");
         SendInvoiceEvent::dispatch($order);
     }

@@ -25,7 +25,7 @@ class AddressService
     public function createAddress(array $data): Address
     {
         return DB::transaction(function () use ($data) {
-            $customerId = $data['customer_id'] ?? auth('customer')->id();
+            $customerId = auth('customer')->id();
             $data['customer_id'] = $customerId;
 
             if (!empty($data['city_id'])) {

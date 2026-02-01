@@ -1,143 +1,132 @@
 @extends('layouts.app')
 
 @section('styles')
-<link rel="stylesheet" href="{{asset('plugins/src/table/datatable/datatables.css')}}">
-@vite(['resources/scss/light/plugins/table/datatable/dt-global_style.scss'])
-@vite(['resources/scss/dark/plugins/table/datatable/dt-global_style.scss'])
-@vite(['resources/scss/light/assets/apps/permissions.scss'])
-@vite(['resources/scss/dark/assets/apps/permissions-dark.scss'])
-
-{{-- استدعاء ملف الـ SCSS المشترك الجديد للصلاحيات --}}
-@vite(['resources/scss/assets/custom/permissions-custom.scss'])
+    @vite(['resources/scss/light/assets/apps/permissions.scss'])
+    @vite(['resources/scss/dark/assets/apps/permissions-dark.scss'])
+    {{-- الملف المخصص الجديد --}}
+    @vite(['resources/scss/assets/custom/permissions-custom.scss'])
+    
 @endsection
 
 @section('content')
-
 <div class="container-xxl layout-spacing layout-top-spacing">
-    
+
+    <!-- Admin Header -->
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
         <div>
-            <h3 class="text-primary fw-bold mb-1">
-                {{ __('menu.Edit Admin Permissions') }}
-            </h3>
+            <h3 class="fw-bold mb-1 text-primary">{{ __('menu.Admin Permissions') }}</h3>
             <p class="text-muted mb-0">
-                إدارة الصلاحيات للمسؤول: <span class="fw-bold" style="color: var(--perm-text-main, #3b3f5c);">{{ $admin->profile?->name ?? $admin->email }}</span>
+                {{ __('menu.Editing') }}: <span class="fw-bold text-dark">{{ $admin->name }}</span>
+                <span class="badge badge-light-danger ms-2">{{ __('Admin') }}</span>
             </p>
         </div>
-        <a href="{{ route('admin.admins.index') }}" class="btn btn-outline-secondary btn-sm">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-left"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-            {{ __('menu.Back To Index') }}
+        <a href="{{ route('admin.admins.index') }}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+            <i data-feather="arrow-left" class="me-1"></i> {{ __('menu.Back') }}
         </a>
     </div>
 
-    @if(session('success'))
-        <div class="alert alert-success mb-4 shadow-sm border-0">{{ session('success') }}</div>
-    @endif
+    <!-- Admin Form -->
+    <form action="{{ route('admin.admins.permissions.update', $admin->id) }}" method="POST">
+        @csrf
+        @method('PUT')
 
-    <div class="widget-content widget-content-area border-0 p-0 bg-transparent shadow-none">
-        
-        <form action="{{ route('admin.admins.update_permissions', $admin->id) }}" method="POST" id="permissionsForm">
-            @csrf
-            @method('PUT')
-
-            <div class="row mb-4">
-                <div class="col-md-8">
-                    <div class="search-container">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon feather feather-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                        <input type="text" id="permissionSearch" class="search-input" placeholder="ابحث عن صلاحية (مثال: designs, users)...">
-                    </div>
-                </div>
-                <div class="col-md-4 text-end">
-                    <button type="button" class="btn btn-light-primary w-100 h-100" id="btnToggleAllGlobal">
-                        <span id="globalToggleText">تحديد الكل</span>
-                    </button>
-                </div>
+        {{-- 1. Admin Roles Section --}}
+        @if($roles->isNotEmpty())
+        <div class="card shadow-sm border-0 mb-4 rounded-4 overflow-hidden">
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-0 fw-bold d-flex align-items-center">
+                    <i data-feather="shield" class="text-danger me-2"></i> {{ __('menu.Admin Roles') }}
+                </h5>
             </div>
-
-            @php
-                $groupedPermissions = $permissions->groupBy(function ($item) {
-                    $parts = explode('.', $item->name);
-                    return isset($parts[0]) ? ucfirst($parts[0]) : 'General';
-                });
-            @endphp
-
-            <div class="row" id="permissionsGrid">
-                @forelse($groupedPermissions as $groupName => $groupPermissions)
-                    <div class="col-xl-4 col-lg-6 col-md-6 mb-4 permission-group-wrapper" data-group-name="{{ strtolower($groupName) }}">
-                        <div class="permission-group-card">
-                            <div class="group-header">
-                                <div class="d-flex align-items-center">
-                                    <h5 class="group-title">
-                                        {{ $groupName }}
-                                        <span class="badge-count">{{ count($groupPermissions) }}</span>
-                                    </h5>
-                                </div>
-                                <div class="form-check form-switch m-0">
-                                    <input class="form-check-input select-all-group" type="checkbox" id="selectAll_{{ $groupName }}" data-target-group="{{ $groupName }}">
-                                    <label class="form-check-label small text-muted" for="selectAll_{{ $groupName }}">الكل</label>
-                                </div>
-                            </div>
-
-                            <div class="group-body">
-                                <div class="d-flex flex-column">
-                                    @foreach($groupPermissions as $permission)
-                                        @php
-                                            $displayName = str_replace([$groupName . '.', '.', '-', '_'], ['', ' ', ' ', ' '], $permission->name);
-                                            $displayName = ucfirst(trim($displayName));
-                                        @endphp
-                                        <div class="custom-switch permission-item" data-perm-name="{{ strtolower($permission->name) }} {{ strtolower($displayName) }}">
-                                            <div class="form-check form-switch w-100 m-0">
-                                                <input class="form-check-input permission-checkbox" 
-                                                       type="checkbox"
-                                                       name="permissions[]"
-                                                       id="perm_{{ $permission->id }}"
-                                                       value="{{ $permission->name }}"
-                                                       data-group="{{ $groupName }}"
-                                                       {{ in_array($permission->name, $adminPermissions) ? 'checked' : '' }}>
-                                                <label class="form-check-label permission-label w-100" for="perm_{{ $permission->id }}">
-                                                    {{ $displayName }}
-                                                    <br>
-                                                    <small class="text-muted" style="font-size: 0.75rem;">{{ $permission->name }}</small>
-                                                </label>
-                                            </div>
+            <div class="card-body bg-light-subtle">
+                <div class="row g-3">
+                    @foreach($roles as $role)
+                        <div class="col-xl-3 col-lg-4 col-md-6">
+                            <label class="cursor-pointer w-100 h-100 position-relative">
+                                <input class="form-check-input role-checkbox d-none"
+                                       type="checkbox"
+                                       name="roles[]"
+                                       value="{{ $role->name }}"
+                                       data-role-permissions='{{ json_encode($role->permissions->pluck("name")) }}'
+                                       {{ in_array($role->name, $currentRoles) ? 'checked' : '' }}>
+                                <div class="role-card p-3 border rounded-3 bg-white h-100 d-flex align-items-center shadow-sm">
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div class="role-icon"><i data-feather="check-circle" class="text-muted"></i></div>
+                                        <div>
+                                            <span class="fw-bold d-block role-name text-dark">{{ ucwords(str_replace('_', ' ', $role->name)) }}</span>
+                                            <span class="text-muted small">{{ $role->permissions->count() }} Perms</span>
                                         </div>
-                                    @endforeach
+                                    </div>
                                 </div>
-                            </div>
+                            </label>
                         </div>
-                    </div>
-                @empty
-                    <div class="col-12">
-                        <div class="alert alert-warning text-center" role="alert">
-                            {{ __('menu.No permissions found for the admin guard.') }}
-                        </div>
-                    </div>
-                @endforelse
-            </div>
-
-            <div class="fixed-bottom p-3 shadow-lg d-flex justify-content-end align-items-center permission-footer" style="z-index: 1030; left: 255px;"> 
-                <div class="container-fluid d-flex justify-content-end gap-2">
-                    <a href="{{ route('admin.admins.index') }}" class="btn btn-outline-secondary">
-                        {{ __('menu.Cancel') }}
-                    </a>
-                    <button type="submit" class="btn btn-primary px-4">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-save me-1"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
-                        {{ __('menu.Save Changes') }}
-                    </button>
+                    @endforeach
                 </div>
             </div>
-            
-            <div style="height: 80px;"></div>
+        </div>
+        @endif
 
-        </form>
-    </div>
+        {{-- 2. Controls Toolbar --}}
+        <div class="sticky-controls p-3 mb-4 d-flex flex-wrap gap-3 justify-content-between align-items-center z-3">
+            <div class="position-relative" style="min-width: 300px;">
+                <input type="text" id="permissionSearch" class="form-control ps-5" placeholder="{{ __('menu.Search permissions...') }}">
+                <i data-feather="search" class="position-absolute top-50 translate-middle-y ms-3 text-muted" style="left:0"></i>
+            </div>
+            <button type="button" class="btn btn-sm btn-light-primary" id="btnToggleAllGlobal"
+                    data-text-select="{{ __('menu.Select All') }}" data-text-deselect="{{ __('menu.Deselect All') }}">
+                {{ __('menu.Select All') }}
+            </button>
+        </div>
+
+        {{-- 3. Permissions Grid --}}
+        @php
+            $grouped = $permissions->groupBy(function($p){ return explode('.', $p->name)[0] ?? 'General'; });
+        @endphp
+
+        <div class="row" id="permissionsGrid">
+            @foreach($grouped as $groupName => $perms)
+                <div class="col-xl-4 col-lg-6 mb-4 permission-group-wrapper">
+                    <div class="permission-group-card">
+                        <div class="group-header d-flex justify-content-between align-items-center">
+                            <h6 class="mb-0 fw-bold">{{ ucfirst($groupName) }}</h6>
+                            <div class="form-check form-switch m-0">
+                                <input class="form-check-input select-all-group" type="checkbox" data-group="{{ $groupName }}">
+                            </div>
+                        </div>
+                        <div class="p-3">
+                            @foreach($perms as $perm)
+                                <div class="permission-item" data-perm-name="{{ $perm->name }}">
+                                    <div class="d-flex align-items-center flex-grow-1">
+                                        <div class="state-icon-wrapper"></div> <!-- JS fills this -->
+                                        <div>
+                                            <span class="d-block perm-text fw-bold text-dark">{{ ucwords(str_replace(['.','_'], ' ', $perm->name)) }}</span>
+                                            <span class="small text-muted">{{ $perm->name }}</span>
+                                        </div>
+                                    </div>
+                                    <input class="form-check-input permission-checkbox d-none"
+                                           type="checkbox"
+                                           name="permissions[]"
+                                           value="{{ $perm->name }}"
+                                           data-group="{{ $groupName }}"
+                                           {{ in_array($perm->name, $currentPermissions) ? 'checked' : '' }}>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+
+        {{-- Footer --}}
+        <div class="fixed-bottom p-3 permission-footer d-flex justify-content-end gap-2 container-fluid">
+            <a href="{{ route('admin.admins.index') }}" class="btn btn-light">{{ __('menu.Cancel') }}</a>
+            <button type="submit" class="btn btn-primary px-5 rounded-pill">{{ __('menu.Save Admin Permissions') }}</button>
+        </div>
+        <div style="height: 80px;"></div>
+    </form>
 </div>
-
 @endsection
 
 @section('scripts')
-<script src="{{asset('plugins/src/global/vendors.min.js')}}"></script>
-@vite(['resources/js/custom.js'])
-{{-- استدعاء ملف الـ JS المشترك الجديد --}}
-@vite(['resources/js/apps/permissions-custom.js'])
+<script src="{{ asset('assets/js/permissions-custom.js') }}"></script>
 @endsection

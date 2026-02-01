@@ -2,12 +2,14 @@
 
 namespace App\Http\Requests\Coupon;
 
-use Illuminate\Foundation\Http\FormRequest;
+use App\Enums\CouponType;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Enum;
+use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateCouponRequest extends FormRequest
 {
-   
+
     public function authorize(): bool
     {
         return true;
@@ -17,10 +19,10 @@ class UpdateCouponRequest extends FormRequest
     {
             return [
             'code' => ['required', 'string', 'max:64', Rule::unique('coupons')->ignore($this->coupon)],
-            'type' => ['required', 'in:fixed,percentage'],
+            'type' => ['required', new Enum(CouponType::class)],
             'value' => [
-                'required', 
-                'numeric', 
+                'required',
+                'numeric',
                 'min:0',
                 function ($attribute, $value, $fail) {
                     if ($this->type === 'percentage' && $value > 100) {
@@ -42,5 +44,5 @@ class UpdateCouponRequest extends FormRequest
         ]);
     }
 
-    
+
 }

@@ -59,27 +59,7 @@ class Address extends Model
         }
 
         if (!empty($filters['city'])) {
-            if (is_numeric($filters['city'])) {
-                $q->where('city_id', $filters['city']);
-            } else {
-                $q->whereHas('city', function ($query) use ($filters, $locale) {
-                    $query->where("name->{$locale}", 'like', '%' . $filters['city'] . '%');
-                });
-            }
-        }
-
-        if (!empty($filters['country'])) {
-            if (is_numeric($filters['country'])) {
-                $q->where('country_id', $filters['country']);
-            } else {
-                $q->whereHas('country', function ($query) use ($filters, $locale) {
-                    $query->where("name->{$locale}", 'like', '%' . $filters['country'] . '%');
-                });
-            }
-        }
-
-        if (!empty($filters['street'])) {
-            $q->where('street', 'like', '%' . $filters['street'] . '%');
+            $q->where('city_id', $filters['city']);
         }
 
         return $q;
@@ -87,9 +67,6 @@ class Address extends Model
 
     public function scopeSort(Builder $q, ?string $sortBy, ?string $sortDir): Builder
     {
-        if ($sortBy) {
-            return $q->orderBy($sortBy, $sortDir ?? 'asc');
-        }
-        return $q->latest();
+        return $sortBy ? $q->orderBy($sortBy, $sortDir ?? 'asc') : $q->latest();
     }
 }

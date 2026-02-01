@@ -20,17 +20,17 @@ class UpdateDesignOptionRequest extends FormRequest
             'name.en' => ['required', 'string', 'max:255'],
             'type'    => ['required', new Enum(DesignOptionType::class)],
             'image'   => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,svg', 'max:2048'],
-            'is_active' => ['nullable'], 
+            'is_active' => ['nullable'],
         ];
     }
 
     public function attributes(): array
     {
         return [
-            'name.ar' => __('menu.Name (Arabic)'),
-            'name.en' => __('menu.Name (English)'),
-            'type'    => __('menu.Type'),
-            'image'   => __('menu.Image'),
+            // 'name.ar' => __('menu.Name (Arabic)'),
+            // 'name.en' => __('menu.Name (English)'),
+            // 'type'    => __('menu.Type'),
+            // 'image'   => __('menu.Image'),
         ];
     }
 }

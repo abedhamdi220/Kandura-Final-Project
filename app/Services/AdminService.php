@@ -38,10 +38,10 @@ class AdminService
                 'is_active' => true,
             ]);
 
-            $adminRole = Role::where('name', 'admin')->where('guard_name', 'admin')->first();
-            if ($adminRole) {
-                $admin->assignRole($adminRole);
-            }
+            // $adminRole = Role::where('name', 'admin')->where('guard_name', 'admin')->first();
+            // if ($adminRole) {
+            //     $admin->assignRole($adminRole);
+            // }
 
             return $admin;
         });

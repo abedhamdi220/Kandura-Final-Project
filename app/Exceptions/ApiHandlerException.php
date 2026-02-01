@@ -54,7 +54,7 @@ class ApiHandlerException extends Exception
             }
 
 
-            return api_error('Server error', 500);
+       return api_error('Server error', 500);
         }
         return null;
     }

@@ -11,11 +11,11 @@ class FilterDesignRequest extends FormRequest
         return true;
     }
 
-   
+
     public function rules(): array
     {
         return [
-       'page'      => 'integer|min:1',
+            'page'      => 'integer|min:1',
             'per_page'  => 'integer|min:1|max:100',
             'mine'      => 'nullable|boolean',
             'others'    => 'nullable|boolean',

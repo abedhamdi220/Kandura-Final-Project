@@ -22,8 +22,9 @@ class NewReviewNotification extends Notification
     {
         return [
             'type' => 'customer_review',
-            'title' => '🌟 تقييم جديد لتصميمك!',
-            'message' => 'لقد حصل أحد تصاميمك على تقييم جديد، تفقد التطبيق الآن.',
+            'title' => __('notifications.review.customer_title'),
+            // تأكد من أن ملف الترجمة يحتوي على مفتاح customer_body يقبل متغير :rating
+            'message' => __('notifications.review.customer_body', ['rating' => $this->review->rating]),
             'design_image' => $this->review->reviewable->image_url ?? null,
             'rating' => $this->review->rating,
             'review_id' => $this->review->id,
@@ -33,15 +34,13 @@ class NewReviewNotification extends Notification
     public function toFcm($notifiable)
     {
         return [
-            'title' => '🌟 تقييم جديد لتصميمك!',
-            'body' => "لقد حصلت على تقييم {$this->review->rating} نجوم ⭐️. اضغط للتفاصيل.",
-            'image' => $this->review->reviewable->image_url ?? null, 
+            'title' => __('notifications.review.customer_title'),
+            'body' => __('notifications.review.customer_body', ['rating' => $this->review->rating]),
+            'image' => $this->review->reviewable->image_url ?? null,
             'data' => [
                 'type' => 'customer_review',
                 'review_id' => (string) $this->review->id,
-                'design_id' => (string) $this->review->reviewable_id,
-                'click_action' => 'FLUTTER_NOTIFICATION_CLICK',
-            ]
+            ],
         ];
     }
 }

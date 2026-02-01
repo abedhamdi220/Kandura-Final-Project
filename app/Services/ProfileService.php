@@ -13,13 +13,14 @@ class ProfileService
     {
         return Auth::guard('customer')->user()->load([
             'profile',
-            'profile.country',
-            'profile.city',
-            'profile.media'
+            'profile.media',
+            "addresses",
+            "addresses.city",
+            "addresses.country",
         ]);
     }
 
-     public function updateProfile(array $attrs)
+    public function updateProfile(array $attrs)
     {
         $customer = Auth::guard('customer')->user();
 
@@ -38,12 +39,13 @@ class ProfileService
                     delete_media($profile);
                 }
             }
-           return $customer->fresh([
-               'profile',
-               'profile.country',
-               'profile.city', 
-               'profile.media'
-           ]);
+            return $customer->fresh([
+                'profile',
+                "addresses",
+                "addresses.city",
+                "addresses.country",
+                'profile.media'
+            ]);
         });
     }
 }

@@ -2,24 +2,25 @@
 
 namespace App\Http\Controllers\Web\Admin;
 
+use App\Models\Order;
 use App\Enums\OrderStatus;
+use App\Services\OrderService;
 use App\Events\OrderStatusUpdated;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Order\FilterOrderRequest;
 use App\Http\Requests\Order\UpdateOrderStatusRequest;
-use App\Models\Order;
-use App\Services\OrderService;
-use Illuminate\Http\Request;
 
 
 class OrderController extends Controller
 {
     public function __construct(protected OrderService $orderService) {}
-    public function index(Request $request)
+     public function index(FilterOrderRequest $request)
     {
-        $query = Order::with(['customer.profile'])->withCount('items');
-        $query->filter($request->all());
-        $query->latest();
-        $orders = $query->paginate(10);
+        // 1. استلام البيانات المفلترة
+        $filters = $request->validated();
+
+        // 2. طلب البيانات من السيرفس (تم نقل منطق الاستعلام للسيرفس)
+        $orders = $this->orderService->list($filters);
 
         $statuses = OrderStatus::values();
 
@@ -78,7 +79,7 @@ class OrderController extends Controller
 {
     $order = Order::findOrFail($id);
     $this->orderService->deleteOrder($order);
-    
+
     return redirect()->route('admin.orders.index')->with('success', 'Order deleted successfully');
 }
 }

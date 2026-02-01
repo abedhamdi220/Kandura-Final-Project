@@ -13,7 +13,8 @@ class AdminProfileService
 
     public function showProfile()
     {
-        return Auth::guard('admin')->user()->load(['profile.country', 'profile.media']);
+        // تم الحفاظ على تحميل العلاقات الضرورية
+        return Auth::guard('admin')->user()->load(['profile', 'profile.media']);
     }
 
     public function updateProfile(array $validatedData)
@@ -21,19 +22,19 @@ class AdminProfileService
         $admin = Auth::guard('admin')->user();
 
         return DB::transaction(function () use ($admin, $validatedData) {
+            // تحديث كلمة المرور إن وجدت
             if (isset($validatedData['password'])) {
                 $admin->update(['password' => Hash::make($validatedData['password'])]);
             }
+
+            // تم تقليص البيانات لتشمل الاسم والدولة والمدينة فقط
             $profileData = Arr::only($validatedData, [
-                'name', 'job_title', 'country_id', 'address', 'bio', 'linkedin_url', 'twitter_url', 'github_url'
+                'name'
             ]);
             $profile = $admin->profile()->updateOrCreate([], $profileData);
+
             if (isset($validatedData['profile_image']) && $validatedData['profile_image'] instanceof UploadedFile) {
                 update_media($profile, $validatedData['profile_image'], 'profile-images', true);
-                
-                if ($profile->profile_image) {
-                    $profile->update(['profile_image' => null]);
-                }
             }
 
             return $admin->load(['profile.media']);

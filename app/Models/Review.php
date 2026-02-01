@@ -6,8 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 
 class Review extends Model
 {
+     public $translatable = ['comment'];
       protected $fillable = ['rating','comment','reviewable_type', 'reviewable_id', 'customer_id'];
-      
+
    protected $casts = [
         'rating' => 'integer',
     ];

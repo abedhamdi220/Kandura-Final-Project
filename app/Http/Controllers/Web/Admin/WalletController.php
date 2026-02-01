@@ -2,22 +2,29 @@
 
 namespace App\Http\Controllers\Web\Admin;
 
-use App\Enums\WalletTransactionType; 
-use App\Events\WalletTransactionProcessed;
-use App\Http\Controllers\Controller;
-use App\Http\Requests\Wallet\DepositRequest;
-use App\Http\Requests\Wallet\WithdrawRequest;
+use App\Enums\PaymentMethod;
 use App\Models\Customer;
+use Illuminate\Http\Request;
 use App\Services\WalletService;
 use Illuminate\Support\Facades\Log;
+use App\Enums\WalletTransactionType;
+use App\Http\Controllers\Controller;
+use App\Events\WalletTransactionProcessed;
+use App\Http\Requests\Wallet\DepositRequest;
+use App\Http\Requests\Wallet\WithdrawRequest;
+use App\Http\Requests\Wallet\FilterWalletRequest;
 
 class WalletController extends Controller
 {
     public function __construct(private WalletService $walletService) {}
 
-    public function index()
+    public function index(FilterWalletRequest $request)
     {
-        $customers = Customer::with('wallet')->latest()->paginate(10);
+        // 1. استلام البيانات المفلترة
+        $filters = $request->validated();
+
+        // 2. طلب البيانات من السيرفس
+        $customers = $this->walletService->list($filters);
 
         return view('admin.apps.wallet.index', [
             'catName'     => 'wallets',
@@ -86,13 +93,13 @@ class WalletController extends Controller
             $this->walletService->deposit(
                 $customer,
                 $request->amount,
-                $request->description ?? 'Deposit by Admin',
-                WalletTransactionType::DEPOSIT->value,
-                auth('admin')->id(),
-                'admin'
+                $request->description ?? 'Deposit by Admin', // البارامتر الثالث هو الوصف
+                WalletTransactionType::DEPOSIT->value, // البارامتر الرابع هو referenceType
+                auth('admin')->id(), // البارامتر الخامس هو referenceId
+                PaymentMethod::ADMIN->value,
             );
             WalletTransactionProcessed::dispatch($customer, $request->amount, WalletTransactionType::DEPOSIT->value);
-            
+
             return redirect()->route('admin.wallet.index')->with('success', 'Successfully deposited amount: $' . $request->amount);
         } catch (\Exception $e) {
             Log::error("Wallet Deposit Error: " . $e->getMessage());
@@ -109,12 +116,12 @@ class WalletController extends Controller
                 $customer,
                 $request->amount,
                 $request->description ?? 'Withdraw by Admin',
-                 WalletTransactionType::WITHDRAW->value,
+                WalletTransactionType::WITHDRAW->value,
                 auth('admin')->id(),
-                'admin'
+                PaymentMethod::ADMIN->value,
             );
             WalletTransactionProcessed::dispatch($customer, $request->amount, WalletTransactionType::WITHDRAW->value);
-            
+
             return redirect()->route('admin.wallet.index')->with('success', 'Successfully withdrawn amount: $' . $request->amount);
         } catch (\Exception $e) {
             return redirect()->back()->with('error', $e->getMessage());

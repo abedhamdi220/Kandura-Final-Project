@@ -14,15 +14,7 @@ return new class extends Migration
         Schema::create('profiles', function (Blueprint $table) {
             $table->id();
             $table->json('name');
-            $table->text('bio')->nullable();
-            $table->string('job_title')->nullable();
-            $table->string('address')->nullable();
-            $table->foreignId('country_id')->nullable()->constrained('countries')->nullOnDelete();
-             $table->foreignId('city_id')->nullable()->constrained('cities')->nullOnDelete();
             $table->morphs('profileable');
-            $table->string('linkedin_url')->nullable();
-            $table->string('github_url')->nullable();
-            $table->string('twitter_url')->nullable();
             $table->boolean("is_active")->default(true)->index();
             $table->timestamps();
             $table->softDeletes();

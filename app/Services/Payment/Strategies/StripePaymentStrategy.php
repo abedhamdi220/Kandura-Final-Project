@@ -48,7 +48,7 @@ class StripePaymentStrategy implements PaymentStrategyInterface
     private function prepareLineItems(Order $order): array
     {
         $lineItems = [];
-        $currency = 'EAD';
+        $currency = 'aed';
 
         foreach ($order->items as $item) {
             $lineItems[] = [

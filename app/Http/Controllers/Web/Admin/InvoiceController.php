@@ -2,22 +2,26 @@
 
 namespace App\Http\Controllers\Web\Admin;
 
-use App\Events\SendInvoiceEvent;
-use App\Http\Controllers\Controller;
-use App\Services\InvoiceService;
-use App\Models\Invoice;
 use App\Models\Order;
-use Illuminate\Http\Request;
+use App\Models\Invoice;
+use App\Events\SendInvoiceEvent;
+use App\Services\InvoiceService;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Invoice\FilterInvoiceRequest;
+
+
 
 class InvoiceController extends Controller
 {
     public function __construct(protected InvoiceService $invoiceService) {}
 
-    public function index(Request $request)
+  public function index(FilterInvoiceRequest $request)
     {
-        $perPage = $request->input('perPage', 10);
+        // 1. استلام البيانات المفلترة
+        $filters = $request->validated();
 
-        $invoices = $this->invoiceService->list($request->all(), $perPage);
+        // 2. طلب البيانات من السيرفس
+        $invoices = $this->invoiceService->list($filters);
 
         return view('admin.apps.invoices.index', [
             'catName' => 'app',

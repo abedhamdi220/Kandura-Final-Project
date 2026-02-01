@@ -2,20 +2,26 @@
 
 namespace App\Http\Controllers\Web\Admin;
 
+use App\Models\Coupon;
+use Illuminate\Http\Request;
 use App\Events\CouponCreated;
+use App\Services\CouponService;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Coupon\StoreCouponRequest;
+use App\Http\Requests\Coupon\FilterCouponRequest;
 use App\Http\Requests\Coupon\UpdateCouponRequest;
-use App\Services\CouponService;
-use App\Models\Coupon;
 
 class CouponController extends Controller
 {
     public function __construct(protected CouponService $couponService) {}
 
-    public function index()
+    public function index(FilterCouponRequest $request)
     {
-        $coupons = Coupon::latest()->paginate(10);
+        // 1. استلام البيانات المفلترة
+        $filters = $request->validated();
+
+        // 2. طلب البيانات من السيرفس
+        $coupons = $this->couponService->list($filters);
 
         return view('admin.apps.coupons.index', [
             'catName'     => 'app',
@@ -43,9 +49,9 @@ class CouponController extends Controller
     public function store(StoreCouponRequest $request)
     {
         $couponData = $this->couponService->createCoupon($request->validated());
-        
+
         event(new CouponCreated($couponData));
-        
+
         return redirect()->route('admin.coupons.index')
             ->with('success', __('messages.coupon_created'));
     }
@@ -74,7 +80,7 @@ class CouponController extends Controller
     public function destroy(Coupon $coupon)
     {
         $this->couponService->deleteCoupon($coupon);
-        
+
         return redirect()->route('admin.coupons.index')
             ->with('success', __('messages.coupon_deleted'));
     }

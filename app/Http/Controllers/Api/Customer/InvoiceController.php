@@ -2,13 +2,16 @@
 
 namespace App\Http\Controllers\Api\Customer;
 
-use App\Http\Controllers\Controller;
-use App\Http\Requests\FilterInvoiceRequest;
-use App\Http\Resources\InvoiceResource;
+use App\Models\Order;
+
 use App\Models\Invoice;
+use Illuminate\Http\Request;
 use App\Services\InvoiceService;
-use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Resources\InvoiceResource;
+use App\Http\Requests\Invoice\FilterInvoiceRequest;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 
 class InvoiceController extends Controller
 {
@@ -22,18 +25,12 @@ class InvoiceController extends Controller
     {
         $this->authorize('viewAny', Invoice::class);
 
-        // 1. استخراج الفلاتر المسموح بها فقط
         $filters = $request->validated();
-
-        // 2. فرض معرف العميل الحالي (أمان) لضمان عدم رؤية فواتير غيره
         $customer = Auth::guard('customer')->user();
-
         $perPage = $filters['per_page'] ?? 10;
 
-        // 3. استدعاء الخدمة
         $invoices = $this->invoiceService->list(
             $filters,
-            $perPage,
             $customer->id
         );
 
@@ -42,24 +39,27 @@ class InvoiceController extends Controller
 
     public function show($id)
     {
-         $customer = Auth::guard('customer')->user();
-         // الخدمة تتحقق من الملكية عبر customer_id
+        $customer = Auth::guard('customer')->user();
         $invoice = $this->invoiceService->findInvoice($id, $customer->id);
-
         $this->authorize('view', $invoice);
 
         return api_success(new InvoiceResource($invoice));
     }
 
-    public function download($id)
+
+    public function download(Request $request, $orderId)
     {
-        $customer = Auth::guard('customer')->user();
+        $order = Order::findOrFail($orderId);
+        
+        if (!$request->hasValidSignature()) {
+            $customer = Auth::guard('customer')->user();
+            if (!$customer || $order->customer_id !== $customer->id) {
+                return response()->json(['message' => 'Unauthorized'], 403);
+            }
+        }
+        $pdf = $this->invoiceService->generatePdf($order);
+        $filename = 'invoice-' . ($order->invoice->invoice_number ?? $order->order_number) . '.pdf';
 
-        $invoice = $this->invoiceService->findInvoice($id, $customer->id);
-        $this->authorize('view', $invoice);
-
-        $pdf = $this->invoiceService->generatePdf($invoice->order);
-        $filename = 'invoice-' . $invoice->invoice_number . '.pdf';
         return $pdf->download($filename);
     }
 }

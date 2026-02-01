@@ -34,14 +34,13 @@ Route::get('/language/{locale}', function ($locale) {
     return redirect()->back();
 })->name('language');
 
-//   Webhooks & Callbacks
+//   Webhooks & Callbacks (Public)
 Route::get('/checkout/success', [CheckoutController::class, 'success'])->name('checkout.success');
 Route::get('/checkout/cancel', [CheckoutController::class, 'cancel'])->name('checkout.cancel');
 Route::post('/stripe/webhook', [StripeWebhookController::class, 'handle'])->name('stripe.webhook');
 
 
 //  (Authentication)
-
 Route::prefix('authentication/boxed')->group(function () {
     Route::middleware(['guest'])->group(function () {
         Route::get('/sign-in',  [BoxedAuthController::class, 'showSignInForm'])->name('boxedSignIn');
@@ -52,21 +51,25 @@ Route::prefix('authentication/boxed')->group(function () {
 });
 
 
-//  Admin  Routes)
+//  Admin Routes
+//  ملاحظة: تأكد من أن الـ middleware 'admin' يقوم بالتحقق من تسجيل الدخول والـ Guard
+Route::middleware(['admin'])->group(function () {
 
-
-Route::middleware(['auth:admin', 'admin'])->group(function () {
-
-    // Profile
+    // =============================================
+    // 1. الملف الشخصي (متاح لكل الأدمنز المسجلين)
+    // =============================================
     Route::prefix('user')->name('user.')->group(function () {
         Route::get('/profile', [AdminProfileController::class, 'profile'])->name('profile');
         Route::get('/account-setting', [AdminProfileController::class, 'accountSettings'])->name('accountSetting');
+        // تحديث الملف الشخصي قد يتطلب صلاحية خاصة أو يكون متاحاً للجميع لتحديث بياناتهم الخاصة
         Route::post('/profile', [AdminProfileController::class, 'updateProfile'])
-            ->name('profile.update')
-            ->middleware('permission:profile.update');
+            ->name('profile.update');
+            // ->middleware('permission:profile.update'); // قم بإلغاء التعليق إذا كانت هناك صلاحية خاصة
     });
 
-    // (Dashboard)
+    // =============================================
+    // 2. لوحة التحكم (Dashboard)
+    // =============================================
     Route::prefix('dashboard')->as('dashboard.')->group(function () {
         Route::get('/analytics', [DashboardController::class, 'analytics'])
             ->name('analytics')
@@ -77,10 +80,12 @@ Route::middleware(['auth:admin', 'admin'])->group(function () {
             ->middleware('permission:dashboard.view_sales');
     });
 
-    //
+    // =============================================
+    // 3. إدارة النظام (Admin Section)
+    // =============================================
     Route::prefix('admin')->as('admin.')->group(function () {
 
-        // Notifications Management
+        // --- Notifications ---
         Route::controller(NotificationController::class)
             ->prefix('notifications')
             ->group(function () {
@@ -90,12 +95,12 @@ Route::middleware(['auth:admin', 'admin'])->group(function () {
                 Route::post('/delete', 'destroy')->name('notifications.delete')->middleware('permission:notifications.delete');
             });
 
-        // Device Token
+        // --- Device Token (FCM) ---
         Route::post('/device-token', [AdminDeviceTokenController::class, 'store'])
             ->name('deviceToken.store')
             ->middleware('permission:notifications.send_device_token');
 
-        // Designs
+        // --- Designs ---
         Route::resource('designs', DesignController::class)
             ->middleware([
                 'index'   => 'permission:designs.view',
@@ -107,7 +112,7 @@ Route::middleware(['auth:admin', 'admin'])->group(function () {
                 'destroy' => 'permission:designs.delete',
             ]);
 
-        // Design Options
+        // --- Design Options ---
         Route::resource('design-options', DesignOptionController::class)
             ->only(['index', 'create', 'store', 'edit', 'update', 'destroy'])
             ->middleware([
@@ -119,12 +124,12 @@ Route::middleware(['auth:admin', 'admin'])->group(function () {
                 'destroy' => 'permission:design_options.delete',
             ]);
 
-        // Addresses
+        // --- Addresses ---
         Route::resource('addresses', AddressController::class)
             ->only(['index'])
             ->middleware('permission:addresses.view');
 
-        // Coupons
+        // --- Coupons ---
         Route::resource('/coupons', CouponController::class)
             ->middleware([
                 'index'   => 'permission:coupons.view',
@@ -135,30 +140,32 @@ Route::middleware(['auth:admin', 'admin'])->group(function () {
                 'destroy' => 'permission:coupons.delete',
             ]);
 
-        // Orders
+        // --- Orders ---
         Route::controller(OrderController::class)->group(function() {
             Route::get('/orders', 'index')->name('orders.index')->middleware('permission:orders.view');
             Route::get('/orders/{id}', 'show')->name('orders.show')->middleware('permission:orders.view');
 
+            // تغيير حالة الطلب
             Route::post('/orders/{id}/status', 'updateStatus')
                 ->name('orders.updateStatus')
                 ->middleware('permission:orders.update_status');
         });
 
-        // Invoices
+        // --- Invoices ---
         Route::controller(InvoiceController::class)->group(function () {
             Route::get('invoices', 'index')->name('invoices.index')->middleware('permission:invoices.view');
             Route::get('/invoices/{invoice}/preview', 'preview')->name('invoice.preview')->middleware('permission:invoices.view');
-            Route::get('/invoice/{order}/{hash}', 'downloadPublic')->name('invoice.download.public'); 
-
+            // التنزيل العام قد لا يحتاج صلاحية أدمن إذا كان عبر رابط موقع، لكن هنا نضعه كروت محمي
+            Route::get('/invoice/{order}/{hash}', 'downloadPublic')->name('invoice.download.public');
 
             Route::post('/orders/{order}/invoice/send', 'send')
                 ->name('invoice.send')
-                ->middleware('permission:orders.send_invoice');
+                ->middleware('permission:orders.send_invoice'); // أو invoices.send حسب السيمائية
         });
 
+        // --- Admins Management ---
         Route::controller(AdminManagementController::class)->group(function() {
-
+            // صلاحيات خاصة لإدارة صلاحيات الأدمن الآخرين
             Route::get('admins/{admin}/permissions', 'editPermissions')
                 ->name('admins.permissions.edit')
                 ->middleware('permission:admins.manage_permissions');
@@ -177,7 +184,7 @@ Route::middleware(['auth:admin', 'admin'])->group(function () {
             'destroy' => 'permission:admins.delete',
         ]);
 
-        // Customer Management
+        // --- Customers Management ---
         Route::controller(CustomerManagementController::class)->group(function () {
             Route::get('/customers', 'index')
                 ->name('customers.index')
@@ -192,7 +199,7 @@ Route::middleware(['auth:admin', 'admin'])->group(function () {
                 ->middleware('permission:customers.manage_permissions');
         });
 
-        // Wallets
+        // --- Wallets ---
         Route::prefix('wallets')->controller(WalletController::class)->group(function () {
             Route::get('/', 'index')
                 ->name('wallet.index')
@@ -204,7 +211,7 @@ Route::middleware(['auth:admin', 'admin'])->group(function () {
 
             Route::get('/{customer}/deposit', 'depositView')
                 ->name('wallet.deposit.view')
-                ->middleware('permission:wallets.deposit');
+                ->middleware('permission:wallets.deposit'); // صلاحية الإيداع
 
             Route::post('/deposit', 'deposit')
                 ->name('wallet.deposit')
@@ -212,7 +219,7 @@ Route::middleware(['auth:admin', 'admin'])->group(function () {
 
             Route::get('/{customer}/withdraw', 'withdrawView')
                 ->name('wallet.withdraw.view')
-                ->middleware('permission:wallets.withdraw');
+                ->middleware('permission:wallets.withdraw'); // صلاحية السحب
 
             Route::post('/withdraw', 'withdraw')
                 ->name('wallet.withdraw')

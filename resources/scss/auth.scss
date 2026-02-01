@@ -77,7 +77,7 @@
             box-shadow: 0 0 40px rgba(0, 0, 0, 0.05);
             border-radius: 12px;
         }
-        
+
         .card-body {
             padding: 3rem !important;
         }
@@ -89,7 +89,7 @@
         }
 
         .admin-badge {
-            background: rgba(212, 175, 55, 0.2); 
+            background: rgba(212, 175, 55, 0.2);
             color: var(--brand-color);
             padding: 4px 12px;
             border-radius: 20px;
@@ -111,7 +111,7 @@
             border: 1px solid #ced4da;
             transition: all 0.3s ease;
         }
-        
+
         .form-control:focus {
             border-color: var(--brand-color);
             box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.25);
@@ -144,7 +144,7 @@
             transition: all 0.3s ease;
         }
 
-        .btn-primary-kandura:hover, 
+        .btn-primary-kandura:hover,
         .btn-primary-kandura:focus {
             background-color: var(--brand-color);
             border-color: var(--brand-color);
@@ -157,7 +157,7 @@
             background-color: var(--brand-color);
             border-color: var(--brand-color);
         }
-        
+
         .form-check-input:focus {
             border-color: var(--brand-color);
             box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.25);
@@ -168,7 +168,283 @@
             cursor: pointer;
             z-index: 10;
         }
-        
+
         .toggle-password:hover {
             color: var(--primary-dark);
+        }
+  @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap');
+
+        :root {
+            --royal-navy: #0f1c2e;       /* كحلي غامق جداً للخلفية */
+            --royal-navy-light: #1b2e4b; /* كحلي أفتح قليلاً للعناصر */
+            --royal-gold: #c5a47e;       /* الذهبي الخاص بكم */
+            --royal-gold-hover: #b08d62;
+            --pure-white: #ffffff;
+            --soft-gray: #f5f7fa;
+        }
+
+        body {
+            background-color: var(--royal-navy);
+            /* خلفية الصفحة بنقش خفيف جداً لتعطي عمقاً */
+            background-image:
+                linear-gradient(135deg, rgba(15, 28, 46, 0.95), rgba(15, 28, 46, 0.85)),
+                url('{{ asset("assets/img/Gemini_Generated_Image_30jykn30jykn30jy.png") }}'); /* صورة النقش الخلفي */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            font-family: 'Tajawal', sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* حاوية البطاقة العائمة */
+        .login-card-wrapper {
+            width: 1000px;
+            max-width: 95%;
+            height: 600px; /* ارتفاع ثابت ليعطي شكل البطاقة الفاخرة */
+            background: var(--pure-white);
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); /* ظل قوي لرفع البطاقة */
+            display: flex;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* === الجانب الفني (الصورة) === */
+        .card-visual-side {
+            width: 50%;
+            position: relative;
+            background-color: var(--royal-navy-light);
+            overflow: hidden;
+        }
+
+        .visual-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* تكبير الصورة قليلاً والتحريك للتركيز على الشعار والوجوه */
+            object-position: center center;
+            transition: transform 10s ease;
+        }
+
+        /* تأثير حركة بطيئة للصورة لتعطي حيوية */
+        .login-card-wrapper:hover .visual-image {
+            transform: scale(1.05);
+        }
+
+        .visual-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(15, 28, 46, 0.2), rgba(15, 28, 46, 0.6));
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 40px;
+            color: white;
+        }
+
+        .quote-box {
+            border-right: 4px solid var(--royal-gold);
+            padding-right: 20px;
+        }
+        [dir="ltr"] .quote-box {
+            border-right: none;
+            border-left: 4px solid var(--royal-gold);
+            padding-right: 0;
+            padding-left: 20px;
+        }
+
+        /* === جانب النموذج === */
+        .card-form-side {
+            width: 50%;
+            padding: 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        .brand-header {
+            margin-bottom: 30px;
+        }
+
+        .brand-title {
+            color: var(--royal-navy);
+            font-weight: 800;
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-subtitle {
+            color: #8898aa;
+            font-size: 0.95rem;
+        }
+
+        /* تصميم الحقول الحديث */
+        .modern-input-group {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .modern-input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 1px solid #e1e5eb;
+            border-radius: 10px;
+            background-color: var(--soft-gray);
+            font-size: 1rem;
+            color: var(--royal-navy);
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        [dir="rtl"] .modern-input {
+            padding: 15px 45px 15px 15px;
+        }
+
+        .modern-input:focus {
+            background-color: white;
+            border-color: var(--royal-gold);
+            box-shadow: 0 0 0 4px rgba(197, 164, 126, 0.1);
+            outline: none;
+        }
+
+        .input-icon {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            left: 15px;
+            color: #a0aec0;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+        }
+
+        [dir="rtl"] .input-icon {
+            left: auto;
+            right: 15px;
+        }
+
+        .modern-input:focus + .input-icon {
+            color: var(--royal-gold);
+        }
+
+        /* الزر الذهبي المتدرج */
+        .btn-luxury {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--royal-navy) 0%, #2c3e50 100%);
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(15, 28, 46, 0.15);
+        }
+
+        /* لمسة ذهبية عند التحويم */
+        .btn-luxury::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(197, 164, 126, 0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .btn-luxury:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(15, 28, 46, 0.25);
+        }
+
+        .btn-luxury:hover::after {
+            opacity: 1;
+        }
+
+        .extra-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            font-size: 0.9rem;
+        }
+
+        .custom-checkbox .form-check-input:checked {
+            background-color: var(--royal-gold);
+            border-color: var(--royal-gold);
+        }
+
+        .forgot-link {
+            color: var(--royal-navy);
+            font-weight: 600;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .forgot-link:hover {
+            color: var(--royal-gold);
+        }
+
+        /* مبدل اللغة العائم */
+        .floating-lang {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 10;
+        }
+        [dir="rtl"] .floating-lang {
+            right: auto;
+            left: 20px;
+        }
+
+        .lang-link {
+            font-size: 0.85rem;
+            color: #8898aa;
+            text-decoration: none;
+            font-weight: 700;
+            padding: 5px 10px;
+            border: 1px solid transparent;
+            border-radius: 5px;
+        }
+        .lang-link:hover {
+            border-color: #e1e5eb;
+            color: var(--royal-navy);
+        }
+
+        /* الموبايل */
+        @media (max-width: 900px) {
+            .login-card-wrapper {
+                flex-direction: column;
+                height: auto;
+                max-width: 100%;
+                border-radius: 0;
+                min-height: 100vh;
+            }
+            .card-visual-side {
+                width: 100%;
+                height: 250px;
+            }
+            .card-form-side {
+                width: 100%;
+                padding: 30px;
+                flex: 1;
+            }
+            body {
+                height: auto;
+                display: block;
+            }
         }

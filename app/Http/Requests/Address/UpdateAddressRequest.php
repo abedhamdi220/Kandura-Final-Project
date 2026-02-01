@@ -9,26 +9,20 @@ class UpdateAddressRequest extends FormRequest
 {
     public function authorize(): bool
     {
-         $address=$this->route('address');
-      return auth('customer')->check() && auth('customer')->user()->can('update', $address);
+        $address = $this->route('address');
+        return auth('customer')->check() && auth('customer')->user()->can('update', $address);
     }
 
     public function rules(): array
     {
-        $supported_locales = config("app.supported_locales");
-        $rules = [
-            'country' => ['array', 'sometimes'],
-            'city' => ['array', 'sometimes'],
-            'street' => ['array', 'sometimes'],
+        return [
+            'city_id'      => ['nullable', 'sometimes', 'exists:cities,id'],
+            'country_id'   => ['nullable', 'sometimes', 'exists:countries,id'],
+            'street'       => ['nullable', 'sometimes', 'string', 'max:255'],
             'house_number' => ['nullable', 'sometimes', 'string', 'max:50'],
-            'latitude' => ['nullable', 'sometimes', 'numeric'],
-            'longitude' => ['nullable', 'sometimes', 'numeric'],
+            'latitude'     => ['nullable', 'sometimes', 'numeric'],
+            'longitude'    => ['nullable', 'sometimes', 'numeric'],
+            'is_default'   => ['nullable', 'sometimes', 'boolean'],
         ];
-        foreach ($supported_locales as $locale) {
-            $rules['country.' . $locale] = ['sometimes', 'string', 'max:255'];
-            $rules['city.' . $locale] = ['sometimes', 'string', 'max:255'];
-            $rules['street.' . $locale] = ['sometimes', 'string', 'max:255'];
-        }
-        return $rules;
     }
 }

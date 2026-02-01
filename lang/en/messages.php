@@ -1,6 +1,7 @@
 <?php
 
 return [
+
     // ... (Previous keys from API) ...
     'wallet_balance_retrieved' => 'Wallet balance retrieved successfully',
     'profile_updated' => 'Profile updated successfully',
@@ -103,6 +104,10 @@ return [
     "Collar"=> "Collar",
     "Sleeve"=> "Sleeve",
     "Button"=> "Button",
+      "fixed"=> "Fixed",
+    "percentage"=> "Percentage",
+    "insufficient_balance"=>"insufficient balance",
+
     //notifications
     "New Coupon Available: :code"=> "New Coupon Available: :code",
     "Get :value off!"=> "Get :value off!",
@@ -117,7 +122,76 @@ return [
     "Operation completed successfully"=> "Operation completed successfully",
     "Operation failed"=>"Operation failed",
     "Validation failed"=> "Validation failed",
-    "invalid value"=>"Invalid value"
+    "invalid value"=>"Invalid value",
+    // Mailbox & Notifications
+    'mailbox' => 'Mailbox Notifications',
+    'search_mail' => 'Search Mail...',
+    'inbox' => 'Inbox',
+    'starred' => 'Starred',
+    'sent' => 'Sent',
+    'spam' => 'Spam',
+    'trash' => 'Trash',
+    'labels' => 'Labels',
+    'personal' => 'Personal',
+    'work' => 'Work',
+    'social' => 'Social',
+    'private' => 'Private',
+    'no_messages' => 'No messages available',
+    'mark_as_read' => 'Mark as Read',
+    'delete_permanently' => 'Delete Permanently',
 
+    // Mailbox Actions & Alerts
+    'delete_confirm_title' => 'Are you sure?',
+    'delete_confirm_text' => "You won't be able to revert this!",
+    'delete_confirm_btn' => 'Yes, delete it!',
+    'cancel_btn' => 'Cancel',
+    'deleted_success_title' => 'Deleted!',
+    'deleted_success_msg' => 'Notification has been deleted.',
+    'error_msg' => 'Something went wrong, please try again.',
+
+    // Authentication (Sign In Page)
+    'heritage_authenticity' => 'Heritage authenticity..',
+    'modern_touch' => 'with a modern touch',
+    'auth_description' => 'Manage your Emirati wear business with an integrated system combining elegant design with powerful performance.',
+    'all_rights_reserved' => 'All rights reserved.',
+    'welcome_back' => 'Welcome Back',
+    'login_subtitle' => 'Log in to your admin dashboard to continue.',
+    'email_address' => 'Email Address',
+    'password' => 'Password',
+    'forgot_password' => 'Forgot Password?',
+    'remember_me' => 'Remember me',
+    'sign_in' => 'Sign In',
+    'kandura_system' => 'Kandura System',
+
+    // Page Titles & Headers
+    'payment_cancelled' => 'Payment Cancelled',
+    'payment_successful' => 'Payment Successful!',
+    'home_page' => 'Home Page',
+    'welcome_to_store' => 'Welcome to our Store',
+    'invoice_details' => 'Invoice Details',
+
+    // Messages & Descriptions
+    'payment_process_failed' => 'The payment process was not successful. You can try again.',
+    'order_received_success' => 'Your order has been received successfully. Thank you for shopping with us.',
+    'cancellation_reason' => 'Cancellation Reason:',
+    'order_number' => 'Order Number:',
+    'confirmation_email_notice' => 'An order confirmation will be sent to your email shortly.',
+    'discover_products' => 'Discover our latest products and start shopping now.',
+
+    // Email Content (Invoice)
+    'hello' => 'Hello, :name',
+    'thank_you_order' => 'Thank you for your order. Please find your invoice attached for Order #:order_number.',
+    'total_amount' => 'Total Amount:',
+    'regards' => 'Regards,',
+    'company_name' => 'Your Company Name',
+    'customer_default' => 'Customer',
+
+    // Buttons & Links
+    'return_to_shop' => 'Return to Shop',
+    'return_to_home' => 'Return to Home',
+    'retry_payment' => 'Retry Payment',
+    'view_order_details' => 'View Order Details',
+    'go_shopping' => 'Go Shopping',
+    "Kandura System"=>"Kandura System"
 
 ];

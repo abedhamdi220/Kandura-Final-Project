@@ -117,5 +117,81 @@ return [
     "Operation completed successfully"=> "تمت العملية بنجاح",
     "Operation failed"=> "فشلت العملية",
     "Validation failed"=> "فشل التحقق من البيانات",
-    "invalid value"=> "قيمة غير صالحة"
+    "invalid value"=> "قيمة غير صالحة",
+      "insufficient_balance"=>"رصيد غير كافي",
+      //
+      "fixed"=> "ثابت",
+    "percentage"=> "نسبة مئوية",
+        // Mailbox & Notifications
+    'mailbox' => 'بريد التنبيهات',
+    'search_mail' => 'بحث في البريد...',
+    'inbox' => 'البريد الوارد',
+    'starred' => 'المميزة بنجمة',
+    'sent' => 'المرسل',
+    'spam' => 'البريد المزعج',
+    'trash' => 'سلة المهملات',
+    'labels' => 'التصنيفات',
+    'personal' => 'شخصي',
+    'work' => 'عمل',
+    'social' => 'اجتماعي',
+    'private' => 'خاص',
+    'no_messages' => 'لا توجد رسائل متوفرة',
+    'mark_as_read' => 'تحديد كمقروء',
+    'delete_permanently' => 'حذف نهائياً',
+
+    // Mailbox Actions & Alerts
+    'delete_confirm_title' => 'هل أنت متأكد؟',
+    'delete_confirm_text' => 'لن تتمكن من التراجع عن هذا الإجراء!',
+    'delete_confirm_btn' => 'نعم، احذفه!',
+    'cancel_btn' => 'إلغاء',
+    'deleted_success_title' => 'تم الحذف!',
+    'deleted_success_msg' => 'تم حذف التنبيه بنجاح.',
+    'error_msg' => 'حدث خطأ ما، يرجى المحاولة لاحقاً.',
+
+    // Authentication (Sign In Page)
+    'heritage_authenticity' => 'أصالة التراث..',
+    'modern_touch' => 'بلمسة عصرية',
+    'auth_description' => 'إدارة أعمالك في مجال الكندورة الإماراتية بنظام متكامل يجمع بين التصميم الأنيق والأداء القوي.',
+    'all_rights_reserved' => 'جميع الحقوق محفوظة.',
+    'welcome_back' => 'مرحباً بعودتك',
+    'login_subtitle' => 'قم بتسجيل الدخول إلى لوحة التحكم للمتابعة.',
+    'email_address' => 'البريد الإلكتروني',
+    'password' => 'كلمة المرور',
+    'forgot_password' => 'نسيت كلمة المرور؟',
+    'remember_me' => 'تذكرني',
+    'sign_in' => 'تسجيل الدخول',
+    'kandura_system' => 'نظام الكندورة',
+
+    // Page Titles & Headers
+    'payment_cancelled' => 'تم إلغاء الدفع',
+    'payment_successful' => 'تم الدفع بنجاح!',
+    'home_page' => 'الصفحة الرئيسية',
+    'welcome_to_store' => 'مرحباً بكم في متجرنا',
+    'invoice_details' => 'تفاصيل الفاتورة',
+
+    // Messages & Descriptions
+    'payment_process_failed' => 'عملية الدفع لم تكتمل بنجاح. يمكنك المحاولة مرة أخرى.',
+    'order_received_success' => 'تم استلام طلبك بنجاح. شكراً لتسوقك معنا.',
+    'cancellation_reason' => 'سبب الإلغاء:',
+    'order_number' => 'رقم الطلب:',
+    'confirmation_email_notice' => 'سيتم إرسال تأكيد الطلب إلى بريدك الإلكتروني قريباً.',
+    'discover_products' => 'اكتشف أحدث منتجاتنا وابدأ التسوق الآن.',
+
+    // Email Content (Invoice)
+    'hello' => 'مرحباً، :name',
+    'thank_you_order' => 'شكراً لطلبك. تجد مرفقاً فاتورة الطلب رقم #:order_number.',
+    'total_amount' => 'إجمالي المبلغ:',
+    'regards' => 'مع أطيب التحيات،',
+    'company_name' => 'اسم شركتك',
+    'customer_default' => 'عميلنا العزيز',
+
+    // Buttons & Links
+    'return_to_shop' => 'العودة للمتجر',
+    'return_to_home' => 'العودة للرئيسية',
+    'retry_payment' => 'إعادة محاولة الدفع',
+    'view_order_details' => 'عرض تفاصيل الطلب',
+    'go_shopping' => 'اذهب للتسوق',
+    "Kandura System"=>"نظام ادارة الكندورة",
+
+
 ];

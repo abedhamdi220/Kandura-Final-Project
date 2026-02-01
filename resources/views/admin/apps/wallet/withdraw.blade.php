@@ -20,19 +20,19 @@
                     <form action="{{ route('admin.wallet.withdraw') }}" method="POST">
                         @csrf
                         <input type="hidden" name="customer_id" value="{{ $customer->id }}">
-                        
+
                         <div class="row">
                             <div class="col-xl-9">
                                 <div class="invoice-content">
                                     <div class="invoice-detail-body p-4">
                                         <div class="invoice-detail-title mb-4">
-                                            <h4 class="fw-bold text-danger">{{ __('menu.wallet.withdraw') }}</h4>
+                                            <h4 class="fw-bold text-danger">{{ __('menu.Withdraw from') }}</h4>
                                         </div>
 
                                         <div class="withdraw-card mb-4">
                                             <div class="d-flex align-items-center">
                                                 <div class="avatar avatar-xl me-3">
-                                                    <img src="{{ $customer->media?->getUrl() ?? Vite::asset('resources/images/profile-12.jpeg') }}" class="rounded-circle border border-danger p-1">
+                                                    <img src="{{ $customer->profile?->avatar_url?? Vite::asset('resources/images/profile-12.jpeg') }}" class="rounded-circle border border-danger p-1">
                                                 </div>
                                                 <div>
                                                     <h5 class="mb-0 fw-bold">{{ $customer->profile?->name ?? __('menu.Unknown') }}</h5>

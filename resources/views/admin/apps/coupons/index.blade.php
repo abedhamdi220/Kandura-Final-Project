@@ -20,31 +20,52 @@
     <div class="row layout-top-spacing">
         <div class="col-xl-12 col-lg-12 col-sm-12 layout-spacing">
             <div class="widget-content widget-content-area br-8">
-                
-                {{-- Unified Filter Bar (Added) --}}
-                <form method="GET" id="filterForm" class="mb-3">
-                    <div class="filter-bar">
-                        <div class="filter-item input-with-icon">
-                             <span class="search-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-                            </span>
-                            <input type="search" name="q" class="form-control filter-input" value="{{ request('q') }}" placeholder="{{ __('menu.Search Code...') }}">
-                        </div>
 
-                         <div class="filter-item" style="flex: 0 0 120px;">
-                            <select name="perPage" class="form-select filter-select" onchange="this.form.submit()">
-                                @foreach([10, 25, 50] as $n)
-                                    <option value="{{ $n }}" {{ request('perPage') == $n ? 'selected' : '' }}>{{ $n }}</option>
-                                @endforeach
-                            </select>
-                        </div>
+                {{-- Filter Bar (Unified UI) --}}
+             <form method="GET" id="filterForm" class="mb-4">
+    <div class="filter-bar d-flex align-items-center flex-wrap gap-2">
+        {{-- Search --}}
+        <div class="filter-item input-with-icon flex-grow-1" style="min-width: 200px;">
+            <span class="search-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </span>
+            <input type="text" name="q" class="form-control filter-input" value="{{ request('q') }}" placeholder="{{ __('menu.Search Code...') }}">
+        </div>
 
-                        <div class="d-flex gap-2">
-                            <button class="btn btn-outline-primary filter-btn" type="submit">{{ __('menu.Filter') }}</button>
-                            <a href="{{ route('admin.coupons.index') }}" class="btn btn-outline-secondary filter-btn">{{ __('menu.Reset') }}</a>
-                        </div>
-                    </div>
-                </form>
+        {{-- Type Filter --}}
+        <div class="filter-item">
+            <select name="type" class="form-select filter-select">
+                <option value="">{{ __('menu.All Types') }}</option>
+                <option value="percentage" {{ request('type') == 'percentage' ? 'selected' : '' }}>{{ __('menu.percentage') }} (%)</option>
+                <option value="fixed" {{ request('type') == 'fixed' ? 'selected' : '' }}>{{ __('menu.fixed_amount') }}</option>
+            </select>
+        </div>
+
+        {{-- Status Filter --}}
+        <div class="filter-item">
+            <select name="status" class="form-select filter-select">
+                <option value="">{{ __('menu.All Status') }}</option>
+                <option value="1" {{ request('status') == '1' ? 'selected' : '' }}>{{ __('menu.active') }}</option>
+                <option value="0" {{ request('status') == '0' ? 'selected' : '' }}>{{ __('menu.inactive') }}</option>
+            </select>
+        </div>
+
+        {{-- Per Page --}}
+        <div class="filter-item" style="width: 100px;">
+            <select name="perPage" class="form-select filter-select" onchange="this.form.submit()">
+                @foreach([10, 25, 50] as $n)
+                    <option value="{{ $n }}" {{ request('perPage') == $n ? 'selected' : '' }}>{{ $n }}</option>
+                @endforeach
+            </select>
+        </div>
+
+        {{-- Actions --}}
+        <div class="d-flex gap-2 ms-auto">
+            <button class="btn btn-outline-primary filter-btn" type="submit">{{ __('menu.Filter') }}</button>
+            <a href="{{ route('admin.coupons.index') }}" class="btn btn-outline-secondary filter-btn">{{ __('menu.Reset') }}</a>
+        </div>
+    </div>
+</form>
 
                 <div class="table-responsive">
                     <table id="coupon-list" class="table table-hover mb-0" style="width:100%">
@@ -66,7 +87,7 @@
                                     <span class="fw-bold text-primary">#{{ $coupon->code }}</span>
                                 </td>
                                 <td>
-                                    <span class="badge badge-light-secondary">{{ ucfirst($coupon->type) }}</span>
+                                    <span class="badge badge-light-secondary">{{ $coupon->type }}</span>
                                 </td>
                                 <td>
                                     {{ $coupon->value }} {{ $coupon->type == 'percentage' ? '%' : __('menu.AED') }}
@@ -109,6 +130,11 @@
                         </tbody>
                     </table>
                 </div>
+
+                 <!-- Pagination -->
+                <div class="d-flex justify-content-center mt-3">
+                     {{ $coupons->withQueryString()->links() }}
+                </div>
             </div>
         </div>
     </div>
@@ -122,6 +148,7 @@
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         AOS.init();
+        if(typeof feather !== 'undefined') { feather.replace(); }
 
         const successMsg = @json(session('success'));
         if(successMsg) {

@@ -18,26 +18,26 @@
                     <i class="bi bi-clock me-1"></i> {{ $order->created_at->format('Y-m-d h:i A') }}
                 </span>
             </div>
-            
+
             <div class="d-flex gap-2">
                 <a href="{{ route('admin.orders.index') }}" class="btn btn-outline-secondary">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-left me-1"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg> 
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-left me-1"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
                     {{ __('menu.Back To Index') }}
                 </a>
                 <button class="btn btn-primary" onclick="window.print()">
-                    <i class="bi bi-printer me-1"></i> {{ __('Print') }}
+                    <i class="bi bi-printer me-1"></i> {{ __('menu.Print') }}
                 </button>
             </div>
         </div>
     </div>
 
     <div class="col-xl-8 col-lg-8 col-md-12 col-sm-12 layout-spacing">
-        
+
         <div class="widget-content widget-content-area br-8 p-4 mb-4">
             <h5 class="fw-bold mb-4 d-flex align-items-center">
                 <i class="bi bi-basket me-2 text-primary"></i> {{ __('menu.Order Items') }}
             </h5>
-            
+
             <div class="table-responsive">
                 <table class="table table-modern table-hover mb-0">
                     <thead>
@@ -45,7 +45,7 @@
                             <th width="45%">{{ __('menu.Design') }}</th>
                             <th class="text-center">{{ __('menu.Size') }}</th>
                             <th class="text-center">{{ __('menu.Unit Price') }}</th>
-                            <th class="text-center">{{ __('menu.QTY') }}</th>
+                            <th class="text-center">{{ __('menu.AED') }}</th>
                             <th class="text-end">{{ __('menu.Total') }}</th>
                         </tr>
                     </thead>
@@ -55,10 +55,10 @@
                             <td>
                                 <div class="d-flex align-items-center">
                                     <div class="flex-shrink-0">
-                                        <img src="{{ $item->design->media->first()?->getUrl() ?? asset('assets/img/placeholder.jpg') }}" 
-                                             alt="img" 
-                                             width="60" height="60" 
-                                             class="rounded shadow-sm" 
+                                        <img src="{{ $item->design->media->first()?->getUrl() ?? asset('assets/img/placeholder.jpg') }}"
+                                             alt="img"
+                                             width="60" height="60"
+                                             class="rounded shadow-sm"
                                              style="object-fit: cover;">
                                     </div>
                                     <div class="flex-grow-1 ms-3">
@@ -107,12 +107,12 @@
             </div>
         </div>
 
-        @if($order->reviews->count() > 0)
+       @if($order->reviews)
         <div class="widget-content widget-content-area br-8 p-4">
             <h5 class="fw-bold mb-4 d-flex align-items-center">
                 <i class="bi bi-star me-2 text-warning"></i> {{ __('menu.Order Reviews') }}
             </h5>
-            
+
             <div class="row">
                 @foreach($order->reviews as $review)
                 <div class="col-12 mb-3">
@@ -140,10 +140,10 @@
 
 
     <div class="col-xl-4 col-lg-4 col-md-12 col-sm-12 layout-spacing">
-    
+
         <div class="widget-content widget-content-area br-8 mb-4 p-4">
             <h6 class="info-group-title">{{ __('menu.Customer Details') }}</h6>
-            
+
             <div class="text-center mb-3">
                 <div class="avatar avatar-xl mb-2 mx-auto" style="width: 60px; height: 60px; background: #e0e6ed; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
                     <span class="fs-3 fw-bold text-primary">{{ substr($order->customer->profile->name ?? 'U', 0, 1) }}</span>
@@ -166,7 +166,7 @@
                     <i class="bi bi-geo-alt text-primary fs-5"></i>
                 </div>
                 <div>
-                    <small class="text-muted d-block">{{ __('menu.Address') }}</small>
+                    <small class="text-muted d-block">{{ __('menu.address') }}</small>
                     <span>{{ $order->address_id ?? 'No Address info' }}</span>
                 </div>
             </div>

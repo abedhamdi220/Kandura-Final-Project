@@ -1,0 +1,28 @@
+<?php
+
+return [
+    'invoice' => 'Invoice',
+    'date' => 'Date',
+    'status' => 'Status',
+    'invoice_to' => 'Invoice To',
+    'company_name' => 'Your Company Name',
+    'company_address' => 'Company Address',
+    'item' => 'Item',
+    'design_item' => 'Design/Item',
+    'qty' => 'Qty',
+    'unit_price' => 'Unit Price',
+    'total' => 'Total',
+    'subtotal' => 'Subtotal',
+    'designs_total' => 'Designs Total',
+    'shipping' => 'Shipping',
+    'discount' => 'Discount',
+    'tax' => 'Tax',
+    'grand_total' => 'Grand Total',
+    'note' => 'Note',
+    'thanks' => 'Thank you for your business.',
+    'send_email' => 'Send Invoice via Email',
+    'print' => 'Print',
+    'guest_customer' => 'Guest Customer',
+    'bill_to' => 'Bill To',
+    'total_due' => 'Total Due',
+];

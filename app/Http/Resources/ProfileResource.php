@@ -7,31 +7,22 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class ProfileResource extends JsonResource
 {
-    /**
-     * ملاحظة: هذا الـ Resource يستلم كائن Customer محمل بـ profile
-     */
+
     public function toArray(Request $request): array
     {
-        // الوصول إلى علاقة الـ profile المرتبطة بـ Customer
         $profile = $this->relationLoaded('profile') ? $this->profile : null;
 
-        return [
+        $customer= [
             'id' => $this->id,
-            'phone' => $this->phone, // إضافة الهاتف لأنه جزء من بيانات الحساب
+            'phone' => $this->phone,
             'name' => $profile ? $profile->name : null,
             'avatar' => $profile ? $profile->avatar_url : null,
-            'location' => [
-                'country' => ($profile && $profile->relationLoaded('country') && $profile->country) ? [
-                    'id'   => $profile->country->id,
-                    'name' => $profile->country->name,
-                ] : null,
-
-                'city' => ($profile && $profile->relationLoaded('city') && $profile->city) ? [
-                    'id'   => $profile->city->id,
-                    'name' => $profile->city->name,
-                ] : null,
-            ],
-            'joined_at' => $this->created_at?->format("Y-m-d"),
+            'location' => AddressResource::collection($this->whenLoaded('addresses')),
+            'joined_at' => $this->created_at?->format("Y-m-d H:i:s"),
         ];
+        if(isset($this->access_token)){
+            $customer["token"] = $this->access_token;
+        }
+        return $customer;
     }
 }

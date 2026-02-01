@@ -20,7 +20,7 @@
                     <form action="{{ route('admin.wallet.deposit') }}" method="POST">
                         @csrf
                         <input type="hidden" name="customer_id" value="{{ $customer->id }}">
-                        
+
                         <div class="row">
                             <div class="col-xl-9">
                                 <div class="invoice-content">
@@ -32,7 +32,7 @@
                                         <div class="customer-card mb-4">
                                             <div class="d-flex align-items-center">
                                                 <div class="avatar avatar-xl me-3">
-                                                    <img src="{{ $customer->media?->getUrl() ?? Vite::asset('resources/images/profile-12.jpeg') }}" class="rounded-circle border border-success p-1">
+                                                    <img src="{{ $customer->profile?->avatar_url ?? Vite::asset('resources/images/profile-12.jpeg') }}" class="rounded-circle border border-success p-1">
                                                 </div>
                                                 <div>
                                                     <h5 class="mb-0 fw-bold">{{ $customer->profile?->name ?? __('menu.Unknown') }}</h5>
@@ -45,7 +45,7 @@
                                             <div class="row g-4">
                                                 <div class="col-md-6">
                                                     <div class="form-group">
-                                                        <label for="amount" class="form-label fw-bold">{{ __('menu.deposit_amount') }}</label>
+                                                        <label for="amount" class="form-label fw-bold">{{ __('menu.Deposit to') }}</label>
                                                         <div class="input-group">
                                                             <span class="input-group-text bg-success text-white border-0">$</span>
                                                             <input type="number" step="0.01" class="form-control" id="amount" name="amount" placeholder="0.00" required>
