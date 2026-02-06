@@ -13,7 +13,7 @@
             background-color: #1b2e4b;
             color: #bfc9d4;
         }
-        /* تحسين مظهر النجوم */
+
         .rating-stars i {
             font-size: 0.8rem;
         }

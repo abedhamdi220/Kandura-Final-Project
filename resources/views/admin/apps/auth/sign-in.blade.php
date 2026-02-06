@@ -7,19 +7,19 @@
 
     </style>
 
-    <!-- FontAwesome -->
+
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 @endsection
 
 @section('content')
 
-<!-- الحاوية الرئيسية للبطاقة -->
+
 <div class="login-card-wrapper">
 
-    <!-- القسم الأيمن: النموذج -->
+
     <div class="card-form-side">
 
-        <!-- مبدل اللغة -->
+
         <div class="floating-lang">
             @if(app()->getLocale() == 'en')
                 <a href="{{ route('language', 'ar') }}" class="lang-link">العربية <i class="fa-solid fa-globe"></i></a>
@@ -29,7 +29,7 @@
         </div>
 
         <div class="brand-header">
-            <!-- الشعار الملون هنا -->
+
             <!-- <img src="{{ asset('assets/img/logo-dark.png') }}" height="60" class="mb-3"> -->
             <h1 class="brand-title">{{ __('messages.welcome_back') }}</h1>
             <p class="brand-subtitle">{{ __('messages.login_subtitle') ?? 'لوحة الإدارة المركزية لنظام كندورة' }}</p>
@@ -39,7 +39,7 @@
             @csrf
             <input type="hidden" name="device_name" value="{{ $device_name ?? request()->header('User-Agent') ?? 'web' }}">
 
-            <!-- البريد الإلكتروني -->
+
             <div class="modern-input-group">
                 <input type="email" name="email" class="modern-input" placeholder="{{ __('messages.email_address') }}" value="{{ old('email') }}" required autofocus>
                 <i class="fa-regular fa-envelope input-icon"></i>
@@ -48,7 +48,7 @@
                 @enderror
             </div>
 
-            <!-- كلمة المرور -->
+
             <div class="modern-input-group">
                 <input type="password" name="password" class="modern-input" placeholder="{{ __('messages.password') }}" required>
                 <i class="fa-regular fa-lock-keyhole input-icon"></i> <!-- أو fa-lock -->
@@ -57,7 +57,7 @@
                 @enderror
             </div>
 
-            <!-- خيارات إضافية -->
+
             <div class="extra-options">
                 <div class="form-check custom-checkbox">
                     <input class="form-check-input" type="checkbox" id="remember" name="remember" {{ old('remember') ? 'checked' : '' }}>
@@ -68,7 +68,7 @@
                 <a href="#" class="forgot-link">{{ __('messages.forgot_password') }}</a>
             </div>
 
-            <!-- زر الدخول -->
+
             <button type="submit" class="btn-luxury">
                 {{ __('messages.sign_in') }} <i class="fa-solid fa-arrow-left ms-2 rtl-flip"></i>
             </button>
@@ -79,10 +79,10 @@
         </form>
     </div>
 
-    <!-- القسم الأيسر: الصورة الفنية -->
+
     <div class="card-visual-side">
-        <!-- الصورة التي أرفقتها توضع هنا -->
-        <img src="{{ asset('assets/img/Gemini_Generated_Image_dyklfbdyklfbdykl.png') }}" alt="Kandura Identity" class="visual-image">
+
+        <img src="{{ asset('assets/img/ChatGPT Image Feb 1, 2026, 06_07_48 PM.png') }}" alt="Kandura Identity" class="visual-image">
 
         <div class="visual-overlay">
             <div class="quote-box">

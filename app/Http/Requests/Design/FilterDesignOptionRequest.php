@@ -15,8 +15,11 @@ class FilterDesignOptionRequest extends FormRequest
     {
         return [
             'search'   => ['nullable', 'string', 'max:255'],
-            'type'     => ['nullable', 'string'],
+            'type'     => ['nullable', 'string'], 
+            'is_active' => ['nullable', 'boolean'],
             'per_page' => ['nullable', 'integer', 'min:1', 'max:100'],
+            'sort_by'  => ['nullable', 'string', 'in:id,name,created_at,price_modifier'],
+            'sort_dir' => ['nullable', 'string', 'in:asc,desc'],
         ];
     }
 }

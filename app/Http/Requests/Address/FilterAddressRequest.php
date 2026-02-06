@@ -14,9 +14,9 @@ class FilterAddressRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'q' => ['nullable', 'string', 'max:255'],
-            'city' => ['nullable', 'integer'],
-            'user_name' => ['nullable', 'string', 'max:255'],
+           'search'      => ['nullable', 'string'],
+           'city_id'     => ['nullable', 'exists:cities,id'],
+            'customer_id' => ['nullable', 'exists:customers,id'],
             'street' => ['nullable', 'string', 'max:255'],
             'sort_by' => ['nullable', 'string', 'in:id,created_at,city_id,is_default'],
             'sort_dir' => ['nullable', 'string', 'in:asc,desc'],

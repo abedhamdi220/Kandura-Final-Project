@@ -21,9 +21,9 @@ class AddressController extends Controller
     {
         $filters = $request->validated();
         $filters['customer_id'] = auth('customer')->id();
-        $perPage = $filters['per_page'] ?? 10;
 
-        $list = $this->service->list($filters, $perPage);
+
+        $list = $this->service->list($filters);
 
         return api_paginate(AddressResource::collection($list));
     }
@@ -31,9 +31,8 @@ class AddressController extends Controller
     public function store(StoreAddressRequest $request)
     {
         $data = $request->validated();
-        $data['customer_id'] = auth('customer')->id();
         $add = $this->service->createAddress($data);
-        return api_success(new AddressResource($add->load(['country', 'city'])), __('messages.address_created'), 201);
+        return api_success(new AddressResource($add), __('messages.address_created'), 201);
     }
 
     public function update(UpdateAddressRequest $request, Address $address)

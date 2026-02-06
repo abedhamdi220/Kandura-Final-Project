@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-{{-- تحديد اتجاه الصفحة ولغتها بناءً على الإعدادات الحالية --}}
+
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}"
       dir="{{ app()->getLocale() == 'ar' ? 'rtl' : 'ltr' }}">
 <head>
@@ -24,14 +24,14 @@
     @vite(['resources/layouts/horizontal-light-menu/loader.js'])
 
     <!-- BEGIN GLOBAL MANDATORY STYLES -->
-    {{-- إضافة خط Cairo لدعم اللغة العربية بشكل أفضل --}}
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('plugins/src/bootstrap/css/bootstrap.min.css') }}">
 
-    {{-- تحميل ملفات الـ RTL الخاصة بالبوتستراب إذا كانت اللغة عربية --}}
+
     @if(app()->getLocale() == 'ar')
         <link rel="stylesheet" href="{{ asset('plugins/src/bootstrap/css/bootstrap.rtl.min.css') }}">
     @endif
@@ -60,31 +60,28 @@
     <!-- END GLOBAL MANDATORY STYLES -->
 
     <style>
-        /* إعدادات الخطوط العامة */
+
         body {
-            /* جعل Cairo الخط الأساسي، ثم Nunito للإنجليزية */
+
             font-family: 'Cairo', 'Nunito', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            /* تحسين نعومة الخطوط لجعلها تبدو أوضح في الوضع الداكن */
+
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
         }
 
-        /* تعديلات خاصة للوضع الداكن لتعويض "نحافة" الخط الأبيض */
         body.dark {
-            font-weight: 500; /* زيادة سمك الخط قليلاً في الوضع الداكن */
+            font-weight: 500;
         }
 
-        /* تعديل العناوين لتكون أكثر وضوحاً */
+
         h1, h2, h3, h4, h5, h6 {
             font-family: 'Cairo', 'Nunito', sans-serif;
         }
 
-        /* إصلاحات RTL للقائمة الجانبية والعناصر */
-        /* ملاحظة: يتم تطبيق هذا فقط إذا كان الـ body يحتوي على كلاس rtl */
         body.rtl .sidebar-wrapper {
             right: 0;
             left: auto;
-            border-left: 1px solid #e0e6ed; /* عكس الحدود */
+            border-left: 1px solid #e0e6ed;
             border-right: none;
         }
 
@@ -93,38 +90,38 @@
             border-right: none;
         }
 
-        /* عكس اتجاه أيقونات القائمة */
+
         body.rtl .sidebar-wrapper ul.menu-categories li.menu > .dropdown-toggle svg:not(.badge-icon) {
             margin-left: 10px;
             margin-right: 0;
         }
 
         body.rtl .sidebar-wrapper ul.menu-categories li.menu > .dropdown-toggle svg.feather-chevron-right {
-            transform: rotate(180deg); /* تدوير السهم ليشير لليسار */
+            transform: rotate(180deg);
         }
 
         body.rtl .sidebar-wrapper ul.menu-categories li.menu > .dropdown-toggle[aria-expanded="true"] svg.feather-chevron-right {
-            transform: rotate(270deg); /* تدوير السهم للأسفل عند الفتح */
+            transform: rotate(270deg);
         }
 
-        /* تحسين حقل البحث في القائمة للغة العربية */
+
         body.rtl .sidebar-search-wrapper input {
             padding-right: 20px;
-            padding-left: 35px; /* مساحة للأيقونة على اليسار */
+            padding-left: 35px;
         }
 
         body.rtl .sidebar-search-wrapper svg {
             right: auto;
-            left: 30px; /* نقل الأيقونة لليسار */
+            left: 30px;
         }
 
-        /* تحسينات عامة للمسافات في العربية */
+
         body.rtl .ms-auto { margin-right: auto !important; margin-left: 0 !important; }
         body.rtl .me-auto { margin-left: auto !important; margin-right: 0 !important; }
         body.rtl .ms-0 { margin-right: 0 !important; }
         body.rtl .me-0 { margin-left: 0 !important; }
 
-        /* تحسين اللوجو */
+
         body:not(.dark) .logo-light { display: block; }
         body:not(.dark) .logo-dark { display: none; }
         body.dark .logo-light { display: none; }

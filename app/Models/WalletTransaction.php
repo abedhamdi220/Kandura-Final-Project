@@ -3,14 +3,13 @@
 namespace App\Models;
 
 use App\Enums\PaymentMethod;
-use App\Enums\WalletTransactionStatus;
 use App\Enums\WalletTransactionType;
+use App\Enums\WalletTransactionStatus;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
 
 class WalletTransaction extends Model
 {
-    public $translatable = ['meta'];
     protected $fillable = ['wallet_id', 'type', 'amount', 'method', 'status', 'reference_id', 'meta'];
 
     protected $casts = [
@@ -18,6 +17,7 @@ class WalletTransaction extends Model
         'type' => WalletTransactionType::class,
         'status' => WalletTransactionStatus::class,
         'method' => PaymentMethod::class,
+        'meta' => 'json',
     ];
 
     public function wallet()

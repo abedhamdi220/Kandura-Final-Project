@@ -1,11 +1,14 @@
 @extends('layouts.app')
 
 @section('styles')
-<link rel="stylesheet" href="{{ asset('plugins/src/table/datatable/datatables.css') }}">
-@vite(['resources/scss/light/assets/apps/invoice-list.scss'])
-@vite(['resources/scss/dark/assets/apps/invoice-list.scss'])
-@vite(['resources/scss/light/assets/pages/customer-list.scss'])
-@vite(['resources/scss/dark/assets/pages/customer-list.scss'])
+  <link rel="stylesheet" href="{{ asset('plugins/src/table/datatable/datatables.css') }}">
+    @vite(['resources/scss/light/plugins/table/datatable/dt-global_style.scss'])
+    @vite(['resources/scss/dark/plugins/table/datatable/dt-global_style.scss'])
+    @vite(['resources/scss/light/assets/apps/invoice-list.scss'])
+    @vite(['resources/scss/dark/assets/apps/invoice-list.scss'])
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    @vite(['resources/scss/light/assets/pages/customer-list.scss'])
+    @vite(['resources/scss/dark/assets/pages/customer-list.scss'])
 @endsection
 
 @section('content')
@@ -25,15 +28,41 @@
             <div class="widget-content widget-content-area br-6">
 
                 <form method="GET" id="filterForm" class="mb-3">
-                  <div class="filter-bar">
-                    <div class="filter-item input-with-icon">
+                  <div class="filter-bar d-flex flex-wrap gap-2 align-items-center">
+                    {{-- Search Input --}}
+                    <div class="filter-item input-with-icon flex-grow-1" style="min-width: 200px;">
                       <span class="search-icon" aria-hidden="true">
                         <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                       </span>
                       <input type="search" name="q" class="form-control filter-input" value="{{ request('q') }}" placeholder="{{ __('menu.Search') }}">
                     </div>
 
-                    <div class="filter-item" style="flex: 0 0 120px;">
+                    {{-- Role Filter --}}
+                    <div class="filter-item" style="min-width: 150px;">
+                        <select name="role" class="form-select filter-select">
+                            <option value="">{{ __('menu.All Roles') }}</option>
+                            @foreach($roles as $roleName)
+                                <option value="{{ $roleName }}" {{ request('role') == $roleName ? 'selected' : '' }}>
+                                    {{ ucwords(str_replace('_', ' ', $roleName)) }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    {{-- Permission Filter --}}
+                    <div class="filter-item" style="min-width: 150px;">
+                        <select name="permission" class="form-select filter-select">
+                            <option value="">{{ __('menu.All Permissions') }}</option>
+                            @foreach($permissions as $permName)
+                                <option value="{{ $permName }}" {{ request('permission') == $permName ? 'selected' : '' }}>
+                                    {{ ucwords(str_replace(['_', '.'], ' ', $permName)) }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    {{-- Per Page --}}
+                    <div class="filter-item" style="flex: 0 0 100px;">
                       <select name="perPage" id="perPageSelect" class="form-select filter-select">
                         @foreach([7, 20, 50, 100] as $n)
                           <option value="{{ $n }}" {{ (int)request('perPage', 7) === $n ? 'selected' : '' }}>
@@ -57,11 +86,10 @@
                         <thead>
                             <tr>
                                 <th>{{ __('menu.Record no.') }}</th>
-                                <th>{{ __('menu.Admin Id') }}</th>
                                 <th>{{ __('menu.Name') }}</th>
-                                <th>{{ __('menu.Email') }}</th>
                                 <th>{{ __('menu.Status') }}</th>
-                                <th>{{ __('menu.Roles') }}</th>
+                                <th>{{ __('menu.Roles') }}</th> <!-- عمود الأدوار -->
+                                <th>{{ __('menu.Permissions Count') }}</th> <!-- عمود عدد الصلاحيات -->
                                 <th>{{ __('menu.Date') }}</th>
                                 <th class="text-center">{{ __('menu.Actions') }}</th>
                             </tr>
@@ -70,17 +98,18 @@
                             @forelse($admins as $admin)
                             <tr data-aos="fade-up" class="fade-in">
                                 <td>{{ $loop->iteration + ($admins->currentPage() - 1) * $admins->perPage() }}</td>
-                                <td>{{ $admin->id }}</td>
                                 <td class="d-flex align-items-center gap-2">
                                     <div class="usr-img-frame me-2 rounded-circle">
                                         @php
-                                            $avatarUrl = optional(optional($admin->media)->first())->getUrl() ?? Vite::asset('resources/images/profile-12.jpeg');
+                                            $avatarUrl = $admin->profile->avatarUrl ?? Vite::asset('resources/images/profile-12.jpeg');
                                         @endphp
                                         <img alt="avatar" class="img-fluid rounded-circle" src="{{ $avatarUrl }}" style="width:36px;height:36px;">
                                     </div>
-                                    <div>{{ optional($admin->profile)->name ?? $admin->email ?? 'N/A' }}</div>
+                                    <div class="d-flex flex-column">
+                                        <span class="fw-bold">{{ optional($admin->profile)->name ?? $admin->email ?? 'N/A' }}</span>
+                                        <small class="text-muted">ID: {{ $admin->id }}</small>
+                                    </div>
                                 </td>
-                                <td>{{ $admin->email ?? '-' }}</td>
                                 <td>
                                     @if(optional($admin->profile)->is_active ?? true)
                                         <span class="badge badge-light-success">{{ __('menu.active') }}</span>
@@ -88,7 +117,46 @@
                                         <span class="badge badge-light-warning">{{ __('menu.inactive') }}</span>
                                     @endif
                                 </td>
-                                <td><span class="badge badge-light-info">{{ $admin->getRoleNames()->count() }}</span></td>
+
+                                {{-- Roles Column --}}
+                                <td>
+                                    @if($admin->roles->isNotEmpty())
+                                        <div class="d-flex flex-wrap gap-1">
+                                            @foreach($admin->roles as $role)
+                                                <span class="badge badge-light-danger mb-1">
+                                                    {{ ucwords(str_replace('_', ' ', $role->name)) }}
+                                                </span>
+                                            @endforeach
+                                        </div>
+                                    @else
+                                        <span class="text-muted small">-</span>
+                                    @endif
+                                </td>
+
+                                {{-- Permissions Count Column --}}
+                                <td>
+                                    @php
+                                        // حساب إجمالي الصلاحيات (الدور + المباشرة)
+                                        $totalPerms = $admin->getAllPermissions()->count();
+                                        $directPerms = $admin->permissions->count();
+                                    @endphp
+
+                                    @if($totalPerms > 0)
+                                        <div class="d-flex flex-column">
+                                            <span class="badge badge-light-info mb-1">
+                                                {{ $totalPerms }} {{ __('menu.Total') }}
+                                            </span>
+                                            @if($directPerms > 0)
+                                                <small class="text-muted" style="font-size: 10px;">
+                                                    ({{ $directPerms }} {{ __('menu.Direct') }})
+                                                </small>
+                                            @endif
+                                        </div>
+                                    @else
+                                        <span class="badge badge-light-secondary">{{ __('menu.No Access') }}</span>
+                                    @endif
+                                </td>
+
                                 <td>{{ optional($admin->created_at)->format('d M') }}</td>
 
                                 <td class="text-center">
@@ -98,8 +166,6 @@
                                         </a>
 
                                         <div class="dropdown-menu" aria-labelledby="dropdownMenuLink{{ $admin->id }}">
-
-
                                             <a class="dropdown-item" href="{{ route('admin.admins.permissions.edit', $admin->id) }}">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-lock me-2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
                                                 {{ __('menu.Permissions') }}

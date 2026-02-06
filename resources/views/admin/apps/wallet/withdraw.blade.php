@@ -6,6 +6,8 @@
     @vite(['resources/scss/dark/plugins/flatpickr/custom-flatpickr.scss'])
     @vite(['resources/scss/light/assets/apps/invoice-add.scss'])
     @vite(['resources/scss/dark/assets/apps/invoice-add.scss'])
+    {{-- إضافة مكتبة SweetAlert --}}
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
     <style>
         .withdraw-card { background: rgba(231, 81, 90, 0.05); border-radius: 12px; padding: 20px; border: 1px dashed #e7515a; }
     </style>
@@ -17,7 +19,15 @@
         <div class="row layout-top-spacing">
             <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
                 <div class="doc-container">
-                    <form action="{{ route('admin.wallet.withdraw') }}" method="POST">
+
+                    {{-- عرض رسائل الخطأ من السيرفر --}}
+                    @if(session('error'))
+                        <div class="alert alert-danger mb-4">
+                            {{ session('error') }}
+                        </div>
+                    @endif
+
+                    <form id="withdrawForm" action="{{ route('admin.wallet.withdraw') }}" method="POST">
                         @csrf
                         <input type="hidden" name="customer_id" value="{{ $customer->id }}">
 
@@ -48,7 +58,7 @@
                                                         <label for="amount" class="form-label fw-bold">{{ __('menu.withdraw_amount') }}</label>
                                                         <div class="input-group">
                                                             <span class="input-group-text bg-danger text-white border-0">$</span>
-                                                            <input type="number" step="0.01" class="form-control" id="amount" name="amount" placeholder="0.00" required>
+                                                            <input type="number" step="0.01" min="0.01" class="form-control" id="amount" name="amount" placeholder="0.00" required>
                                                         </div>
                                                         @error('amount') <div class="text-danger mt-1 small">{{ $message }}</div> @enderror
                                                     </div>
@@ -78,9 +88,12 @@
 
                                     <div class="invoice-actions-btn">
                                         <div class="invoice-action-btn">
-                                            <button type="submit" class="btn btn-danger btn-send w-100 py-3 mb-3 shadow">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-minus-circle me-2"><circle cx="12" cy="12" r="10"></circle><line x1="8" y1="12" x2="16" y2="12"></line></svg>
-                                                {{ __('menu.complete_withdrawal') }}
+                                            <button type="submit" id="submitBtn" class="btn btn-danger btn-send w-100 py-3 mb-3 shadow">
+                                                <span class="btn-text-content">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-minus-circle me-2"><circle cx="12" cy="12" r="10"></circle><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                                                    {{ __('menu.complete_withdrawal') }}
+                                                </span>
+                                                <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
                                             </button>
                                             <a href="{{ route('admin.wallet.index') }}" class="btn btn-outline-secondary w-100 py-2">{{ __('menu.back_to_list') }}</a>
                                         </div>
@@ -94,4 +107,59 @@
         </div>
     </div>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('withdrawForm');
+        const btn = document.getElementById('submitBtn');
+        const spinner = btn.querySelector('.spinner-border');
+        const btnText = btn.querySelector('.btn-text-content');
+
+        // عرض رسائل الخطأ من الجلسة إن وجدت
+        @if(session('error'))
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: "{{ session('error') }}",
+            });
+        @endif
+
+        @if($errors->any())
+            Swal.fire({
+                icon: 'warning',
+                title: 'Validation Error',
+                html: `
+                    <ul style="text-align: left;">
+                        @foreach($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                `
+            });
+        @endif
+
+        form.addEventListener('submit', function(e) {
+            if (!form.checkValidity()) {
+                return;
+            }
+
+            const isConfirmed = confirm("{{ __('menu.Are you sure you want to proceed with this withdrawal?') }}");
+
+            if(!isConfirmed) {
+                e.preventDefault();
+                return;
+            }
+
+            // استخدام setTimeout للسماح بإرسال النموذج أولاً
+            setTimeout(() => {
+                btn.classList.add('disabled');
+                btn.style.pointerEvents = 'none';
+                btnText.style.display = 'none';
+                spinner.classList.remove('d-none');
+            }, 50);
+        });
+    });
+</script>
 @endsection

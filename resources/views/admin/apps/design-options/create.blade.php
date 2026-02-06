@@ -5,8 +5,8 @@
     @vite(['resources/scss/dark/assets/forms/switches.scss'])
     @vite(['resources/scss/light/assets/apps/ecommerce-create.scss'])
     @vite(['resources/scss/dark/assets/apps/ecommerce-create.scss'])
-    
-    {{-- إضافة ستايل لرفع الملفات إذا رغبت --}}
+
+
     <style>
         .image-preview {
             width: 150px;
@@ -24,7 +24,7 @@
 <div class="row mb-4 layout-spacing layout-top-spacing">
 
     <div class="col-xxl-9 col-xl-12 col-lg-12 col-md-12 col-sm-12">
-        {{-- إضافة enctype="multipart/form-data" ضروري جداً لرفع الملفات --}}
+
         <form action="{{ route('admin.design-options.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
 
@@ -66,7 +66,7 @@
                         @enderror
                     </div>
 
-                    {{-- حقل رفع الصورة --}}
+                  
                     <div class="col-md-6 mb-4">
                         <label for="image">{{ __('menu.Image') }}</label>
                         <input type="file" class="form-control @error('image') is-invalid @enderror" id="image" name="image" accept="image/*" onchange="previewImage(event)">

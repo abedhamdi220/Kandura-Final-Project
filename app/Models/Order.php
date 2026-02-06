@@ -51,7 +51,7 @@ class Order extends Model
     }
     public function reviews()
     {
-        return $this->morphOne(Review::class, 'reviewable');
+        return $this->morphMany(Review::class, 'reviewable');
     }
     public function invoice()
     {
@@ -74,7 +74,8 @@ class Order extends Model
                     $c->where('phone', 'like', "%{$search}%")
                         ->orWhereHas('profile', function ($p) use ($search) {
                             $locale = app()->getLocale();
-                            $p->where("name->{$locale}", 'like', "%{$search}%");
+                            $p->where("name->{$locale}", 'like', "%{$search}%")
+                                ->orWhere('name', 'like', "%{$search}%");
                         });
                 });
             });

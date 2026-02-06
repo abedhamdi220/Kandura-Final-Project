@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests\Order;
 
+use App\Enums\OrderStatus;
+use Illuminate\Validation\Rules\Enum;
 use Illuminate\Foundation\Http\FormRequest;
 
 class FilterOrderRequest extends FormRequest
@@ -16,15 +18,15 @@ class FilterOrderRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'search'    => ['nullable', 'string', 'max:255'],
-            'status'    => ['nullable', 'string'],
-            'date_from' => ['nullable', 'date'],
-            'date_to'   => ['nullable', 'date', 'after_or_equal:date_from'],
-            'min_total' => ['nullable', 'numeric', 'min:0'],
-            'max_total' => ['nullable', 'numeric', 'gte:min_total'],
-            'design_id' => ['nullable', 'integer', 'exists:designs,id'],
-
-            'per_page'  => ['nullable', 'integer', 'min:1', 'max:100'],
+            'search'         => ['nullable', 'string'],
+            'status'         => ['nullable', new Enum(OrderStatus::class)],
+            'payment_status' => ['nullable', 'string'],
+            'customer_id'    => ['nullable', 'exists:customers,id'],
+            'date_from'      => ['nullable', 'date'],
+            'date_to'        => ['nullable', 'date', 'after_or_equal:date_from'],
+            'per_page'       => ['nullable', 'integer', 'min:1', 'max:100'],
+            'sort_by'        => ['nullable', 'string', 'in:created_at,grand_total,status'],
+            'sort_dir'       => ['nullable', 'string', 'in:asc,desc'],
         ];
     }
 }

@@ -14,6 +14,7 @@ class Wallet extends Model
 
     protected $casts = [
         'balance' => 'double',
+
     ];
 
     public function customer()
@@ -26,7 +27,7 @@ class Wallet extends Model
         return $this->hasMany(WalletTransaction::class);
     }
 
- public function scopeFilter(Builder $query, array $filters)
+    public function scopeFilter(Builder $query, array $filters)
     {
         return $query->when($filters['min_balance'] ?? null, function ($q, $min) {
             $q->where('balance', '>=', $min);
@@ -39,7 +40,10 @@ class Wallet extends Model
 
     public function deposit(float $amount, array $meta = [], $referenceId = null, $method = 'system'): void
     {
-        $this->balance = round($this->balance + $amount, 2);
+        $currentBalance = $this->balance;
+        $newBalance = round($currentBalance + $amount, 2);
+
+        $this->balance = $newBalance;
         $this->save();
 
         $this->transactions()->create([
@@ -55,11 +59,14 @@ class Wallet extends Model
 
     public function withdraw(float $amount, WalletTransactionType $type, array $meta = [], $referenceId = null, $method = 'system'): self
     {
-        if ($this->balance < $amount) {
+        if (round($this->balance, 2) < round($amount, 2)) {
             throw new Exception(__('messages.insufficient_balance'));
         }
 
-        $this->balance = round($this->balance - $amount, 2);
+        $currentBalance = $this->balance;
+        $newBalance = round($currentBalance - $amount, 2);
+
+        $this->balance = $newBalance;
         $this->save();
 
         $this->transactions()->create([

@@ -21,12 +21,15 @@ class OrderService
         protected CouponService $couponService
     ) {}
 
-    public function list(array $filters = [])
+    public function list(array $filters = [], $customerId = null)
     {
-        return Order::with(['items.design', 'items.size', 'items.selectedOptions', 'customer.profile', 'reviews'])
-            ->filter($filters)
+        $perPage = $filters['per_page'] ?? $filters['perPage'] ?? 10;
+
+        $query = Order::with(['items.design', 'items.size', 'items.selectedOptions', 'customer.profile', 'reviews']);
+
+        return $query->filter($filters)
             ->latest()
-            ->paginate($filters['per_page'] ?? 10);
+            ->paginate($perPage);
     }
 
     public function handleOrderCreation(array $data, $customer)
@@ -39,7 +42,6 @@ class OrderService
         return DB::transaction(function () use ($data, $customer, $coupon) {
             $shippingCost = config('shop.shipping_cost', 20.00);
 
-            // 2. إنشاء الطلب المبدئي
             $order = Order::create([
                 'customer_id'    => $customer->id,
                 'address_id'     => $data['address_id'],
@@ -47,26 +49,22 @@ class OrderService
                 'status'         => OrderStatus::PENDING,
                 'payment_method' => $data['payment_method'] ?? PaymentMethod::CASH->value,
                 'shipping_cost'  => $shippingCost,
-                'designs_total'  => 0, // سيتم التحديث لاحقاً
+                'designs_total'  => 0,
                 'grand_total'    => 0,
                 'payment_status' => PaymentStatus::UNPAID,
                 'coupon_id'      => $coupon?->id,
             ]);
 
-            // 3. معالجة العناصر وحساب المجموع
             $designsTotal = $this->processOrderItems($order, $data['items']);
 
-            // 4. تطبيق الكوبون وحساب الخصم
             $discountAmount = 0;
             if ($coupon) {
-                // نعيد التحقق من صلاحية الكوبون بناءً على إجمالي الطلب (مثلاً: حد أدنى للشراء)
                 if ($coupon->min_purchase > 0 && $designsTotal < $coupon->min_purchase) {
                     throw ValidationException::withMessages(['coupon_code' => __('messages.coupon_min_purchase_not_met')]);
                 }
                 $discountAmount = $this->couponService->apply($coupon, $order, $customer);
             }
 
-            // 5. الحسابات النهائية
             $subTotal = $designsTotal + $shippingCost;
             $grandTotal = max(0, $subTotal - $discountAmount);
 
@@ -76,8 +74,6 @@ class OrderService
                 'discount_amount' => $discountAmount,
             ]);
 
-            // 6. معالجة الدفع
-            // ملاحظة: يجب أن يقوم PaymentStrategy باستدعاء WalletService::payOrder إذا كانت الطريقة محفظة
             $paymentMethodEnum = $order->payment_method instanceof PaymentMethod
                 ? $order->payment_method->value
                 : $order->payment_method;
@@ -85,7 +81,6 @@ class OrderService
             $paymentStrategy = $this->paymentFactory->make($paymentMethodEnum);
             $paymentResult = $paymentStrategy->pay($order, $customer);
 
-            // إطلاق الحدث بعد نجاح كل شيء
             event(new OrderCreated($order));
 
             return [
@@ -107,28 +102,22 @@ class OrderService
 
             $designsTotal = $order->designs_total;
 
-            // تحديث العناصر
             if (isset($data['items'])) {
-                // السماح بالتعديل فقط إذا كان الدفع عند الاستلام أو الطلب غير مدفوع
+
                 $isCash = $order->payment_method === PaymentMethod::CASH;
                 $isUnpaid = $order->payment_status === PaymentStatus::UNPAID;
 
                 if (!$isCash && !$isUnpaid) {
                     throw new \Exception(__('messages.Cannot update order items for paid orders.'));
                 }
-
-                // حذف العناصر القديمة وإعادة إنشائها
                 $order->items()->delete();
                 $designsTotal = $this->processOrderItems($order, $data['items']);
             }
 
-            // إعادة حساب الكوبون والخصومات
             $discountAmount = 0;
             if ($order->coupon_id) {
                 $coupon = Coupon::find($order->coupon_id);
-                // يجب التأكد أن الكوبون ما زال صالحاً لهذا المجموع الجديد
                 if ($coupon) {
-                    // في حالة التعديل، نتحقق فقط من الحساب ولا نزيد عداد الاستخدام مرة أخرى
                     $discountAmount = $this->couponService->calculateOnly($coupon, $designsTotal);
                 }
             }
@@ -137,7 +126,6 @@ class OrderService
             $order->discount_amount = $discountAmount;
             $order->grand_total     = max(0, ($designsTotal + $order->shipping_cost) - $discountAmount);
 
-            // إذا تغير السعر وأصبح أكبر وكان مدفوعاً، نحوله لغير مدفوع (حالة نادرة للدفع الإلكتروني)
             if ($order->grand_total > $oldGrandTotal && $order->payment_status === PaymentStatus::PAID) {
                 $order->payment_status = PaymentStatus::UNPAID;
             }
@@ -152,8 +140,6 @@ class OrderService
     {
         DB::transaction(function () use ($order) {
             $this->couponService->revertUsage($order);
-            // إذا كان الدفع بالمحفظة، يجب إعادة الرصيد هنا (اختياري حسب سياسة العمل)
-            // if ($order->payment_method === PaymentMethod::WALLET && $order->payment_status === PaymentStatus::PAID) { ... }
             $order->delete();
         });
     }
@@ -161,7 +147,6 @@ class OrderService
     private function processOrderItems(Order $order, array $itemsData)
     {
         $totalPrice = 0;
-        // تجميع IDs التصاميم لجلبها باستعلام واحد لتحسين الأداء
         $designIds = array_column($itemsData, 'design_id');
         $designs = Design::whereIn('id', $designIds)->get()->keyBy('id');
 
@@ -169,7 +154,7 @@ class OrderService
             $design = $designs->get($itemData['design_id']);
 
             if (!$design) {
-                throw new \Exception(__("Design with ID {$itemData['design_id']} not found."));
+                throw new \Exception(__("messages.Design with ID {$itemData['design_id']} not found."));
             }
 
             $unitPrice = $design->total_price;

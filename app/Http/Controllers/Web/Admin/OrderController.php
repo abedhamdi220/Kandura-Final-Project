@@ -16,10 +16,7 @@ class OrderController extends Controller
     public function __construct(protected OrderService $orderService) {}
      public function index(FilterOrderRequest $request)
     {
-        // 1. استلام البيانات المفلترة
         $filters = $request->validated();
-
-        // 2. طلب البيانات من السيرفس (تم نقل منطق الاستعلام للسيرفس)
         $orders = $this->orderService->list($filters);
 
         $statuses = OrderStatus::values();
@@ -37,7 +34,7 @@ class OrderController extends Controller
     public function show($id)
     {
         $order = Order::with([
-            'customer.profile',
+            'customer.profile.media',
             'customer.addresses',
             'items.design.media',
             'items.size',
@@ -72,14 +69,14 @@ class OrderController extends Controller
 
         OrderStatusUpdated::dispatch($order);
 
-        return redirect()->back()->with('success', 'Status updated successfully');
+        return redirect()->route('admin.orders.show', $order->id)->with('success', 'Status updated successfully');
     }
 
     public function destroy($id)
-{
-    $order = Order::findOrFail($id);
-    $this->orderService->deleteOrder($order);
+    {
+        $order = Order::findOrFail($id);
+        $this->orderService->deleteOrder($order);
 
-    return redirect()->route('admin.orders.index')->with('success', 'Order deleted successfully');
-}
+        return redirect()->route('admin.orders.index')->with('success', 'Order deleted successfully');
+    }
 }

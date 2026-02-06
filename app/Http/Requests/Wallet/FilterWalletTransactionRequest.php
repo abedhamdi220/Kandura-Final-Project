@@ -3,10 +3,7 @@
 namespace App\Http\Requests\Wallet;
 
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
-use App\Enums\WalletTransactionType;
-// يفضل استيراد Enum الحالة أيضاً إذا كان موجوداً
-// use App\Enums\WalletTransactionStatus;
+
 
 class FilterWalletTransactionRequest extends FormRequest
 {
@@ -19,7 +16,6 @@ class FilterWalletTransactionRequest extends FormRequest
     {
         return [
             'type'       => ['nullable', 'string'],
-            // تمت إضافة الحالة
             'status'     => ['nullable', 'string'],
             'date_from'  => ['nullable', 'date'],
             'date_to'    => ['nullable', 'date', 'after_or_equal:date_from'],

@@ -6,6 +6,7 @@ return [
     | Notification Language Lines (English)
     |--------------------------------------------------------------------------
     */
+    "new design"=>"New Design",
     "design" => [
           'new_title' => 'a new design is available now !',
         'new_body' => 'check our latest design',
@@ -43,6 +44,8 @@ return [
 
     // Admin Dashboard Notifications
     'admin' => [
+        'coupon_used_title' => 'Coupon Redeemed',
+        'coupon_used_body'  => 'Customer :customer redeemed coupon (:coupon) saving :amount',
         'New Design Created' => 'New Design Created',
         'Design :name created by :user' => 'Design :name created by :user',
         'New Order Received' => 'New Order Received',

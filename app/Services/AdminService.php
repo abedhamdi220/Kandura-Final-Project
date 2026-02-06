@@ -5,22 +5,22 @@ namespace App\Services;
 use App\Models\Admin;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Spatie\Permission\Models\Role;
+
 
 class AdminService
 {
     public function getAllAdmins(array $filters)
     {
-        $perPage = data_get($filters, 'perPage', 7);
+        $perPage = $filters['per_page'] ?? $filters['perPage'] ?? 7;
         $perPage = max(1, min($perPage, 200));
 
         return Admin::with(['profile.media', 'roles', 'permissions'])
-            ->where('is_super_admin', false)
-            ->search(data_get($filters, 'q'))
+            ->filter($filters)
             ->orderBy('created_at', 'desc')
             ->paginate($perPage)
             ->withQueryString();
     }
+
     public function createAdmin(array $data): Admin
     {
         return DB::transaction(function () use ($data) {
@@ -37,15 +37,10 @@ class AdminService
                 ],
                 'is_active' => true,
             ]);
-
-            // $adminRole = Role::where('name', 'admin')->where('guard_name', 'admin')->first();
-            // if ($adminRole) {
-            //     $admin->assignRole($adminRole);
-            // }
-
             return $admin;
         });
     }
+
     public function updateAdmin(Admin $admin, array $data): bool
     {
         return DB::transaction(function () use ($admin, $data) {
@@ -67,6 +62,7 @@ class AdminService
             return true;
         });
     }
+
     public function deleteAdmin(Admin $admin): bool
     {
         if ($admin->is_super_admin) {
@@ -78,6 +74,7 @@ class AdminService
             return $admin->delete();
         });
     }
+
     public function syncPermissions(Admin $admin, array $permissions): void
     {
         $admin->syncPermissions($permissions);

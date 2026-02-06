@@ -13,12 +13,13 @@ class FilterInvoiceRequest extends FormRequest
 
     public function rules(): array
     {
-       return [
-            'q'         => ['nullable', 'string', 'max:255'],
-            'status'    => ['nullable', 'string'],
-            'date_from' => ['nullable', 'date'],
-            'date_to'   => ['nullable', 'date', 'after_or_equal:date_from'],
-            'perPage'   => ['nullable', 'integer', 'min:1', 'max:100'],
+        return [
+            'search'      => ['nullable', 'string'],
+            'customer_id' => ['nullable', 'exists:customers,id'],
+            'status'      => ['nullable', 'string'],
+            'date_from'   => ['nullable', 'date'],
+            'date_to'     => ['nullable', 'date', 'after_or_equal:date_from'],
+            'per_page'    => ['nullable', 'integer', 'min:1', 'max:100'],
         ];
     }
 }

@@ -32,7 +32,7 @@
                 </a>
                 <div class="dropdown-menu position-absolute" aria-labelledby="language-dropdown">
                     <a class="dropdown-item d-flex" href="{{ route('language',['locale'=>'en']) }}"><img src="{{Vite::asset('resources/images/1x1/us.svg')}}" class="flag-width" alt="flag"> <span class="align-self-center">&nbsp;{{ __("menu.English") }}</span></a>
-                    <a class="dropdown-item d-flex" href="{{ route('language',['locale'=>'ar']) }}"><img src="{{Vite::asset('resources/images/1x1/qa.svg')}}" class="flag-width" alt="flag"> <span class="align-self-center">&nbsp;{{ __("menu.Arabic") }}</span></a>
+                    <a class="dropdown-item d-flex" href="{{ route('language', ['locale'=>'ar']) }}"><img src="{{Vite::asset('resources/images/1x1/qa.svg')}}" class="flag-width" alt="flag"> <span class="align-self-center">&nbsp;{{ __("menu.Arabic") }}</span></a>
                 </div>
             </li>
 

@@ -16,7 +16,15 @@ return [
     'payment_canceled' => 'تم إلغاء عملية الدفع.',
     'validation_error' => 'خطأ في التحقق من البيانات',
     'unauthorized' => 'غير مصرح لك',
+    "permissions_updated_successfully"=>"تم تحديث الصلاحيات بنجاح",
+    "cannot_edit_super_admin"=>"لايستطيع التحرير للمدير الرئيسي",
+    "cannot_edit_self"=>"لايمكن تعديل حسابك الشخصي",
+    "cannot_delete_super_admin"=>"لايمكن حذف المدير الرئيسي",
     'device_token_added' => 'تم إضافة رمز الجهاز بنجاح.',
+    "Cannot update order items for paid orders."=>"لايستطيع تحديث عناصر الطلبات للطلبات المدفوعة",
+    "cannot_delete_self"=>"لاتستطيع ان تحذف حسابك الشخصي",
+    "coupon_min_purchase_not_met"=>"قيمة الطلب لا تكفي للقسيمة",
+    //"Design with ID {$itemData['design_id']} not found."=>"الصورة {$itemData['design_id']} غير موجودة",
     'failed_add_token' => 'فشل إضافة الرمز',
     'device_token_required_remove' => 'رمز الجهاز مطلوب لحذفه.',
     'token_removed' => 'تم حذف الرمز بنجاح',
@@ -33,6 +41,7 @@ return [
     'review_updated' => 'تم تحديث التقييم بنجاح.',
     'review_deleted' => 'تم حذف التقييم بنجاح.',
     'design_deleted' => 'تم حذف التصميم بنجاح',
+
 
     // --- NEW=> Admin Panel Translations ---
 

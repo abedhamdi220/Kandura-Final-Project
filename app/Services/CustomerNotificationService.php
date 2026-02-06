@@ -1,24 +1,31 @@
 <?php
+
 namespace App\Services;
 
 use App\Models\Customer;
 use Illuminate\Notifications\DatabaseNotification;
-use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+
 
 class CustomerNotificationService
 {
 
-    public function list(Customer $customer, array $filters): LengthAwarePaginator
+    public function list(Customer $customer,$perPage = 15, $search = null, $filter = 'all')
     {
         $query = $customer->notifications();
-
-        if (isset($filters['filter'])) {
-            $query->when($filters['filter'] === 'read', fn($q) => $q->whereNotNull('read_at'))
-                  ->when($filters['filter'] === 'unread', fn($q) => $q->whereNull('read_at'));
+        if ($search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('data->title', 'LIKE', "%{$search}%")
+                    ->orWhere('data->message', 'LIKE', "%{$search}%")
+                    ->orWhere('data->sender_name', 'LIKE', "%{$search}%");
+            });
+        }
+        if ($filter === 'unread') {
+            $query->whereNull('read_at');
+        } elseif ($filter === 'read') {
+            $query->whereNotNull('read_at');
         }
 
-        return $query->latest()
-            ->paginate($filters['per_page'] ?? 15);
+        return $query->paginate($perPage)->withQueryString();
     }
 
     public function markAsRead(Customer $customer, string $id): ?DatabaseNotification

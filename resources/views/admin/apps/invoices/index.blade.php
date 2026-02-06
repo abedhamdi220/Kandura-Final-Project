@@ -16,7 +16,6 @@
 
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h4 class="mb-0">{{ __('menu.Invoice List') }}</h4>
-        {{-- زر إضافة إن وجد --}}
     </div>
 
     <div class="row layout-top-spacing">
@@ -24,15 +23,15 @@
             <div class="widget-content widget-content-area br-8">
 
                 {{-- Unified Filter Form --}}
-                <form method="GET" id="filterForm" class="mb-3">
+                <form action="{{ route('admin.invoices.index') }}" method="GET" id="filterForm" class="mb-3">
                     <div class="d-flex flex-wrap align-items-center gap-2 filter-bar">
 
-                        {{-- Search Input --}}
+                        {{-- Search Input (Changed name to 'search' to match Request) --}}
                         <div class="filter-item input-with-icon flex-grow-1" style="min-width: 220px;">
                              <span class="search-icon">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                             </span>
-                            <input type="search" name="q" class="form-control filter-input" value="{{ request('q') }}" placeholder="{{ __('menu.Search Invoice #, Name...') }}">
+                            <input type="search" name="search" class="form-control filter-input" value="{{ request('search') }}" placeholder="{{ __('menu.Search Invoice #, Name...') }}">
                         </div>
 
                         {{-- Status Filter --}}
@@ -47,19 +46,19 @@
 
                         {{-- Date From --}}
                          <div class="filter-item">
-                            <input type="text" name="date_from" class="form-control filter-input flatpickr" value="{{ request('date_from') }}" placeholder="{{ __('menu.From Date') }}" onfocus="(this.type='date')" onblur="(this.type='text')">
+                            <input type="date" name="date_from" class="form-control filter-input" value="{{ request('date_from') }}" placeholder="{{ __('menu.From Date') }}">
                         </div>
 
                         {{-- Date To --}}
                          <div class="filter-item">
-                            <input type="text" name="date_to" class="form-control filter-input flatpickr" value="{{ request('date_to') }}" placeholder="{{ __('menu.To Date') }}" onfocus="(this.type='date')" onblur="(this.type='text')">
+                            <input type="date" name="date_to" class="form-control filter-input" value="{{ request('date_to') }}" placeholder="{{ __('menu.To Date') }}">
                         </div>
 
-                        {{-- Per Page (Added for Consistency) --}}
+                        {{-- Per Page (Changed name to per_page to match Request) --}}
                         <div class="filter-item">
-                            <select name="perPage" class="form-select filter-select" onchange="this.form.submit()">
+                            <select name="per_page" class="form-select filter-select" onchange="this.form.submit()">
                                 @foreach([10, 25, 50, 100] as $n)
-                                    <option value="{{ $n }}" {{ request('perPage') == $n ? 'selected' : '' }}>{{ $n }}</option>
+                                    <option value="{{ $n }}" {{ request('per_page') == $n ? 'selected' : '' }}>{{ $n }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -97,15 +96,17 @@
                                     <td>
                                         <div class="d-flex align-items-center">
                                             <div class="usr-img-frame me-2 rounded-circle">
+
                                                 @php
-                                                    // استخدام منطق الصور الموحد (مع التحقق من وجود الميديا)
-                                                    $avatarUrl = $invoice->customer->profile->avatar_url ?? Vite::asset('resources/images/profile-12.jpeg');
+                                                    $avatarUrl = $invoice->customer?->profile?->avatar_url ?? Vite::asset('resources/images/profile-12.jpeg');
+                                                    $customerName = $invoice->customer?->profile?->name ?? __('menu.Guest');
+                                                    $customerPhone = $invoice->customer?->phone ?? '-';
                                                 @endphp
                                                 <img alt="avatar" class="img-fluid rounded-circle" src="{{ $avatarUrl }}" style="width: 35px; height: 35px; object-fit: cover;">
                                             </div>
                                             <div class="d-flex flex-column">
-                                                <span class="fw-bold text-dark">{{ $invoice->customer->profile->name ?? __('menu.Guest') }}</span>
-                                                <small class="text-muted">{{ $invoice->customer->phone }}</small>
+                                                <span class="fw-bold text-dark">{{ $customerName }}</span>
+                                                <small class="text-muted">{{ $customerPhone }}</small>
                                             </div>
                                         </div>
                                     </td>
@@ -139,9 +140,10 @@
 
                                                 <form action="{{ route('admin.invoice.send', $invoice->order_id) }}" method="POST" class="d-inline">
                                                     @csrf
-                                                    {{-- <button type="submit" class="dropdown-item text-success">
-                                                        {{ __('menu.Send WhatsApp') }}
-                                                    </button> --}}
+                                                    {{-- زر الإرسال كان ناقصاً في الكود الأصلي --}}
+                                                    <button type="submit" class="dropdown-item">
+                                                        {{ __('menu.Send Invoice') }}
+                                                    </button>
                                                 </form>
 
                                                 @php
@@ -190,20 +192,15 @@
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function() {
-        // تهيئة الأنيميشن
-        AOS.init();
 
-        // منطق البحث التلقائي (Debounce) مثل صفحة المحفظة
-        const searchInput = document.querySelector('input[name="q"]');
+        AOS.init();
+        // تم تعديل البحث ليستهدف الاسم الجديد 'search'
+        const searchInput = document.querySelector('input[name="search"]');
         if (searchInput) {
             let timer;
             searchInput.addEventListener('input', function () {
                 clearTimeout(timer);
                 timer = setTimeout(() => {
-                    // إعادة الصفحة إلى 1 عند البحث الجديد
-                    const url = new URL(window.location.href);
-                    url.searchParams.delete('page');
-
                     document.getElementById('filterForm').submit();
                 }, 700);
             });

@@ -4,9 +4,13 @@
 @vite(['resources/scss/light/assets/apps/invoice-preview.scss'])
 @vite(['resources/scss/dark/assets/apps/invoice-preview.scss'])
 <style>
-    /* تحسين المظهر عند استخدام اللغة العربية */
+
     [lang="ar"] .text-sm-end { text-align: left !important; }
     [lang="ar"] .inv--total-amounts .text-sm-end .row div { text-align: right !important; }
+
+
+    [dir="rtl"] .table th, [dir="rtl"] .table td { text-align: right; }
+    [dir="rtl"] .table th.text-end, [dir="rtl"] .table td.text-end { text-align: left; }
 </style>
 @endsection
 
@@ -30,13 +34,32 @@
                                                         <h3 class="in-heading align-self-center">{{ __('invoice.company_name') }}</h3>
                                                     </div>
                                                     <p class="inv-street-addr mt-3">{{ __('invoice.company_address') }}</p>
-                                                    <p class="inv-email-address">support@company.com</p>
+                                                    <p class="inv-email-address">Kandura@company.com</p>
                                                 </div>
 
                                                 <div class="col-sm-6 {{ app()->getLocale() == 'ar' ? 'text-sm-start' : 'text-sm-end' }}">
-                                                    <p class="inv-list-number mt-sm-3 pb-sm-2 mt-4"><span class="inv-title">{{ __('invoice.invoice') }} : </span> <span class="inv-number">#{{$invoice->order->order_number ?? $invoice->order->id }}</span></p>
-                                                    <p class="inv-created-date mt-sm-5 mt-3"><span class="inv-title">{{ __('invoice.date') }} : </span> <span class="inv-date">{{ $invoice->order->created_at->format('d M Y') }}</span></p>
-                                                    <p class="inv-due-date"><span class="inv-title">{{ __('invoice.status') }} : </span> <span class="inv-date">{{ $invoice->order->payment_status }}</span></p>
+                                                    {{-- Invoice Number: Priority to invoice_number, then order_number --}}
+                                                    <p class="inv-list-number mt-sm-3 pb-sm-2 mt-4">
+                                                        <span class="inv-title">{{ __('invoice.invoice') }} : </span>
+                                                        <span class="inv-number">#{{ $invoice->invoice_number ?? $invoice->order->order_number ?? $invoice->id }}</span>
+                                                    </p>
+
+                                                    {{-- Issued Date: Priority to issued_at --}}
+                                                    <p class="inv-created-date mt-sm-5 mt-3">
+                                                        <span class="inv-title">{{ __('invoice.date') }} : </span>
+                                                        <span class="inv-date">
+                                                            {{ $invoice->issued_at ? $invoice->issued_at->format('d M Y') : $invoice->created_at->format('d M Y') }}
+                                                        </span>
+                                                    </p>
+
+                                                    {{-- Status: Localized --}}
+                                                    <p class="inv-due-date">
+                                                        <span class="inv-title">{{ __('invoice.status') }} : </span>
+                                                        <span class="inv-date">
+
+                                                            {{ __('menu.' . ($invoice->status ?? 'pending')) }}
+                                                        </span>
+                                                    </p>
                                                 </div>
                                             </div>
                                         </div>
@@ -49,13 +72,57 @@
                                                 </div>
 
                                                 <div class="col-xl-8 col-lg-7 col-md-6 col-sm-4">
-                                                    <p class="inv-customer-name">{{ $invoice->order->customer->profile->name ?? __('invoice.guest_customer') }}</p>
+
+                                                    <p class="inv-customer-name">{{ $invoice->customer?->profile?->name ?? __('invoice.guest_customer') }}</p>
+
                                                     @if($invoice->order->address)
-                                                    <p class="inv-street-addr">
-                                                        {{ $invoice->order->address->city }}, {{ $invoice->order->address->street }}
-                                                    </p>
+                                                        @php
+                                                            $address = $invoice->order->address;
+                                                            $city = $address->city;
+                                                            $cityName = '';
+
+
+                                                            if ($city) {
+
+                                                                $nameData = $city->name;
+                                                                if (is_string($nameData) && \Illuminate\Support\Str::isJson($nameData)) {
+                                                                    $nameData = json_decode($nameData, true);
+                                                                }
+
+
+                                                                if (is_array($nameData)) {
+                                                                    $cityName = $nameData[app()->getLocale()] ?? $nameData['en'] ?? '';
+                                                                } else {
+                                                                    $cityName = $nameData;
+                                                                }
+                                                            }
+                                                        @endphp
+
+                                                        <p class="inv-street-addr">
+
+                                                            {{ $cityName }}
+
+
+                                                            @if($address->street)
+                                                                {{ $cityName ? '، ' : '' }}{{ $address->street }}
+                                                            @endif
+                                                        </p>
                                                     @endif
-                                                    <p class="inv-email-address">{{ $invoice->order->customer->email ?? $invoice->order->customer->phone }}</p>
+
+                                                    <p class="inv-email-address">
+                                                       
+                                                        @if($invoice->customer?->email)
+                                                            {{ $invoice->customer->email }}<br>
+                                                        @endif
+
+                                                        @if($invoice->customer?->phone)
+                                                            {{ $invoice->customer->phone }}
+                                                        @endif
+
+                                                        @if(!$invoice->customer?->email && !$invoice->customer?->phone)
+                                                            -
+                                                        @endif
+                                                    </p>
                                                 </div>
                                             </div>
                                         </div>
@@ -77,7 +144,7 @@
                                                         @foreach($invoice->order->items as $index => $item)
                                                         <tr>
                                                             <td>{{ $index + 1 }}</td>
-                                                            <td>{{ $item->design->title ?? __('invoice.item') . ' #' . $item->design_id }}</td>
+                                                            <td>{{ $item->design->title ?? __('invoice.item') . ' #' . ($item->design_id ?? '-') }}</td>
                                                             <td class="{{ app()->getLocale() == 'ar' ? 'text-start' : 'text-end' }}">{{ $item->quantity }}</td>
                                                             <td class="{{ app()->getLocale() == 'ar' ? 'text-start' : 'text-end' }}">${{ number_format($item->unit_price, 2) }}</td>
                                                             <td class="{{ app()->getLocale() == 'ar' ? 'text-start' : 'text-end' }}">${{ number_format($item->subtotal, 2) }}</td>
@@ -159,14 +226,23 @@
                     <div class="invoice-actions-btn">
                         <div class="invoice-action-btn">
                             <div class="row">
-                                <div class="col-xl-12 col-md-3 col-sm-6">
+                                {{-- <div class="col-xl-12 col-md-3 col-sm-6">
+
                                     <form action="{{ route('admin.invoice.send', $invoice->order->id) }}" method="POST">
                                         @csrf
                                         <button type="submit" class="btn btn-primary btn-send w-100">{{ __('invoice.send_email') }}</button>
                                     </form>
-                                </div>
+                                </div> --}}
                                 <div class="col-xl-12 col-md-3 col-sm-6 mt-2">
                                     <button class="btn btn-secondary btn-print action-print w-100" onclick="window.print()">{{ __('invoice.print') }}</button>
+                                </div>
+                                <div class="col-xl-12 col-md-3 col-sm-6 mt-2">
+                                     @php
+                                        $hash = md5($invoice->order->created_at . $invoice->order->id);
+                                    @endphp
+                                    <a href="{{ route('admin.invoice.download.public', ['order' => $invoice->order->id, 'hash' => $hash]) }}" class="btn btn-success w-100" target="_blank">
+                                        {{ __('menu.Download PDF') }}
+                                    </a>
                                 </div>
                             </div>
                         </div>

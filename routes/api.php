@@ -12,24 +12,21 @@ use App\Http\Controllers\Api\Customer\ProfileController;
 use App\Http\Controllers\Api\Customer\DeviceTokenController;
 use App\Http\Controllers\Api\Customer\NotificationController;
 
-
-
 Route::prefix('v1')->group(function () {
 
-    // Auth
-    Route::prefix('auth')->group(function () {
+    // Auth Routes 
+    Route::prefix('auth')->middleware('throttle:auth_strict')->group(function () {
         Route::post('register', [AuthController::class, 'register']);
         Route::post('login',    [AuthController::class, 'login']);
     });
 
+    // Public Downloads
     Route::get('public/invoices/{order}/download', [InvoiceController::class, 'download'])
         ->name('invoice.download.public')
-        ->middleware('signed');
+        ->middleware(['signed', 'throttle:api']);
 });
 
-// Customer Route
-
-Route::prefix('v1')->middleware('auth:customer')->group(function () {
+Route::prefix('v1')->middleware(['auth:customer', 'throttle:api'])->group(function () {
 
     Route::prefix('auth')->group(function () {
         Route::post('logout', [AuthController::class, 'logout']);
@@ -82,7 +79,7 @@ Route::prefix('v1')->middleware('auth:customer')->group(function () {
 
             Route::prefix('{id}')->group(function () {
                 Route::patch('/read', 'read')
-                    // ->name('notifications.read')
+                    ->name('notifications.read')
                     ->middleware('permission:notifications.manage_own');
 
                 Route::delete('/', 'destroy')

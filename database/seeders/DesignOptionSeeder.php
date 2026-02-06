@@ -84,7 +84,7 @@ class DesignOptionSeeder extends Seeder
                 'is_active' => true,
             ]);
         }
-        
+
         $buttons = [
             ['en' => 'Hidden', 'ar' => 'مخفي'],
             ['en' => 'Visible (Plastic)', 'ar' => 'ظاهر (بلاستيك)'],

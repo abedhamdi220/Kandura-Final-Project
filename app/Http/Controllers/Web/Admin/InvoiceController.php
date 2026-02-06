@@ -9,18 +9,13 @@ use App\Services\InvoiceService;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Invoice\FilterInvoiceRequest;
 
-
-
 class InvoiceController extends Controller
 {
     public function __construct(protected InvoiceService $invoiceService) {}
 
-  public function index(FilterInvoiceRequest $request)
+    public function index(FilterInvoiceRequest $request)
     {
-        // 1. استلام البيانات المفلترة
         $filters = $request->validated();
-
-        // 2. طلب البيانات من السيرفس
         $invoices = $this->invoiceService->list($filters);
 
         return view('admin.apps.invoices.index', [
@@ -36,6 +31,10 @@ class InvoiceController extends Controller
 
     public function preview(Invoice $invoice)
     {
+        // تم التأكد من تحميل العلاقات الصحيحة المستخدمة في ملف العرض
+        // customer.profile: لبيانات العميل (الاسم، الصورة)
+        // order.items.design: لعناصر الفاتورة والتصاميم
+        // order.address: لعنوان الشحن
         $invoice->load(['customer.profile', 'order.items.design', 'order.address']);
 
         return view('admin.apps.invoices.preview', [

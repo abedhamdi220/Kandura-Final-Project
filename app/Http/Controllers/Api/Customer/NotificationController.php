@@ -1,11 +1,13 @@
 <?php
+
 namespace App\Http\Controllers\Api\Customer;
 
+use Illuminate\Http\JsonResponse;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\NotificationResource;
 use App\Services\CustomerNotificationService;
-use App\Http\Requests\ListCustomerNotificationsRequest;
-use Illuminate\Http\JsonResponse;
+use App\Http\Requests\FilterNotificationRequest;
+
 
 class NotificationController extends Controller
 {
@@ -13,18 +15,29 @@ class NotificationController extends Controller
         protected CustomerNotificationService $service
     ) {}
 
-    public function index(ListCustomerNotificationsRequest $request): JsonResponse
+   public function index(FilterNotificationRequest $request): JsonResponse
     {
+        $validated = $request->validated();
+
+        $search = $validated['search'] ?? null;
+        $filter = $validated['filter'] ?? 'all';
+        $perPage = $validated['per_page'] ?? 10;
+
         $notifications = $this->service->list(
-            customer: $request->user(),
-            filters: $request->validatedFilters()
+            $request->user(),
+            $perPage,
+            $search,
+            $filter
         );
 
-        return api_paginate($notifications, NotificationResource::class);
+        return api_paginate(NotificationResource::collection($notifications));
     }
 
     public function read(string $id): JsonResponse
     {
+        if (!\Illuminate\Support\Str::isUuid($id)) {
+            return api_error('Invalid ID format', 400);
+        }
 
         $notification = $this->service->markAsRead(auth()->user(), $id);
 

@@ -2,13 +2,14 @@
 
 namespace App\Services;
 
-use App\Events\UserRegistered;
 use App\Models\Customer;
 use Illuminate\Support\Arr;
+use App\Events\UserRegistered;
 use Illuminate\Support\Facades\DB;
+use Spatie\Permission\Models\Role;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
-use Spatie\Permission\Models\Role;
+
 
 class AuthService
 {
@@ -24,14 +25,17 @@ class AuthService
                 'is_active' => true,
             ]);
 
-            // $userRole = Role::where('name', 'customer')->where('guard_name', 'customer')->first();
-            // if ($userRole) {
-            //     $customer->assignRole($userRole);
-            // }
             if (!empty($attrs['profile_image'])) {
                 store_media($profile, $attrs['profile_image'], 'profile-images', 'public');
             }
-            $customer->load(['profile', 'profile.media']);
+              $defaultRole = Role::where('name', 'customer')
+                                ->where('guard_name', 'customer')
+                                ->first();
+
+            if ($defaultRole) {
+                $customer->assignRole($defaultRole);
+            }
+            $customer->load(['profile', 'profile.media', 'roles']);
 
             $customer->access_token = $customer->createToken('API_Token')->accessToken;
 

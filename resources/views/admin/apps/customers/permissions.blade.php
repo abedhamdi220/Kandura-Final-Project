@@ -3,9 +3,9 @@
 @section('styles')
     @vite(['resources/scss/light/assets/apps/permissions.scss'])
     @vite(['resources/scss/dark/assets/apps/permissions-dark.scss'])
-    {{-- استخدام نفس ملف التنسيق المخصص للحفاظ على التناسق --}}
+
     @vite(['resources/scss/assets/custom/permissions-custom.scss'])
-    
+
 @endsection
 
 @section('content')
@@ -65,11 +65,18 @@
         </div>
         @endif
 
-        {{-- 2. Controls --}}
+        {{-- 2. Controls Toolbar with Counter --}}
         <div class="sticky-controls p-3 mb-4 d-flex flex-wrap gap-3 justify-content-between align-items-center z-3">
-            <div class="position-relative" style="min-width: 300px;">
-                <input type="text" id="permissionSearch" class="form-control ps-5" placeholder="{{ __('menu.Search permissions...') }}">
-                <i data-feather="search" class="position-absolute top-50 translate-middle-y ms-3 text-muted" style="left:0"></i>
+             <div class="d-flex align-items-center gap-3 flex-grow-1">
+                <div class="position-relative" style="min-width: 250px;">
+                    <input type="text" id="permissionSearch" class="form-control ps-5" placeholder="{{ __('menu.Search permissions...') }}">
+                    <i data-feather="search" class="position-absolute top-50 translate-middle-y ms-3 text-muted" style="left:0"></i>
+                </div>
+                 {{-- العداد الجديد --}}
+                 <div class="badge bg-success fs-6 py-2 px-3 shadow-sm d-flex align-items-center gap-2">
+                     <span>{{ __('menu.Total Active') }}:</span>
+                     <span id="totalActivePermissions" class="fw-bold bg-white text-success px-2 rounded">0</span>
+                 </div>
             </div>
             <button type="button" class="btn btn-sm btn-light-primary" id="btnToggleAllGlobal"
                     data-text-select="{{ __('menu.Select All') }}" data-text-deselect="{{ __('menu.Deselect All') }}">

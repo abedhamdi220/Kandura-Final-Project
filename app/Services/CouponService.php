@@ -12,9 +12,11 @@ class CouponService
 {
     public function list(array $filters = [])
     {
+        $perPage = $filters['per_page'] ?? $filters['perPage'] ?? 10;
+
         return Coupon::filter($filters)
             ->latest()
-            ->paginate($filters['perPage'] ?? 10);
+            ->paginate($perPage);
     }
     public function validate(?string $code, Customer $customer)
     {
@@ -29,12 +31,9 @@ class CouponService
                 'coupon_code' => __('messages.Invalid coupon code'),
             ]);
         }
-
-        // استخدام دالة الموديل للتحقق وإرجاع النتيجة
         $validationResult = $coupon->isValidFor($customer);
 
         if ($validationResult !== true) {
-            // بما أن الموديل يرجع نص الخطأ، نستخدمه هنا
             throw ValidationException::withMessages([
                 'coupon_code' => __($validationResult),
             ]);
@@ -45,17 +44,14 @@ class CouponService
 
     public function apply(Coupon $coupon, Order $order, Customer $customer)
     {
-        // حساب الخصم
         $discountAmount = $coupon->calculateDiscount($order->designs_total);
-
-        // تسجيل الاستخدام وتحديث العداد
         $coupon->increment('quantity');
 
         CouponUsage::create([
             'coupon_id' => $coupon->id,
             'customer_id' => $customer->id,
             'order_id' => $order->id,
-            'discount_amount' => $discountAmount // يفضل تخزين قيمة الخصم في سجل الاستخدام للمراجعة
+            'discount_amount' => $discountAmount
         ]);
 
         return $discountAmount;
@@ -66,7 +62,6 @@ class CouponService
         if ($order->coupon_id) {
             $coupon = Coupon::find($order->coupon_id);
             if ($coupon) {
-                // تقليل العداد فقط إذا كان أكبر من صفر لتجنب الأرقام السالبة
                 if ($coupon->quantity > 0) {
                     $coupon->decrement('quantity');
                 }
@@ -80,7 +75,7 @@ class CouponService
         return $coupon->calculateDiscount($amount);
     }
 
-    // CRUD Methods
+
     public function createCoupon(array $data)
     {
         return Coupon::create($data);

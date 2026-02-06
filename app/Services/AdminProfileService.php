@@ -13,7 +13,6 @@ class AdminProfileService
 
     public function showProfile()
     {
-        // تم الحفاظ على تحميل العلاقات الضرورية
         return Auth::guard('admin')->user()->load(['profile', 'profile.media']);
     }
 
@@ -22,12 +21,9 @@ class AdminProfileService
         $admin = Auth::guard('admin')->user();
 
         return DB::transaction(function () use ($admin, $validatedData) {
-            // تحديث كلمة المرور إن وجدت
             if (isset($validatedData['password'])) {
                 $admin->update(['password' => Hash::make($validatedData['password'])]);
             }
-
-            // تم تقليص البيانات لتشمل الاسم والدولة والمدينة فقط
             $profileData = Arr::only($validatedData, [
                 'name'
             ]);

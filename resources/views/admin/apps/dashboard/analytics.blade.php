@@ -2,6 +2,7 @@
 
 @section('styles')
 <link rel="stylesheet" href="{{ asset('plugins/src/apex/apexcharts.css') }}">
+{{-- استدعاء ملفات الـ SCSS --}}
 @vite(['resources/scss/light/assets/dashboard/dash_1.scss'])
 @vite(['resources/scss/dark/assets/dashboard/dash_1.scss'])
 @endsection
@@ -178,150 +179,22 @@
 @endsection
 
 @section('scripts')
-{{-- هذه الطريقة إذا كان الملف في المجلد العام public --}}
-<script type="module" src="{{ asset('assets/js/firebase-handler.js') }}"></script>
 <script src="{{ asset('plugins/src/apex/apexcharts.min.js') }}"></script>
 
-{{-- Dynamic Chart Script --}}
+{{-- Pass Data to External JS --}}
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
-        // Theme Colors
-        var isDark = false; // You can toggle this based on your theme logic
-        var Theme = 'dark'; // 'light' or 'dark'
-
-        // --- 1. Total Users Sparkline ---
-        var totalUsersOption = {
-            series: [{
-                data: @json($chartSeries) // Data from Controller
-            }]
-            , chart: {
-                type: 'area'
-                , height: 80
-                , sparkline: {
-                    enabled: true
-                }
-            , }
-            , stroke: {
-                curve: 'smooth'
-                , width: 2
-            }
-            , fill: {
-                opacity: 0.3
-            }
-            , colors: ['#4361ee']
-            , tooltip: {
-                fixed: {
-                    enabled: false
-                }
-                , x: {
-                    show: false
-                }
-                , y: {
-                    title: {
-                        formatter: function(seriesName) {
-                            return 'Users: ';
-                        }
-                    }
-                }
-                , marker: {
-                    show: false
-                }
-            }
-        };
-        new ApexCharts(document.querySelector("#total-users"), totalUsersOption).render();
-
-        // --- 2. Paid Visits / New Customers Sparkline ---
-        // Just reusing the same data for demo, or you can pass specific data
-        var paidVisitsOption = {
-            series: [{
-                data: @json(array_reverse($chartSeries)) // Just modifying data for visual difference
-            }]
-            , chart: {
-                type: 'area'
-                , height: 80
-                , sparkline: {
-                    enabled: true
-                }
-            , }
-            , stroke: {
-                curve: 'smooth'
-                , width: 2
-            }
-            , colors: ['#e7515a']
-            , fill: {
-                opacity: 0.3
-            }
-            , tooltip: {
-                fixed: {
-                    enabled: false
-                }
-                , x: {
-                    show: false
-                }
-                , y: {
-                    title: {
-                        formatter: function(seriesName) {
-                            return 'New: ';
-                        }
-                    }
-                }
-                , marker: {
-                    show: false
-                }
-            }
-        };
-        new ApexCharts(document.querySelector("#paid-visits"), paidVisitsOption).render();
-
-        // --- 3. Main Unique Visits Chart ---
-        var uniqueVisitsOption = {
-            series: [{
-                name: '{{ __("menu.new_customers") }}'
-                , data: @json($chartSeries)
-            }]
-            , chart: {
-                height: 350
-                , type: 'bar'
-                , toolbar: {
-                    show: false
-                }
-            }
-            , colors: ['#5c1ac3', '#ffbb44']
-            , plotOptions: {
-                bar: {
-                    horizontal: false
-                    , columnWidth: '55%'
-                    , endingShape: 'rounded'
-                }
-            , }
-            , dataLabels: {
-                enabled: false
-            }
-            , stroke: {
-                show: true
-                , width: 2
-                , colors: ['transparent']
-            }
-            , xaxis: {
-                categories: @json($chartLabels)
-            , }
-            , yaxis: {
-                title: {
-                    text: '{{ __("menu.count") }}'
-                }
-            }
-            , fill: {
-                opacity: 1
-            }
-            , tooltip: {
-                y: {
-                    formatter: function(val) {
-                        return val + " " + "{{ __('menu.customer') }}"
-                    }
-                }
-            }
-        };
-        new ApexCharts(document.querySelector("#uniqueVisits"), uniqueVisitsOption).render();
-    });
-
+    window.analyticsData = {
+        chartSeries: @json($chartSeries),
+        chartLabels: @json($chartLabels),
+        lang: {
+            new_customers: '{{ __("menu.new_customers") }}',
+            count: '{{ __("menu.count") }}',
+            customer: '{{ __("menu.customer") }}'
+        }
+    };
 </script>
+
+{{-- استدعاء ملف الـ JS الجديد --}}
+@vite(['resources/js/dashboard/analytics.js'])
+
 @endsection

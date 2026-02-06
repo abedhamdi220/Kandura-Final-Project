@@ -6,7 +6,7 @@ meta {
 
 get {
   url: {{base_url}}/api/v1/account/notifications
-  body: text
+  body: json
   auth: bearer
 }
 
@@ -16,6 +16,10 @@ headers {
 
 auth:bearer {
   token: {{auth_token}}
+}
+
+body:json {
+  {}
 }
 
 body:text {

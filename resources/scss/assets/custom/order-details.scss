@@ -73,3 +73,45 @@ body.dark, body.layout-dark {
     color: var(--order-text-main);
     border-color: #4361ee;
 }
+
+/* --- تنسيقات الطباعة (جديد) --- */
+@media print {
+    /* إخفاء العناصر غير المرغوبة */
+    .header-container,
+    .sidebar-wrapper,
+    .footer-wrapper,
+    .btn,
+    .d-print-none,
+    .secondary-nav,
+    .alert {
+        display: none !important;
+    }
+
+    /* تنسيق الحاوية الرئيسية */
+    .layout-px-spacing,
+    .container,
+    .container-xxl,
+    .row {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .widget-content-area {
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    /* ضمان الألوان */
+    body {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        background-color: #fff !important;
+    }
+
+    .table-modern th {
+        background-color: #f8f9fa !important;
+        color: #000 !important;
+    }
+}

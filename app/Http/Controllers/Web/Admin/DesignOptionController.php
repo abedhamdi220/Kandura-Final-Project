@@ -19,10 +19,7 @@ class DesignOptionController extends Controller
 
      public function index(FilterDesignOptionRequest $request)
     {
-        // 1. استلام البيانات المفلترة
         $filters = $request->validated();
-
-        // 2. طلب البيانات من السيرفس
         $options = $this->designOptionService->list($filters);
 
         $types = DesignOptionType::cases();

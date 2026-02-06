@@ -21,7 +21,6 @@ class UpdateAdminProfileRequest extends FormRequest
 
         return match ($type) {
             'password' => $this->passwordRules(),
-            'social'   => $this->socialRules(),
             default    => $this->generalRules(),
         };
     }
@@ -57,21 +56,11 @@ class UpdateAdminProfileRequest extends FormRequest
     }
 
 
-    protected function socialRules(): array
-    {
-        return [
-            'linkedin_url' => ['nullable', 'url', 'max:255'],
-            'twitter_url'  => ['nullable', 'url', 'max:255'],
-            'github_url'   => ['nullable', 'url', 'max:255'],
-        ];
-    }
 
     public function messages(): array
     {
         return [
-            'profile_image.max'   => __('The image size must not exceed 2MB.'),
-            'profile_image.image' => __('The file must be an image.'),
-            'profile_image.mimes' => __('Supported image formats are: jpeg, png, jpg, gif, webp.'),
+//
         ];
     }
 }

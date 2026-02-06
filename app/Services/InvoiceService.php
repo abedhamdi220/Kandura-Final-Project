@@ -8,16 +8,17 @@ use Barryvdh\DomPDF\Facade\Pdf;
 
 class InvoiceService
 {
-    public function list(array $filters, $customerId = null)
+    public function list(array $filters = [], $customerId = null)
     {
-        // تم تعديل الترتيب ليتوافق مع الاستدعاء في الكنترولر
+        $perPage = $filters['per_page'] ?? $filters['perPage'] ?? 10;
+
         return Invoice::with(['customer.profile', 'order'])
             ->when($customerId, function ($q) use ($customerId) {
                 $q->where('customer_id', $customerId);
             })
             ->filter($filters)
             ->latest('issued_at')
-            ->paginate($filters['perPage'] ?? 10);
+            ->paginate($perPage);
     }
 
     public function findInvoice($id, $customerId = null)
@@ -33,7 +34,6 @@ class InvoiceService
 
     public function generatePdf(Order $order)
     {
-        // التأكد من تحميل كافة العلاقات اللازمة للقالب
         $order->loadMissing(['customer.profile', 'items.design', 'invoice']);
 
         $pdf = Pdf::loadView('admin.apps.invoices.pdf-template', ['order' => $order]);
@@ -43,7 +43,6 @@ class InvoiceService
 
     public function validatePublicLink(Order $order, $hash)
     {
-        // هذه الدالة اختيارية في حال رغبت باستخدام الهاش اليدوي بدلاً من Signed URLs
         return $hash === md5($order->created_at . $order->id);
     }
 }

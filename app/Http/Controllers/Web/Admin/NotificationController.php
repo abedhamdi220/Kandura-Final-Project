@@ -15,9 +15,11 @@ class NotificationController extends Controller
     public function index(Request $request)
     {
         $search = $request->input('search');
+        // جلب الفلتر من الرابط، القيمة الافتراضية 'all'
+        $filter = $request->input('filter', 'all');
 
-        // جلب الإشعارات مع البحث والترقيم
-        $notifications = $this->notificationService->getAdminNotifications(15, $search);
+        // تمرير الفلتر إلى السيرفس
+        $notifications = $this->notificationService->getAdminNotifications(15, $search, $filter);
 
         return view('admin.apps.mailbox', [
             'catName'     => 'notifications',
@@ -26,7 +28,8 @@ class NotificationController extends Controller
             'scrollspy'   => 0,
             'simplePage'  => 0,
             'notifications' => $notifications,
-            'search'      => $search
+            'search'      => $search,
+            'filter'      => $filter // <--- هذا هو السطر المفقود الذي يحل المشكلة
         ]);
     }
 

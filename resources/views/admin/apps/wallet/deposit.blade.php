@@ -6,6 +6,8 @@
     @vite(['resources/scss/dark/plugins/flatpickr/custom-flatpickr.scss'])
     @vite(['resources/scss/light/assets/apps/invoice-add.scss'])
     @vite(['resources/scss/dark/assets/apps/invoice-add.scss'])
+    {{-- إضافة مكتبة SweetAlert --}}
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
     <style>
         .customer-card { background: rgba(28, 225, 172, 0.05); border-radius: 12px; padding: 20px; border: 1px dashed #1ce1ac; }
     </style>
@@ -17,7 +19,16 @@
         <div class="row layout-top-spacing">
             <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
                 <div class="doc-container">
-                    <form action="{{ route('admin.wallet.deposit') }}" method="POST">
+
+                    {{-- عرض رسائل الخطأ العامة إن وجدت --}}
+                    @if(session('error'))
+                        <div class="alert alert-danger mb-4">
+                            {{ session('error') }}
+                        </div>
+                    @endif
+
+                    {{-- إزالة onsubmit من هنا ومعالجته في السكربت بالأسفل --}}
+                    <form id="depositForm" action="{{ route('admin.wallet.deposit') }}" method="POST">
                         @csrf
                         <input type="hidden" name="customer_id" value="{{ $customer->id }}">
 
@@ -48,7 +59,8 @@
                                                         <label for="amount" class="form-label fw-bold">{{ __('menu.Deposit to') }}</label>
                                                         <div class="input-group">
                                                             <span class="input-group-text bg-success text-white border-0">$</span>
-                                                            <input type="number" step="0.01" class="form-control" id="amount" name="amount" placeholder="0.00" required>
+                                                            {{-- إضافة min="0.01" للتحقق من المتصفح --}}
+                                                            <input type="number" step="0.01" min="0.01" class="form-control" id="amount" name="amount" placeholder="0.00" required>
                                                         </div>
                                                         @error('amount') <div class="text-danger mt-1 small">{{ $message }}</div> @enderror
                                                     </div>
@@ -78,9 +90,12 @@
 
                                     <div class="invoice-actions-btn">
                                         <div class="invoice-action-btn">
-                                            <button type="submit" class="btn btn-success btn-send w-100 py-3 mb-3 shadow">
-                                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-plus-circle me-2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
-                                                {{ __('menu.complete_deposit') }}
+                                            <button type="submit" id="submitBtn" class="btn btn-success btn-send w-100 py-3 mb-3 shadow">
+                                                <span class="btn-text-content">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-plus-circle me-2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                                                    {{ __('menu.complete_deposit') }}
+                                                </span>
+                                                <span class="spinner-border spinner-border-sm d-none" role="status" aria-hidden="true"></span>
                                             </button>
                                             <a href="{{ route('admin.wallet.index') }}" class="btn btn-outline-secondary w-100 py-2">{{ __('menu.back_to_list') }}</a>
                                         </div>
@@ -94,4 +109,64 @@
         </div>
     </div>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    // التعامل مع النموذج بشكل آمن
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('depositForm');
+        const btn = document.getElementById('submitBtn');
+        const spinner = btn.querySelector('.spinner-border');
+        const btnText = btn.querySelector('.btn-text-content');
+
+        // عرض رسائل الخطأ من الجلسة إن وجدت باستخدام SweetAlert
+        @if(session('error'))
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: "{{ session('error') }}",
+            });
+        @endif
+
+        @if($errors->any())
+            Swal.fire({
+                icon: 'warning',
+                title: 'Validation Error',
+                html: `
+                    <ul style="text-align: left;">
+                        @foreach($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                `
+            });
+        @endif
+
+        form.addEventListener('submit', function(e) {
+            // التحقق من صحة النموذج (HTML5 validation)
+            if (!form.checkValidity()) {
+                // إذا كان غير صالح، لا نفعل شيئاً ونترك المتصفح يعرض الأخطاء
+                return;
+            }
+
+            // نمنع تعطيل الزر فوراً حتى لا يلغي المتصفح عملية الإرسال
+            // نستخدم setTimeout لضمان أن طلب الإرسال قد تم تسجيله
+            const isConfirmed = confirm("{{ __('menu.Are you sure you want to proceed with this deposit?') }}");
+
+            if(!isConfirmed) {
+                e.preventDefault();
+                return;
+            }
+
+            // تأثيرات بصرية
+            setTimeout(() => {
+                btn.classList.add('disabled');
+                btn.style.pointerEvents = 'none'; // منع النقر الإضافي
+                btnText.style.display = 'none';
+                spinner.classList.remove('d-none');
+            }, 50);
+        });
+    });
+</script>
 @endsection

@@ -11,9 +11,11 @@ export default defineConfig({
                  * Config images Files
                  * =================================
                  */
+                "resources/js/apps/mailbox.js",
+                'resources/js/apps/mailbox-custom.js',
                 'resources/js/laravel-app.js',
 'resources/scss/auth.scss',
-
+'resources/js/dashboard/analytics.js',
                 /**
                  * ================================
                  * Project Base Javascript Files
@@ -66,6 +68,8 @@ export default defineConfig({
                 'resources/scss/assets/custom/order-details.scss',
 
                 // --- Apps
+                "resources/scss/light/assets/pages/customer-list.scss",
+
                 'resources/scss/light/assets/apps/blog-create.scss',
                 'resources/scss/light/assets/apps/blog-post.scss',
                 'resources/scss/light/assets/apps/chat.scss',

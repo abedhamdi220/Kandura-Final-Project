@@ -3,7 +3,6 @@
 namespace App\Http\Controllers\Web\Admin;
 
 use App\Models\Coupon;
-use Illuminate\Http\Request;
 use App\Events\CouponCreated;
 use App\Services\CouponService;
 use App\Http\Controllers\Controller;
@@ -17,10 +16,7 @@ class CouponController extends Controller
 
     public function index(FilterCouponRequest $request)
     {
-        // 1. استلام البيانات المفلترة
         $filters = $request->validated();
-
-        // 2. طلب البيانات من السيرفس
         $coupons = $this->couponService->list($filters);
 
         return view('admin.apps.coupons.index', [

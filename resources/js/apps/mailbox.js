@@ -93,7 +93,7 @@ $(document).ready(function() {
 				getItemsGroupCheckboxes[i].parentNode.parentNode.parentNode;
 
 				let getItemsCheckboxes = document.querySelectorAll('.'+getItemsGroupCheckboxes[i].parentNode.parentNode.parentNode.className.split(' ')[0] + ' ' + getActiveListID + ' .inbox-chkbox');
-				
+
 				if (getItemsCheckboxes[i].checked) {
 					getItemsCheckboxes[i].checked = false;
 				} else {
@@ -268,7 +268,7 @@ $(document).ready(function() {
 
 	})
 
-	
+
 	/*
 		=========================
 			Tab Functionality
@@ -343,7 +343,7 @@ $(document).ready(function() {
 			$('#btn-reply-save').show();
 			$('#btn-fwd-save').hide();
 			$('#btn-save').hide();
-			
+
 			$('#composeMailModal').modal('show');
 		})
 	}
@@ -361,7 +361,7 @@ $(document).ready(function() {
 			$('#btn-fwd-save').show();
 			$('#btn-reply-save').hide();
 			$('#btn-save').hide();
-			
+
 			$('#composeMailModal').modal('show');
 		})
 	}
@@ -375,5 +375,5 @@ $(document).ready(function() {
 	  $(this).parents('.mail-box-container').find('.tab-title').removeClass('mail-menu-show')
 	  $(this).parents('.mail-box-container').find('.mail-overlay').removeClass('mail-overlay-show')
 	})
-	
+
 });

@@ -23,7 +23,6 @@ class NewReviewNotification extends Notification
         return [
             'type' => 'customer_review',
             'title' => __('notifications.review.customer_title'),
-            // تأكد من أن ملف الترجمة يحتوي على مفتاح customer_body يقبل متغير :rating
             'message' => __('notifications.review.customer_body', ['rating' => $this->review->rating]),
             'design_image' => $this->review->reviewable->image_url ?? null,
             'rating' => $this->review->rating,

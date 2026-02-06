@@ -4,22 +4,19 @@ namespace App\Services;
 
 use App\Models\Address;
 use App\Models\City;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
 
 class AddressService
 {
-    public function list(array $filters = [], int $perPage = 15): LengthAwarePaginator
+    public function list(array $filters = [], ?int $customerId = null): LengthAwarePaginator
     {
-        $q = Address::with(['customer', 'city', 'country'])->filter($filters);
+        $perPage = $filters['per_page'] ?? $filters['perPage'] ?? 15;
 
-        if (!empty($filters['customer_id'])) {
-            $q->where('customer_id', $filters['customer_id']);
-        }
-        $q->when(!empty($filters['sort_by']), fn(Builder $q) => $q->sort($filters['sort_by'], $filters['sort_dir'] ?? 'asc'));
-
-        return $q->paginate($perPage);
+        return Address::with(['customer', 'city', 'country'])
+            ->filter($filters)
+            ->latest()
+            ->paginate($perPage);
     }
 
     public function createAddress(array $data): Address

@@ -2,6 +2,7 @@
 
 namespace App\Listeners\Admin;
 
+use App\Enums\PermissionsEnum;
 use App\Events\OrderCreated;
 use App\Models\Admin;
 use App\Notifications\Admin\NewOrderAdminNotification;
@@ -15,9 +16,13 @@ class SendAdminNewOrderNotification implements ShouldQueue
 
     public function handle(OrderCreated $event): void
     {
-        $admins = Admin::all();
+        // جلب المسؤولين الذين يمتلكون صلاحية الطلبات + الإشعارات
+        $admins = Admin::all()->filter(function ($admin) {
+            return $admin->can(PermissionsEnum::ORDERS_VIEW) &&
+                   $admin->can(PermissionsEnum::NOTIFICATIONS_VIEW);
+        });
 
-        if ($admins->count() > 0) {
+        if ($admins->isNotEmpty()) {
             Notification::send($admins, new NewOrderAdminNotification($event->order));
         }
     }

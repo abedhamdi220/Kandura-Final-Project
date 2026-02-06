@@ -21,6 +21,7 @@ class StoreDesignOptionRequest extends FormRequest
             'type'      => ['required', Rule::enum(DesignOptionType::class)],
             'name'      => ['required', 'array'],
             'is_active' => ['boolean'],
+            'image'   => ['nullable', 'image', 'mimes:jpeg,png,jpg,gif,svg', 'max:4000'],
         ];
 
         foreach ($supported_locales as $locale) {

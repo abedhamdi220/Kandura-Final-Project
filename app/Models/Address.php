@@ -7,10 +7,13 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Spatie\Translatable\HasTranslations;
 
 class Address extends Model
 {
-    use SoftDeletes, HasFactory;
+    use SoftDeletes, HasFactory, HasTranslations;
+
+    public $translatable = ['details', 'street'];
 
     protected $fillable = [
         'customer_id',
@@ -26,7 +29,7 @@ class Address extends Model
     protected $casts = [
         'latitude' => 'float',
         'longitude' => 'float',
-        'is_default' => 'boolean'
+        'is_default' => 'boolean',
     ];
 
     public function country(): BelongsTo
@@ -50,10 +53,11 @@ class Address extends Model
 
         if (!empty($filters['q'])) {
             $q->where(function ($sub) use ($filters, $locale) {
-                $sub->where('street', 'like', '%' . $filters['q'] . '%')
-                    ->orWhere('details', 'like', '%' . $filters['q'] . '%')
+                $sub->where("street->{$locale}", 'like', '%' . $filters['q'] . '%')
+                    ->orWhere("details->{$locale}", 'like', '%' . $filters['q'] . '%')
                     ->orWhereHas('customer.profile', function ($u) use ($filters, $locale) {
-                        $u->where("name->{$locale}", 'like', '%' . $filters['q'] . '%');
+                        $u->where("name->{$locale}", 'like', '%' . $filters['q'] . '%')
+                          ->orWhere("name", 'like', '%' . $filters['q'] . '%');
                     });
             });
         }
@@ -65,8 +69,9 @@ class Address extends Model
         return $q;
     }
 
-    public function scopeSort(Builder $q, ?string $sortBy, ?string $sortDir): Builder
+    public function scopeSort(Builder $q, ?string $sortBy, ?string $sortDir = 'asc'): Builder
     {
-        return $sortBy ? $q->orderBy($sortBy, $sortDir ?? 'asc') : $q->latest();
+        if (!$sortBy) return $q->orderBy('created_at', 'desc');
+        return $q->orderBy($sortBy, $sortDir);
     }
 }

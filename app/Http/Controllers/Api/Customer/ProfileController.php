@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers\Api\Customer;
 
-use Log;
 use App\Services\ProfileService;
+use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\ProfileResource;
 use App\Http\Requests\Profile\UpdateCustomerProfileRequest;

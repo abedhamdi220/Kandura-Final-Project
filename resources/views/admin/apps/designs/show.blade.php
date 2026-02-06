@@ -13,29 +13,11 @@
 @vite(['resources/scss/dark/assets/components/accordions.scss'])
 @vite(['resources/scss/dark/assets/apps/ecommerce-details.scss'])
 
-{{-- استدعاء ملف الـ SCSS الجديد الذي أنشأناه --}}
+
 @vite(['resources/scss/assets/custom/design-details.scss'])
 
 <style>
-    .review-summary-card {
-        background-color: var(--bs-gray-100);
-        border-radius: 8px;
-    }
-    body.dark .review-summary-card {
-        background-color: #191e3a;
-    }
-    .card-review {
-        border: 1px solid #e0e6ed;
-        border-radius: 8px;
-        transition: all 0.3s ease;
-    }
-    body.dark .card-review {
-        border-color: #3b3f5c;
-        background: #1b2e4b;
-    }
-    .card-review:hover {
-        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    }
+  
 </style>
 
 @endsection
@@ -297,8 +279,6 @@
 <script src="{{asset('plugins/src/bootstrap-touchspin/jquery.bootstrap-touchspin.min.js')}}"></script>
 <script src="{{asset('plugins/src/glightbox/glightbox.min.js')}}"></script>
 <script src="{{asset('plugins/src/splide/splide.min.js')}}"></script>
-{{-- استدعاء ملف الـ JS الحالي الموجود لديك أصلاً --}}
 @vite(['resources/js/apps/ecommerce-details.js'])
-{{-- استدعاء ملف الـ JS الجديد الذي أنشأناه --}}
 @vite(['resources/js/apps/custom-design-details.js'])
 @endsection

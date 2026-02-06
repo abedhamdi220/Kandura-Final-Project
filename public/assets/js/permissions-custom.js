@@ -10,6 +10,9 @@ document.addEventListener('DOMContentLoaded', function() {
     const searchInput = document.getElementById('permissionSearch');
     const globalToggleBtn = document.getElementById('btnToggleAllGlobal');
 
+    // عنصر عرض العداد (سنضيفه في ملفات الـ Blade)
+    const totalCounterEl = document.getElementById('totalActivePermissions');
+
     // Icons
     const ICONS = {
         check: '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>',
@@ -19,15 +22,18 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // 1. Update UI based on Roles & Selection
     function updateState() {
-        // Get inherited permissions from checked roles
-        let inherited = new Set();
+        // Set لتخزين أسماء الصلاحيات الفعالة (لمنع التكرار في العد)
+        let activePermissions = new Set();
+
+        // أ - جمع الصلاحيات الموروثة من الأدوار (Roles)
         roleCheckboxes.forEach(cb => {
             if (cb.checked) {
                 const perms = JSON.parse(cb.getAttribute('data-role-permissions') || '[]');
-                perms.forEach(p => inherited.add(p));
+                perms.forEach(p => activePermissions.add(p));
             }
         });
 
+        // ب - تحديث حالة عناصر الصلاحيات وجمع الصلاحيات اليدوية
         permissionItems.forEach(item => {
             const checkbox = item.querySelector('.permission-checkbox');
             const iconBox = item.querySelector('.state-icon-wrapper');
@@ -35,34 +41,46 @@ document.addEventListener('DOMContentLoaded', function() {
 
             item.classList.remove('is-inherited', 'is-manual');
 
-            if (inherited.has(val)) {
-                // Inherited State
+            if (activePermissions.has(val)) {
+                // حالة الموروث (من Role)
                 item.classList.add('is-inherited');
                 checkbox.checked = true;
-                checkbox.disabled = true;
+                checkbox.disabled = true; // تعطيل لأنه مفعل تلقائياً
                 iconBox.innerHTML = ICONS.lock;
                 item.title = "Inherited from Role";
             } else {
-                // Manual or Empty State
-                checkbox.disabled = false;
+                // حالة اليدوي أو الفارغ
+                checkbox.disabled = false; // إعادة التفعيل
                 if (checkbox.checked) {
                     item.classList.add('is-manual');
                     iconBox.innerHTML = ICONS.check;
+                    // إضافة الصلاحية اليدوية للعداد
+                    activePermissions.add(val);
                 } else {
                     iconBox.innerHTML = ICONS.circle;
                 }
                 item.title = "";
             }
         });
+
+        // ج - تحديث رقم العداد في الواجهة
+        if(totalCounterEl) {
+            totalCounterEl.textContent = activePermissions.size;
+
+            // تأثير بصري بسيط عند تغيير الرقم
+            totalCounterEl.parentElement.classList.add('animate__pulse');
+            setTimeout(() => totalCounterEl.parentElement.classList.remove('animate__pulse'), 300);
+        }
     }
 
     // 2. Click Event on Permission Item
     permissionItems.forEach(item => {
         item.addEventListener('click', function(e) {
             const cb = this.querySelector('.permission-checkbox');
+            // إذا كان العنصر معطلاً (موروث)، لا تفعل شيئاً
             if (cb.disabled) return;
 
-            // Prevent double toggle
+            // Prevent double toggle if clicking directly on checkbox
             if (e.target !== cb) cb.checked = !cb.checked;
 
             // Animation
@@ -111,6 +129,7 @@ document.addEventListener('DOMContentLoaded', function() {
         let allOn = false;
         globalToggleBtn.addEventListener('click', function() {
             allOn = !allOn;
+            // فقط قم بتغيير الصناديق غير المعطلة
             document.querySelectorAll('.permission-checkbox:not(:disabled)').forEach(cb => cb.checked = allOn);
             document.querySelectorAll('.select-all-group').forEach(cb => cb.checked = allOn);
 

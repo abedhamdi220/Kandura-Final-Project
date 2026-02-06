@@ -40,7 +40,6 @@ class NewCouponNotification extends Notification implements ShouldQueue
 
     public function toDatabase(object $notifiable): array
     {
-        // تم تعديل المفتاح هنا ليطابق ملف الترجمة الجديد
         return [
             'coupon_id' => $this->coupon->id,
             'message'   => __('notifications.coupon.database_message', ['code' => $this->coupon->code]),

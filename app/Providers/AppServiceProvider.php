@@ -31,7 +31,6 @@ class AppServiceProvider extends ServiceProvider
         Customer::observe(CustomerObserver::class);
 
         Gate::before(function ($user, $ability) {
-            // تأكد من أن المستخدم يتبع الـ Guard الصحيح (admin)
             if (method_exists($user, 'hasRole') && $user->hasRole('super_admin')) {
                 return true;
             }

@@ -60,7 +60,7 @@
             @endcanany
 
             {{-- ================= COMMERCE HEADING ================= --}}
-            @canany(['orders.view', 'invoices.view', 'coupons.view', 'designs.view', 'design_options.view'])
+            @canany(['orders.view', 'invoices.view', 'coupons.view', 'designs.view', 'design_options.view', 'reviews.view'])
             <li class="menu menu-heading">
                 <div class="heading">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-minus">
@@ -110,9 +110,9 @@
             @endcanany
 
             {{-- CATALOG GROUP --}}
-            @canany(['designs.view', 'design_options.view'])
-            <li class="menu {{ Request::routeIs('admin.designs.*') || Request::routeIs('admin.design-options.*') ? 'active' : '' }}">
-                <a href="#catalogGroup" data-bs-toggle="collapse" aria-expanded="{{ Request::routeIs('admin.designs.*') || Request::routeIs('admin.design-options.*') ? 'true' : 'false' }}" class="dropdown-toggle">
+            @canany(['designs.view', 'design_options.view', 'reviews.view'])
+            <li class="menu {{ Request::routeIs('admin.designs.*') || Request::routeIs('admin.design-options.*') || Request::routeIs('admin.reviews.*') ? 'active' : '' }}">
+                <a href="#catalogGroup" data-bs-toggle="collapse" aria-expanded="{{ Request::routeIs('admin.designs.*') || Request::routeIs('admin.design-options.*') || Request::routeIs('admin.reviews.*') ? 'true' : 'false' }}" class="dropdown-toggle">
                     <div class="">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-pen-tool">
                             <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
@@ -128,7 +128,7 @@
                         </svg>
                     </div>
                 </a>
-                <ul class="collapse submenu list-unstyled {{ Request::routeIs('admin.designs.*') || Request::routeIs('admin.design-options.*') ? 'show' : '' }}" id="catalogGroup" data-bs-parent="#accordionExample">
+                <ul class="collapse submenu list-unstyled {{ Request::routeIs('admin.designs.*') || Request::routeIs('admin.design-options.*') || Request::routeIs('admin.reviews.*') ? 'show' : '' }}" id="catalogGroup" data-bs-parent="#accordionExample">
                     @can('designs.view')
                     <li class="{{ Request::routeIs('admin.designs.index') ? 'active' : '' }}">
                         <a href="{{ route('admin.designs.index') }}"> {{ __('menu.designs_list') ?? 'قائمة التصاميم' }} </a>
@@ -139,6 +139,12 @@
                         <a href="{{ route('admin.design-options.index') }}"> {{ __('menu.design_options') ?? 'خيارات التصميم' }} </a>
                     </li>
                     @endcan
+                    {{-- NEW REVIEWS ITEM --}}
+                    {{-- @can('reviews.view')
+                    <li class="{{ Request::routeIs('admin.reviews.index') ? 'active' : '' }}">
+                        <a href="{{ route('admin.reviews.index') }}"> {{ __('menu.reviews') ?? 'التقييمات' }} </a>
+                    </li>
+                    @endcan --}}
                 </ul>
             </li>
             @endcanany

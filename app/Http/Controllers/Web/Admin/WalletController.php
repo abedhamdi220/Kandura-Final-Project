@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Web\Admin;
 
 use App\Enums\PaymentMethod;
 use App\Models\Customer;
-use Illuminate\Http\Request;
 use App\Services\WalletService;
 use Illuminate\Support\Facades\Log;
 use App\Enums\WalletTransactionType;
@@ -20,10 +19,7 @@ class WalletController extends Controller
 
     public function index(FilterWalletRequest $request)
     {
-        // 1. استلام البيانات المفلترة
         $filters = $request->validated();
-
-        // 2. طلب البيانات من السيرفس
         $customers = $this->walletService->list($filters);
 
         return view('admin.apps.wallet.index', [
@@ -93,9 +89,9 @@ class WalletController extends Controller
             $this->walletService->deposit(
                 $customer,
                 $request->amount,
-                $request->description ?? 'Deposit by Admin', // البارامتر الثالث هو الوصف
-                WalletTransactionType::DEPOSIT->value, // البارامتر الرابع هو referenceType
-                auth('admin')->id(), // البارامتر الخامس هو referenceId
+                $request->description ?? 'Deposit by Admin',
+                WalletTransactionType::DEPOSIT->value,
+                auth('admin')->id(),
                 PaymentMethod::ADMIN->value,
             );
             WalletTransactionProcessed::dispatch($customer, $request->amount, WalletTransactionType::DEPOSIT->value);

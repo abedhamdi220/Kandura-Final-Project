@@ -12,8 +12,8 @@ class WalletResource extends JsonResource
         return [
             'id' => $this->id,
             'balance' => (float) $this->balance,
-             "created_at" => $this->created_at->format("Y-m-d H:i:s"),
-            "updated_at" => $this->updated_at->format("Y-m-d H:i:s"),
+            'formatted_balance' => number_format($this->balance, 2) . ' ' . __('messages.currency_aed'), // أو العملة الافتراضية
+            'last_updated' => $this->updated_at?->diffForHumans(),
         ];
     }
 }

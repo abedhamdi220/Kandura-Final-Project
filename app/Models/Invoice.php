@@ -7,7 +7,6 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Database\Eloquent\Builder;
 
-
 class Invoice extends Model
 {
     use HasFactory, SoftDeletes;
@@ -34,12 +33,12 @@ class Invoice extends Model
 
     public function customer()
     {
-        return $this->belongsTo(Customer::class);
+        return $this->belongsTo(Customer::class)->withDefault();
     }
 
-    public function scopeFilter(Builder $query, array $filters): Builder
+      public function scopeFilter(Builder $query, array $filters): Builder
     {
-        $query->when($filters['q'] ?? null, function ($q, $search) {
+        $query->when($filters['search'] ?? null, function ($q, $search) {
             $q->where(function ($subQ) use ($search) {
                 $subQ->where('invoice_number', 'like', "%{$search}%")
                     ->orWhereHas('customer', function ($c) use ($search) {

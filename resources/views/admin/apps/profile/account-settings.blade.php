@@ -53,13 +53,13 @@
                             {{ __('menu.Security') }}
                         </button>
                     </li>
-                    {{-- تم إزالة تبويب التواصل الاجتماعي --}}
+
                 </ul>
             </div>
         </div>
 
         <div class="tab-content" id="animateLineContent-4">
-            {{-- تبويب المعلومات العامة --}}
+
             <div class="tab-pane fade show active" id="animated-underline-home" role="tabpanel" aria-labelledby="animated-underline-home-tab">
                 <div class="row">
                     <div class="col-xl-12 col-lg-12 col-md-12 layout-spacing">
@@ -89,7 +89,7 @@
                                                             </div>
                                                         </div>
 
-                                                        {{-- تم إزالة حقل Job Title --}}
+
 
                                                         <div class="col-md-6">
                                                             <div class="form-group">
@@ -106,7 +106,7 @@
                                                             </div>
                                                         </div>
 
-                                                        {{-- تم إزالة حقل Address (النصي) --}}
+
 
                                                         <div class="col-md-6">
                                                             <div class="form-group">
@@ -116,7 +116,6 @@
                                                             </div>
                                                         </div>
 
-                                                        {{-- تم إزالة حقل Bio --}}
 
                                                         @if($admin->is_super_admin)
                                                         <div class="col-md-12 mt-1">
@@ -138,7 +137,7 @@
                 </div>
             </div>
 
-            {{-- تبويب الأمان (باقي الكود كما هو) --}}
+
             <div class="tab-pane fade" id="animated-underline-security" role="tabpanel" aria-labelledby="animated-underline-security-tab">
                 <div class="row">
                     <div class="col-xl-12 col-lg-12 col-md-12 layout-spacing">
@@ -185,8 +184,6 @@
                     </div>
                 </div>
             </div>
-
-            {{-- تم إزالة محتوى تبويب التواصل الاجتماعي بالكامل --}}
         </div>
 
     </div>
@@ -195,7 +192,6 @@
 @endsection
 
 @section('scripts')
-{{-- Scripts Here --}}
 <script src="{{asset('plugins/src/filepond/filepond.min.js')}}"></script>
 <script src="{{asset('plugins/src/filepond/FilePondPluginFileValidateType.min.js')}}"></script>
 <script src="{{asset('plugins/src/filepond/FilePondPluginImageExifOrientation.min.js')}}"></script>
@@ -211,10 +207,7 @@
 @vite(['resources/js/users/account-settings.js'])
 
 <script type="module">
-    // جلب الرابط من Accessor الموحد
     const existingImage = "{{ $admin->profile->avatar_url }}";
-
-    // نعرض الصورة في FilePond فقط إذا لم تكن هي الصورة الافتراضية (UI Avatars)
     if(existingImage && !existingImage.includes('ui-avatars.com')) {
         userProfile.addFiles(existingImage);
     }

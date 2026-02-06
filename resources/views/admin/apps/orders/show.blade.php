@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('styles')
-{{-- استدعاء ملف الـ SCSS الجديد الخاص بالطلب --}}
 @vite(['resources/scss/assets/custom/order-details.scss'])
 @endsection
 
@@ -9,8 +8,7 @@
 
 <div class="row layout-top-spacing">
 
-    {{-- هيدر الصفحة --}}
-    <div class="col-12 mb-4">
+    <div class="col-12 mb-4 d-print-none">
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
             <div>
                 <h3 class="fw-bold mb-0">Order <span class="text-primary">#{{ $order->id }}</span></h3>
@@ -21,7 +19,7 @@
 
             <div class="d-flex gap-2">
                 <a href="{{ route('admin.orders.index') }}" class="btn btn-outline-secondary">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-arrow-left me-1"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    <i data-feather="arrow-left" class="me-1"></i>
                     {{ __('menu.Back To Index') }}
                 </a>
                 <button class="btn btn-primary" onclick="window.print()">
@@ -29,6 +27,12 @@
                 </button>
             </div>
         </div>
+    </div>
+
+    {{-- Header for Print Only --}}
+    <div class="d-none d-print-block mb-4 text-center">
+        <h2>Order Invoice #{{ $order->id }}</h2>
+        <p>{{ config('app.name') }} - {{ date('Y-m-d') }}</p>
     </div>
 
     <div class="col-xl-8 col-lg-8 col-md-12 col-sm-12 layout-spacing">
@@ -55,11 +59,13 @@
                             <td>
                                 <div class="d-flex align-items-center">
                                     <div class="flex-shrink-0">
+                                        {{-- Placeholder if image fails --}}
                                         <img src="{{ $item->design->media->first()?->getUrl() ?? asset('assets/img/placeholder.jpg') }}"
                                              alt="img"
                                              width="60" height="60"
                                              class="rounded shadow-sm"
-                                             style="object-fit: cover;">
+                                             style="object-fit: cover;"
+                                             onerror="this.src='{{ asset('assets/img/placeholder.jpg') }}'">
                                     </div>
                                     <div class="flex-grow-1 ms-3">
                                         <h6 class="mb-1 fw-bold">{{ $item->design->name['ar'] ?? $item->design->name['en'] ?? $item->design->name }}</h6>
@@ -94,9 +100,15 @@
                             <span class="text-muted">{{ __('menu.Shipping') }}:</span>
                             <span>{{ number_format($order->shipping_cost, 2) }}</span>
                         </div>
+                         @if($order->discount_amount > 0)
+                        <div class="d-flex justify-content-between mb-2 text-success">
+                            <span>{{ __('menu.Discount') }}:</span>
+                            <span>- {{ number_format($order->discount_amount, 2) }}</span>
+                        </div>
+                        @endif
                         <div class="d-flex justify-content-between mb-3 border-bottom pb-2">
                             <span class="text-muted">{{ __('menu.Tax') }}:</span>
-                            <span>{{ number_format($order->tax, 2) }}</span>
+                            <span>{{ number_format($order->tax ?? 0, 2) }}</span>
                         </div>
                         <div class="d-flex justify-content-between align-items-center">
                             <span class="h6 mb-0 fw-bold">{{ __('menu.Grand Total') }}:</span>
@@ -107,8 +119,8 @@
             </div>
         </div>
 
-       @if($order->reviews)
-        <div class="widget-content widget-content-area br-8 p-4">
+       @if($order->reviews && $order->reviews->isNotEmpty())
+        <div class="widget-content widget-content-area br-8 p-4 d-print-none">
             <h5 class="fw-bold mb-4 d-flex align-items-center">
                 <i class="bi bi-star me-2 text-warning"></i> {{ __('menu.Order Reviews') }}
             </h5>
@@ -145,8 +157,12 @@
             <h6 class="info-group-title">{{ __('menu.Customer Details') }}</h6>
 
             <div class="text-center mb-3">
-                <div class="avatar avatar-xl mb-2 mx-auto" style="width: 60px; height: 60px; background: #e0e6ed; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
-                    <span class="fs-3 fw-bold text-primary">{{ substr($order->customer->profile->name ?? 'U', 0, 1) }}</span>
+                {{-- Updated Avatar Logic --}}
+                <div class="avatar avatar-xl mb-2 mx-auto" style="width: 80px; height: 80px;">
+                    <img src="{{ $order->customer->profile->avatar_url }}"
+                         alt="avatar"
+                         class="rounded-circle"
+                         style="width: 100%; height: 100%; object-fit: cover; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);">
                 </div>
                 <h6 class="fw-bold">{{ $order->customer->profile->name ?? 'N/A' }}</h6>
             </div>
@@ -172,7 +188,7 @@
             </div>
         </div>
 
-        <div class="widget-content widget-content-area br-8 p-4">
+        <div class="widget-content widget-content-area br-8 p-4 d-print-none">
             <h6 class="info-group-title mb-3">{{ __('menu.Update Status') }}</h6>
 
             @if(session('success'))
@@ -195,10 +211,7 @@
                     </select>
                 </div>
 
-                <div class="mb-3">
-                    <label class="form-label text-muted small fw-bold">{{ __('menu.Note') }} <span class="text-muted fw-normal">(Optional)</span></label>
-                    <textarea name="note" class="form-control" rows="3" placeholder="Add internal notes here...">{{ $order->note }}</textarea>
-                </div>
+                {{-- Note/Comment field removed as requested --}}
 
                 <button type="submit" class="btn btn-primary w-100 py-2">
                     <i class="bi bi-check2-circle me-1"></i> {{ __('menu.Update Status') }}

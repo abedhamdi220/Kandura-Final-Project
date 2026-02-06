@@ -16,8 +16,8 @@
                             <div id="ct" class="">
                                 <div class="invoice-00001">
                                     <div class="content-section">
-                                        
-                                     
+
+
                                         <div class="inv--head-section inv--detail-section">
                                             <div class="row">
                                                 <div class="col-sm-6 col-12 mr-auto">
@@ -28,19 +28,19 @@
                                                     <p class="inv-email-address">{{ $customer->email }}</p>
                                                     <p class="inv-email-address">{{ $customer->phone ?? __('menu.na') }}</p>
                                                 </div>
-                                                
+
                                                 <div class="col-sm-6 text-sm-end">
                                                     <p class="inv-list-number mt-sm-3 pb-sm-2 mt-4">
-                                                        <span class="inv-title">{{ __('menu.wallet_id') }} : </span> 
+                                                        <span class="inv-title">{{ __('menu.wallet_id') }} : </span>
                                                         <span class="inv-number">#{{ $wallet->id }}</span>
                                                     </p>
                                                     <p class="inv-created-date mt-sm-5 mt-3">
-                                                        <span class="inv-title">{{ __('menu.current_balance') }} : </span> 
+                                                        <span class="inv-title">{{ __('menu.current_balance') }} : </span>
                                                         <span class="inv-date" style="font-size: 1.5em; font-weight: bold;">
                                                             ${{ number_format($wallet->balance, 2) }}
                                                         </span>
                                                     </p>
-                                                </div>                                                
+                                                </div>
                                             </div>
                                         </div>
 
@@ -74,10 +74,10 @@
                                                                     <span class="badge badge-light-info">{{ ucfirst($transaction->type->value) }}</span>
                                                                 @endif
                                                             </td>
-                                                            <td>{{ ucfirst($transaction->method) }}</td>
+                                                            <td>{{ $transaction->method }}</td>
                                                             <td>{{ $transaction->meta['descriptions'] ?? ($transaction->meta['description'] ?? __('menu.na')) }}</td>
                                                             <td class="text-end">
-                                                        
+
                                                                 @if($transaction->type->value === 'deposit')
                                                                     <span class="text-success">+ ${{ number_format($transaction->amount, 2) }}</span>
                                                                 @else
@@ -93,14 +93,14 @@
                                                     </tbody>
                                                 </table>
                                             </div>
-                                            
+
                                             {{-- Pagination --}}
                                             <div class="p-3">
                                                 {{ $transactions->links() }}
                                             </div>
                                         </div>
                                     </div>
-                                </div> 
+                                </div>
                             </div>
                         </div>
                     </div>

@@ -17,7 +17,7 @@
             <div class="widget-content widget-content-area">
                 <div class="d-flex justify-content-between">
                     <h3 class="">{{ __('menu.profile') }}</h3>
-                    {{-- زر التعديل فقط لل Super Admin --}}
+
 
                     <a href="{{ route('user.accountSetting') }}" class="mt-2 edit-profile">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-edit-3">
@@ -28,17 +28,16 @@
 
                 </div>
                 <div class="text-center user-info">
-                    {{-- استخدام Accessor موحد --}}
+
                     <img src="{{ $profile->avatar_url }}" alt="avatar" style="width: 90px; height: 90px; object-fit: cover; border-radius: 50%;">
 
                     <p class="">{{ $profile->name }}</p>
-                    {{-- تمت إزالة Job Title --}}
+
                 </div>
 
                 <div class="user-info-list">
                     <div class="">
                         <ul class="contacts-block list-unstyled">
-                            {{-- تمت إزالة Job Title من القائمة --}}
 
                             <li class="contacts-block__item">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-calendar me-3">
@@ -49,7 +48,6 @@
                                 </svg>{{ $profile->created_at->format('M d, Y') }}
                             </li>
 
-                            {{-- عرض الدولة فقط بناء على العلاقة --}}
                             @if($profile->country)
                             <li class="contacts-block__item">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-map-pin me-3">
@@ -69,7 +67,7 @@
                                 </a>
                             </li>
 
-                            {{-- تم إزالة روابط السوشال ميديا --}}
+
 
                         </ul>
                     </div>
@@ -78,11 +76,10 @@
         </div>
     </div>
 
-    {{-- تم إزالة قسم ال Bio --}}
+
 
 </div>
 @endsection
 
 @section('scripts')
-{{-- Scripts Here --}}
 @endsection

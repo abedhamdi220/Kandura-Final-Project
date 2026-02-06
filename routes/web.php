@@ -44,7 +44,9 @@ Route::post('/stripe/webhook', [StripeWebhookController::class, 'handle'])->name
 Route::prefix('authentication/boxed')->group(function () {
     Route::middleware(['guest'])->group(function () {
         Route::get('/sign-in',  [BoxedAuthController::class, 'showSignInForm'])->name('boxedSignIn');
-        Route::post('/sign-in', [BoxedAuthController::class, 'signIn']);
+
+        Route::post('/sign-in', [BoxedAuthController::class, 'signIn'])
+            ->middleware('throttle:admin_login');
     });
 
     Route::post('/logout', [BoxedAuthController::class, 'logout'])->name('logout');
@@ -52,24 +54,16 @@ Route::prefix('authentication/boxed')->group(function () {
 
 
 //  Admin Routes
-//  ملاحظة: تأكد من أن الـ middleware 'admin' يقوم بالتحقق من تسجيل الدخول والـ Guard
 Route::middleware(['admin'])->group(function () {
 
-    // =============================================
-    // 1. الملف الشخصي (متاح لكل الأدمنز المسجلين)
-    // =============================================
     Route::prefix('user')->name('user.')->group(function () {
         Route::get('/profile', [AdminProfileController::class, 'profile'])->name('profile');
         Route::get('/account-setting', [AdminProfileController::class, 'accountSettings'])->name('accountSetting');
-        // تحديث الملف الشخصي قد يتطلب صلاحية خاصة أو يكون متاحاً للجميع لتحديث بياناتهم الخاصة
         Route::post('/profile', [AdminProfileController::class, 'updateProfile'])
             ->name('profile.update');
-            // ->middleware('permission:profile.update'); // قم بإلغاء التعليق إذا كانت هناك صلاحية خاصة
     });
 
-    // =============================================
-    // 2. لوحة التحكم (Dashboard)
-    // =============================================
+    //  (Dashboard)
     Route::prefix('dashboard')->as('dashboard.')->group(function () {
         Route::get('/analytics', [DashboardController::class, 'analytics'])
             ->name('analytics')
@@ -80,9 +74,9 @@ Route::middleware(['admin'])->group(function () {
             ->middleware('permission:dashboard.view_sales');
     });
 
-    // =============================================
-    // 3. إدارة النظام (Admin Section)
-    // =============================================
+
+    // (Admin Section)
+
     Route::prefix('admin')->as('admin.')->group(function () {
 
         // --- Notifications ---
@@ -141,11 +135,11 @@ Route::middleware(['admin'])->group(function () {
             ]);
 
         // --- Orders ---
-        Route::controller(OrderController::class)->group(function() {
+        Route::controller(OrderController::class)->group(function () {
             Route::get('/orders', 'index')->name('orders.index')->middleware('permission:orders.view');
             Route::get('/orders/{id}', 'show')->name('orders.show')->middleware('permission:orders.view');
+            Route::delete('/orders/{id}', 'destroy')->name('orders.destroy')->middleware('permission:orders.delete');
 
-            // تغيير حالة الطلب
             Route::post('/orders/{id}/status', 'updateStatus')
                 ->name('orders.updateStatus')
                 ->middleware('permission:orders.update_status');
@@ -155,17 +149,15 @@ Route::middleware(['admin'])->group(function () {
         Route::controller(InvoiceController::class)->group(function () {
             Route::get('invoices', 'index')->name('invoices.index')->middleware('permission:invoices.view');
             Route::get('/invoices/{invoice}/preview', 'preview')->name('invoice.preview')->middleware('permission:invoices.view');
-            // التنزيل العام قد لا يحتاج صلاحية أدمن إذا كان عبر رابط موقع، لكن هنا نضعه كروت محمي
             Route::get('/invoice/{order}/{hash}', 'downloadPublic')->name('invoice.download.public');
 
             Route::post('/orders/{order}/invoice/send', 'send')
                 ->name('invoice.send')
-                ->middleware('permission:orders.send_invoice'); // أو invoices.send حسب السيمائية
+                ->middleware('permission:orders.send_invoice');
         });
 
         // --- Admins Management ---
-        Route::controller(AdminManagementController::class)->group(function() {
-            // صلاحيات خاصة لإدارة صلاحيات الأدمن الآخرين
+        Route::controller(AdminManagementController::class)->group(function () {
             Route::get('admins/{admin}/permissions', 'editPermissions')
                 ->name('admins.permissions.edit')
                 ->middleware('permission:admins.manage_permissions');
@@ -211,7 +203,7 @@ Route::middleware(['admin'])->group(function () {
 
             Route::get('/{customer}/deposit', 'depositView')
                 ->name('wallet.deposit.view')
-                ->middleware('permission:wallets.deposit'); // صلاحية الإيداع
+                ->middleware('permission:wallets.deposit');
 
             Route::post('/deposit', 'deposit')
                 ->name('wallet.deposit')
@@ -219,7 +211,7 @@ Route::middleware(['admin'])->group(function () {
 
             Route::get('/{customer}/withdraw', 'withdrawView')
                 ->name('wallet.withdraw.view')
-                ->middleware('permission:wallets.withdraw'); // صلاحية السحب
+                ->middleware('permission:wallets.withdraw');
 
             Route::post('/withdraw', 'withdraw')
                 ->name('wallet.withdraw')

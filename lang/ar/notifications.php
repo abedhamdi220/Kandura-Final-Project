@@ -6,7 +6,7 @@ return [
     | Notification Language Lines (Arabic)
     |--------------------------------------------------------------------------
     */
-
+  "new design"=>"تصميم جديد",
     // --- إشعارات العملاء (Customer) ---
     'order' => [
         'update_title' => 'تحديث حالة الطلب',
@@ -50,7 +50,8 @@ return [
         // NewDesignAdminNotification
         'New Design Created' => 'تم إنشاء تصميم جديد',
         'Design :name created by :user' => 'تم رفع التصميم ":name" بواسطة :user',
-
+        'coupon_used_title' => 'استخدام كوبون جديد',
+        'coupon_used_body'  => 'قام العميل :customer باستخدام الكوبون (:coupon) وحصل على خصم بقيمة :amount',
         // NewOrderAdminNotification
         'New Order Received' => 'تم استلام طلب جديد',
         'New Order #:id received.' => 'تم استلام طلب جديد رقم #:id.',

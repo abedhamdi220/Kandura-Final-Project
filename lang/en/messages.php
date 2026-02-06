@@ -34,8 +34,16 @@ return [
     'review_updated' => 'Review updated successfully.',
     'review_deleted' => 'Review deleted successfully.',
     'design_deleted' => 'Design deleted successfully',
-
+"permissions_updated_successfully"=>"permissions updated successfully",
+"cannot_edit_super_admin"=>"cannot edit super_admin",
+"cannot_edit_self"=>"cannot edit self",
+"cannot_delete_super_admin"=>"cannot delete super_admin",
+"cannot_delete_self"=>"cannot_delete_self",
+"coupon_min_purchase_not_met"=>"coupon min purchase not met",
+"Cannot update order items for paid orders."=>"Cannot update order items for paid orders.",
+//"Design with ID {$itemData['design_id']} not found."=>"Design with ID {$itemData['design_id']} not found.",
     // --- NEW=> Admin Panel Translations ---
+
 
     // Admin Wallet
     'deposit_by_admin' => 'Deposit by Admin',

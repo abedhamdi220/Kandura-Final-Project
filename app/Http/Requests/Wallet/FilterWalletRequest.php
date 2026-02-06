@@ -14,8 +14,10 @@ class FilterWalletRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'search'   => ['nullable', 'string', 'max:255'],
-            'perPage'  => ['nullable', 'integer', 'min:1', 'max:100'],
+            'search'   => ['nullable', 'string'],
+            'per_page' => ['nullable', 'integer', 'min:1', 'max:100'],
+            'min_balance' => ['nullable', 'numeric'],
+            'max_balance' => ['nullable', 'numeric'],
         ];
     }
 }

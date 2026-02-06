@@ -2,6 +2,7 @@
 
 namespace App\Listeners\Admin;
 
+use App\Enums\PermissionsEnum;
 use App\Events\UserRegistered;
 use App\Models\Admin;
 use App\Notifications\Admin\NewUserRegisteredNotification;
@@ -15,9 +16,13 @@ class SendAdminNewUserNotification implements ShouldQueue
 
     public function handle(UserRegistered $event): void
     {
-        $admins = Admin::all();
+        // جلب المسؤولين الذين يمتلكون صلاحية العملاء + الإشعارات
+        $admins = Admin::all()->filter(function ($admin) {
+            return $admin->can(PermissionsEnum::CUSTOMERS_VIEW) &&
+                   $admin->can(PermissionsEnum::NOTIFICATIONS_VIEW);
+        });
 
-        if ($admins->count() > 0) {
+        if ($admins->isNotEmpty()) {
             Notification::send($admins, new NewUserRegisteredNotification($event->customer));
         }
     }

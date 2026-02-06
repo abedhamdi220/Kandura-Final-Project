@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Builder;
 
 class Coupon extends Model
 {
+
     protected $table = 'coupons';
 
     protected $fillable = [
@@ -23,7 +24,7 @@ class Coupon extends Model
     ];
 
     protected $casts = [
-         'type' => CouponType::class,
+        'type' => CouponType::class,
         'expires_at' => 'datetime',
         'is_enabled' => 'boolean',
         'value'      => 'float',
@@ -38,26 +39,28 @@ class Coupon extends Model
     }
     public function scopeFilter(Builder $query, array $filters)
     {
-        $query->when($filters['q'] ?? null, function ($q, $search) {
+        $query->when($filters['search'] ?? $filters['q'] ?? null, function ($q, $search) {
             $q->where(function ($subQ) use ($search) {
                 $subQ->where('code', 'like', "%{$search}%")
-                     ->orWhere('value', 'like', "%{$search}%");
+                    ->orWhere('value', 'like', "%{$search}%");
             });
         });
 
         $query->when($filters['type'] ?? null, function ($q, $type) {
             $q->where('type', $type);
         });
-        $query->when(isset($filters['status']) && $filters['status'] !== '', function ($q) use ($filters) {
-            $q->where('is_enabled', (bool)$filters['status']);
-        });
+        if (isset($filters['status']) && $filters['status'] !== '') {
+            $query->where('is_enabled', filter_var($filters['status'], FILTER_VALIDATE_BOOLEAN));
+        }
+        if (isset($filters['is_active'])) {
+            $query->where('is_enabled', $filters['is_active']);
+        }
 
         return $query;
     }
-
     public function calculateDiscount(float $totalAmount): float
     {
-        if ($this->type === 'percentage') {
+        if ($this->type === CouponType::PERCENTAGE || $this->type->value === 'percentage') {
             $discount = ($totalAmount * $this->value) / 100;
             return $discount;
         }

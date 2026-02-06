@@ -21,44 +21,45 @@
             <div class="widget-content widget-content-area br-6">
 
                 {{-- Filter Bar (Unified UI) --}}
-               <form method="GET" id="filterForm" class="mb-4">
-    <div class="filter-bar d-flex align-items-center flex-wrap gap-2">
-        {{-- Search by Name/Phone --}}
-        <div class="filter-item input-with-icon flex-grow-1" style="min-width: 220px;">
-            <span class="search-icon">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            </span>
-            <input type="text" name="search" class="form-control filter-input" placeholder="{{ __('menu.Search Customers (Name/Phone)...') }}" value="{{ request('search') }}">
-        </div>
+                {{-- Added explicit action route --}}
+               <form action="{{ route('admin.wallet.index') }}" method="GET" id="filterForm" class="mb-4">
+                    <div class="filter-bar d-flex align-items-center flex-wrap gap-2">
+                        {{-- Search by Name/Phone --}}
+                        <div class="filter-item input-with-icon flex-grow-1" style="min-width: 220px;">
+                            <span class="search-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                            </span>
+                            <input type="text" name="search" class="form-control filter-input" placeholder="{{ __('menu.Search Customers (Name/Phone)...') }}" value="{{ request('search') }}">
+                        </div>
 
-        {{-- Balance Range (Min) --}}
-        <div class="filter-item" style="min-width: 140px;">
-            <input type="number" name="min_balance" class="form-control filter-input" placeholder="{{ __('menu.min_balance') }}" value="{{ request('min_balance') }}">
-        </div>
+                        {{-- Balance Range (Min) --}}
+                        <div class="filter-item" style="min-width: 140px;">
+                            <input type="number" name="min_balance" step="0.01" class="form-control filter-input" placeholder="{{ __('menu.min_balance') }}" value="{{ request('min_balance') }}">
+                        </div>
 
-        {{-- Balance Range (Max) --}}
-        <div class="filter-item" style="min-width: 140px;">
-            <input type="number" name="max_balance" class="form-control filter-input" placeholder="{{ __('menu.max_balance') }}" value="{{ request('max_balance') }}">
-        </div>
+                        {{-- Balance Range (Max) --}}
+                        <div class="filter-item" style="min-width: 140px;">
+                            <input type="number" name="max_balance" step="0.01" class="form-control filter-input" placeholder="{{ __('menu.max_balance') }}" value="{{ request('max_balance') }}">
+                        </div>
 
-        {{-- Per Page --}}
-        <div class="filter-item" style="width: 110px;">
-            <select name="perPage" id="perPageSelect" class="form-select filter-select" onchange="this.form.submit()">
-                @foreach([10, 20, 50, 100] as $n)
-                <option value="{{ $n }}" {{ (int)request('perPage', 10) === $n ? 'selected' : '' }}>
-                    {{ $n }} {{ __('menu.results') }}
-                </option>
-                @endforeach
-            </select>
-        </div>
+                        {{-- Per Page --}}
+                        <div class="filter-item" style="width: 110px;">
+                            <select name="perPage" id="perPageSelect" class="form-select filter-select" onchange="this.form.submit()">
+                                @foreach([10, 20, 50, 100] as $n)
+                                <option value="{{ $n }}" {{ (int)request('perPage', 10) === $n ? 'selected' : '' }}>
+                                    {{ $n }} {{ __('menu.results') }}
+                                </option>
+                                @endforeach
+                            </select>
+                        </div>
 
-        {{-- Actions --}}
-        <div class="d-flex gap-2 ms-auto">
-            <button type="submit" class="btn btn-outline-primary filter-btn">{{ __('menu.Filter') }}</button>
-            <a href="{{ route('admin.wallet.index') }}" class="btn btn-outline-secondary filter-btn">{{ __('menu.Reset') }}</a>
-        </div>
-    </div>
-</form>
+                        {{-- Actions --}}
+                        <div class="d-flex gap-2 ms-auto">
+                            <button type="submit" class="btn btn-outline-primary filter-btn">{{ __('menu.Filter') }}</button>
+                            <a href="{{ route('admin.wallet.index') }}" class="btn btn-outline-secondary filter-btn">{{ __('menu.Reset') }}</a>
+                        </div>
+                    </div>
+                </form>
 
                 <div class="table-responsive">
                     <table class="table table-hover mb-0">
@@ -92,7 +93,7 @@
                                 <td>
                                     @php $balance = $customer->wallet->balance ?? 0; @endphp
                                     <span class="badge {{ $balance >= 0 ? 'badge-light-success' : 'badge-light-danger' }} fw-bold">
-                                        ${{ number_format($balance, 2) }}
+                                        {{ number_format($balance, 2) }} {{ __('menu.AED') }}
                                     </span>
                                 </td>
                                 <td class="text-center">
@@ -129,7 +130,12 @@
                             </tr>
                             @empty
                             <tr>
-                                <td colspan="5" class="text-center">{{ __('menu.No data available') }}</td>
+                                <td colspan="5" class="text-center py-5">
+                                    <div class="text-muted">
+                                        <i data-feather="inbox" style="width: 40px; height: 40px; opacity: 0.5;"></i>
+                                        <p class="mt-2">{{ __('menu.No data available') }}</p>
+                                    </div>
+                                </td>
                             </tr>
                             @endforelse
                         </tbody>
