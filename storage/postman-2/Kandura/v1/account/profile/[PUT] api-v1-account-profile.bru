@@ -1,0 +1,29 @@
+meta {
+  name: [PUT] api/v1/account/profile
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{base_url}}/api/v1/account/profile
+  body: multipartForm
+  auth: bearer
+}
+
+headers {
+  ~Accept: application/json
+  ~Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{auth_token}}
+}
+
+body:multipart-form {
+  profile_image: @file(C:\Users\ali\Pictures\red-dead-redemption-2-standard-edition-cover (3).jpg) @contentType(File)
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

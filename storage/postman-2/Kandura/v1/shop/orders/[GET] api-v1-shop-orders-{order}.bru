@@ -1,0 +1,24 @@
+meta {
+  name: [GET] api/v1/shop/orders/{order}
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{base_url}}/api/v1/shop/orders/{order}
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{auth_token}}
+}
+
+settings {
+  encodeUrl: true
+}

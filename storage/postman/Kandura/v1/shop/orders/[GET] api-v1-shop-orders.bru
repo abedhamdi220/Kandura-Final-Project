@@ -1,0 +1,37 @@
+meta {
+  name: [GET] api/v1/shop/orders
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/v1/shop/orders
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{auth_token}}
+}
+
+body:json {
+  {
+      "search": "ORD-123",
+      "status": "pending",
+      "payment_status": "paid",
+      "date_from": "2023-11-01",
+      "date_to": "2023-11-30",
+      "per_page": 10,
+      "sort_by": "grand_total",
+      "sort_dir": "asc"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

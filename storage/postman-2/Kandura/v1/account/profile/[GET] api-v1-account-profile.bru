@@ -1,0 +1,25 @@
+meta {
+  name: [GET] api/v1/account/profile
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/v1/account/profile
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{auth_token}}
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

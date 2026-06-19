@@ -1,0 +1,36 @@
+meta {
+  name: [GET] api/v1/account/wallet/transactions
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/v1/account/wallet/transactions
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{auth_token}}
+}
+
+body:json {
+  {
+      "type": "deposit",
+      "status": "completed",
+      "date_from": "2023-01-01",
+      "date_to": "2023-12-31",
+      "per_page": 50,
+      "sort_dir": "desc"
+  }
+  
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

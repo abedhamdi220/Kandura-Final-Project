@@ -1,0 +1,54 @@
+meta {
+  name: [PUT] api/v1/shop/orders/{order}
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{base_url}}/api/v1/shop/orders/18
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{auth_token}}
+}
+
+body:json {
+  {
+      "address_id": 2,
+      "note": "Deliver in the evening",
+      "payment_method": "cash",
+      "items": [
+          {
+              "design_id": 10,
+              "quantity": 3,
+              "size_id": 2,
+              "options": [2, 3]
+          }
+      ]
+  }
+  
+}
+
+body:text {
+  {
+      "address_id": "address_id sample value",
+      "note": "note sample value",
+      "items": [],
+      "items.design_id": [],
+      "items.quantity": [],
+      "items.size_id": [],
+      "items.options": [],
+      "payment_method": "payment_method sample value"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

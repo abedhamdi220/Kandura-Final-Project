@@ -1,0 +1,61 @@
+meta {
+  name: [PUT] api/v1/account/addresses/{address}
+  type: http
+  seq: 4
+}
+
+put {
+  url: {{base_url}}/api/v1/account/addresses/2
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{auth_token}}
+}
+
+body:json {
+  {
+      "city_id": 1,
+      "country_id": 1,
+      "street": {
+          "en": "King Fahd Road",
+          "ar": "طريق الملك فهد"
+      },
+      "details": {
+          "en": "Building 5, Apartment 10",
+          "ar": "مبنى 5، شقة 10"
+      },
+      "house_number": "123-B",
+      "latitude": 24.7136,
+      "longitude": 46.6753,
+      "is_default": true
+  }
+  
+}
+
+body:text {
+  {
+      "country": [],
+      "city": [],
+      "street": [],
+      "house_number": "house_number sample value",
+      "latitude": 70,
+      "longitude": 99,
+      "country.en": "country.en sample value",
+      "city.en": "city.en sample value",
+      "street.en": "street.en sample value",
+      "country.ar": "country.ar sample value",
+      "city.ar": "city.ar sample value",
+      "street.ar": "street.ar sample value"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

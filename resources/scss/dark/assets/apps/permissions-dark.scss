@@ -1,0 +1,57 @@
+// Dark Mode Override
+body.dark, body.layout-dark {
+    --perm-card-bg: #0e1726;
+    --perm-card-border: #1b2e4b;
+    --perm-text-main: #bfc9d4;
+    --perm-footer-bg: rgba(14, 23, 38, 0.9);
+    --perm-role-active-bg: rgba(67, 97, 238, 0.15);
+
+    /* تعديل الألوان لراحة العين في الظلام */
+    --perm-inherited-bg: rgba(0, 171, 85, 0.15);
+    --perm-manual-bg: rgba(67, 97, 238, 0.15);
+
+    .card {
+        background-color: #0e1726;
+        border: 1px solid #1b2e4b;
+    }
+
+    .permission-group-card {
+        background: #0e1726;
+        border: 1px solid #1b2e4b;
+        border-radius: 8px;
+    }
+
+    .group-header {
+        background: #191e3a;
+        padding: 12px 15px;
+        border-bottom: 1px solid #1b2e4b;
+        color: #e0e6ed;
+    }
+
+    .group-body {
+        padding: 15px;
+    }
+
+    .text-main { color: #bfc9d4; }
+    .text-muted { color: #888ea8 !important; }
+
+    .permission-item:hover {
+        background-color: #191e3a;
+    }
+
+    .permission-footer {
+        background-color: var(--perm-footer-bg) !important;
+        border-top: 1px solid #1b2e4b;
+        backdrop-filter: blur(5px);
+    }
+
+    /* Input Fields */
+    .form-control {
+        background-color: #1b2e4b;
+        border-color: #1b2e4b;
+        color: #009688;
+
+        &::placeholder { color: #888ea8; }
+        &:focus { border-color: #009688; }
+    }
+}

@@ -1,0 +1,39 @@
+meta {
+  name: [POST] api/v1/shop/orders
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/api/v1/shop/orders
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{auth_token}}
+}
+
+body:json {
+  {
+      "address_id":1,
+      "note": "note sample value",
+      "items":{
+        "design_id": [1,2],
+        "quantity":1,
+         "size_id":2
+      },
+      "payment_method": "wallet"
+  
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

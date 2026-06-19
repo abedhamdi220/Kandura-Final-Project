@@ -1,0 +1,117 @@
+// هذا الملف يحتوي على التنسيقات الخاصة بصفحة تفاصيل الطلب
+// المسار المقترح: resources/scss/assets/custom/order-details.scss
+
+/* --- تخصيصات الوضع الليلي والنهاري لصفحة الطلب --- */
+
+:root {
+    --order-card-bg: #ffffff;
+    --order-text-main: #3b3f5c;
+    --order-border: #e0e6ed;
+    --order-th-bg: #f8f9fa;
+    --order-summary-bg: #f2f4f8;
+}
+
+body.dark, body.layout-dark {
+    --order-card-bg: #191e3a;
+    --order-text-main: #bfc9d4;
+    --order-border: #1b2e4b;
+    --order-th-bg: #1b2e4b;
+    --order-summary-bg: #0e1726;
+}
+
+.widget-content-area {
+    background-color: var(--order-card-bg);
+    color: var(--order-text-main);
+    border: 1px solid var(--order-border);
+}
+
+.table-modern th {
+    background-color: var(--order-th-bg);
+    color: var(--order-text-main);
+    border-color: var(--order-border);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+}
+
+.table-modern td {
+    border-color: var(--order-border);
+    color: var(--order-text-main);
+    vertical-align: middle;
+}
+
+.order-summary-box {
+    background-color: var(--order-summary-bg);
+    border-radius: 8px;
+    padding: 20px;
+}
+
+.info-group-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #888ea8;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.customer-detail-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.form-select, .form-control {
+    background-color: var(--order-card-bg);
+    border-color: var(--order-border);
+    color: var(--order-text-main);
+}
+
+.form-select:focus, .form-control:focus {
+    background-color: var(--order-card-bg);
+    color: var(--order-text-main);
+    border-color: #4361ee;
+}
+
+/* --- تنسيقات الطباعة (جديد) --- */
+@media print {
+    /* إخفاء العناصر غير المرغوبة */
+    .header-container,
+    .sidebar-wrapper,
+    .footer-wrapper,
+    .btn,
+    .d-print-none,
+    .secondary-nav,
+    .alert {
+        display: none !important;
+    }
+
+    /* تنسيق الحاوية الرئيسية */
+    .layout-px-spacing,
+    .container,
+    .container-xxl,
+    .row {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    .widget-content-area {
+        border: none !important;
+        box-shadow: none !important;
+    }
+
+    /* ضمان الألوان */
+    body {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        background-color: #fff !important;
+    }
+
+    .table-modern th {
+        background-color: #f8f9fa !important;
+        color: #000 !important;
+    }
+}
