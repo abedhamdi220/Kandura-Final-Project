@@ -2,34 +2,24 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
+use Spatie\Translatable\HasTranslations;
 
 class Review extends Model
 {
-   use SoftDeletes,HasFactory;
+    use  HasTranslations;
+     public $translatable = ['comment'];
+      protected $fillable = ['rating','comment','reviewable_type', 'reviewable_id', 'customer_id'];
 
-    protected $fillable = [
-        'user_id', 'order_id', 'design_id', 'rating', 'comment', 'status'
+   protected $casts = [
+        'rating' => 'integer',
     ];
-
-    protected $casts = [
-        'rating' => 'integer'
-    ];
-
-    public function user()
+    public function reviewable()
     {
-        return $this->belongsTo(User::class);
+        return $this->morphTo();
     }
-
-    public function order()
+    public function customer()
     {
-        return $this->belongsTo(Order::class);
-    }
-
-    public function design()
-    {
-        return $this->belongsTo(Design::class);
+        return $this->belongsTo(Customer::class);
     }
 }

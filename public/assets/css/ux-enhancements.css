@@ -1,0 +1,101 @@
+/* =========================================
+   UX Enhancements & Modernization
+   ========================================= */
+
+:root {
+    --transition-speed: 0.3s;
+    --primary-color: #4361ee;
+    --sidebar-width: 255px;
+    --scrollbar-width: 6px;
+    --scrollbar-track: transparent;
+    --scrollbar-thumb: #bfc9d4;
+    --scrollbar-thumb-hover: #888ea8;
+}
+
+body.dark {
+    --scrollbar-thumb: #3b3f5c;
+    --scrollbar-thumb-hover: #515365;
+}
+
+/* 1. Smooth Scrollbar for the whole app and sidebar */
+::-webkit-scrollbar {
+    width: var(--scrollbar-width);
+    height: var(--scrollbar-width);
+}
+
+::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 20px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scrollbar-thumb-hover);
+}
+
+/* 2. Micro-interactions for Menu Items */
+.sidebar-wrapper .menu-categories li.menu > .dropdown-toggle {
+    transition: background-color 0.2s ease, padding-left 0.2s ease, color 0.2s ease;
+}
+
+.sidebar-wrapper .menu-categories li.menu > .dropdown-toggle:hover {
+    background-color: rgba(67, 97, 238, 0.05); /* Light primary tint */
+    padding-left: 5px; /* Subtle movement */
+    color: var(--primary-color);
+}
+
+/* RTL Support for movement */
+body.rtl .sidebar-wrapper .menu-categories li.menu > .dropdown-toggle:hover {
+    padding-left: 0;
+    padding-right: 5px;
+}
+
+/* 3. Search Input Focus Effect */
+.sidebar-search-wrapper input:focus {
+    box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.2);
+    background-color: #fff !important;
+    color: #3b3f5c !important;
+    transition: all 0.3s ease;
+}
+
+body.dark .sidebar-search-wrapper input:focus {
+    background-color: #1b2e4b !important;
+    color: #bfc9d4 !important;
+}
+
+/* 4. Loader Fade Out Transition (Works with loader-enhanced.js) */
+#load_screen {
+    opacity: 1;
+    transition: opacity 0.5s ease-out, visibility 0.5s ease-out;
+}
+
+#load_screen.fade-out {
+    opacity: 0;
+    visibility: hidden;
+}
+
+/* 5. Active State Indicator Strip */
+.sidebar-wrapper .menu-categories li.menu.active > .dropdown-toggle {
+    position: relative;
+}
+
+.sidebar-wrapper .menu-categories li.menu.active > .dropdown-toggle::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 3px;
+    background: var(--primary-color);
+    border-radius: 0 4px 4px 0;
+}
+body.rtl .sidebar-wrapper .menu-categories li.menu.active > .dropdown-toggle::before {
+    left: auto;
+    right: 0;
+    border-radius: 4px 0 0 4px;
+}

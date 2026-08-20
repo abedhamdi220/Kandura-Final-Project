@@ -2,50 +2,94 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Spatie\Translatable\HasTranslations;
 
 class Design extends Model
 {
-   use SoftDeletes,HasFactory;
+    use HasFactory, HasTranslations, SoftDeletes;
 
+    public $translatable = ['name', 'description'];
     protected $fillable = [
-        'user_id', 'measurement_id', 'title', 'fabric', 'color',
-        'quantity', 'unit_price', 'embroidery_details', 'notes',
-        'images', 'is_active'
+        'customer_id',
+        'size_id',
+        'name',
+        'description',
+        'total_price',
+        'is_active'
     ];
-
     protected $casts = [
-        'images' => 'array',
         'is_active' => 'boolean',
-        'unit_price' => 'decimal:2'
+        'total_price' => 'decimal:2',
     ];
-
-    public function user()
+    public function customer()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(Customer::class);
     }
-
-    public function measurement()
+    public function size()
     {
-        return $this->belongsTo(Measurement::class);
+        return $this->belongsTo(Size::class);
     }
-
-    public function orders()
+    public function options()
     {
-        return $this->belongsToMany(Order::class)
-            ->withPivot(['quantity','unit_price','subtotal','notes'])
-            ->withTimestamps();
+        return $this->belongsToMany(DesignOption::class, 'design_design_option');
     }
-
-    public function optionSelections()
+    public function media()
     {
-        return $this->hasMany(DesignOptionSelection::class);
+        return $this->morphMany(Media::class, 'mediable');
     }
-
     public function reviews()
     {
-        return $this->hasMany(Review::class);
+        return $this->morphMany(Review::class, 'reviewable');
+    }
+
+
+
+    public function scopeActive(Builder $query)
+    {
+        return $query->where('is_active', true);
+    }
+    public function scopeOwnedBy(Builder $query, $customerId)
+    {
+        return $query->where('customer_id', $customerId);
+    }
+    public function scopeNotOwnedBy(Builder $query, $customerId)
+    {
+        return $query->where('customer_id', '!=', $customerId);
+    }
+    public function scopeFilter(Builder $query, array $filters)
+    {
+
+        if (isset($filters['min_price'])) {
+            $query->where('total_price', '>=', $filters['min_price']);
+        }
+        if (isset($filters['max_price'])) {
+            $query->where('total_price', '<=', $filters['max_price']);
+        }
+        if (isset($filters['size_id'])) {
+            $query->where('size_id', $filters['size_id']);
+        }
+        if (isset($filters['option_id']) && $filters['option_id']) {
+            $query->whereHas('options', function ($q) use ($filters) {
+                $q->where('design_options.id', $filters['option_id']);
+            });
+        }
+        if (isset($filters['search']) && $filters['search']) {
+            $query->where(function ($q) use ($filters) {
+                $locale = app()->getLocale();
+
+
+                $q->where("name->{$locale}", 'like', '%' . $filters['search'] . '%')
+                    ->orWhere("description->{$locale}", 'like', '%' . $filters['search'] . '%')
+                    ->orWhereHas('customer', function ($c) use ($filters) {
+                        $c->where('name', 'like', '%' . $filters['search'] . '%')
+                            ->orWhere('phone', 'like', '%' . $filters['search'] . '%');
+                    });
+            });
+        }
+        return $query;
     }
 }

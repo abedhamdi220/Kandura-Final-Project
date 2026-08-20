@@ -1,0 +1,21 @@
+meta {
+  name: Kandura
+}
+
+auth {
+  mode: bearer
+}
+
+auth:bearer {
+  token: {{auth_token}}
+}
+
+vars:pre-request {
+  base_url: http://127.0.0.1:8000
+  auth_token: {{access_token}}
+  access_token: eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiJhMGVkYjAyYy0xNmM0LTQ5NjUtOTc0YS01MDNhODUzMzY3YTUiLCJqdGkiOiI5NGQ5N2YwMGY0YzY1ZjNmZjExOTc2NTdlYWY0NmUyMTdlZDEyOTA0MmMzYWZjNmUzYTllYzEzOWQ1MGRjZTcyNDExZjk4ZmI0NjVjMGFhMiIsImlhdCI6MTc2OTQzMzQxOS43MzU4OCwibmJmIjoxNzY5NDMzNDE5LjczNTg4NSwiZXhwIjoxODAwOTY5NDE5LjQ3ODc5NCwic3ViIjoiMSIsInNjb3BlcyI6W119.C8wrf9pct5ltreT9rPM4_xPkVoFbXZMAHFbNAglKJxi9jNirFXOyzHWS3jaWRWf30BDr0vMzf92ZN4TcqVnoeT2cIKpHWeJIKE2-e9eWsZDNYtFCvdqb31b6dmbHr5x2FyLADGrwYVZZQXeC16Nn2f1PzZD_r4sLx_b19t-ApduDYNpfyFXgh16Ow9RFTgcqXN1w61-wV0SQ39GTkO1UwWrWvn4ZQ3rb4bHtmAmzdYqF0xDAyltijViBbyitVtAn1Q14XgaTU0AUhW401uFWO--mR1z3ai8qoyaaOT108bqywNY0g9nd9C_ljmefNpBkBkENf6XicqD5xaL-STvKiz6rArj1NQQZ2qHGcQm6rxqh4xJ_ecLY4AwbtYPD1Q3VAShqKT-kzDxmw1MvfPnxyrCk3KiR0zKboldvy6DvCbQvL5v5OK4Wg3LXc04LPl6X2FU5FznDMNZedF9N2KsrO-AFeiNAiA-Opi6nKwYcVNs17RSBRCEVvYqVj0xgm6DN37reILgtsP_xcoZNx6w4fi7u7a6-fqZMs0d0ZslBgvp_ZrUbNQADefEhc7XpXEnQOpd3KGyQQcaFB8lUkr3xn2XVd_hL9DM2mtx-JbVa9bQwIHgY44KvyKEM-kTKph-YpIjv-JIxsYnWsbKZ9mTpDkCj6C_jWW_bJaUFQNb6tKQ
+}
+
+docs {
+  Customer Mobile App API Documentation
+}

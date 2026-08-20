@@ -1,0 +1,312 @@
+/* =========================================
+    1. VARIABLES & CORE STYLES
+    =========================================
+*/
+:root {
+    /* الألوان الأساسية */
+    --primary-color: #4361ee;
+    --secondary-color: #805dca;
+
+    /* الخلفيات */
+    --sidebar-bg-light: #ffffff;
+    --sidebar-bg-dark: #0e1726;
+    --hover-bg-light: rgba(67, 97, 238, 0.05);
+    --hover-bg-dark: rgba(67, 97, 238, 0.15);
+
+    /* النصوص */
+    --text-main-light: #3b3f5c;
+    --text-muted-light: #888ea8;
+    --text-main-dark: #e0e6ed;
+    --text-muted-dark: #888ea8;
+
+    /* الأبعاد */
+    --sidebar-width: 255px;
+    --sidebar-collapsed-width: 80px;
+    --header-height: 60px;
+}
+
+/* استيراد الخطوط (يفضل وضعه في ملف الـ Layout الرئيسي، لكن وضعته هنا للتذكير) */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Tajawal:wght@400;500;700&display=swap');
+
+.sidebar-wrapper {
+    font-family: 'Nunito', 'Tajawal', sans-serif;
+    width: var(--sidebar-width);
+    background: var(--sidebar-bg-light);
+    height: calc(100vh - var(--header-height));
+    position: fixed;
+    top: var(--header-height);
+    left: 0; /* في حالة LTR */
+    z-index: 1029;
+    border-right: 1px solid #e0e6ed;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Dark Mode Support */
+body.dark .sidebar-wrapper {
+    background: var(--sidebar-bg-dark);
+    border-right: 1px solid #191e3a;
+}
+
+/* =========================================
+    2. SCROLLBAR CUSTOMIZATION
+    =========================================
+*/
+.sidebar-wrapper nav#sidebar {
+    height: 100%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-bottom: 20px;
+}
+
+.sidebar-wrapper nav#sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sidebar-wrapper nav#sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar-wrapper nav#sidebar::-webkit-scrollbar-thumb {
+    background-color: #d3d3d3;
+    border-radius: 20px;
+}
+
+body.dark .sidebar-wrapper nav#sidebar::-webkit-scrollbar-thumb {
+    background-color: #3b3f5c;
+}
+
+/* =========================================
+    3. BRAND & LOGO
+    =========================================
+*/
+.theme-brand {
+    padding: 10px 20px;
+    border-bottom: 1px solid #e0e6ed;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+body.dark .theme-brand {
+    border-bottom: 1px solid #191e3a;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.theme-text a {
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    color: var(--primary-color) !important;
+    text-transform: uppercase;
+}
+
+/* =========================================
+    4. MENU ITEMS STYLING
+    =========================================
+*/
+.menu-categories {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.menu-heading {
+    padding: 20px 20px 10px;
+}
+
+.menu-heading .heading {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted-light);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+}
+
+body.dark .menu-heading .heading {
+    color: #506690;
+}
+
+.menu > .dropdown-toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    color: var(--text-main-light);
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border-right: 3px solid transparent;
+    font-weight: 500;
+}
+
+body.dark .menu > .dropdown-toggle {
+    color: var(--text-main-dark);
+}
+
+/* Hover State */
+.menu > .dropdown-toggle:hover {
+    color: var(--primary-color);
+    background-color: var(--hover-bg-light);
+}
+
+body.dark .menu > .dropdown-toggle:hover {
+    background-color: var(--hover-bg-dark);
+}
+
+/* Active State */
+.menu.active > .dropdown-toggle {
+    color: var(--primary-color);
+    background-color: rgba(67, 97, 238, 0.1);
+    border-right-color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* Icons Style */
+.menu > .dropdown-toggle svg:not(.feather-chevron-right) {
+    margin-right: 12px;
+    width: 20px;
+    height: 20px;
+    vertical-align: middle;
+}
+
+.menu > .dropdown-toggle .feather-chevron-right {
+    width: 15px;
+    height: 15px;
+    transition: transform 0.3s ease;
+}
+
+/* Rotate Chevron on Expand */
+.menu > .dropdown-toggle[aria-expanded="true"] .feather-chevron-right {
+    transform: rotate(90deg);
+}
+
+/* =========================================
+    5. SUBMENU STYLING
+    =========================================
+*/
+.submenu {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+    background-color: #fafafa;
+}
+
+body.dark .submenu {
+    background-color: #060818;
+}
+
+.submenu li a {
+    padding: 10px 20px 10px 52px; /* Indentation for hierarchy */
+    display: block;
+    color: var(--text-muted-light);
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+    position: relative;
+}
+
+body.dark .submenu li a {
+    color: var(--text-muted-dark);
+}
+
+.submenu li a:hover, .submenu li.active a {
+    color: var(--primary-color);
+    padding-left: 56px; /* Subtle movement on hover */
+}
+
+/* Dot Indicator */
+.submenu li a::before {
+    content: '';
+    position: absolute;
+    left: 30px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 5px;
+    height: 5px;
+    background-color: #d3d3d3;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.submenu li a:hover::before, .submenu li.active a::before {
+    background-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(67, 97, 238, 0.3);
+}
+
+/* =========================================
+    6. COLLAPSED SIDEBAR (DESKTOP)
+    =========================================
+*/
+.sidebar-closed .sidebar-wrapper {
+    width: var(--sidebar-collapsed-width);
+}
+
+.sidebar-closed .sidebar-wrapper .theme-text,
+.sidebar-closed .sidebar-wrapper .menu-heading span,
+.sidebar-closed .sidebar-wrapper .menu span:not(.badge),
+.sidebar-closed .sidebar-wrapper .feather-chevron-right {
+    display: none !important;
+}
+
+.sidebar-closed .sidebar-wrapper .theme-brand {
+    justify-content: center;
+    padding: 15px 0;
+}
+
+.sidebar-closed .sidebar-wrapper .menu > .dropdown-toggle {
+    justify-content: center;
+    padding: 15px 0;
+}
+
+.sidebar-closed .sidebar-wrapper .menu > .dropdown-toggle svg:not(.feather-chevron-right) {
+    margin-right: 0;
+    width: 24px;
+    height: 24px;
+}
+
+.sidebar-closed .submenu {
+    display: none !important;
+}
+
+/* =========================================
+    7. RESPONSIVE (MOBILE)
+    =========================================
+*/
+@media (max-width: 991px) {
+    .sidebar-wrapper {
+        left: -100%; /* Hidden by default on mobile */
+        width: var(--sidebar-width); /* Always full width on mobile when open */
+    }
+
+    .sidebar-open .sidebar-wrapper {
+        left: 0 !important;
+        box-shadow: 5px 0 20px rgba(0,0,0,0.2);
+    }
+
+    /* Overlay for Mobile */
+    .sidebar-overlay {
+        display: none;
+        position: fixed;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 1028;
+        top: 0;
+        left: 0;
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+    .sidebar-open .sidebar-overlay {
+        display: block;
+        opacity: 1;
+    }
+}

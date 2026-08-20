@@ -1,0 +1,38 @@
+meta {
+  name: [PUT] api/v1/account/profile
+  type: http
+  seq: 2
+}
+
+put {
+  url: {{base_url}}/api/v1/account/profile
+  body: multipartForm
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{auth_token}}
+}
+
+body:text {
+  {
+      "name": [],
+      "password": "password sample value",
+      "phone": "phone sample value",
+      "profile_image": "profile_image sample value",
+      "country_id": "country_id sample value"
+  }
+}
+
+body:multipart-form {
+  profile_image: @file(F:\Kandura-Final-Project-Kandura-15\public\assets\img\Gemini_Generated_Image_dyklfbdyklfbdykl.png)
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

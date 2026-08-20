@@ -15,8 +15,12 @@ return new class extends Migration
             $table->id();
             $table->foreignId('customer_id')->constrained()->onDelete('cascade');
             $table->foreignId('city_id')->constrained('cities')->onDelete('cascade');
-            $table->string('street');
-            $table->text('details')->nullable();
+            $table->json('street');
+             $table->foreignId('country_id')
+                  ->nullable()
+                  ->constrained('countries')
+                  ->nullOnDelete();
+            $table->json('details')->nullable();
             $table->decimal('latitude', 10, 8)->nullable();
             $table->decimal('longitude', 11, 8)->nullable();
             $table->boolean('is_default')->default(false);

@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\City;
+use App\Models\Country;
 use Illuminate\Database\Seeder;
 
 class CitySeeders extends Seeder
@@ -12,37 +13,27 @@ class CitySeeders extends Seeder
      */
     public function run(): void
     {
+        $uae = Country::where('code', 'AE')->first();
 
         $cities = [
-            [
-                'en' => 'Damascus',
-                'ar' => 'دمشق'
-            ],
-            [
-                'en' => 'Aleppo',
-                'ar' => 'حلب'
-            ],
-            [
-                'en' => 'Homs',
-                'ar' => 'حمص'
-            ],
-            [
-                'en' => 'Latakia',
-                'ar' => 'اللاذقية'
-            ],
-            [
-                'en' => 'Dubai',
-                'ar' => 'دبي'
-            ],
-            [
-                'en' => 'Riyadh',
-                'ar' => 'الرياض'
-            ],
+            ['en' => 'Abu Dhabi', 'ar' => 'أبو ظبي'],
+            ['en' => 'Dubai', 'ar' => 'دبي'],
+            ['en' => 'Sharjah', 'ar' => 'الشارقة'],
+            ['en' => 'Ajman', 'ar' => 'عجمان'],
+            ['en' => 'Umm Al Quwain', 'ar' => 'أم القيوين'],
+            ['en' => 'Ras Al Khaimah', 'ar' => 'رأس الخيمة'],
+            ['en' => 'Fujairah', 'ar' => 'الفجيرة'],
+            ['en' => 'Al Ain', 'ar' => 'العين'],
+            ['en' => 'Khor Fakkan', 'ar' => 'خورفكان'],
         ];
 
         foreach ($cities as $cityData) {
-            City::create([
-                'name' => $cityData 
+            City::firstOrCreate([
+                'name->en' => $cityData['en'],
+                'country_id' => $uae->id
+            ], [
+                'name' => $cityData,
+                'country_id' => $uae->id
             ]);
         }
     }

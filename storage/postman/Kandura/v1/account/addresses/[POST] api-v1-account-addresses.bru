@@ -1,0 +1,43 @@
+meta {
+  name: [POST] api/v1/account/addresses
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/api/v1/account/addresses
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{auth_token}}
+}
+
+body:json {
+  {
+      "city_id":4,
+      "country_id":2,
+      "street":{
+        "en":"abo ali street 88",
+        "ar":"شارع ابو علي 88"
+      },
+    "details":{
+      "en":"al mahdi street",
+      "ar":"شارع المهدي"
+    },
+      "house_number": "house_number sample value",
+      "latitude": 32,
+      "longitude": 77,
+      "is_default": true
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

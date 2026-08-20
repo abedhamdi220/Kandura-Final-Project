@@ -1,0 +1,23 @@
+meta {
+  name: [DELETE] api/v1/shop/orders/{order}
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{base_url}}/api/v1/shop/orders/{order}
+  body: none
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{auth_token}}
+}
+
+settings {
+  encodeUrl: true
+}

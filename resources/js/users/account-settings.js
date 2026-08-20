@@ -4,7 +4,7 @@
  * ==================
 */
 
-// We register the plugins required to do 
+// We register the plugins required to do
 // image previews, cropping, resizing, etc.
 FilePond.registerPlugin(
     FilePondPluginFileValidateType,
@@ -15,8 +15,8 @@ FilePond.registerPlugin(
     FilePondPluginImageTransform,
   //   FilePondPluginImageEdit
   );
-  
-  // Select the file input and use 
+
+  // Select the file input and use
   // create() to turn it into a pond
   window.userProfile = FilePond.create(
     document.querySelector('.filepond'),
@@ -34,13 +34,14 @@ FilePond.registerPlugin(
           {
               // the server file reference
               source: '../src/assets/img/user-profile.jpeg',
-
+storeAsFile: true,
               // set type to limbo to tell FilePond this is a temp file
               options: {
                   type: 'image/png',
               },
           },
       ],
+      storeAsFile: true,
     }
 );
 
@@ -81,22 +82,22 @@ function selectableDropdown(getElement, myCallback) {
     var getDropdownElement = getElement;
     for (var i = 0; i < getDropdownElement.length; i++) {
         getDropdownElement[i].addEventListener('click', function() {
-            
+
             var dataValue = this.getAttribute('data-value');
           var dataImage = this.getAttribute('data-img-value');
-          
+
           if(dataValue === null && dataImage === null) {
               console.warn('No attributes are defined. Kindly define one attribute atleast')
           }
-          
+
           if (dataValue != '' && dataValue != null) {
               this.parentElement.parentNode.querySelector('.dropdown-toggle > .selectable-text').innerText = dataValue;
             }
-            
+
             if (dataImage != '' && dataImage != null) {
             this.parentElement.parentNode.querySelector('.dropdown-toggle > img').setAttribute('src', dataImage );
         }
-        
+
     })
     }
 }

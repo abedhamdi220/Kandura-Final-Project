@@ -2,6 +2,14 @@
 
 return [
 
+    'firebase' => [
+        'credentials' => env('FIREBASE_CREDENTIALS', base_path('storage/app/firebase/fcm-key.json')),
+    ],
+    'ultramsg' => [
+        'instance_id' => env('ULTRAMSG_INSTANCE_ID'),
+        'token' => env('ULTRAMSG_TOKEN'),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Third Party Services

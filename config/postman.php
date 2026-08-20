@@ -5,83 +5,70 @@ return [
     |--------------------------------------------------------------------------
     | API Basic Configuration
     |--------------------------------------------------------------------------
-    |
-    | Core settings for the API documentation
-    |
     */
     'name' => env('APP_NAME', 'Laravel API'),
-    'description' => env('API_DESCRIPTION', 'API Documentation'),
-    'base_url' => env('APP_URL', 'http://localhost'),
+    'description' => env('API_DESCRIPTION', 'Customer Mobile App API Documentation'),
+    'base_url' => env('APP_URL', 'http://127.0.0.1:8000'),
 
     /*
     |--------------------------------------------------------------------------
     | Route Filtering Configuration
     |--------------------------------------------------------------------------
-    |
-    | Define which routes should be included/excluded from documentation
-    |
     */
     'routes' => [
-        // Base prefix for API routes (e.g. 'api' for routes like 'api/users')
         'prefix' => 'api',
-
-        // Routes to explicitly include
         'include' => [
-            // URI patterns to include (supports wildcards)
             'patterns' => [],
-
-            // Only routes with these middleware
             'middleware' => [],
-
-            // Only routes from these controllers
             'controllers' => [],
         ],
-
-        // Routes to explicitly exclude
         'exclude' => [
-            // URI patterns to exclude (supports wildcards)
             'patterns' => [],
-
-            // Exclude routes with these middleware
             'middleware' => [],
-
-            // Exclude routes from these controllers
             'controllers' => [],
         ],
     ],
 
     /*
     |--------------------------------------------------------------------------
-    | Documentation Structure
+    | Documentation Structure (IMPORTANT)
     |--------------------------------------------------------------------------
-    |
-    | How the documentation should be organized in Postman
-    |
     */
     'structure' => [
         'folders' => [
-            // Grouping strategy: 'prefix', 'nested_path', 'controller'
             'strategy' => 'nested_path',
-            'max_depth' => 5, //  when strategy is nested_path 
+            'max_depth' => 5,
 
-            // Custom name mapping for folders
+            // Mapping URL segments to Clean Folder Names in Postman
             'mapping' => [
-                // Example: 'admin' => 'Administration'
+                'v1' => 'v1',
+
+                // 1. Auth & System
+                'auth' => 'Authentication',
+                'fcm-token' => 'Device Tokens', // تعيين الاسم لمسار الـ Token
+
+                // 2. Account Group
+                'account'       => 'My Account',
+                'profile'       => 'Profile Settings',
+                'wallet'        => 'Wallet Operations',
+                'addresses'     => 'Address Book',
+                'invoices'      => 'Billing & Invoices',
+                'notifications' => 'Notification Center',
+
+                // 3. Shop Group
+                'shop'    => 'Store & Commerce',
+                'designs' => 'Design Studio',
+                'orders'  => 'My Orders',
+                'reviews' => 'Product Reviews',
+
+                // Webhooks
+                'webhooks' => 'System Webhooks',
             ],
         ],
 
-        /**
-         * Postman request naming format.
-         * Placeholders: {method}, {uri}, {controller}, {action}
-         * Example: '[POST] /users' or 'UserController@store'
-         */
+        // Naming format for the request items inside folders
         'naming_format' => '[{method}] {uri}',
 
-        /**
-         * Body generation rules
-         * Determines the default format for request bodies in Postman documentation.
-         * Supported: 'raw', 'formdata'
-         */
         'requests' => [
             'default_body_type' => 'raw',
         ]
@@ -89,67 +76,41 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Authentication Configuration
+    | Authentication Configuration (IMPORTANT)
     |--------------------------------------------------------------------------
-    |
-    | Settings for API authentication documentation and examples
-    |
-    | Determines how authentication is handled in the generated documentation,
-    | including auth type detection, protected route identification, and
-    | example values for documentation purposes.
-    |
     */
     'auth' => [
-        // Enable authentication documentation
-        'enabled' => false,
-
-        // Supported: 'bearer', 'basic', 'api_key'
+        'enabled' => true,
         'type' => 'bearer',
-
-        // Where to send the auth: 'header' or 'query'
         'location' => 'header',
-
-        // Default values (use env vars for real values)
         'default' => [
-            'token' => 'your-access-token',       // For bearer auth
-            'username' => 'user@example.com',      // For basic auth
-            'password' => 'password',              // For basic auth
-            'key_name' => 'X-API-KEY',             // For api_key auth
-            'key_value' => 'your-api-key-here',    // For api_key auth
+            'token' => '{{access_token}}',
         ],
-
-        // Middleware that indicate protected routes
-        'protected_middleware' => ['auth:api'],
+        // Guards to consider as "Protected" in documentation
+        'protected_middleware' => [
+            'auth:api',
+            'auth:customer'
+        ],
     ],
 
     /*
     |--------------------------------------------------------------------------
     | Default Headers
     |--------------------------------------------------------------------------
-    |
-    | Headers to include with every request
-    |
     */
     'headers' => [
         'Accept' => 'application/json',
-        'Content-Type' => 'application/json',
+        // 'Content-Type' => 'application/json',
     ],
 
     /*
     |--------------------------------------------------------------------------
     | Output Configuration
     |--------------------------------------------------------------------------
-    |
-    | Where and how to save the generated documentation
-    |
     */
     'output' => [
         'driver' => env('POSTMAN_STORAGE_DISK', 'local'),
-
-        // Storage path for generated files
         'path' => env('POSTMAN_STORAGE_DIR', storage_path('postman')),
-
-        // File naming pattern (date will be appended)
         'filename' => env('POSTMAN_STORAGE_FILE', 'api_collection'),
     ],
 ];

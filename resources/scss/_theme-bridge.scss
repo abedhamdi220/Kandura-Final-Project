@@ -1,0 +1,94 @@
+/* resources/scss/_theme-bridge.scss
+   Import this file LAST (after all existing light/dark/component styles)
+   Minimal, high-specificity overrides that map old classes to CSS variables.
+*/
+
+/* Generic page backgrounds */
+body {
+  background: var(--page-bg) !important;
+  color: var(--text) !important;
+}
+
+/* Filter bar (example class names from your code) */
+.filter-bar {
+  background: var(--filter-bg) !important;
+  color: var(--text) !important;
+  box-shadow: var(--filter-box-shadow) !important;
+}
+
+/* Search icon / placeholder */
+.filter-bar .search-icon,
+.filter-bar .filter-input::placeholder {
+  color: var(--muted) !important;
+}
+
+/* Inputs & selects */
+.filter-input,
+.filter-select {
+  background: var(--widget-bg) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
+  height: 44px;
+}
+
+/* User image frame */
+.usr-img-frame {
+  border: 2px solid var(--user-img-border) !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06) !important;
+}
+
+/* Table headers / rows */
+.table th {
+  background: var(--header-bg) !important;
+  color: var(--table-head-text) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.table td, .table th {
+  vertical-align: middle !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.table tbody tr {
+  background: var(--table-hover) !important;
+}
+
+/* Badges */
+.badge-light-success {
+  background: var(--badge-success-bg) !important;
+  color: var(--badge-success-color) !important;
+  border-color: rgba(0,171,85,0.08) !important;
+}
+.badge-light-warning {
+  background: var(--badge-warning-bg) !important;
+  color: var(--badge-warning-color) !important;
+  border-color: rgba(226,160,63,0.08) !important;
+}
+.badge-light-info {
+  background: var(--badge-info-bg) !important;
+  color: var(--badge-info-color) !important;
+  border-color: rgba(33,150,243,0.08) !important;
+}
+.badge-light-danger {
+  background: var(--badge-warning-bg) !important; /* reuse if no danger var */
+  color: var(--badge-warning-color) !important;
+}
+
+/* Dropdown items */
+.dropdown-item {
+  color: var(--text) !important;
+}
+
+/* Icons: force inheritance so svg changes with color */
+.icon, .btn .icon {
+  color: var(--text) !important;
+}
+.icon svg, .btn .icon svg {
+  fill: currentColor !important;
+  stroke: currentColor !important;
+}
+
+/* responsive adjustments */
+@media (max-width: 768px) {
+  .usr-img-frame { width: 32px !important; height: 32px !important; }
+}

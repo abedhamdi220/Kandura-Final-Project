@@ -1,40 +1,42 @@
-{{-- @extends('layouts.app')
-
-@section('navbar') --}}
 <div class="header-container container-xxl">
     <header class="header navbar navbar-expand-sm expand-header">
 
-        <a href="javascript:void(0);" class="sidebarCollapse">
+        <a href="javascript:void(0);" class="sidebarCollapse" data-placement="bottom">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         </a>
 
-        <div class="search-animated toggle-search">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-search"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <form class="form-inline search-full form-inline search" role="search">
-                <div class="search-bar">
-                    <input type="text" class="form-control search-form-control  ml-lg-auto" placeholder="Search...">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-x search-close"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        <ul class="navbar-item theme-brand flex-row text-center">
+            <li class="nav-item theme-logo">
+                <div class="nav-item theme-logo">
+                    {{-- Check if user has permission to view dashboard analytics, otherwise default to home or void --}}
+                    <a href="{{ auth()->user()->can('dashboard.view_analytics') ? route('dashboard.analytics') : '#' }}">
+                        <img src="{{Vite::asset('resources/images/auth-cover.svg')}}" class="logo-light navbar-logo-g" alt="logo">
+                        <img src="{{Vite::asset('resources/images/auth-cover.svg')}}" class="logo-dark navbar-logo-g" alt="logo">
+                    </a>
                 </div>
-            </form>
-            <span class="badge badge-secondary">Ctrl + /</span>
-        </div>
+            </li>
+            <li class="nav-item theme-text">
+                <a href="{{ auth()->user()->can('dashboard.view_analytics') ? route('dashboard.analytics') : '#' }}" class="nav-link">{{ __('menu.Kandura_Store') }}</a>
+            </li>
+        </ul>
 
-        <ul class="navbar-item flex-row ms-lg-auto ms-0">
+        <ul class="navbar-item flex-row ms-lg-auto ms-0 action-area">
 
             <li class="nav-item dropdown language-dropdown">
                 <a href="javascript:void(0);" class="nav-link dropdown-toggle" id="language-dropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                    <img src="{{Vite::asset('resources/images/1x1/us.svg')}}" class="flag-width" alt="flag">
+                    @if(App::getLocale() == 'ar')
+                        <img src="{{Vite::asset('resources/images/1x1/qa.svg')}}" class="flag-width" alt="flag">
+                    @else
+                        <img src="{{Vite::asset('resources/images/1x1/us.svg')}}" class="flag-width" alt="flag">
+                    @endif
                 </a>
                 <div class="dropdown-menu position-absolute" aria-labelledby="language-dropdown">
-                    <a class="dropdown-item d-flex" href="javascript:void(0);"><img src="{{Vite::asset('resources/images/1x1/us.svg')}}" class="flag-width" alt="flag"> <span class="align-self-center">&nbsp;English</span></a>
-                    <a class="dropdown-item d-flex" href="javascript:void(0);"><img src="{{Vite::asset('resources/images/1x1/tr.svg')}}" class="flag-width" alt="flag"> <span class="align-self-center">&nbsp;Turkish</span></a>
-                    <a class="dropdown-item d-flex" href="javascript:void(0);"><img src="{{Vite::asset('resources/images/1x1/br.svg')}}" class="flag-width" alt="flag"> <span class="align-self-center">&nbsp;Portuguese</span></a>
-                    <a class="dropdown-item d-flex" href="javascript:void(0);"><img src="{{Vite::asset('resources/images/1x1/in.svg')}}" class="flag-width" alt="flag"> <span class="align-self-center">&nbsp;Hindi</span></a>
-                    <a class="dropdown-item d-flex" href="javascript:void(0);"><img src="{{Vite::asset('resources/images/1x1/de.svg')}}" class="flag-width" alt="flag"> <span class="align-self-center">&nbsp;German</span></a>
+                    <a class="dropdown-item d-flex" href="{{ route('language',['locale'=>'en']) }}"><img src="{{Vite::asset('resources/images/1x1/us.svg')}}" class="flag-width" alt="flag"> <span class="align-self-center">&nbsp;{{ __("menu.English") }}</span></a>
+                    <a class="dropdown-item d-flex" href="{{ route('language', ['locale'=>'ar']) }}"><img src="{{Vite::asset('resources/images/1x1/qa.svg')}}" class="flag-width" alt="flag"> <span class="align-self-center">&nbsp;{{ __("menu.Arabic") }}</span></a>
                 </div>
             </li>
 
-            <li class="nav-item theme-toggle-item">
+             <li class="nav-item theme-toggle-item">
                 <a href="javascript:void(0);" class="nav-link theme-toggle">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-moon dark-mode"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-sun light-mode"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
@@ -43,164 +45,121 @@
 
             <li class="nav-item dropdown notification-dropdown">
                 <a href="javascript:void(0);" class="nav-link dropdown-toggle" id="notificationDropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-bell"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg><span class="badge badge-success"></span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-bell"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                    @if(isset($unreadCount) && $unreadCount > 0)
+                        <span class="badge badge-success"></span>
+                    @endif
                 </a>
 
                 <div class="dropdown-menu position-absolute" aria-labelledby="notificationDropdown">
                     <div class="drodpown-title message">
-                        <h6 class="d-flex justify-content-between"><span class="align-self-center">Messages</span> <span class="badge badge-primary">9 Unread</span></h6>
+                        <h6 class="d-flex justify-content-between">
+                            <span class="align-self-center">{{ __('menu.notifications') ?? 'Notifications' }}</span>
+                            <span class="badge badge-primary">{{ $unreadCount ?? 0 }} {{ __('menu.unread') ?? 'Unread' }}</span>
+                        </h6>
                     </div>
+
                     <div class="notification-scroll">
+                        @forelse($navbarNotifications ?? [] as $notification)
                         <div class="dropdown-item">
                             <div class="media server-log">
-                                <img src="{{Vite::asset('resources/images/profile-16.jpeg')}}" class="img-fluid me-2" alt="avatar">
+                                @php
+                                    $iconColor = match($notification->data['type'] ?? 'info') {
+                                        'success' => 'text-success',
+                                        'warning' => 'text-warning',
+                                        'danger' => 'text-danger',
+                                        default => 'text-primary'
+                                    };
+                                @endphp
+
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-bell {{ $iconColor }}"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+
                                 <div class="media-body">
                                     <div class="data-info">
-                                        <h6 class="">Kara Young</h6>
-                                        <p class="">1 hr ago</p>
-                                    </div>
-                                    
-                                    <div class="icon-status">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                                        <h6 class="">{{ $notification->data['title'] ?? 'Notification' }}</h6>
+                                        <p class="">{{ $notification->created_at->diffForHumans() }}</p>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        
+                        @empty
                         <div class="dropdown-item">
-                            <div class="media ">
-                                <img src="{{Vite::asset('resources/images/profile-15.jpeg')}}" class="img-fluid me-2" alt="avatar">
+                            <div class="media">
                                 <div class="media-body">
-                                    <div class="data-info">
-                                        <h6 class="">Daisy Anderson</h6>
-                                        <p class="">8 hrs ago</p>
-                                    </div>
-
-                                    <div class="icon-status">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                                    </div>
+                                    <p class="text-center p-3">{{ __('menu.no_notifications') ?? 'No new notifications' }}</p>
                                 </div>
                             </div>
                         </div>
+                        @endforelse
 
-                        <div class="dropdown-item">
-                            <div class="media file-upload">
-                                <img src="{{Vite::asset('resources/images/profile-21.jpeg')}}" class="img-fluid me-2" alt="avatar">
-                                <div class="media-body">
-                                    <div class="data-info">
-                                        <h6 class="">Oscar Garner</h6>
-                                        <p class="">14 hrs ago</p>
-                                    </div>
+                        <div class="dropdown-item d-flex justify-content-between p-2">
+                             {{-- Protect 'View All' link --}}
+                             @can('notifications.view')
+                                 <a href="{{ route('admin.notifications.index') }}" class="btn btn-secondary btn-sm flex-grow-1 me-1">{{ __('menu.view_all') ?? 'View All' }}</a>
+                             @else
+                                 <button class="btn btn-secondary btn-sm flex-grow-1 me-1" disabled>{{ __('menu.view_all') ?? 'View All' }}</button>
+                             @endcan
 
-                                    <div class="icon-status">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                                    </div>
-                                </div>
-                            </div>
+                             @if(isset($unreadCount) && $unreadCount > 0)
+                                 {{-- Usually marking read requires manage/update permission --}}
+                                 @can('notifications.mark_read')
+                                     <a href="{{ route('admin.notifications.readAll') }}" class="btn btn-outline-primary btn-sm flex-grow-1">{{ __('menu.mark_read') ?? 'Mark Read' }}</a>
+                                 @endcan
+                             @endif
                         </div>
-                        
-                        <div class="drodpown-title notification mt-2">
-                            <h6 class="d-flex justify-content-between"><span class="align-self-center">Notifications</span> <span class="badge badge-secondary">16 New</span></h6>
-                        </div>
-
-                        <div class="dropdown-item">
-                            <div class="media server-log">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-server"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6" y2="6"></line><line x1="6" y1="18" x2="6" y2="18"></line></svg>
-                                <div class="media-body">
-                                    <div class="data-info">
-                                        <h6 class="">Server Rebooted</h6>
-                                        <p class="">45 min ago</p>
-                                    </div>
-
-                                    <div class="icon-status">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="dropdown-item">
-                            <div class="media file-upload">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file-text"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-                                <div class="media-body">
-                                    <div class="data-info">
-                                        <h6 class="">Kelly Portfolio.pdf</h6>
-                                        <p class="">670 kb</p>
-                                    </div>
-
-                                    <div class="icon-status">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="dropdown-item">
-                            <div class="media ">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-heart"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
-                                <div class="media-body">
-                                    <div class="data-info">
-                                        <h6 class="">Licence Expiring Soon</h6>
-                                        <p class="">8 hrs ago</p>
-                                    </div>
-
-                                    <div class="icon-status">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-x"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        
                     </div>
                 </div>
-                
             </li>
 
             <li class="nav-item dropdown user-profile-dropdown  order-lg-0 order-1">
                 <a href="javascript:void(0);" class="nav-link dropdown-toggle user" id="userProfileDropdown" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
                     <div class="avatar-container">
                         <div class="avatar avatar-sm avatar-indicators avatar-online">
-                            <img alt="avatar" src="{{Vite::asset('resources/images/profile-30.png')}}" class="rounded-circle">
+                            <img alt="avatar" src="{{ Auth::guard('admin')->user()->profile->avatar_url ?? Vite::asset('resources/images/user-profile.jpeg') }}" class="rounded-circle">
                         </div>
                     </div>
                 </a>
-
-                <div class="dropdown-menu position-absolute" aria-labelledby="userProfileDropdown">
+                 <div class="dropdown-menu position-absolute" aria-labelledby="userProfileDropdown">
                     <div class="user-profile-section">
                         <div class="media mx-auto">
                             <div class="emoji me-2">
                                 &#x1F44B;
                             </div>
                             <div class="media-body">
-                                <h5>Shaun Park</h5>
-                                <p>Project Leader</p>
+                                <h5>{{ Auth::guard('admin')->user()->name ?? 'Admin' }}</h5>
+                                <p>{{ Auth::guard('admin')->user()->getRoleNames()->first() ?? 'Staff' }}</p>
                             </div>
                         </div>
                     </div>
                     <div class="dropdown-item">
-                        <a href="{{getRouterValue()}}user/profile">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-user"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg> <span>Profile</span>
+                        <a href="{{ route('user.profile') }}">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-user"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                            <span>{{ __('menu.profile') ?? 'Profile' }}</span>
                         </a>
                     </div>
+
+                    {{-- Protect 'Inbox' link which leads to notification index --}}
+                    @can('notifications.view')
                     <div class="dropdown-item">
-                        <a href="{{getRouterValue()}}app/mailbox">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-inbox"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg> <span>Inbox</span>
+                        <a href="{{ route('admin.notifications.index') }}">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-inbox"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
+                            <span>{{ __('menu.inbox') ?? 'Inbox' }}</span>
                         </a>
                     </div>
+                    @endcan
+
                     <div class="dropdown-item">
-                        <a href="{{getRouterValue()}}authentication/boxed/lockscreen">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-lock"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg> <span>Lock Screen</span>
+                        <a href="{{ route('logout') }}"
+                           onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-log-out"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+                            <span>{{ __('menu.logout') ?? 'Log Out' }}</span>
                         </a>
-                    </div>
-                    <div class="dropdown-item">
-                        <a href="{{getRouterValue()}}authentication/boxed/sign-in">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-log-out"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg> <span>Log Out</span>
-                        </a>
+                        <form id="logout-form" action="{{ route('logout') }}" method="POST" style="display: none;">
+                            @csrf
+                        </form>
                     </div>
                 </div>
-                
             </li>
         </ul>
     </header>
 </div>
-{{-- @endsection --}}

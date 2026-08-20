@@ -1,0 +1,54 @@
+meta {
+  name: [POST] api/v1/shop/designs
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{base_url}}/api/v1/shop/designs
+  body: multipartForm
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+  ~Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{auth_token}}
+}
+
+body:json {
+  {
+      "name": [],
+      "description": [],
+      "size_id": "size_id sample value",
+      "total_price": 91,
+      "options": [],
+      "options.id": [],
+      "images": [],
+      "name.en": "name.en sample value",
+      "description.en": "description.en sample value",
+      "name.ar": "name.ar sample value",
+      "description.ar": "description.ar sample value"
+  }
+}
+
+body:multipart-form {
+  name[en]: sammer dress
+  name[ar]:  تصميم صيفي
+  description[en]: nice for your style
+  description[ar]: يناسب اناقتك
+  size_id: 1
+  total_price: 30
+  images[]: @file(D:\session\PixVerse_Image_Effect_prompt_Unique Button Det.jpg)
+  images[]: @file()
+  options[0][id]: 1
+  options[1][id]: 2
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -3,23 +3,27 @@
 namespace App\Http\Controllers\Api\Customer;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Address\FilterAddressRequest;
 use App\Http\Requests\Address\StoreAddressRequest;
 use App\Http\Requests\Address\UpdateAddressRequest;
-use App\Http\Resources\Global\AddressResource;
-use App\Http\Service\Customer\AddressService;
+use App\Http\Resources\AddressResource;
+use App\Services\AddressService;
 use App\Models\Address;
-use Illuminate\Http\Request;
+use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+
 
 class AddressController extends Controller
 {
+    use AuthorizesRequests;
     public function __construct(protected AddressService $service) {}
 
-    public function index(Request $request)
+    public function index(FilterAddressRequest $request)
     {
-        $filters = $request->only(['city', 'country', 'user_name', 'sort_by', 'sort_dir', 'customer_id']);
-        $perPage = $request->get('per_page', 10);
+        $filters = $request->validated();
+        $filters['customer_id'] = auth('customer')->id();
 
-        $list = $this->service->list($filters, $perPage);
+
+        $list = $this->service->list($filters);
 
         return api_paginate(AddressResource::collection($list));
     }
@@ -28,8 +32,7 @@ class AddressController extends Controller
     {
         $data = $request->validated();
         $add = $this->service->createAddress($data);
-
-        return api_success(new AddressResource($add), "Address created successfully", 201);
+        return api_success(new AddressResource($add), __('messages.address_created'), 201);
     }
 
     public function update(UpdateAddressRequest $request, Address $address)
@@ -37,17 +40,19 @@ class AddressController extends Controller
         $data = $request->validated();
         $updated_data = $this->service->updateAddress($data, $address);
 
-        return api_success(new AddressResource($updated_data), "Address updated successfully");
+        return api_success(new AddressResource($updated_data), __('messages.address_updated'));
     }
 
     public function show(Address $address)
     {
-        return api_success(new AddressResource($address->load('customer')));
+        $this->authorize('view', $address);
+        return api_success(new AddressResource($address->load(['customer', 'country', 'city'])));
     }
 
     public function destroy(Address $address)
     {
+        $this->authorize('delete', $address);
         $this->service->deleteAddress($address);
-        return api_success(null, "Address deleted successfully");
+        return api_success(null, __('messages.address_deleted'));
     }
 }

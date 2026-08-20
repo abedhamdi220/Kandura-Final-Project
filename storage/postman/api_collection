@@ -1,7 +1,7 @@
 {
     "info": {
-        "name": "Laravel",
-        "description": "API Documentation",
+        "name": "Kandura",
+        "description": "Customer Mobile App API Documentation",
         "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
     },
     "item": [
@@ -9,13 +9,13 @@
             "name": "v1",
             "item": [
                 {
-                    "name": "user",
+                    "name": "auth",
                     "item": [
                         {
                             "name": "register",
                             "item": [
                                 {
-                                    "name": "[POST] api/v1/user/register",
+                                    "name": "[POST] api/v1/auth/register",
                                     "request": {
                                         "method": "POST",
                                         "header": [
@@ -23,28 +23,23 @@
                                                 "key": "Accept",
                                                 "value": "application/json",
                                                 "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
-                                                "value": "application/json",
-                                                "type": "text"
                                             }
                                         ],
                                         "url": {
-                                            "raw": "{{base_url}}/api/v1/user/register",
+                                            "raw": "{{base_url}}/api/v1/auth/register",
                                             "host": [
                                                 "{{base_url}}"
                                             ],
                                             "path": [
                                                 "api",
                                                 "v1",
-                                                "user",
+                                                "auth",
                                                 "register"
                                             ]
                                         },
                                         "body": {
                                             "mode": "raw",
-                                            "raw": "{\n    \"name\": [],\n    \"email\": \"user10@example.com\",\n    \"password\": \"password sample value\",\n    \"phone\": \"phone sample value\",\n    \"profile_image\": \"profile_image sample value\",\n    \"name.en\": \"name.en sample value\",\n    \"name.ar\": \"name.ar sample value\"\n}",
+                                            "raw": "{\n    \"name\": [],\n    \"phone\": \"phone sample value\",\n    \"password\": \"password sample value\",\n    \"profile_image\": \"profile_image sample value\",\n    \"name.en\": \"name.en sample value\",\n    \"name.ar\": \"name.ar sample value\"\n}",
                                             "options": []
                                         }
                                     }
@@ -55,7 +50,7 @@
                             "name": "login",
                             "item": [
                                 {
-                                    "name": "[POST] api/v1/user/login",
+                                    "name": "[POST] api/v1/auth/login",
                                     "request": {
                                         "method": "POST",
                                         "header": [
@@ -63,28 +58,23 @@
                                                 "key": "Accept",
                                                 "value": "application/json",
                                                 "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
-                                                "value": "application/json",
-                                                "type": "text"
                                             }
                                         ],
                                         "url": {
-                                            "raw": "{{base_url}}/api/v1/user/login",
+                                            "raw": "{{base_url}}/api/v1/auth/login",
                                             "host": [
                                                 "{{base_url}}"
                                             ],
                                             "path": [
                                                 "api",
                                                 "v1",
-                                                "user",
+                                                "auth",
                                                 "login"
                                             ]
                                         },
                                         "body": {
                                             "mode": "raw",
-                                            "raw": "{\n    \"email\": \"user74@example.com\",\n    \"password\": \"password sample value\"\n}",
+                                            "raw": "{\n    \"phone\": \"phone sample value\",\n    \"password\": \"password sample value\"\n}",
                                             "options": []
                                         }
                                     }
@@ -95,7 +85,7 @@
                             "name": "logout",
                             "item": [
                                 {
-                                    "name": "[POST] api/v1/user/logout",
+                                    "name": "[POST] api/v1/auth/logout",
                                     "request": {
                                         "method": "POST",
                                         "header": [
@@ -103,22 +93,17 @@
                                                 "key": "Accept",
                                                 "value": "application/json",
                                                 "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
-                                                "value": "application/json",
-                                                "type": "text"
                                             }
                                         ],
                                         "url": {
-                                            "raw": "{{base_url}}/api/v1/user/logout",
+                                            "raw": "{{base_url}}/api/v1/auth/logout",
                                             "host": [
                                                 "{{base_url}}"
                                             ],
                                             "path": [
                                                 "api",
                                                 "v1",
-                                                "user",
+                                                "auth",
                                                 "logout"
                                             ]
                                         },
@@ -134,12 +119,52 @@
                                     }
                                 }
                             ]
-                        },
+                        }
+                    ]
+                },
+                {
+                    "name": "webhooks",
+                    "item": [
+                        {
+                            "name": "stripe",
+                            "item": [
+                                {
+                                    "name": "[POST] api/v1/webhooks/stripe",
+                                    "request": {
+                                        "method": "POST",
+                                        "header": [
+                                            {
+                                                "key": "Accept",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            }
+                                        ],
+                                        "url": {
+                                            "raw": "{{base_url}}/api/v1/webhooks/stripe",
+                                            "host": [
+                                                "{{base_url}}"
+                                            ],
+                                            "path": [
+                                                "api",
+                                                "v1",
+                                                "webhooks",
+                                                "stripe"
+                                            ]
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "account",
+                    "item": [
                         {
                             "name": "profile",
                             "item": [
                                 {
-                                    "name": "[GET] api/v1/user/profile",
+                                    "name": "[GET] api/v1/account/profile",
                                     "request": {
                                         "method": "GET",
                                         "header": [
@@ -147,22 +172,17 @@
                                                 "key": "Accept",
                                                 "value": "application/json",
                                                 "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
-                                                "value": "application/json",
-                                                "type": "text"
                                             }
                                         ],
                                         "url": {
-                                            "raw": "{{base_url}}/api/v1/user/profile",
+                                            "raw": "{{base_url}}/api/v1/account/profile",
                                             "host": [
                                                 "{{base_url}}"
                                             ],
                                             "path": [
                                                 "api",
                                                 "v1",
-                                                "user",
+                                                "account",
                                                 "profile"
                                             ]
                                         },
@@ -178,42 +198,115 @@
                                     }
                                 },
                                 {
-                                    "name": "update",
+                                    "name": "[PUT] api/v1/account/profile",
+                                    "request": {
+                                        "method": "PUT",
+                                        "header": [
+                                            {
+                                                "key": "Accept",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            }
+                                        ],
+                                        "url": {
+                                            "raw": "{{base_url}}/api/v1/account/profile",
+                                            "host": [
+                                                "{{base_url}}"
+                                            ],
+                                            "path": [
+                                                "api",
+                                                "v1",
+                                                "account",
+                                                "profile"
+                                            ]
+                                        },
+                                        "body": {
+                                            "mode": "raw",
+                                            "raw": "{\n    \"name\": [],\n    \"password\": \"password sample value\",\n    \"phone\": \"phone sample value\",\n    \"profile_image\": \"profile_image sample value\",\n    \"country_id\": \"country_id sample value\"\n}",
+                                            "options": []
+                                        },
+                                        "auth": {
+                                            "type": "bearer",
+                                            "bearer": [
+                                                {
+                                                    "key": "token",
+                                                    "value": "{{auth_token}}"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "name": "wallet",
+                            "item": [
+                                {
+                                    "name": "balance",
                                     "item": [
                                         {
-                                            "name": "[POST] api/v1/user/profile/update/{user}",
+                                            "name": "[GET] api/v1/account/wallet/balance",
                                             "request": {
-                                                "method": "POST",
+                                                "method": "GET",
                                                 "header": [
                                                     {
                                                         "key": "Accept",
                                                         "value": "application/json",
                                                         "type": "text"
-                                                    },
-                                                    {
-                                                        "key": "Content-Type",
-                                                        "value": "application/json",
-                                                        "type": "text"
                                                     }
                                                 ],
                                                 "url": {
-                                                    "raw": "{{base_url}}/api/v1/user/profile/update/{user}",
+                                                    "raw": "{{base_url}}/api/v1/account/wallet/balance",
                                                     "host": [
                                                         "{{base_url}}"
                                                     ],
                                                     "path": [
                                                         "api",
                                                         "v1",
-                                                        "user",
-                                                        "profile",
-                                                        "update",
-                                                        "{user}"
+                                                        "account",
+                                                        "wallet",
+                                                        "balance"
                                                     ]
                                                 },
-                                                "body": {
-                                                    "mode": "raw",
-                                                    "raw": "{\n    \"name\": [],\n    \"email\": \"user61@example.com\",\n    \"password\": \"password sample value\",\n    \"phone\": \"phone sample value\",\n    \"profile_image\": \"profile_image sample value\",\n    \"name.en\": \"name.en sample value\",\n    \"name.ar\": \"name.ar sample value\"\n}",
-                                                    "options": []
+                                                "auth": {
+                                                    "type": "bearer",
+                                                    "bearer": [
+                                                        {
+                                                            "key": "token",
+                                                            "value": "{{auth_token}}"
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "transactions",
+                                    "item": [
+                                        {
+                                            "name": "[GET] api/v1/account/wallet/transactions",
+                                            "request": {
+                                                "method": "GET",
+                                                "header": [
+                                                    {
+                                                        "key": "Accept",
+                                                        "value": "application/json",
+                                                        "type": "text"
+                                                    }
+                                                ],
+                                                "url": {
+                                                    "raw": "{{base_url}}/api/v1/account/wallet/transactions",
+                                                    "host": [
+                                                        "{{base_url}}"
+                                                    ],
+                                                    "path": [
+                                                        "api",
+                                                        "v1",
+                                                        "account",
+                                                        "wallet",
+                                                        "transactions"
+                                                    ]
                                                 },
                                                 "auth": {
                                                     "type": "bearer",
@@ -234,7 +327,7 @@
                             "name": "addresses",
                             "item": [
                                 {
-                                    "name": "[GET] api/v1/user/addresses",
+                                    "name": "[GET] api/v1/account/addresses",
                                     "request": {
                                         "method": "GET",
                                         "header": [
@@ -242,24 +335,24 @@
                                                 "key": "Accept",
                                                 "value": "application/json",
                                                 "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
-                                                "value": "application/json",
-                                                "type": "text"
                                             }
                                         ],
                                         "url": {
-                                            "raw": "{{base_url}}/api/v1/user/addresses",
+                                            "raw": "{{base_url}}/api/v1/account/addresses",
                                             "host": [
                                                 "{{base_url}}"
                                             ],
                                             "path": [
                                                 "api",
                                                 "v1",
-                                                "user",
+                                                "account",
                                                 "addresses"
                                             ]
+                                        },
+                                        "body": {
+                                            "mode": "raw",
+                                            "raw": "{\n    \"q\": \"q sample value\",\n    \"city\": \"city sample value\",\n    \"user_name\": \"user_name sample value\",\n    \"street\": \"street sample value\",\n    \"sort_by\": \"sort_by sample value\",\n    \"sort_dir\": \"sort_dir sample value\",\n    \"per_page\": \"per_page sample value\",\n    \"page\": \"page sample value\"\n}",
+                                            "options": []
                                         },
                                         "auth": {
                                             "type": "bearer",
@@ -273,7 +366,7 @@
                                     }
                                 },
                                 {
-                                    "name": "[POST] api/v1/user/addresses",
+                                    "name": "[POST] api/v1/account/addresses",
                                     "request": {
                                         "method": "POST",
                                         "header": [
@@ -281,28 +374,23 @@
                                                 "key": "Accept",
                                                 "value": "application/json",
                                                 "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
-                                                "value": "application/json",
-                                                "type": "text"
                                             }
                                         ],
                                         "url": {
-                                            "raw": "{{base_url}}/api/v1/user/addresses",
+                                            "raw": "{{base_url}}/api/v1/account/addresses",
                                             "host": [
                                                 "{{base_url}}"
                                             ],
                                             "path": [
                                                 "api",
                                                 "v1",
-                                                "user",
+                                                "account",
                                                 "addresses"
                                             ]
                                         },
                                         "body": {
                                             "mode": "raw",
-                                            "raw": "{\n    \"country\": [],\n    \"city\": [],\n    \"street\": [],\n    \"house_number\": \"house_number sample value\",\n    \"latitude\": 60,\n    \"longitude\": 71,\n    \"country.en\": \"country.en sample value\",\n    \"city.en\": \"city.en sample value\",\n    \"street.en\": \"street.en sample value\",\n    \"country.ar\": \"country.ar sample value\",\n    \"city.ar\": \"city.ar sample value\",\n    \"street.ar\": \"street.ar sample value\"\n}",
+                                            "raw": "{\n    \"city_id\": \"city_id sample value\",\n    \"country_id\": \"country_id sample value\",\n    \"street\": \"street sample value\",\n    \"house_number\": \"house_number sample value\",\n    \"latitude\": 32,\n    \"longitude\": 77,\n    \"is_default\": false\n}",
                                             "options": []
                                         },
                                         "auth": {
@@ -317,7 +405,7 @@
                                     }
                                 },
                                 {
-                                    "name": "[GET] api/v1/user/addresses/{address}",
+                                    "name": "[GET] api/v1/account/addresses/{address}",
                                     "request": {
                                         "method": "GET",
                                         "header": [
@@ -325,22 +413,17 @@
                                                 "key": "Accept",
                                                 "value": "application/json",
                                                 "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
-                                                "value": "application/json",
-                                                "type": "text"
                                             }
                                         ],
                                         "url": {
-                                            "raw": "{{base_url}}/api/v1/user/addresses/{address}",
+                                            "raw": "{{base_url}}/api/v1/account/addresses/{address}",
                                             "host": [
                                                 "{{base_url}}"
                                             ],
                                             "path": [
                                                 "api",
                                                 "v1",
-                                                "user",
+                                                "account",
                                                 "addresses",
                                                 "{address}"
                                             ]
@@ -357,7 +440,7 @@
                                     }
                                 },
                                 {
-                                    "name": "[PUT] api/v1/user/addresses/{address}",
+                                    "name": "[PUT] api/v1/account/addresses/{address}",
                                     "request": {
                                         "method": "PUT",
                                         "header": [
@@ -365,29 +448,24 @@
                                                 "key": "Accept",
                                                 "value": "application/json",
                                                 "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
-                                                "value": "application/json",
-                                                "type": "text"
                                             }
                                         ],
                                         "url": {
-                                            "raw": "{{base_url}}/api/v1/user/addresses/{address}",
+                                            "raw": "{{base_url}}/api/v1/account/addresses/{address}",
                                             "host": [
                                                 "{{base_url}}"
                                             ],
                                             "path": [
                                                 "api",
                                                 "v1",
-                                                "user",
+                                                "account",
                                                 "addresses",
                                                 "{address}"
                                             ]
                                         },
                                         "body": {
                                             "mode": "raw",
-                                            "raw": "{\n    \"country\": [],\n    \"city\": [],\n    \"street\": [],\n    \"house_number\": \"house_number sample value\",\n    \"latitude\": 11,\n    \"longitude\": 11,\n    \"country.en\": \"country.en sample value\",\n    \"city.en\": \"city.en sample value\",\n    \"street.en\": \"street.en sample value\",\n    \"country.ar\": \"country.ar sample value\",\n    \"city.ar\": \"city.ar sample value\",\n    \"street.ar\": \"street.ar sample value\"\n}",
+                                            "raw": "{\n    \"country\": [],\n    \"city\": [],\n    \"street\": [],\n    \"house_number\": \"house_number sample value\",\n    \"latitude\": 70,\n    \"longitude\": 99,\n    \"country.en\": \"country.en sample value\",\n    \"city.en\": \"city.en sample value\",\n    \"street.en\": \"street.en sample value\",\n    \"country.ar\": \"country.ar sample value\",\n    \"city.ar\": \"city.ar sample value\",\n    \"street.ar\": \"street.ar sample value\"\n}",
                                             "options": []
                                         },
                                         "auth": {
@@ -402,7 +480,7 @@
                                     }
                                 },
                                 {
-                                    "name": "[DELETE] api/v1/user/addresses/{address}",
+                                    "name": "[DELETE] api/v1/account/addresses/{address}",
                                     "request": {
                                         "method": "DELETE",
                                         "header": [
@@ -410,22 +488,17 @@
                                                 "key": "Accept",
                                                 "value": "application/json",
                                                 "type": "text"
-                                            },
-                                            {
-                                                "key": "Content-Type",
-                                                "value": "application/json",
-                                                "type": "text"
                                             }
                                         ],
                                         "url": {
-                                            "raw": "{{base_url}}/api/v1/user/addresses/{address}",
+                                            "raw": "{{base_url}}/api/v1/account/addresses/{address}",
                                             "host": [
                                                 "{{base_url}}"
                                             ],
                                             "path": [
                                                 "api",
                                                 "v1",
-                                                "user",
+                                                "account",
                                                 "addresses",
                                                 "{address}"
                                             ]
@@ -442,6 +515,907 @@
                                     }
                                 }
                             ]
+                        },
+                        {
+                            "name": "invoices",
+                            "item": [
+                                {
+                                    "name": "",
+                                    "item": [
+                                        {
+                                            "name": "download",
+                                            "item": [
+                                                {
+                                                    "name": "[GET] api/v1/account/invoices/{id}/download",
+                                                    "request": {
+                                                        "method": "GET",
+                                                        "header": [
+                                                            {
+                                                                "key": "Accept",
+                                                                "value": "application/json",
+                                                                "type": "text"
+                                                            }
+                                                        ],
+                                                        "url": {
+                                                            "raw": "{{base_url}}/api/v1/account/invoices/{id}/download",
+                                                            "host": [
+                                                                "{{base_url}}"
+                                                            ],
+                                                            "path": [
+                                                                "api",
+                                                                "v1",
+                                                                "account",
+                                                                "invoices",
+                                                                "{id}",
+                                                                "download"
+                                                            ]
+                                                        },
+                                                        "auth": {
+                                                            "type": "bearer",
+                                                            "bearer": [
+                                                                {
+                                                                    "key": "token",
+                                                                    "value": "{{auth_token}}"
+                                                                }
+                                                            ]
+                                                        }
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "[GET] api/v1/account/invoices",
+                                    "request": {
+                                        "method": "GET",
+                                        "header": [
+                                            {
+                                                "key": "Accept",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            }
+                                        ],
+                                        "url": {
+                                            "raw": "{{base_url}}/api/v1/account/invoices",
+                                            "host": [
+                                                "{{base_url}}"
+                                            ],
+                                            "path": [
+                                                "api",
+                                                "v1",
+                                                "account",
+                                                "invoices"
+                                            ]
+                                        },
+                                        "auth": {
+                                            "type": "bearer",
+                                            "bearer": [
+                                                {
+                                                    "key": "token",
+                                                    "value": "{{auth_token}}"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "[GET] api/v1/account/invoices/{invoice}",
+                                    "request": {
+                                        "method": "GET",
+                                        "header": [
+                                            {
+                                                "key": "Accept",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            }
+                                        ],
+                                        "url": {
+                                            "raw": "{{base_url}}/api/v1/account/invoices/{invoice}",
+                                            "host": [
+                                                "{{base_url}}"
+                                            ],
+                                            "path": [
+                                                "api",
+                                                "v1",
+                                                "account",
+                                                "invoices",
+                                                "{invoice}"
+                                            ]
+                                        },
+                                        "auth": {
+                                            "type": "bearer",
+                                            "bearer": [
+                                                {
+                                                    "key": "token",
+                                                    "value": "{{auth_token}}"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "name": "notifications",
+                            "item": [
+                                {
+                                    "name": "[GET] api/v1/account/notifications",
+                                    "request": {
+                                        "method": "GET",
+                                        "header": [
+                                            {
+                                                "key": "Accept",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            }
+                                        ],
+                                        "url": {
+                                            "raw": "{{base_url}}/api/v1/account/notifications",
+                                            "host": [
+                                                "{{base_url}}"
+                                            ],
+                                            "path": [
+                                                "api",
+                                                "v1",
+                                                "account",
+                                                "notifications"
+                                            ]
+                                        },
+                                        "body": {
+                                            "mode": "raw",
+                                            "raw": "{\n    \"filter\": \"filter sample value\",\n    \"per_page\": \"per_page sample value\"\n}",
+                                            "options": []
+                                        },
+                                        "auth": {
+                                            "type": "bearer",
+                                            "bearer": [
+                                                {
+                                                    "key": "token",
+                                                    "value": "{{auth_token}}"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "read-all",
+                                    "item": [
+                                        {
+                                            "name": "[PATCH] api/v1/account/notifications/read-all",
+                                            "request": {
+                                                "method": "PATCH",
+                                                "header": [
+                                                    {
+                                                        "key": "Accept",
+                                                        "value": "application/json",
+                                                        "type": "text"
+                                                    }
+                                                ],
+                                                "url": {
+                                                    "raw": "{{base_url}}/api/v1/account/notifications/read-all",
+                                                    "host": [
+                                                        "{{base_url}}"
+                                                    ],
+                                                    "path": [
+                                                        "api",
+                                                        "v1",
+                                                        "account",
+                                                        "notifications",
+                                                        "read-all"
+                                                    ]
+                                                },
+                                                "auth": {
+                                                    "type": "bearer",
+                                                    "bearer": [
+                                                        {
+                                                            "key": "token",
+                                                            "value": "{{auth_token}}"
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "",
+                                    "item": [
+                                        {
+                                            "name": "read",
+                                            "item": [
+                                                {
+                                                    "name": "[PATCH] api/v1/account/notifications/{id}/read",
+                                                    "request": {
+                                                        "method": "PATCH",
+                                                        "header": [
+                                                            {
+                                                                "key": "Accept",
+                                                                "value": "application/json",
+                                                                "type": "text"
+                                                            }
+                                                        ],
+                                                        "url": {
+                                                            "raw": "{{base_url}}/api/v1/account/notifications/{id}/read",
+                                                            "host": [
+                                                                "{{base_url}}"
+                                                            ],
+                                                            "path": [
+                                                                "api",
+                                                                "v1",
+                                                                "account",
+                                                                "notifications",
+                                                                "{id}",
+                                                                "read"
+                                                            ]
+                                                        },
+                                                        "auth": {
+                                                            "type": "bearer",
+                                                            "bearer": [
+                                                                {
+                                                                    "key": "token",
+                                                                    "value": "{{auth_token}}"
+                                                                }
+                                                            ]
+                                                        }
+                                                    }
+                                                }
+                                            ]
+                                        }
+                                    ]
+                                },
+                                {
+                                    "name": "[DELETE] api/v1/account/notifications/{id}",
+                                    "request": {
+                                        "method": "DELETE",
+                                        "header": [
+                                            {
+                                                "key": "Accept",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            }
+                                        ],
+                                        "url": {
+                                            "raw": "{{base_url}}/api/v1/account/notifications/{id}",
+                                            "host": [
+                                                "{{base_url}}"
+                                            ],
+                                            "path": [
+                                                "api",
+                                                "v1",
+                                                "account",
+                                                "notifications",
+                                                "{id}"
+                                            ]
+                                        },
+                                        "auth": {
+                                            "type": "bearer",
+                                            "bearer": [
+                                                {
+                                                    "key": "token",
+                                                    "value": "{{auth_token}}"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "shop",
+                    "item": [
+                        {
+                            "name": "designs",
+                            "item": [
+                                {
+                                    "name": "[GET] api/v1/shop/designs",
+                                    "request": {
+                                        "method": "GET",
+                                        "header": [
+                                            {
+                                                "key": "Accept",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            }
+                                        ],
+                                        "url": {
+                                            "raw": "{{base_url}}/api/v1/shop/designs",
+                                            "host": [
+                                                "{{base_url}}"
+                                            ],
+                                            "path": [
+                                                "api",
+                                                "v1",
+                                                "shop",
+                                                "designs"
+                                            ]
+                                        },
+                                        "body": {
+                                            "mode": "raw",
+                                            "raw": "{\n    \"page\": \"page sample value\",\n    \"per_page\": \"per_page sample value\",\n    \"mine\": false,\n    \"others\": true,\n    \"search\": \"search sample value\",\n    \"min_price\": 3,\n    \"max_price\": 55,\n    \"size_id\": \"size_id sample value\",\n    \"option_id\": \"option_id sample value\"\n}",
+                                            "options": []
+                                        },
+                                        "auth": {
+                                            "type": "bearer",
+                                            "bearer": [
+                                                {
+                                                    "key": "token",
+                                                    "value": "{{auth_token}}"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "[POST] api/v1/shop/designs",
+                                    "request": {
+                                        "method": "POST",
+                                        "header": [
+                                            {
+                                                "key": "Accept",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            }
+                                        ],
+                                        "url": {
+                                            "raw": "{{base_url}}/api/v1/shop/designs",
+                                            "host": [
+                                                "{{base_url}}"
+                                            ],
+                                            "path": [
+                                                "api",
+                                                "v1",
+                                                "shop",
+                                                "designs"
+                                            ]
+                                        },
+                                        "body": {
+                                            "mode": "raw",
+                                            "raw": "{\n    \"name\": [],\n    \"description\": [],\n    \"size_id\": \"size_id sample value\",\n    \"total_price\": 21,\n    \"options\": [],\n    \"options.id\": [],\n    \"images\": [],\n    \"name.en\": \"name.en sample value\",\n    \"description.en\": \"description.en sample value\",\n    \"name.ar\": \"name.ar sample value\",\n    \"description.ar\": \"description.ar sample value\"\n}",
+                                            "options": []
+                                        },
+                                        "auth": {
+                                            "type": "bearer",
+                                            "bearer": [
+                                                {
+                                                    "key": "token",
+                                                    "value": "{{auth_token}}"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "[GET] api/v1/shop/designs/{design}",
+                                    "request": {
+                                        "method": "GET",
+                                        "header": [
+                                            {
+                                                "key": "Accept",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            }
+                                        ],
+                                        "url": {
+                                            "raw": "{{base_url}}/api/v1/shop/designs/{design}",
+                                            "host": [
+                                                "{{base_url}}"
+                                            ],
+                                            "path": [
+                                                "api",
+                                                "v1",
+                                                "shop",
+                                                "designs",
+                                                "{design}"
+                                            ]
+                                        },
+                                        "auth": {
+                                            "type": "bearer",
+                                            "bearer": [
+                                                {
+                                                    "key": "token",
+                                                    "value": "{{auth_token}}"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "[PUT] api/v1/shop/designs/{design}",
+                                    "request": {
+                                        "method": "PUT",
+                                        "header": [
+                                            {
+                                                "key": "Accept",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            }
+                                        ],
+                                        "url": {
+                                            "raw": "{{base_url}}/api/v1/shop/designs/{design}",
+                                            "host": [
+                                                "{{base_url}}"
+                                            ],
+                                            "path": [
+                                                "api",
+                                                "v1",
+                                                "shop",
+                                                "designs",
+                                                "{design}"
+                                            ]
+                                        },
+                                        "body": {
+                                            "mode": "raw",
+                                            "raw": "{\n    \"name\": [],\n    \"description\": [],\n    \"size_id\": \"size_id sample value\",\n    \"total_price\": 63,\n    \"options\": [],\n    \"options.id\": [],\n    \"images\": [],\n    \"name.en\": \"name.en sample value\",\n    \"description.en\": \"description.en sample value\",\n    \"name.ar\": \"name.ar sample value\",\n    \"description.ar\": \"description.ar sample value\"\n}",
+                                            "options": []
+                                        },
+                                        "auth": {
+                                            "type": "bearer",
+                                            "bearer": [
+                                                {
+                                                    "key": "token",
+                                                    "value": "{{auth_token}}"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "[DELETE] api/v1/shop/designs/{design}",
+                                    "request": {
+                                        "method": "DELETE",
+                                        "header": [
+                                            {
+                                                "key": "Accept",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            }
+                                        ],
+                                        "url": {
+                                            "raw": "{{base_url}}/api/v1/shop/designs/{design}",
+                                            "host": [
+                                                "{{base_url}}"
+                                            ],
+                                            "path": [
+                                                "api",
+                                                "v1",
+                                                "shop",
+                                                "designs",
+                                                "{design}"
+                                            ]
+                                        },
+                                        "auth": {
+                                            "type": "bearer",
+                                            "bearer": [
+                                                {
+                                                    "key": "token",
+                                                    "value": "{{auth_token}}"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "name": "orders",
+                            "item": [
+                                {
+                                    "name": "[GET] api/v1/shop/orders",
+                                    "request": {
+                                        "method": "GET",
+                                        "header": [
+                                            {
+                                                "key": "Accept",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            }
+                                        ],
+                                        "url": {
+                                            "raw": "{{base_url}}/api/v1/shop/orders",
+                                            "host": [
+                                                "{{base_url}}"
+                                            ],
+                                            "path": [
+                                                "api",
+                                                "v1",
+                                                "shop",
+                                                "orders"
+                                            ]
+                                        },
+                                        "body": {
+                                            "mode": "raw",
+                                            "raw": "{\n    \"search\": \"search sample value\",\n    \"status\": \"status sample value\",\n    \"date_from\": \"date_from sample value\",\n    \"date_to\": \"date_to sample value\",\n    \"min_total\": 64,\n    \"max_total\": 24,\n    \"design_id\": \"design_id sample value\"\n}",
+                                            "options": []
+                                        },
+                                        "auth": {
+                                            "type": "bearer",
+                                            "bearer": [
+                                                {
+                                                    "key": "token",
+                                                    "value": "{{auth_token}}"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "[POST] api/v1/shop/orders",
+                                    "request": {
+                                        "method": "POST",
+                                        "header": [
+                                            {
+                                                "key": "Accept",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            }
+                                        ],
+                                        "url": {
+                                            "raw": "{{base_url}}/api/v1/shop/orders",
+                                            "host": [
+                                                "{{base_url}}"
+                                            ],
+                                            "path": [
+                                                "api",
+                                                "v1",
+                                                "shop",
+                                                "orders"
+                                            ]
+                                        },
+                                        "body": {
+                                            "mode": "raw",
+                                            "raw": "{\n    \"address_id\": \"address_id sample value\",\n    \"note\": \"note sample value\",\n    \"items\": [],\n    \"items.design_id\": [],\n    \"items.quantity\": [],\n    \"items.size_id\": [],\n    \"items.options\": [],\n    \"payment_method\": \"payment_method sample value\",\n    \"coupon_code\": \"coupon_code sample value\"\n}",
+                                            "options": []
+                                        },
+                                        "auth": {
+                                            "type": "bearer",
+                                            "bearer": [
+                                                {
+                                                    "key": "token",
+                                                    "value": "{{auth_token}}"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "[GET] api/v1/shop/orders/{order}",
+                                    "request": {
+                                        "method": "GET",
+                                        "header": [
+                                            {
+                                                "key": "Accept",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            }
+                                        ],
+                                        "url": {
+                                            "raw": "{{base_url}}/api/v1/shop/orders/{order}",
+                                            "host": [
+                                                "{{base_url}}"
+                                            ],
+                                            "path": [
+                                                "api",
+                                                "v1",
+                                                "shop",
+                                                "orders",
+                                                "{order}"
+                                            ]
+                                        },
+                                        "auth": {
+                                            "type": "bearer",
+                                            "bearer": [
+                                                {
+                                                    "key": "token",
+                                                    "value": "{{auth_token}}"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "[PUT] api/v1/shop/orders/{order}",
+                                    "request": {
+                                        "method": "PUT",
+                                        "header": [
+                                            {
+                                                "key": "Accept",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            }
+                                        ],
+                                        "url": {
+                                            "raw": "{{base_url}}/api/v1/shop/orders/{order}",
+                                            "host": [
+                                                "{{base_url}}"
+                                            ],
+                                            "path": [
+                                                "api",
+                                                "v1",
+                                                "shop",
+                                                "orders",
+                                                "{order}"
+                                            ]
+                                        },
+                                        "body": {
+                                            "mode": "raw",
+                                            "raw": "{\n    \"address_id\": \"address_id sample value\",\n    \"note\": \"note sample value\",\n    \"items\": [],\n    \"items.design_id\": [],\n    \"items.quantity\": [],\n    \"items.size_id\": [],\n    \"items.options\": [],\n    \"payment_method\": \"payment_method sample value\"\n}",
+                                            "options": []
+                                        },
+                                        "auth": {
+                                            "type": "bearer",
+                                            "bearer": [
+                                                {
+                                                    "key": "token",
+                                                    "value": "{{auth_token}}"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "[DELETE] api/v1/shop/orders/{order}",
+                                    "request": {
+                                        "method": "DELETE",
+                                        "header": [
+                                            {
+                                                "key": "Accept",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            }
+                                        ],
+                                        "url": {
+                                            "raw": "{{base_url}}/api/v1/shop/orders/{order}",
+                                            "host": [
+                                                "{{base_url}}"
+                                            ],
+                                            "path": [
+                                                "api",
+                                                "v1",
+                                                "shop",
+                                                "orders",
+                                                "{order}"
+                                            ]
+                                        },
+                                        "auth": {
+                                            "type": "bearer",
+                                            "bearer": [
+                                                {
+                                                    "key": "token",
+                                                    "value": "{{auth_token}}"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            ]
+                        },
+                        {
+                            "name": "reviews",
+                            "item": [
+                                {
+                                    "name": "[POST] api/v1/shop/reviews",
+                                    "request": {
+                                        "method": "POST",
+                                        "header": [
+                                            {
+                                                "key": "Accept",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            }
+                                        ],
+                                        "url": {
+                                            "raw": "{{base_url}}/api/v1/shop/reviews",
+                                            "host": [
+                                                "{{base_url}}"
+                                            ],
+                                            "path": [
+                                                "api",
+                                                "v1",
+                                                "shop",
+                                                "reviews"
+                                            ]
+                                        },
+                                        "body": {
+                                            "mode": "raw",
+                                            "raw": "{\n    \"rating\": \"rating sample value\",\n    \"comment\": \"comment sample value\",\n    \"type\": \"type sample value\",\n    \"id\": \"id sample value\",\n    \"order_number\": \"order_number sample value\"\n}",
+                                            "options": []
+                                        },
+                                        "auth": {
+                                            "type": "bearer",
+                                            "bearer": [
+                                                {
+                                                    "key": "token",
+                                                    "value": "{{auth_token}}"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "[GET] api/v1/shop/reviews/{review}",
+                                    "request": {
+                                        "method": "GET",
+                                        "header": [
+                                            {
+                                                "key": "Accept",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            }
+                                        ],
+                                        "url": {
+                                            "raw": "{{base_url}}/api/v1/shop/reviews/{review}",
+                                            "host": [
+                                                "{{base_url}}"
+                                            ],
+                                            "path": [
+                                                "api",
+                                                "v1",
+                                                "shop",
+                                                "reviews",
+                                                "{review}"
+                                            ]
+                                        },
+                                        "auth": {
+                                            "type": "bearer",
+                                            "bearer": [
+                                                {
+                                                    "key": "token",
+                                                    "value": "{{auth_token}}"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "[PUT] api/v1/shop/reviews/{review}",
+                                    "request": {
+                                        "method": "PUT",
+                                        "header": [
+                                            {
+                                                "key": "Accept",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            }
+                                        ],
+                                        "url": {
+                                            "raw": "{{base_url}}/api/v1/shop/reviews/{review}",
+                                            "host": [
+                                                "{{base_url}}"
+                                            ],
+                                            "path": [
+                                                "api",
+                                                "v1",
+                                                "shop",
+                                                "reviews",
+                                                "{review}"
+                                            ]
+                                        },
+                                        "body": {
+                                            "mode": "raw",
+                                            "raw": "{\n    \"rating\": \"rating sample value\",\n    \"comment\": \"comment sample value\"\n}",
+                                            "options": []
+                                        },
+                                        "auth": {
+                                            "type": "bearer",
+                                            "bearer": [
+                                                {
+                                                    "key": "token",
+                                                    "value": "{{auth_token}}"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                },
+                                {
+                                    "name": "[DELETE] api/v1/shop/reviews/{review}",
+                                    "request": {
+                                        "method": "DELETE",
+                                        "header": [
+                                            {
+                                                "key": "Accept",
+                                                "value": "application/json",
+                                                "type": "text"
+                                            }
+                                        ],
+                                        "url": {
+                                            "raw": "{{base_url}}/api/v1/shop/reviews/{review}",
+                                            "host": [
+                                                "{{base_url}}"
+                                            ],
+                                            "path": [
+                                                "api",
+                                                "v1",
+                                                "shop",
+                                                "reviews",
+                                                "{review}"
+                                            ]
+                                        },
+                                        "auth": {
+                                            "type": "bearer",
+                                            "bearer": [
+                                                {
+                                                    "key": "token",
+                                                    "value": "{{auth_token}}"
+                                                }
+                                            ]
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "name": "fcm-token",
+                    "item": [
+                        {
+                            "name": "[POST] api/v1/fcm-token",
+                            "request": {
+                                "method": "POST",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json",
+                                        "type": "text"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/v1/fcm-token",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "v1",
+                                        "fcm-token"
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{auth_token}}"
+                                        }
+                                    ]
+                                }
+                            }
+                        },
+                        {
+                            "name": "[DELETE] api/v1/fcm-token",
+                            "request": {
+                                "method": "DELETE",
+                                "header": [
+                                    {
+                                        "key": "Accept",
+                                        "value": "application/json",
+                                        "type": "text"
+                                    }
+                                ],
+                                "url": {
+                                    "raw": "{{base_url}}/api/v1/fcm-token",
+                                    "host": [
+                                        "{{base_url}}"
+                                    ],
+                                    "path": [
+                                        "api",
+                                        "v1",
+                                        "fcm-token"
+                                    ]
+                                },
+                                "auth": {
+                                    "type": "bearer",
+                                    "bearer": [
+                                        {
+                                            "key": "token",
+                                            "value": "{{auth_token}}"
+                                        }
+                                    ]
+                                }
+                            }
                         }
                     ]
                 }
@@ -451,7 +1425,23 @@
     "variable": [
         {
             "key": "base_url",
-            "value": "http://localhost"
+            "value": "http://127.0.0.1:8000"
+        },
+        {
+            "key": "auth_token",
+            "value": "{{access_token}}",
+            "type": "string",
+            "description": "Bearer token for API authentication"
         }
-    ]
+    ],
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "token",
+                "value": "{{auth_token}}",
+                "type": "string"
+            }
+        ]
+    }
 }

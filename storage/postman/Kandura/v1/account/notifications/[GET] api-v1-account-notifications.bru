@@ -1,0 +1,37 @@
+meta {
+  name: [GET] api/v1/account/notifications
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/v1/account/notifications
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{auth_token}}
+}
+
+body:json {
+  {
+    search:"design",
+    filter:"unread"
+  }
+}
+
+body:text {
+  {
+     
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

@@ -3,39 +3,36 @@
 namespace App\Http\Requests\Address;
 
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Support\Facades\Auth;
+
 
 class UpdateAddressRequest extends FormRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
     public function authorize(): bool
     {
-        return Auth::check();
+        $address = $this->route('address');
+        return  auth('customer')->user()->can('update', $address);
     }
 
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, \Illuminate\Contracts\Validation\ValidationRule|array<mixed>|string>
-     */
-    public function rules(): array
+  public function rules(): array
     {
-        $supported_locales = config("app.supported_locales");
+        $supported_locales = config("app.supported_locales", ['en', 'ar']);
+
         $rules = [
-            'country' => ['array', 'sometimes'],
-            'city' => ['array', 'sometimes'],
-            'street' => ['array', 'sometimes'],
-            'house_number' => ['nullable', 'sometimes', 'string', 'max:50'],
-            'latitude' => ['nullable', 'sometimes', 'numeric'],
-            'longitude' => ['nullable', 'sometimes', 'numeric'],
+            'city_id'      => ['nullable','sometimes', 'exists:cities,id'],
+            'country_id'   => ['nullable','sometimes', 'exists:countries,id'],
+            'street'       => ['nullable','sometimes', 'array'],
+            'details'      => ['nullable', 'array'],
+            'house_number' => ['nullable','sometimes', 'string', 'max:50'],
+            'latitude'     => ['nullable','sometimes', 'numeric'],
+            'longitude'    => ['nullable','sometimes', 'numeric'],
+            'is_default'   => ['nullable','sometimes', 'boolean'],
         ];
+
         foreach ($supported_locales as $locale) {
-            $rules['country.' . $locale] = ['sometimes', 'string', 'max:255'];
-            $rules['city.' . $locale] = ['sometimes', 'string', 'max:255'];
-            $rules['street.' . $locale] = ['sometimes', 'string', 'max:255'];
+            $rules['street.' . $locale]  = ['required', 'string', 'max:255'];
+            $rules['details.' . $locale] = ['required', 'string', 'max:1000'];
         }
+
         return $rules;
     }
 }

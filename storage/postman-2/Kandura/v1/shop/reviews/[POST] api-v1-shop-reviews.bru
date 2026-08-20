@@ -1,0 +1,35 @@
+meta {
+  name: [POST] api/v1/shop/reviews
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{base_url}}/api/v1/shop/reviews
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+  Content-Type: application/json
+}
+
+auth:bearer {
+  token: {{auth_token}}
+}
+
+body:json {
+  {
+      "rating": 5,
+      "comment": "comment sample value",
+      "type": "design",
+      "id": 1
+    
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

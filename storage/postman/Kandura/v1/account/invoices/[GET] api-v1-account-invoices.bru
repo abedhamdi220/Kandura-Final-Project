@@ -1,0 +1,31 @@
+meta {
+  name: [GET] api/v1/account/invoices
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{base_url}}/api/v1/account/invoices
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{auth_token}}
+}
+
+body:json {
+  {
+    search:"INV-1770440659-9208",
+    status:"unpaid"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

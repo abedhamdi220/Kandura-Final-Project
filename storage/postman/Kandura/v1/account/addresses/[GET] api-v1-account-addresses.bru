@@ -1,0 +1,36 @@
+meta {
+  name: [GET] api/v1/account/addresses
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/v1/account/addresses
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{auth_token}}
+}
+
+body:json {
+  {
+      "search": "Riyadh",
+      "city_id": 1,
+      "street": "King Fahd",
+      "sort_by": "is_default",
+      "sort_dir": "desc",
+      "per_page": 20,
+      "page": 1
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

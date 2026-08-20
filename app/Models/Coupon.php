@@ -2,31 +2,91 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Enums\CouponType;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
 
 class Coupon extends Model
 {
-    use HasFactory;
+
+    protected $table = 'coupons';
+
     protected $fillable = [
-        'code', 'discount_percentage', 'max_amount',
-        'expires_at', 'is_active', 'usage_limit', 'used_count'
+        'code',
+        'type',
+        'value',
+        'limit',
+        'quantity',
+        'max_usage_per_user',
+        'min_purchase',
+        'expires_at',
+        'is_enabled',
     ];
 
     protected $casts = [
-        'discount_percentage' => 'decimal:2',
-        'max_amount' => 'decimal:2',
+        'type' => CouponType::class,
         'expires_at' => 'datetime',
-        'is_active' => 'boolean'
+        'is_enabled' => 'boolean',
+        'value'      => 'float',
+        'quantity'   => 'integer',
+        'limit'      => 'integer',
+        'min_purchase' => 'float',
     ];
 
-    public function orders()
+    public function usages()
     {
-        return $this->hasMany(Order::class);
+        return $this->hasMany(CouponUsage::class);
     }
-
-    public function isValid()
+    public function scopeFilter(Builder $query, array $filters)
     {
-        return $this->is_active && (!$this->expires_at || $this->expires_at > now());
+        $query->when($filters['search'] ?? $filters['q'] ?? null, function ($q, $search) {
+            $q->where(function ($subQ) use ($search) {
+                $subQ->where('code', 'like', "%{$search}%")
+                    ->orWhere('value', 'like', "%{$search}%");
+            });
+        });
+
+        $query->when($filters['type'] ?? null, function ($q, $type) {
+            $q->where('type', $type);
+        });
+        if (isset($filters['status']) && $filters['status'] !== '') {
+            $query->where('is_enabled', filter_var($filters['status'], FILTER_VALIDATE_BOOLEAN));
+        }
+        if (isset($filters['is_active'])) {
+            $query->where('is_enabled', $filters['is_active']);
+        }
+
+        return $query;
+    }
+    public function calculateDiscount(float $totalAmount): float
+    {
+        if ($this->type === CouponType::PERCENTAGE || $this->type->value === 'percentage') {
+            $discount = ($totalAmount * $this->value) / 100;
+            return $discount;
+        }
+        return min($this->value, $totalAmount);
+    }
+    public function isValidFor($customer)
+    {
+        if (!$this->is_enabled) {
+            return "messages.coupon_disabled";
+        }
+
+        if ($this->expires_at && $this->expires_at->isPast()) {
+            return "messages.coupon_expired";
+        }
+
+        if ($this->limit > 0 && $this->quantity >= $this->limit) {
+            return "messages.coupon_limit_reached";
+        }
+
+        if ($this->max_usage_per_user > 0) {
+            $userUsageCount = $this->usages()->where('customer_id', $customer->id)->count();
+            if ($userUsageCount >= $this->max_usage_per_user) {
+                return "messages.coupon_user_limit_reached";
+            }
+        }
+
+        return true;
     }
 }

@@ -8,93 +8,43 @@ export default defineConfig({
 
                 /**
                  * ================================
-                 *      Config images Files
+                 * Config images Files
                  * =================================
                  */
+                "resources/js/apps/mailbox.js",
+                'resources/js/apps/mailbox-custom.js',
                 'resources/js/laravel-app.js',
-
-
+'resources/scss/auth.scss',
+'resources/js/dashboard/analytics.js',
                 /**
                  * ================================
-                 *      Project Base Javascript Files
+                 * Project Base Javascript Files
                  * =================================
                  */
-                
+
                 // 'resources/global-plugins/bootstrap/js/bootstrap.bundle.min.js',
                 // 'resources/global-plugins/perfect-scrollbar/perfect-scrollbar.min.js',
                 // 'resources/global-plugins/mousetrap/mousetrap.min.js',
                 // 'resources/global-plugins/waves/waves.min.js',
-                
+
                 /**
                  * =======================
-                 *      Assets Files
+                 * Assets Files
                  * =======================
                  */
 
                 // Loader
-                // 'resources/scss/layouts/modern-light-menu/light/loader.scss',
+                'resources/layouts/horizontal-light-menu/loader.js',
 
-                // 'resources/layouts/modern-light-menu/loader.js',
-                // 'resources/layouts/modern-dark-menu/loader.js',
-                // 'resources/layouts/collapsible-menu/loader.js',
-                // 'resources/layouts/horizontal-light-menu/loader.js',
-                // 'resources/layouts/horizontal-dark-menu/loader.js',
-                'resources/layouts/semi-dark-menu/loader.js',
-                // 'resources/layouts/vertical-dark-menu/loader.js',
-                // 'resources/layouts/vertical-light-menu/loader.js',
-                
                 // Structure
 
-                // Modern Light Menu
-                // 'resources/scss/layouts/modern-light-menu/light/structure.scss',
-                // 'resources/scss/layouts/modern-light-menu/dark/structure.scss',
-                // 'resources/scss/layouts/modern-light-menu/light/loader.scss',
-                // 'resources/scss/layouts/modern-light-menu/dark/loader.scss',
-
-                // Modern Dark Menu
-                // 'resources/scss/layouts/modern-dark-menu/light/structure.scss',
-                // 'resources/scss/layouts/modern-dark-menu/dark/structure.scss',
-                // 'resources/scss/layouts/modern-light-menu/light/loader.scss',
-                // 'resources/scss/layouts/modern-light-menu/dark/loader.scss',
-
-                // Collapsible Menu
-                // 'resources/scss/layouts/collapsible-menu/light/structure.scss',
-                // 'resources/scss/layouts/collapsible-menu/dark/structure.scss',
-                // 'resources/scss/layouts/collapsible-menu/light/loader.scss',
-                // 'resources/scss/layouts/collapsible-menu/dark/loader.scss',
-
                 // Horizontal Light Menu
-                // 'resources/scss/layouts/horizontal-light-menu/light/structure.scss',
-                // 'resources/scss/layouts/horizontal-light-menu/dark/structure.scss',
-                // 'resources/scss/layouts/horizontal-light-menu/light/loader.scss',
-                // 'resources/scss/layouts/horizontal-light-menu/dark/loader.scss',
-
-                // Horizontal Dark Menu
-                // 'resources/scss/layouts/horizontal-dark-menu/light/structure.scss',
-                // 'resources/scss/layouts/horizontal-dark-menu/dark/structure.scss',
-                // 'resources/scss/layouts/horizontal-dark-menu/light/loader.scss',
-                // 'resources/scss/layouts/horizontal-dark-menu/dark/loader.scss',
+                'resources/scss/layouts/horizontal-light-menu/light/structure.scss',
+                'resources/scss/layouts/horizontal-light-menu/dark/structure.scss',
+                'resources/scss/layouts/horizontal-light-menu/light/loader.scss',
+                'resources/scss/layouts/horizontal-light-menu/dark/loader.scss',
 
 
-                // Semi - Dark Menu
-                'resources/scss/layouts/semi-dark-menu/light/structure.scss',
-                'resources/scss/layouts/semi-dark-menu/dark/structure.scss',
-                'resources/scss/layouts/semi-dark-menu/light/loader.scss',
-                'resources/scss/layouts/semi-dark-menu/dark/loader.scss',
-
-                // Vertical Light Menu
-                // 'resources/scss/layouts/vertical-light-menu/light/structure.scss',
-                // 'resources/scss/layouts/vertical-light-menu/dark/structure.scss',
-                // 'resources/scss/layouts/vertical-light-menu/light/loader.scss',
-                // 'resources/scss/layouts/vertical-light-menu/dark/loader.scss',
-
-                // Vertical Dark Menu
-                // 'resources/scss/layouts/vertical-dark-menu/light/structure.scss',
-                // 'resources/scss/layouts/vertical-dark-menu/dark/structure.scss',
-                // 'resources/scss/layouts/vertical-dark-menu/light/loader.scss',
-                // 'resources/scss/layouts/vertical-dark-menu/dark/loader.scss',
-                
-                
                 // Main
                 'resources/scss/light/assets/main.scss',
                 'resources/scss/dark/assets/main.scss',
@@ -105,14 +55,21 @@ export default defineConfig({
 
                 'resources/scss/dark/assets/scrollspyNav.scss',
                 'resources/scss/dark/assets/custom.scss',
-                
+
                 // Assets Files
 
                 /**
                  * Light
                  */
+                'resources/scss/assets/custom/design-details.scss',
+                'resources/js/apps/custom-design-details.js',
+                'resources/scss/assets/custom/permissions-custom.scss',
+                'resources/js/apps/permissions-custom.js',
+                'resources/scss/assets/custom/order-details.scss',
 
                 // --- Apps
+                "resources/scss/light/assets/pages/customer-list.scss",
+
                 'resources/scss/light/assets/apps/blog-create.scss',
                 'resources/scss/light/assets/apps/blog-post.scss',
                 'resources/scss/light/assets/apps/chat.scss',
@@ -127,12 +84,12 @@ export default defineConfig({
                 'resources/scss/light/assets/apps/notes.scss',
                 'resources/scss/light/assets/apps/scrumboard.scss',
                 'resources/scss/light/assets/apps/todolist.scss',
-                
+
                 // --- Authentication
                 'resources/scss/light/assets/authentication/auth-boxed.scss',
                 'resources/scss/light/assets/authentication/auth-cover.scss',
 
-                
+
                 // --- Componenets
                 'resources/scss/light/assets/components/accordions.scss',
                 'resources/scss/light/assets/components/carousel.scss',
@@ -147,7 +104,7 @@ export default defineConfig({
                 // --- Dashbaord
                 'resources/scss/light/assets/dashboard/dash_1.scss',
                 'resources/scss/light/assets/dashboard/dash_2.scss',
-                
+
                 // --- Elements
                 'resources/scss/light/assets/elements/alert.scss',
                 'resources/scss/light/assets/elements/color_library.scss',
@@ -158,11 +115,11 @@ export default defineConfig({
                 'resources/scss/light/assets/elements/popover.scss',
                 'resources/scss/light/assets/elements/search.scss',
                 'resources/scss/light/assets/elements/tooltip.scss',
-                
-                
+
+
                 // --- Forms
                 'resources/scss/light/assets/forms/switches.scss',
-                
+
                 // --- Pages
                 'resources/scss/light/assets/pages/contact_us.scss',
                 'resources/scss/light/assets/pages/faq.scss',
@@ -174,7 +131,7 @@ export default defineConfig({
                 // --- Users
                 'resources/scss/light/assets/users/account-setting.scss',
                 'resources/scss/light/assets/users/user-profile.scss',
-                
+
 
                 // --- Widgets
                 'resources/scss/light/assets/widgets/modules-widgets.scss',
@@ -198,12 +155,12 @@ export default defineConfig({
                 'resources/scss/dark/assets/apps/notes.scss',
                 'resources/scss/dark/assets/apps/scrumboard.scss',
                 'resources/scss/dark/assets/apps/todolist.scss',
-                
+
                 // --- Authentication
                 'resources/scss/dark/assets/authentication/auth-boxed.scss',
                 'resources/scss/dark/assets/authentication/auth-cover.scss',
 
-                
+
                 // --- Componenets
                 'resources/scss/dark/assets/components/accordions.scss',
                 'resources/scss/dark/assets/components/carousel.scss',
@@ -218,7 +175,7 @@ export default defineConfig({
                 // --- Dashbaord
                 'resources/scss/dark/assets/dashboard/dash_1.scss',
                 'resources/scss/dark/assets/dashboard/dash_2.scss',
-                
+
                 // --- Elements
                 'resources/scss/dark/assets/elements/alert.scss',
                 'resources/scss/dark/assets/elements/color_library.scss',
@@ -229,11 +186,11 @@ export default defineConfig({
                 'resources/scss/dark/assets/elements/popover.scss',
                 'resources/scss/dark/assets/elements/search.scss',
                 'resources/scss/dark/assets/elements/tooltip.scss',
-                
-                
+
+
                 // --- Forms
                 'resources/scss/dark/assets/forms/switches.scss',
-                
+
                 // --- Pages
                 'resources/scss/dark/assets/pages/contact_us.scss',
                 'resources/scss/dark/assets/pages/faq.scss',
@@ -245,25 +202,21 @@ export default defineConfig({
                 // --- Users
                 'resources/scss/dark/assets/users/account-setting.scss',
                 'resources/scss/dark/assets/users/user-profile.scss',
-                
+
 
                 // --- Widgets
                 'resources/scss/dark/assets/widgets/modules-widgets.scss',
 
-
-
-
-
                 /**
                  * =======================
-                 *      Assets JS Files
+                 * Assets JS Files
                  * =======================
                  */
-                
+
                 // Outer Files
                 'resources/js/custom.js',
                 'resources/js/scrollspyNav.js',
-                
+
                 // APPS
                 'resources/js/apps/blog-create.js',
                 'resources/js/apps/chat.js',
@@ -291,54 +244,38 @@ export default defineConfig({
                 // Dashboard
                 'resources/js/dashboard/dash_1.js',
                 'resources/js/dashboard/dash_2.js',
-                
-                
+
+
                 // Elements
                 'resources/js/elements/popovers.js',
                 'resources/js/elements/custom-search.js',
                 'resources/js/elements/tooltip.js',
-                
+
                 // Forms
                 'resources/js/forms/bootstrap_validation/bs_validation_script.js',
                 'resources/js/forms/custom-clipboard.js',
-                
+
                 // Pages
                 'resources/js/pages/faq.js',
                 'resources/js/pages/knowledge-base.js',
-                
+
                 // Users
                 'resources/js/users/account-settings.js',
-                
+
                 // Widget
                 'resources/js/widgets/modules-widgets.js',
 
-                // 'resources/js/widgets/_wSix.js',
-                // 'resources/js/widgets/_wChartThree.js',
-                // 'resources/js/widgets/_wHybridOne.js',
-                // 'resources/js/widgets/_wActivityFive.js',
 
-                // 'resources/js/widgets/_wTwo.js',
-                // 'resources/js/widgets/_wOne.js',
-                // 'resources/js/widgets/_wChartOne.js',
-                // 'resources/js/widgets/_wChartTwo.js',
-                // 'resources/js/widgets/_wActivityFour.js',
-                
-
-                
-                
                 /**
                  * =======================
-                 *      Plugins Files
+                 * Plugins Files
                  * =======================
                  */
-
-                // Importing All the Plugin Custom SCSS File ( plugins.min.scss contains all the custom SCSS/CSS. )
-                // 'resources/scss/light/plugins/plugins.min.scss',
 
                 /**
                  * Light
                  */
-                
+
                 'resources/scss/light/plugins/apex/custom-apexcharts.scss',
                 'resources/scss/light/plugins/autocomplete/css/custom-autoComplete.scss',
                 'resources/scss/light/plugins/bootstrap-range-Slider/bootstrap-slider.scss',
@@ -395,20 +332,9 @@ export default defineConfig({
 
                 'resources/js/scrollspyNav.js',
 
-                // 'resources/layouts/modern-light-menu/app.js',
-                // 'resources/layouts/modern-dark-menu/app.js',
-                // 'resources/layouts/collapsible-menu/app.js',
-                // 'resources/layouts/horizontal-light-menu/app.js',
-                // 'resources/layouts/horizontal-dark-menu/app.js',
-                'resources/layouts/semi-dark-menu/app.js',
-                // 'resources/layouts/vertical-dark-menu/app.js',
-                // 'resources/layouts/vertical-light-menu/app.js',
-                
-                
-                
-                // 'resources/css/app.css',
-                // 'resources/js/app.js'
-            
+                // تشغيل ملف الـ JS الخاص بالقائمة الأفقية
+                'resources/layouts/horizontal-light-menu/app.js',
+
             ],
             refresh: true,
         }),

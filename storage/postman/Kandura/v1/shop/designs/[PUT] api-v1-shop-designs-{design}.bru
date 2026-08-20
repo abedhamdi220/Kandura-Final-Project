@@ -1,0 +1,54 @@
+meta {
+  name: [PUT] api/v1/shop/designs/{design}
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{base_url}}/api/v1/shop/designs/11
+  body: multipartForm
+  auth: bearer
+}
+
+headers {
+  ~Accept: application/json
+}
+
+auth:bearer {
+  token: {{auth_token}}
+}
+
+body:text {
+  {
+      "name": [],
+      "description": [],
+      "size_id": "size_id sample value",
+      "total_price": 63,
+      "options": [],
+      "options.id": [],
+      "images": [],
+      "name.en": "name.en sample value",
+      "description.en": "description.en sample value",
+      "name.ar": "name.ar sample value",
+      "description.ar": "description.ar sample value"
+  }
+}
+
+body:multipart-form {
+  name[en]: Summer Design
+  name[ar]: تصميم الصيف
+  description[en]: A beautiful summer vibe
+  description[ar]: أجواء صيفية جميلة
+  size_id: 1
+  total_price: 120
+  options[0][id]: 1
+  options[1][id]: 2
+  images[0]: @file(C:\Users\ali\Desktop\items\Gemini_Generated_Image_cqcfnqcqcfnqcqcf.png)
+  images[1]: @file(C:\Users\ali\Desktop\items\Gemini_Generated_Image_cqcfnqcqcfnqcqcf (1).png)
+  _method: PUT
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

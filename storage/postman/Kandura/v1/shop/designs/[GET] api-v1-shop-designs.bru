@@ -1,0 +1,39 @@
+meta {
+  name: [GET] api/v1/shop/designs
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}/api/v1/shop/designs
+  body: json
+  auth: bearer
+}
+
+headers {
+  Accept: application/json
+}
+
+auth:bearer {
+  token: {{auth_token}}
+}
+
+body:json {
+  {
+      "search": "Geometric",
+      "size_id": 2,
+      "option_id": 5,
+      "min_price": 100,
+      "max_price": 1000,
+      "date_from": "2023-01-01",
+      "date_to": "2023-12-31",
+      "per_page": 15,
+      "sort_by": "total_price",
+      "sort_dir": "desc"
+  }
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}

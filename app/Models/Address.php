@@ -5,14 +5,19 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Spatie\Translatable\HasTranslations;
 
 class Address extends Model
 {
-    use SoftDeletes, HasFactory;
+    use SoftDeletes, HasFactory, HasTranslations;
+
+    public $translatable = ['details', 'street'];
 
     protected $fillable = [
-        'customer_id', 
+        'customer_id',
+        'country_id',
         'city_id',
         'street',
         'details',
@@ -22,118 +27,51 @@ class Address extends Model
     ];
 
     protected $casts = [
-        'latitude' => 'decimal:7',
-        'longitude' => 'decimal:7',
-        'is_default' => 'boolean'
+        'latitude' => 'float',
+        'longitude' => 'float',
+        'is_default' => 'boolean',
     ];
 
-    public function scopeFilter(Builder $q, array $filters)
+    public function country(): BelongsTo
     {
-        if (!empty($filters['city'])) {
-            $q->where('city->' . app()->getLocale(), 'like', '%' . $filters['city'] . '%');
-        }
-        if (!empty($filters['country'])) {
-            $q->where('country', 'like', '%' . $filters['country'] . '%');
-        }
-        if (!empty($filters['street'])) {
-            $q->where('street', 'like', '%' . $filters['street'] . '%');
-        }
-        if (!empty($filters['user_name'])) {
-            $q->whereHas('customer.profile', fn($u) => $u->where('name', 'like', '%' . $filters['user_name'] . '%'));
-        }
-        return $q;
+        return $this->belongsTo(Country::class);
     }
 
-    public function scopeSort(Builder $q, ?string $sortBy, ?string $sortDir)
-    {
-        if ($sortBy) {
-            return $q->orderBy($sortBy, $sortDir ?? 'asc');
-        }
-        return $q->orderBy('id', 'desc');
-    }
-
-    public function city()
+    public function city(): BelongsTo
     {
         return $this->belongsTo(City::class);
     }
 
-    // Consolidated relationship. 'user' was removed to avoid confusion.
-    public function customer()
+    public function customer(): BelongsTo
     {
         return $this->belongsTo(Customer::class);
     }
 
-    public function orders()
+    public function scopeFilter(Builder $q, array $filters): Builder
     {
-        return $this->hasMany(Order::class);
+        $locale = app()->getLocale();
+
+        if (!empty($filters['q'])) {
+            $q->where(function ($sub) use ($filters, $locale) {
+                $sub->where("street->{$locale}", 'like', '%' . $filters['q'] . '%')
+                    ->orWhere("details->{$locale}", 'like', '%' . $filters['q'] . '%')
+                    ->orWhereHas('customer.profile', function ($u) use ($filters, $locale) {
+                        $u->where("name->{$locale}", 'like', '%' . $filters['q'] . '%')
+                          ->orWhere("name", 'like', '%' . $filters['q'] . '%');
+                    });
+            });
+        }
+
+        if (!empty($filters['city'])) {
+            $q->where('city_id', $filters['city']);
+        }
+
+        return $q;
+    }
+
+    public function scopeSort(Builder $q, ?string $sortBy, ?string $sortDir = 'asc'): Builder
+    {
+        if (!$sortBy) return $q->orderBy('created_at', 'desc');
+        return $q->orderBy($sortBy, $sortDir);
     }
 }
-// namespace App\Models;
-
-// use Illuminate\Database\Eloquent\Builder;
-// use Illuminate\Database\Eloquent\Factories\HasFactory;
-// use Illuminate\Database\Eloquent\Model;
-// use Illuminate\Database\Eloquent\SoftDeletes;
-
-
-// class Address extends Model
-// {
-//     use SoftDeletes, HasFactory;
-
-//     protected $fillable = [
-//         'customer_id',
-//         'city_id',
-//         'street',
-//         'details',
-//         'is_default',
-//         'latitude',
-//         'longitude',
-//     ];
-
-//     protected $casts = [
-//         'latitude' => 'decimal:7',
-//         'longitude' => 'decimal:7',
-//         'is_default' => 'boolean'
-//     ];
-
-
-//     public function scopeFilter(Builder $q, array $filters)
-//     {
-//         if (!empty($filters['city'])) {
-//             $q->where('city->' . app()->getLocale(), 'like', '%' . $filters['city'] . '%');
-//         }
-//         if (!empty($filters['country'])) {
-//             $q->where('country', 'like', '%' . $filters['country'] . '%');
-//         }
-//         if (!empty($filters['street'])) {
-//             $q->where('street' , 'like', '%' . $filters['street'] . '%');
-//         }
-//         if (!empty($filters['user_name'])) {
-//             $q->whereHas('user', fn($u) => $u->where('name', 'like', '%' . $filters['user_name'] . '%'));
-//         }
-//         return $q;
-//     }
-//     public function scopeSort(Builder $q, ?string $sortBy, ?string $sortDir)
-
-//     {
-//         if ($sortBy) {
-//             return $q->orderBy($sortBy, $sortDir ?? 'asc');
-//         }
-//         return $q->orderBy('id', 'desc');
-//     }
-
-//     public function city()
-//     {
-//         return $this->belongsTo(City::class);
-//     }
-//     public function customer()
-//     {
-//         return $this->belongsTo(Customer::class);
-//     }
-
-//     public function orders()
-//     {
-//         return $this->hasMany(Order::class);
-//     }
-
-// }
